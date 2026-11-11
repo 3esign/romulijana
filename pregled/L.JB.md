@@ -4,7 +4,7 @@
 
 Putanja: Felix Romuliana (Gamzigrad) › Južne javne građevine (tribunal/pretorijum G, petobrodna zgrada F)
 
-Oblici: `petobrodn\w*\s+(?:zgrad|gradjevin)`, `tribunal`, `pretorijum`, `praetori` · ukupno 62 pominjanja u 7 izvora.
+Oblici: `petobrodn\w*\s+(?:zgrad|gradjevin)`, `tribunal`, `pretorijum`, `praetori` · ukupno 63 pominjanja u 8 izvora.
 
 ## R04 · Felix Romuliana – Gamzigrad (2010)
 
@@ -35,3 +35,7 @@ Oblici: `petobrodn\w*\s+(?:zgrad|gradjevin)`, `tribunal`, `pretorijum`, `praetor
 - PDF strane: 68, 110, 141, 185 (2×), 186, 190, 191, 202, 205 (2×), 221
 
 - … još 13+ u bazi
+
+## W79 · Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) (1989)
+
+- PDF strane: 2

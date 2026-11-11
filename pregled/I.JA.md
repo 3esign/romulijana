@@ -4,7 +4,7 @@
 
 Putanja: Istraživači › Đorđe Janković
 
-Oblici: `jankovi` · ukupno 294 pominjanja u 23 izvora.
+Oblici: `jankovi` · ukupno 297 pominjanja u 24 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -109,3 +109,7 @@ Oblici: `jankovi` · ukupno 294 pominjanja u 23 izvora.
 - PDF strane: 272, 273, 275 (3×), 277 (3×), 278 (2×), 279, 280
 
 - … još 29+ u bazi
+
+## W79 · Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) (1989)
+
+- PDF strane: 1 (3×)

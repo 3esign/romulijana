@@ -4,7 +4,7 @@
 
 Putanja: Felix Romuliana (Gamzigrad) › Hramovi
 
-Oblici: `hram`, `temple`, `templ`, `svetilist`, `sanctuar` · ukupno 1035 pominjanja u 22 izvora.
+Oblici: `hram`, `temple`, `templ`, `svetilist`, `sanctuar` · ukupno 1112 pominjanja u 23 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -111,3 +111,9 @@ Oblici: `hram`, `temple`, `templ`, `svetilist`, `sanctuar` · ukupno 1035 pominj
 ## W22 · Keszthely-Fenékpuszta im Kontext spätantiker Kontinuitätsforschung zwischen Noricum und Moesia (CPP 2) (2011)
 
 - PDF strane: 187, 198, 200, 201, 280, 648, 711
+
+## W79 · Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) (1989)
+
+- PDF strane: 1 (6×), 2, 3 (5×)
+
+- … još 65+ u bazi

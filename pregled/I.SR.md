@@ -4,7 +4,7 @@
 
 Putanja: Istraživači › Dragoslav Srejović
 
-Oblici: `srejovi` · ukupno 568 pominjanja u 23 izvora.
+Oblici: `srejovi` · ukupno 578 pominjanja u 24 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -119,3 +119,7 @@ Oblici: `srejovi` · ukupno 568 pominjanja u 23 izvora.
 - PDF strane: 239, 242, 269, 281, 282 (3×), 283 (2×), 284 (2×), 698
 
 - … još 17+ u bazi
+
+## W79 · Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) (1989)
+
+- PDF strane: 1 (5×), 3 (3×), 5 (2×)

@@ -4,7 +4,7 @@
 
 Putanja: Felix Romuliana (Gamzigrad) › Ranohrišćanski objekti (bazilika, crkve)
 
-Oblici: `bazilik`, `basilic`, `crkv`, `church`, `eglise`, `ranohriscansk`, `early christian`, `paleochretien`, `episkop`, `bishop` · ukupno 1165 pominjanja u 23 izvora.
+Oblici: `bazilik`, `basilic`, `crkv`, `church`, `eglise`, `ranohriscansk`, `early christian`, `paleochretien`, `episkop`, `bishop` · ukupno 1167 pominjanja u 24 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -115,3 +115,7 @@ Oblici: `bazilik`, `basilic`, `crkv`, `church`, `eglise`, `ranohriscansk`, `earl
 - PDF strane: 89, 97, 98, 129 (3×), 162, 163 (3×), 165, 166
 
 - … još 149+ u bazi
+
+## W79 · Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) (1989)
+
+- PDF strane: 7 (2×)

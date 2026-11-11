@@ -4,7 +4,7 @@
 
 Putanja: Istraživači › Anka Lalović
 
-Oblici: `lalovi` · ukupno 119 pominjanja u 12 izvora.
+Oblici: `lalovi` · ukupno 121 pominjanja u 13 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -61,3 +61,7 @@ Oblici: `lalovi` · ukupno 119 pominjanja u 12 izvora.
 ## W20 · Gamzigrad – Romuliana, Palace of Galerius: nomination dossier for inscription on the World Heritage List (2005)
 
 - PDF strane: 48 (2×), 49 (5×), 267 (3×)
+
+## W79 · Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) (1989)
+
+- PDF strane: 1 (2×)

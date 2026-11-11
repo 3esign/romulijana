@@ -4,7 +4,7 @@
 
 Putanja: Felix Romuliana (Gamzigrad)
 
-Oblici: `romulian`, `romulijan`, `gamzigrad`, `felix romulian` · ukupno 4481 pominjanja u 30 izvora.
+Oblici: `romulian`, `romulijan`, `gamzigrad`, `felix romulian` · ukupno 4518 pominjanja u 31 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -177,3 +177,9 @@ Oblici: `romulian`, `romulijan`, `gamzigrad`, `felix romulian` · ukupno 4481 po
 - PDF strane: 9, 12, 260, 263 (2×), 264, 265 (3×), 266 (2×), 267
 
 - … još 189+ u bazi
+
+## W79 · Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) (1989)
+
+- PDF strane: 1 (5×), 2, 3 (6×)
+
+- … još 25+ u bazi

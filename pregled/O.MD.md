@@ -4,7 +4,7 @@
 
 Putanja: Osobe › Maksimin Daja
 
-Oblici: `maksimin`, `maximin\w* daia`, `maximinus`, `daj[aeiu]\b`, `daia` · ukupno 112 pominjanja u 15 izvora.
+Oblici: `maksimin`, `maximin\w* daia`, `maximinus`, `daj[aeiu]\b`, `daia` · ukupno 113 pominjanja u 16 izvora.
 
 ## R02 · Gamzigrad (+ Rgotina, antičko nalazište; Istraživanje spomenika u Vrelu, Šarkamen) (1980)
 
@@ -67,3 +67,7 @@ Oblici: `maksimin`, `maximin\w* daia`, `maximinus`, `daj[aeiu]\b`, `daia` · uku
 ## W22 · Keszthely-Fenékpuszta im Kontext spätantiker Kontinuitätsforschung zwischen Noricum und Moesia (CPP 2) (2011)
 
 - PDF strane: 64, 79, 217, 220, 607, 615
+
+## W79 · Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) (1989)
+
+- PDF strane: 4

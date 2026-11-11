@@ -4,7 +4,7 @@
 
 Putanja: Regionalni kontekst › Split (Dioklecijanova palata)
 
-Oblici: `split`, `spalat`, `aspalath` · ukupno 363 pominjanja u 13 izvora.
+Oblici: `split`, `spalat`, `aspalath` · ukupno 367 pominjanja u 14 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -69,3 +69,7 @@ Oblici: `split`, `spalat`, `aspalath` · ukupno 363 pominjanja u 13 izvora.
 - PDF strane: 159, 223 (2×), 226, 234, 235, 237 (3×), 238 (2×), 315
 
 - … još 12+ u bazi
+
+## W79 · Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) (1989)
+
+- PDF strane: 3 (3×), 12

@@ -4,7 +4,7 @@
 
 Putanja: Istraživači › Milka Čanak-Medić
 
-Oblici: `canak`, `medic\b` · ukupno 455 pominjanja u 15 izvora.
+Oblici: `canak`, `medic\b` · ukupno 463 pominjanja u 16 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -73,3 +73,7 @@ Oblici: `canak`, `medic\b` · ukupno 455 pominjanja u 15 izvora.
 ## W22 · Keszthely-Fenékpuszta im Kontext spätantiker Kontinuitätsforschung zwischen Noricum und Moesia (CPP 2) (2011)
 
 - PDF strane: 275, 282, 698, 699 (2×)
+
+## W79 · Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) (1989)
+
+- PDF strane: 1 (2×), 3 (2×), 5, 11 (2×)

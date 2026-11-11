@@ -4,7 +4,7 @@
 
 Putanja: Osobe › Galerije
 
-Oblici: `galerij`, `galeri(?:us|o)`, `galere`, `maksimijan\w* galerij`, `maximian\w* galeri` · ukupno 1389 pominjanja u 26 izvora.
+Oblici: `galerij`, `galeri(?:us|o)`, `galere`, `maksimijan\w* galerij`, `maximian\w* galeri` · ukupno 1398 pominjanja u 27 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -135,3 +135,7 @@ Oblici: `galerij`, `galeri(?:us|o)`, `galere`, `maksimijan\w* galerij`, `maximia
 - PDF strane: 64, 79, 263, 264, 268, 269 (2×), 275, 277, 284, 285, 546
 
 - … još 3+ u bazi
+
+## W79 · Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) (1989)
+
+- PDF strane: 1 (2×), 3 (2×), 10, 11 (4×)

@@ -4,7 +4,7 @@
 
 Putanja: Felix Romuliana (Gamzigrad) › Utvrđenje i bedemi › Zapadna kapija
 
-Oblici: `zapadn\w* kapij`, `west(?:ern)? gate`, `porte (?:ouest|occidentale)` · ukupno 156 pominjanja u 16 izvora.
+Oblici: `zapadn\w* kapij`, `west(?:ern)? gate`, `porte (?:ouest|occidentale)` · ukupno 157 pominjanja u 17 izvora.
 
 ## R03 · Felix Romuliana. Galerijeva palata u Gamzigradu (1985)
 
@@ -75,3 +75,7 @@ Oblici: `zapadn\w* kapij`, `west(?:ern)? gate`, `porte (?:ouest|occidentale)` ·
 ## W22 · Keszthely-Fenékpuszta im Kontext spätantiker Kontinuitätsforschung zwischen Noricum und Moesia (CPP 2) (2011)
 
 - PDF strane: 177, 275, 279, 283
+
+## W79 · Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) (1989)
+
+- PDF strane: 2

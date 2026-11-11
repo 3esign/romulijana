@@ -4,7 +4,7 @@
 
 Putanja: Natpisi i nalazi › Natpis FELIX ROMULIANA (1984)
 
-Oblici: `felix romulian` · ukupno 370 pominjanja u 24 izvora.
+Oblici: `felix romulian` · ukupno 374 pominjanja u 25 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -115,3 +115,7 @@ Oblici: `felix romulian` · ukupno 370 pominjanja u 24 izvora.
 - PDF strane: 268 (3×), 269, 275, 283 (3×), 284 (4×)
 
 - … još 7+ u bazi
+
+## W79 · Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) (1989)
+
+- PDF strane: 1, 10, 11 (2×)
