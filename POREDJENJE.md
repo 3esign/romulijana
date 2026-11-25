@@ -1,6 +1,6 @@
 # Romulijana — poređenje izvora po hijerarhiji
 
-Izvedeno iz `alati/indeks.js` (2026-11-11). Ćelija = broj pominjanja (PDF strane). Pominjanje je poklapanje oblika imena, **ne** tumačenje: ko šta tvrdi čita se u `pregled/<čvor>.md`. Brojevi uključuju samo sam čvor; „Σ“ kolona sabira i podčvorove.
+Izvedeno iz `alati/indeks.js` (2026-11-25). Ćelija = broj pominjanja (PDF strane). Pominjanje je poklapanje oblika imena, **ne** tumačenje: ko šta tvrdi čita se u `pregled/<čvor>.md`. Brojevi uključuju samo sam čvor; „Σ“ kolona sabira i podčvorove.
 
 | Izvor | Naslov | Godina | Nivo | Strane | OCR | Status |
 |---|---|---|---|---|---|---|
@@ -29,7 +29,7 @@ Izvedeno iz `alati/indeks.js` (2026-11-11). Ćelija = broj pominjanja (PDF stran
 | W15 | The medieval cemetery outside the eastern gate of Gamzigrad (Felix Romuliana): a paleodemographic interpretation | 2008 | T2 | 7 | 0 | tekst izvučen |
 | W16 | Trepanning on Mediaeval Gamzigrad — Felix Romuliana | 2010 | T2 | 13 | 5 | tekst izvučen |
 | W17 | Gerda von Bülow, Sofija Petković (eds), Gamzigrad-Studien I. Ergebnisse der deutschserbischen Forschungen im Umfeld des Palastes Romuliana (RGF 75, Wiesbaden 2020) | 2021 | T2 | 10 | 0 | tekst izvučen |
-| W18 | Photogrammetry of archaeological site Felix Romuliana at Gamzigrad using aerial digital camera and non-metric digital camera | 2010 | T2 | 4 | 1 | tekst izvučen |
+| W18 | Photogrammetry of archaeological site Felix Romuliana at Gamzigrad using aerial digital camera and non-metric digital camera | 2008 | T2 | 4 | 1 | tekst izvučen |
 | W19 | Archaeological Site of Gamzigrad (Felix Romuliana) | ? | T4 | 4 | 0 | tekst izvučen |
 | W20 | Gamzigrad – Romuliana, Palace of Galerius: nomination dossier for inscription on the World Heritage List | 2005 | T1 | 289 | 68 | tekst izvučen |
 | W21 | Late Roman Romuliana and mediaeval Gamzigrad from the end of the 4th to the 11th centuries AD | 2011 | T1 | 17 | 0 | tekst izvučen |

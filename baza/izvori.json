@@ -447,8 +447,8 @@
    "fajl": "izvori/internet/pdf/isprs-2010-fotogrametrija.pdf",
    "naslov": "Photogrammetry of archaeological site Felix Romuliana at Gamzigrad using aerial digital camera and non-metric digital camera",
    "autori": "D. Mihajlović, M. Mitrović, Ž. Cvijetinović, M. Vojinović",
-   "godina": 2010,
-   "objavljeno": "ISPRS XXXVII Congress, Vienna 2010, Commission V (XXXVII, part 5)",
+   "godina": 2008,
+   "objavljeno": "The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences, Vol. XXXVII, Part B5, Beijing 2008, str. 397–400 (Commission V, WG V/2)",
    "jezik": "en",
    "nivo": "T2",
    "url": "https://www.isprs.org/proceedings/XXXVII/congress/5_pdf/70.pdf",
@@ -458,7 +458,8 @@
    "status": "novo 2026-11-01 — internet talasi, prva strana pročitana",
    "strane": 4,
    "velicina": 489438,
-   "sha256": "f8ce892ff24166069ee75ab695c25d49521bfa514a304c6ef062390529197f65"
+   "sha256": "f8ce892ff24166069ee75ab695c25d49521bfa514a304c6ef062390529197f65",
+   "napomena": "Ispravka 25.11.2026: ranije vođeno kao „Vienna 2010“; zaglavlje rada (tekst/W18/p002.txt) kaže Beijing 2008, a štampane strane su 397–400. Ime fajla (isprs-2010-…) ostaje zbog manifesta i heša."
   },
   {
    "id": "W19",

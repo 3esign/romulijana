@@ -98,7 +98,7 @@ Oblici: `term[aeiu]`, `termam`, `kupatil`, `therm`, `bath`, `balnea` · ukupno 7
 
 - … još 31+ u bazi
 
-## W18 · Photogrammetry of archaeological site Felix Romuliana at Gamzigrad using aerial digital camera and non-metric digital camera (2010)
+## W18 · Photogrammetry of archaeological site Felix Romuliana at Gamzigrad using aerial digital camera and non-metric digital camera (2008)
 
 - PDF strane: 2
 

@@ -1,6 +1,6 @@
 # Romulijana · katalog za atlas
 
-Generisano: `node alati/atlas-inventar.js` · 2026-11-11 20:17 UTC. Ne menjati ručno; izvor istine je `baza/`. Mašinski oblik: baza/atlas-katalog.json, graf veza: [graf.json](graf.json).
+Generisano: `node alati/atlas-inventar.js` · 2026-11-25 12:12 UTC. Ne menjati ručno; izvor istine je `baza/`. Mašinski oblik: baza/atlas-katalog.json, graf veza: [graf.json](graf.json).
 
 **Zbir:** 82 izvora · 49 rendera · 83 tvrdnji · 66 čvorova · 3 objekta · 32256 pominjanja · 2119 datuma · graf 234 čvorova / 705 veza.
 
@@ -79,7 +79,7 @@ Razmera: **S0** region (provincije, putevi carstva) · **S1** okolina do 25 km �
 | W09 | dokaz, vreme | privatno | The Roman settlement on Gamzigrad prior to the imperial palace Felix … | L.U 135, L.T 82, L 78, O.GA 66 | 0 | rimsko naselje pre palate (F.PR) |
 | W10 | dokaz, zona | privatno | Archaeological excavations at Gamzigrad – Romuliana in 2007–2008 | L.T 70, O.GA 46, L 38, L.U 34 | 0 | iskopavanja 2007–2008: sonde za kartiranje |
 | W15 | dokaz, zona | privatno | The medieval cemetery outside the eastern gate of Gamzigrad (Felix Ro… | L 13, L.KN 13, L.U.IK 5, L.U 3 | 0 | srednjovekovno groblje ispred istočne kapije |
-| W18 | dokaz, metod | privatno | Photogrammetry of archaeological site Felix Romuliana at Gamzigrad us… | L.P 15, L 8, N.FR 4, L.U 3 | 0 | fotogrametrija lokaliteta 2010: metod i tačnost za georeferenciranje |
+| W18 | dokaz, metod | privatno | Photogrammetry of archaeological site Felix Romuliana at Gamzigrad us… | L.P 15, L 8, N.FR 4, L.U 3 | 0 | fotogrametrija lokaliteta (objavljeno 2008): metod i tačnost za georeferenciran… |
 | W19 | dokaz | privatno | Archaeological Site of Gamzigrad (Felix Romuliana) | L 30, L.P 18, O.GA 11, I.SR 10 | 0 | T4 pregled lokaliteta |
 | W21 | dokaz, vreme | privatno | Late Roman Romuliana and mediaeval Gamzigrad from the end of the 4th … | L 141, I.TO 42, I.JA 36, L.U 31 | 1 | IV–XI vek; bazilika II sredina VI v. (RD-008) |
 | W37 | metapodatak | deli-isto | OpenStreetMap API upit oko lokaliteta (22.18–22.195E, 43.895–43.905N)… |  | 0 | sažetak OSM upita: broj elemenata i 1 imenovana ruta, bez geometrije |

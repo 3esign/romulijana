@@ -294,7 +294,7 @@ Ostali čvorovi (39): faze `F.*`, nalazi `N.*`, ličnosti `O.*`, istraživači `
 | W15 | 2008 | Živko Mikić | The medieval cemetery outside the eastern gate of Gamzigrad (Felix Romuliana): a paleodemo | T2 | 7 | — |
 | W16 | 2010 | Živko Mikić | Trepanning on Mediaeval Gamzigrad — Felix Romuliana | T2 | 13 | — |
 | W17 | 2021 | Alfred Twardecki (recenzija) | Gerda von Bülow, Sofija Petković (eds), Gamzigrad-Studien I. Ergebnisse der deutschserbisc | T2 | 10 | — |
-| W18 | 2010 | D. Mihajlović, M. Mitrović, Ž. Cvijetinović, M. Vojinović | Photogrammetry of archaeological site Felix Romuliana at Gamzigrad using aerial digital ca | T2 | 4 | — |
+| W18 | 2008 | D. Mihajlović, M. Mitrović, Ž. Cvijetinović, M. Vojinović | Photogrammetry of archaeological site Felix Romuliana at Gamzigrad using aerial digital ca | T2 | 4 | — |
 | W19 | — | — | Archaeological Site of Gamzigrad (Felix Romuliana) | T4 | 4 | — |
 | W20 | 2005 | Zavod za zaštitu spomenika kulture Srbije | Gamzigrad – Romuliana, Palace of Galerius: nomination dossier for inscription on the World | T1 | 289 | — |
 | W21 | 2011 | Sofija Petković | Late Roman Romuliana and mediaeval Gamzigrad from the end of the 4th to the 11th centuries | T1 | 17 | 1 |
@@ -374,6 +374,7 @@ Literatura koju projekat navodi, a nema je u korpusu, opisana je u HRAMOVI-LITER
 - [pregled/DATOVANJE-BAZILIKE.md](pregled/DATOVANJE-BAZILIKE.md) — Podovi, keramika i litijski krst
 - [pregled/PUTEVI.md](pregled/PUTEVI.md) — Putevi i prilaz
 - HRAMOVI-LITERATURA.md — Hramovi: W79 i pet knjiga o rimskim hramovima
+- literatura-teren/README.md — Baza literature: arheologija, digitalni blizanac i terenski rad telefonom (zasebna od korpusa)
 - KNOWLEDGE.md — Naučeno: greške, iskustva, odluke
 - [atlas/ATLAS.md](atlas/ATLAS.md) — Atlas: razmere S0–S4, slojevi, prava
 - [atlas/INSTRUMENT.md](atlas/INSTRUMENT.md) — Atlas: teorija i srodne arhitekture
@@ -389,6 +390,7 @@ Literatura koju projekat navodi, a nema je u korpusu, opisana je u HRAMOVI-LITER
 | `baza` | Katalog, tvrdnje, hijerarhija, objekti, georeferenca, provere, otvorena pitanja; `romulijana.sqlite` je izvedeni indeks | da, bez SQLite i indeksa pominjanja |
 | `pregled` | Automatski pregledi čvorova i ručni dosijei | da |
 | `atlas` | 3D instrument (`index.html` + `atlas-podaci.js`) i njegovi dokumenti | da |
+| `literatura-teren` | Baza literature za Studio i posetu: bibliografija, mapa polja, primeri prakse, pročitani radovi; sopstveni alati i provera (`node literatura-teren/alat/proveri-bazu.cjs`); ne ulazi u `baza/izvori.json` ni u atlas | ne |
 | `alati` | Svi alati za gradnju i proveru | ne |
 | `github` | Kurirani javni paket i git repozitorijum `3esign/romulijana` | to je repo |
 

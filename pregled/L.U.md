@@ -140,7 +140,7 @@ Oblici: `bedem`, `utvrdjenj`, `utvrden`, `fortifikac`, `fortification`, `enceint
 
 - PDF strane: 2, 3, 4, 6 (2×)
 
-## W18 · Photogrammetry of archaeological site Felix Romuliana at Gamzigrad using aerial digital camera and non-metric digital camera (2010)
+## W18 · Photogrammetry of archaeological site Felix Romuliana at Gamzigrad using aerial digital camera and non-metric digital camera (2008)
 
 - PDF strane: 3 (2×)
 

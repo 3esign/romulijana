@@ -138,7 +138,7 @@ Oblici: `palat`, `dvor(?:ac|ca|cu|cem)`, `palace`, `palais`, `palast` · ukupno 
 
 - … još 35+ u bazi
 
-## W18 · Photogrammetry of archaeological site Felix Romuliana at Gamzigrad using aerial digital camera and non-metric digital camera (2010)
+## W18 · Photogrammetry of archaeological site Felix Romuliana at Gamzigrad using aerial digital camera and non-metric digital camera (2008)
 
 - PDF strane: 2 (8×), 3 (4×)
 

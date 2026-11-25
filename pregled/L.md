@@ -150,7 +150,7 @@ Oblici: `romulian`, `romulijan`, `gamzigrad`, `felix romulian` · ukupno 4518 po
 
 - … još 31+ u bazi
 
-## W18 · Photogrammetry of archaeological site Felix Romuliana at Gamzigrad using aerial digital camera and non-metric digital camera (2010)
+## W18 · Photogrammetry of archaeological site Felix Romuliana at Gamzigrad using aerial digital camera and non-metric digital camera (2008)
 
 - PDF strane: 1 (4×)
 

@@ -70,7 +70,7 @@ Oblici: `mauzolej`, `mausole` · ukupno 369 pominjanja u 18 izvora.
 
 - PDF strane: 2 (2×)
 
-## W18 · Photogrammetry of archaeological site Felix Romuliana at Gamzigrad using aerial digital camera and non-metric digital camera (2010)
+## W18 · Photogrammetry of archaeological site Felix Romuliana at Gamzigrad using aerial digital camera and non-metric digital camera (2008)
 
 - PDF strane: 2
 

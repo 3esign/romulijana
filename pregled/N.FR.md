@@ -92,7 +92,7 @@ Oblici: `felix romulian` · ukupno 374 pominjanja u 25 izvora.
 
 - … još 12+ u bazi
 
-## W18 · Photogrammetry of archaeological site Felix Romuliana at Gamzigrad using aerial digital camera and non-metric digital camera (2010)
+## W18 · Photogrammetry of archaeological site Felix Romuliana at Gamzigrad using aerial digital camera and non-metric digital camera (2008)
 
 - PDF strane: 1 (3×)
 
