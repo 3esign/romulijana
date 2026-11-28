@@ -17,6 +17,9 @@ abstract: >-
   A/B/C. Deo obrađenih podataka (korpus R01–R08) dobijen je od Arheološkog
   instituta u Beogradu; prava na izvorne publikacije pripadaju autorima i
   izdavačima.
+license:
+  - MIT
+  - CC-BY-SA-4.0
 keywords:
   - Felix Romuliana
   - Gamzigrad

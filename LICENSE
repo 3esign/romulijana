@@ -1,0 +1,65 @@
+Licence po slojevima / Licenses by layer
+========================================
+
+Ovaj repozitorijum nema jednu licencu za sve. Svaki sloj nosi licencu
+svog porekla. This repository is licensed by layer, as follows.
+
+1. Kod / Code — MIT
+   atlas/index.html, index.html i ostali izvorni kod atlasa.
+   Tekst licence je ispod. Full text below.
+   atlas/vendor/three/ je three.js (MIT, © three.js authors), sa svojim
+   fajlom atlas/vendor/three/LICENSE.
+
+2. Sopstveni podaci / Own data — CC BY-SA 4.0
+   https://creativecommons.org/licenses/by-sa/4.0/
+   Registri tvrdnji (baza/tvrdnje-*.jsonl), geometrija i hijerarhija
+   (baza/geometrija.json, baza/objekti.json, baza/hijerarhija.json),
+   georeferencija, pregledi (pregled/), rečnik, MAPA, SAZETAK, POREDJENJE,
+   graf i katalog atlasa. Navod: Končarević B., Poturak S., Felix Romuliana —
+   epistemički 3D atlas (CITATION.cff).
+   BY-SA čuva otvorenost: izvedena dela ostaju pod istom licencom.
+
+3. Izvedeni slojevi trećih lica / Third-party derived layers
+   Zadržavaju licencu izvora. Licenca svakog izvora stoji u
+   baza/izvori.json (polje "licenca"). Glavni:
+   - OpenStreetMap (W36, W37, W39, W48, W50, W77): ODbL 1.0,
+     © OpenStreetMap saradnici / contributors
+   - DARMC, Harvard (W68–W76, rimski putevi): CC BY-NC 3.0, nekomercijalno
+   - Pleiades (W66, W67): CC BY 3.0 US
+   - Copernicus DEM GLO-30 (W78) i Sentinel-2 (W45, W46): Copernicus
+     otvoreni podaci, uz navod "contains modified Copernicus data"
+   - Fotografije sa Wikimedia Commons (W26–W30, W51–W64) nisu u repou;
+     atlas ih samo navodi i pozicionira. Licenca svake (CC BY-SA 2.0/3.0/4.0)
+     važi za samu fotografiju na izvornoj adresi.
+   Zbog DARMC sloja atlas u celini nije za komercijalnu upotrebu.
+
+4. Citati i bibliografski podaci iz publikacija / Quotations
+   Kratki citati uz broj strane (R01–R08, W01–W22 i dr.) navode se kao
+   dokaz, uz izvor i stranu. Autorska prava na te publikacije, planove i
+   fotografije pripadaju autorima i izdavačima i ova licenca ih ne
+   obuhvata. Slike strana iz tih publikacija nisu u repozitorijumu dok
+   nosilac prava pisano ne potvrdi objavu (izvori/renderi/PRAVA.md).
+
+----------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Semir Poturak, Bojan Končarević
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
