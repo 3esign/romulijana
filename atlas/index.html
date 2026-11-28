@@ -1444,10 +1444,10 @@ const nodeGroups = new Map(); // id -> { group, meshesA, meshesB, meshesC, edges
    Mere su štampani podatak; međusobni raspored panela unutar dvorana A, D, G je šematski. */
 const MOZAIK_PANELI = [
   { id: 'A-lavirint', dvorana: 'A', naziv: 'Lavirint', w: 2.6, d: 2.6, x: -4.6, z: 3.6, mere: null, sken: null },
-  { id: 'D-venatori', dvorana: 'D', naziv: 'Venatori u borbi sa lavom', w: 2.54, d: 1.12, x: 2.4, z: 5.0, mere: '2,54 × 1,12 m', sken: '../izvori/renderi/umetnost/R05-p020-venatori.png' },
+  { id: 'D-venatori', dvorana: 'D', naziv: 'Venatori u borbi sa lavom', w: 2.54, d: 1.12, x: 2.4, z: 5.0, mere: '2,54 × 1,12 m', sken: null },
   { id: 'D-lov', dvorana: 'D', naziv: 'Scena iz lova', w: 1.40, d: 0.90, x: 5.0, z: 2.6, mere: '1,40 × 0,90 m', sken: null },
-  { id: 'D-leopard', dvorana: 'D', naziv: 'Leopard u skoku', w: 2.47, d: 1.55, x: 1.6, z: 2.2, mere: '2,47 × 1,55 m', sken: '../izvori/renderi/umetnost/R05-p020-leopard.png' },
-  { id: 'G-dionis', dvorana: 'G', naziv: 'Dionis na gozbi', w: 1.98, d: 1.74, x: 0, z: -3.6, mere: '1,98 × 1,74 m', sken: '../izvori/renderi/umetnost/R05-p020-dionis.png' }
+  { id: 'D-leopard', dvorana: 'D', naziv: 'Leopard u skoku', w: 2.47, d: 1.55, x: 1.6, z: 2.2, mere: '2,47 × 1,55 m', sken: null },
+  { id: 'G-dionis', dvorana: 'G', naziv: 'Dionis na gozbi', w: 1.98, d: 1.74, x: 0, z: -3.6, mere: '1,98 × 1,74 m', sken: null }
 ];
 const mosaicPanels = [];
 
@@ -1542,6 +1542,12 @@ function buildMosaicFloor(g, c, t) {
     edge.position.copy(mesh.position); edge.userData = { level: 'A', isEdge: true, customMat: true };
     g.add(edge);
     mosaicPanels.push({ pan, mesh, schemaMat, scanMat });
+  }
+  // Javni atlas bez skenova (prava nosioca): šema sa merama je jedini prikaz, dugme se gasi
+  if (!mosaicPanels.some(mp => mp.scanMat)) {
+    STATE.mosaicMode = 'sema';
+    const b = document.getElementById('btn-mosaic-mode');
+    if (b) { b.textContent = 'Mozaik: šema'; b.disabled = true; b.title = 'Sken iz kataloga R05 nije u javnom atlasu dok nosilac prava pisano ne potvrdi objavu; prikazana je šema sa merama'; }
   }
 }
 
@@ -1712,6 +1718,13 @@ roadsGroup.add(approachLine);
 const plansGroup = new THREE.Group();
 scene.add(plansGroup);
 
+// Javni atlas: slika strane iz tuđe publikacije nije objavljena dok nosilac prava pisano ne potvrdi (izvori/renderi/PRAVA.md)
+function slikaNijeJavna(izvor, strana) {
+  const iz = (DATA.izvori || []).find(x => x.id === izvor);
+  const opis = iz ? `${iz.autori ? iz.autori.split(',')[0] + ', ' : ''}${iz.godina || ''}` : '';
+  return `<div class="ev-item" style="margin-top:6px; border-left:2px solid var(--accent); padding-left:6px; opacity:.85;">Slika strane nije u javnom atlasu dok nosilac prava pisano ne potvrdi objavu. Pogledaj izvor: <strong>${izvor || '?'}</strong>${opis ? ' (' + opis + ')' : ''}, str. ${strana ?? '?'}.</div>`;
+}
+
 const textureLoader = new THREE.TextureLoader();
 const planBorderMat = new THREE.LineDashedMaterial({
   color: currentPal().edgeA,
@@ -1729,13 +1742,18 @@ for (const p of (DATA.planovi_overlay || []).filter(x => !x.sloj || x.sloj === '
   const geo = new THREE.PlaneGeometry(p.sirina_m, p.dubina_m);
   geo.rotateX(-Math.PI / 2);
 
-  const tex = textureLoader.load(p.fajl, () => requestRender(), undefined, () => {});
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); // bez moire šare pod oštrim uglom
+  // Bez slike strane (javni atlas, prava nosioca): ostaje georeferenciran okvir sa blagom ispunom
+  let tex = null;
+  if (p.fajl) {
+    tex = textureLoader.load(p.fajl, () => requestRender(), undefined, () => {});
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); // bez moire šare pod oštrim uglom
+  }
   const mat = new THREE.MeshBasicMaterial({
     map: tex,
+    color: tex ? 0xffffff : 0xc9a56a,
     transparent: true,
-    opacity: 0.84,
+    opacity: tex ? 0.84 : 0.12,
     depthWrite: false,
     polygonOffset: true,
     polygonOffsetFactor: -1.2,
@@ -2372,7 +2390,7 @@ function renderDossier() {
           <div class="ev-item" style="margin-top:6px;">
             sha256: <code>${pl.sha256 ? pl.sha256.slice(0, 16) + '…' : '—'}</code>
           </div>
-          <img src="${pl.fajl}" alt="${pl.naslov}" style="width:100%; max-height:190px; object-fit:contain; background:#121212; border:1px solid var(--border); border-radius:2px; margin-top:8px; display:block;">
+          ${pl.fajl ? `<img src="${pl.fajl}" alt="${pl.naslov}" style="width:100%; max-height:190px; object-fit:contain; background:#121212; border:1px solid var(--border); border-radius:2px; margin-top:8px; display:block;">` : slikaNijeJavna(pl.izvor, pl.strana_pdf)}
         `;
         container.appendChild(pCard);
       }
@@ -2422,7 +2440,7 @@ function renderDossier() {
           <div style="display:flex;gap:5px;margin-top:5px;">
             <button class="btn" data-focus-s4="${s4.id}">Fokus + Koso svetlo (${s4.kamera.lightElev}°)</button>
           </div>
-          ${s4.slika ? `<img src="${s4.slika}" alt="${s4.naziv}" style="width:100%; max-height:175px; object-fit:contain; background:#121212; border:1px solid var(--border); border-radius:2px; margin-top:7px; display:block;">` : ''}
+          ${s4.slika ? `<img src="${s4.slika}" alt="${s4.naziv}" style="width:100%; max-height:175px; object-fit:contain; background:#121212; border:1px solid var(--border); border-radius:2px; margin-top:7px; display:block;">` : (s4.bez_prava ? slikaNijeJavna(s4.bez_prava.izvor, s4.bez_prava.strana) : '')}
         `;
         const fBtn = s4Card.querySelector('[data-focus-s4]');
         if (fBtn) fBtn.addEventListener('click', () => focusS4Item(s4.id));
@@ -2444,10 +2462,10 @@ function renderDossier() {
       const evHtml = (t.dokazi || []).map(d =>
         `<div class="ev-item">[<strong>${d.izvor}</strong> · str. ${d.strana ?? '?'}${d.stampana ? ' / št. ' + d.stampana : ''}] ${d.autor ? d.autor + ' · ' : ''}sidro: „${d.sidro || '—'}” · sha256:${d.sha256 || '—'}</div>`
       ).join('');
-      const slikeHtml = (t.slike || []).filter(sl => sl.slika).map(sl =>
+      const slikeHtml = (t.slike || []).filter(sl => sl.slika || sl.bez_prava).map(sl =>
         `<div style="margin-top:6px;">
           <div class="ev-item">[<strong>${sl.izvor}</strong> · str. ${sl.strana ?? '?'}] ${sl.opis || ''} · sha256:${sl.sha256 || '—'}</div>
-          <img src="${sl.slika}" alt="${sl.opis || t.id}" style="width:100%; max-height:185px; object-fit:contain; background:#121212; border:1px solid var(--border); border-radius:2px; margin-top:4px; display:block;">
+          ${sl.slika ? `<img src="${sl.slika}" alt="${sl.opis || t.id}" style="width:100%; max-height:185px; object-fit:contain; background:#121212; border:1px solid var(--border); border-radius:2px; margin-top:4px; display:block;">` : slikaNijeJavna(sl.izvor, sl.strana)}
         </div>`
       ).join('');
       card.innerHTML = `

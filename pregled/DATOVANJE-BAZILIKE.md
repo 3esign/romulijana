@@ -24,7 +24,7 @@ Granica: Malterni sloj nije automatski pod upotrebe. Visine u R06 su u odnosu na
 
 Vrsta: uporedni_objavljeni_nalaz.
 
-Dokazi: R06 PDF184 / št.138; R05 PDF31 / št.121 · [sken](../izvori/renderi/planovi/R05-p031.png).
+Dokazi: R06 PDF184 / št.138; R05 PDF31 / št.121 · `sken` (slika R05 str. 31 nije javna dok nosilac prava pisano ne potvrdi objavu).
 
 Veze: [RS-009](SLOJEVI.md#rs-009) (dopunjuje); [RS-008](SLOJEVI.md#rs-008) (odnosi_se_na).
 
@@ -37,7 +37,7 @@ Granica: Relativan redosled i građevinske faze nisu kalendarsko datovanje. Ne p
 
 Vrsta: objavljeni_nalaz_i_tumacenje.
 
-Dokazi: R05 PDF31 / št.120 · [sken](../izvori/renderi/planovi/R05-p031.png); R05 PDF31 / št.121 · [sken](../izvori/renderi/planovi/R05-p031.png).
+Dokazi: R05 PDF31 / št.120 · `sken` (slika R05 str. 31 nije javna dok nosilac prava pisano ne potvrdi objavu); R05 PDF31 / št.121 · `sken` (slika R05 str. 31 nije javna dok nosilac prava pisano ne potvrdi objavu).
 
 Veze: [RS-010](SLOJEVI.md#rs-010) (dopunjuje).
 
@@ -50,7 +50,7 @@ Granica: Nalazi iznad sloja ne datuju sami njegovo stvaranje; mešavina i polož
 
 Vrsta: objavljeni_kontekst.
 
-Dokazi: R05 PDF31 / št.121 · [sken](../izvori/renderi/planovi/R05-p031.png).
+Dokazi: R05 PDF31 / št.121 · `sken` (slika R05 str. 31 nije javna dok nosilac prava pisano ne potvrdi objavu).
 
 Veze: [RS-010](SLOJEVI.md#rs-010) (ogranicava); [RD-001](#RD-001) (povezuje).
 
@@ -63,7 +63,7 @@ Granica: To je objavljeni argument autora. Odlomak ne daje profil koji dokazuje 
 
 Vrsta: autorski_hronoloski_argument.
 
-Dokazi: R05 PDF31 / št.121 · [sken](../izvori/renderi/planovi/R05-p031.png); R05 PDF31 / št.121 · [sken](../izvori/renderi/planovi/R05-p031.png).
+Dokazi: R05 PDF31 / št.121 · `sken` (slika R05 str. 31 nije javna dok nosilac prava pisano ne potvrdi objavu); R05 PDF31 / št.121 · `sken` (slika R05 str. 31 nije javna dok nosilac prava pisano ne potvrdi objavu).
 
 Veze: [RS-010](SLOJEVI.md#rs-010) (objasnjava_argument); [RD-003](#RD-003) (povezuje).
 
@@ -76,7 +76,7 @@ Granica: Mere i broj pročitani su na skenu, nisu naše merenje predmeta. Uz kat
 
 Vrsta: kataloski_opis.
 
-Dokazi: R05 PDF35 / št.136 · [sken](../izvori/renderi/planovi/R05-p035.png); R04 PDF207 / št.205 · [sken](../izvori/renderi/planovi/R04-p207.png).
+Dokazi: R05 PDF35 / št.136 · `sken` (slika R05 str. 35 nije javna dok nosilac prava pisano ne potvrdi objavu); R04 PDF207 / št.205 · `sken` (slika R04 str. 207 nije javna dok nosilac prava pisano ne potvrdi objavu).
 
 Veze: [RS-012](SLOJEVI.md#rs-012) (dopunjuje).
 
@@ -89,7 +89,7 @@ Granica: Položaj ispod fasade proveren je na uvećanom skenu. Naziv građevine 
 
 Vrsta: objavljeni_kontekst.
 
-Dokazi: R05 PDF35 / št.135 · [sken](../izvori/renderi/planovi/R05-p035-kontekst.png).
+Dokazi: R05 PDF35 / št.135 · `sken` (slika R05 str. 35 nije javna dok nosilac prava pisano ne potvrdi objavu).
 
 Veze: [RS-012](SLOJEVI.md#rs-012) (ogranicava); [RD-005](#RD-005) (povezuje).
 
@@ -102,7 +102,7 @@ Granica: Sačuvana je autorova atribucija. Revidirano datovanje pokretnog predme
 
 Vrsta: autorska_revizija.
 
-Dokazi: R04 PDF207 / št.205 · [sken](../izvori/renderi/planovi/R04-p207.png); R04 PDF208 / št.206; R04 PDF207 / št.205 · [sken](../izvori/renderi/planovi/R04-p207.png).
+Dokazi: R04 PDF207 / št.205 · `sken` (slika R04 str. 207 nije javna dok nosilac prava pisano ne potvrdi objavu); R04 PDF208 / št.206; R04 PDF207 / št.205 · `sken` (slika R04 str. 207 nije javna dok nosilac prava pisano ne potvrdi objavu).
 
 Veze: [RS-012](SLOJEVI.md#rs-012) (precizira); [RD-006](#RD-006) (ograniceno_sa).
 

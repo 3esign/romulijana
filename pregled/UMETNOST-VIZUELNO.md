@@ -27,9 +27,9 @@ Provera: 2026-11-01. Registar: [tvrdnje-vizuelno.jsonl](../baza/tvrdnje-vizuelno
 
 | Predmet | R04 | Drugi izvor |
 |---|---|---|
-| Glava Herkula | [PDF118 sl. 72](../izvori/renderi/umetnost/R04-p118.png) | [R02 PDF20 T. IV](../izvori/renderi/umetnost/R02-p020.png) |
-| Glava Jupitera, pilastar | [PDF116 sl. 69–70](../izvori/renderi/umetnost/R04-p116.png) | R08 snimak 17 |
-| Natpis | [PDF113 sl. 66](../izvori/renderi/umetnost/R04-p113.png) | — |
-| Arhivolta sa tetrarsima | [PDF114 sl. 67](../izvori/renderi/umetnost/R04-p114.png) | — |
-| Porfirna glava | [PDF124 sl. 80](../izvori/renderi/umetnost/R04-p124.png) | — |
-| Mozaici | [PDF139](../izvori/renderi/umetnost/R04-p139.png) | [R05 PDF20](../izvori/renderi/umetnost/R05-p020.png), [isečak mera](../izvori/renderi/umetnost/R05-p020-mere.png), R08 snimak 121 |
+| Glava Herkula | `PDF118 sl. 72` (slika R04 str. 118 nije javna dok nosilac prava pisano ne potvrdi objavu) | `R02 PDF20 T. IV` (slika R02 str. 20 nije javna dok nosilac prava pisano ne potvrdi objavu) |
+| Glava Jupitera, pilastar | `PDF116 sl. 69–70` (slika R04 str. 116 nije javna dok nosilac prava pisano ne potvrdi objavu) | R08 snimak 17 |
+| Natpis | `PDF113 sl. 66` (slika R04 str. 113 nije javna dok nosilac prava pisano ne potvrdi objavu) | — |
+| Arhivolta sa tetrarsima | `PDF114 sl. 67` (slika R04 str. 114 nije javna dok nosilac prava pisano ne potvrdi objavu) | — |
+| Porfirna glava | `PDF124 sl. 80` (slika R04 str. 124 nije javna dok nosilac prava pisano ne potvrdi objavu) | — |
+| Mozaici | `PDF139` (slika R04 str. 139 nije javna dok nosilac prava pisano ne potvrdi objavu) | `R05 PDF20` (slika R05 str. 20 nije javna dok nosilac prava pisano ne potvrdi objavu), `isečak mera` (slika R05 str. 20 nije javna dok nosilac prava pisano ne potvrdi objavu), R08 snimak 121 |

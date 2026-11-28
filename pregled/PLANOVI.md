@@ -32,31 +32,31 @@ Istočna orijentacija R05/R06 u ovoj tabeli potkrepljena je tekstualnim opisima,
 
 ### R06 · osnova sa autorskom shemom
 
-![R06 PDF185, štampana 139, slika 124](../izvori/renderi/planovi/R06-p185.png)
+`R06 PDF185, štampana 139, slika 124` (slika R06 str. 185 nije javna dok nosilac prava pisano ne potvrdi objavu)
 
 ### R05 · plan u donjem delu zbirne PDF strane
 
-![R05 PDF31, plan slika 90 uz štampane 120–121](../izvori/renderi/planovi/R05-p031.png)
+`R05 PDF31, plan slika 90 uz štampane 120–121` (slika R05 str. 31 nije javna dok nosilac prava pisano ne potvrdi objavu)
 
 ### R04 · plan crkava i palate sa autorskom legendom
 
-![R04 PDF199, štampana 197, slika 170](../izvori/renderi/planovi/R04-p199.png)
+`R04 PDF199, štampana 197, slika 170` (slika R04 str. 199 nije javna dok nosilac prava pisano ne potvrdi objavu)
 
 ## Dve ispravke koje vizuelna provera donosi
 
-1. **R06 sl.120 je fotografija temelja**, na [PDF174](../izvori/renderi/planovi/R06-p174.png), a plan korišćen za poređenje je **sl.124 na PDF185**. Upućivanje teksta R06 PDF184 na sl.120 ne vodi na plan.
+1. **R06 sl.120 je fotografija temelja**, na `PDF174` (slika R06 str. 174 nije javna dok nosilac prava pisano ne potvrdi objavu), a plan korišćen za poređenje je **sl.124 na PDF185**. Upućivanje teksta R06 PDF184 na sl.120 ne vodi na plan.
 2. **R06 sl.124 uključuje autorsku rekonstrukcionu shemu.** Raster, proporcijski trougao i raspored stubova ne prenose se kao neposredno zatečeni nalazi. R05 PDF31 izričito navodi da su sačuvani temelji, bez utvrđene osnove nadzemnog dela ili položaja prolaza.
 
-[R06 PDF179](../izvori/renderi/planovi/R06-p179.png), sl.122, sadrži samo deo velikog plana starije bazilike; dostupan prikaz je odsečen. Nije korišćen za potpunu korelaciju starije crkve niti za zaključak o odsustvu zidova u odsečenom delu.
+`R06 PDF179` (slika R06 str. 179 nije javna dok nosilac prava pisano ne potvrdi objavu), sl.122, sadrži samo deo velikog plana starije bazilike; dostupan prikaz je odsečen. Nije korišćen za potpunu korelaciju starije crkve niti za zaključak o odsustvu zidova u odsečenom delu.
 
 ## Datovanje ostaje otvoreno
 
-- **R06, Čanak-Medić 1978:** VI vek, Justinijan; [PDF184 / št.138](../izvori/renderi/planovi/R06-p184.png). Oblik i stratigrafija su argumenti autorke, ne samostalni kalendarski datum slike. Neutvrđen nivo poda i moguća nedovršenost ostaju ograničenja.
-- **R05, 1983:** gradnja ne pre osamdesetih godina VI veka; upotreba u XI; nije razrešeno da li je tada građena ili obnavljana. [PDF31 / št.120–121](../izvori/renderi/planovi/R05-p031.png). Autor odeljka ovim radom nije potvrđen iz potpisa.
+- **R06, Čanak-Medić 1978:** VI vek, Justinijan; `PDF184 / št.138` (slika R06 str. 184 nije javna dok nosilac prava pisano ne potvrdi objavu). Oblik i stratigrafija su argumenti autorke, ne samostalni kalendarski datum slike. Neutvrđen nivo poda i moguća nedovršenost ostaju ograničenja.
+- **R05, 1983:** gradnja ne pre osamdesetih godina VI veka; upotreba u XI; nije razrešeno da li je tada građena ili obnavljana. `PDF31 / št.120–121` (slika R05 str. 31 nije javna dok nosilac prava pisano ne potvrdi objavu). Autor odeljka ovim radom nije potvrđen iz potpisa.
 - **R04, Petković 2010:** VI vek, verovatno Justinijan; plan na sl.170 vizuelno prenosi tu atribuciju kroz legendu. Ona je autorska interpretacija, ne dodatni dokaz nezavisan od poglavlja.
-- **R04, Janković 2010:** novu baziliku razmatra kao srednjovekovnu i u nap.16 izričito revidira svoju atribuciju iz 1983. [PDF207 / št.205](../izvori/renderi/planovi/R04-p207.png). U pregledanim PDF207–208 nema nove osnove koja bi geometrijski razrešila spor.
+- **R04, Janković 2010:** novu baziliku razmatra kao srednjovekovnu i u nap.16 izričito revidira svoju atribuciju iz 1983. `PDF207 / št.205` (slika R04 str. 207 nije javna dok nosilac prava pisano ne potvrdi objavu). U pregledanim PDF207–208 nema nove osnove koja bi geometrijski razrešila spor.
 
-[Litijski krst, R04 PDF208 / št.206, sl.177](../izvori/renderi/planovi/R04-p208.png), vizuelno je proveren zajedno sa potpisom koji ga datuje u XI vek. To potvrđuje šta publikacija prikazuje i kako ga autor datuje. Fotografija sama ne potvrđuje datum gradnje bazilike, kontekst nalaza ili tipološko datovanje; kataloški zapis i kontekst provereni su u [DATOVANJE-BAZILIKE.md](DATOVANJE-BAZILIKE.md).
+`Litijski krst, R04 PDF208 / št.206, sl.177` (slika R04 str. 208 nije javna dok nosilac prava pisano ne potvrdi objavu), vizuelno je proveren zajedno sa potpisom koji ga datuje u XI vek. To potvrđuje šta publikacija prikazuje i kako ga autor datuje. Fotografija sama ne potvrđuje datum gradnje bazilike, kontekst nalaza ili tipološko datovanje; kataloški zapis i kontekst provereni su u [DATOVANJE-BAZILIKE.md](DATOVANJE-BAZILIKE.md).
 
 ## Dokaz, provera i nastavak
 

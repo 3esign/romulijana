@@ -21,7 +21,9 @@ Union – Nikola Tesla University, Faculty of Construction Management, Belgrade 
 
 > **Deo obrađenih podataka dobijen je od Arheološkog instituta u Beogradu.**
 > To je korpus monografija i zbornika `R01–R08` (1978–2017; D. Srejović, M. Čanak-Medić, M. Vasić, A. Lalović, Đ. Janković, M. Živić, I. Popović, S. Petković, G. von Bülow, T. Schüler i saradnici) iz kog su izvučeni bibliografski podaci, štampane strane, georeferencirani planovi i verifikovane naučne tvrdnje.
-> Autorska prava na izvorne publikacije, planove i fotografije pripadaju autorima i izdavačima. Ovaj repozitorijum **ne sadrži** izvorne PDF-ove ni kompletne skenove knjiga: sadrži bibliografske zapise, kratke citate kao dokaze uz broj strane i SHA-256 heš izvora, georeferencirane slojeve i izvedeni 3D naučni instrument, javno objavljen uz potvrde za naučni i obrazovni uvid.
+> Autorska prava na izvorne publikacije, planove i fotografije pripadaju autorima i izdavačima. Ovaj repozitorijum **ne sadrži** izvorne PDF-ove, skenove knjiga ni slike strana iz tih publikacija. Sadrži bibliografske zapise, kratke citate kao dokaze uz broj strane i SHA-256 heš izvora, georeferencirane slojeve i izvedeni 3D naučni instrument.
+>
+> Slike strana (planovi, mozaici, štampane strane; 53 isečka iz R02, R04, R05, R06, R07, W02, W20 i W79) uklonjene su iz javnog repoa 28.11.2026. Vraćaju se pojedinačno tek kad nosilac prava pisano potvrdi objavu. Do tada atlas prikazuje georeferenciran okvir, šemu sa merama i navod izvora i strane. Spisak po nosiocu prava i stanje dozvola: [`izvori/renderi/PRAVA.md`](izvori/renderi/PRAVA.md) i [`baza/prava-slika.json`](baza/prava-slika.json). Ranije verzije tih fajlova ostaju u istoriji gita do posebnog čišćenja istorije.
 
 Ostali izvori (`W01–W79`) potiču iz javnih naučnih baza; licenca svakog stoji u `baza/izvori.json` (Copernicus GLO-30 DEM, © OpenStreetMap saradnici ODbL, DARMC Harvard CC BY-NC 3.0, Pleiades CC BY 3.0, Wikimedia Commons CC BY-SA, UNESCO dosije #1253, nemačka geofizička istraživanja 2004–2007 i dr.).
 

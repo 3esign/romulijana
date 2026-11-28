@@ -1,0 +1,11 @@
+{
+  "schema": "romulijana-prava-slika-v1",
+  "pravilo": "Slika strane iz tuđe publikacije ulazi u javni repo tek kada nosilac prava pisano potvrdi objavu. Usmena potvrda ne važi za javni repo (odluka 28.11.2026).",
+  "zahtevi": [
+    { "nosilac": "Arheološki institut, Beograd", "izvori": ["R02", "R04", "R07", "W02"], "slika": 21, "poslato": null, "odgovor": null },
+    { "nosilac": "SANU (Galerija SANU) i Narodni muzej Zaječar", "izvori": ["R05"], "slika": 9, "poslato": null, "odgovor": null },
+    { "nosilac": "Republički zavod za zaštitu spomenika kulture, Beograd", "izvori": ["R06", "W79"], "slika": 20, "poslato": null, "odgovor": null },
+    { "nosilac": "Republika Srbija kao država potpisnica (UNESCO nominacija 1253)", "izvori": ["W20"], "slika": 3, "poslato": null, "odgovor": null }
+  ],
+  "odobreno": []
+}
