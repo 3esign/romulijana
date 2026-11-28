@@ -4,7 +4,7 @@ Ovaj direktorijum u javnom repou nosi samo **manifeste** (izvor, PDF strana, SHA
 
 Ukupno 53 slika: 0 javno, 53 čeka pisanu dozvolu.
 
-Napomena: ranije objavljene verzije ovih fajlova ostaju u istoriji gita do posebnog čišćenja istorije.
+Napomena: istorija javnog repoa očišćena je od ovih slika 29.11.2026 (prepisana istorija); slike postoje samo u lokalnom projektu.
 
 ## Arheološki institut, Beograd (21)
 
