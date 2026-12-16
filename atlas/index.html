@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FELIX ROMVLIANA · 3D Atlas &amp; Forenzički Naučni Instrument</title>
+<link rel="icon" href="data:,">
 <script type="importmap">
 {
   "imports": {
@@ -17,21 +18,21 @@
 :root {
   --bg: #ebe4d6;
   --bg-panel: #f4efe4;
-  --bg-card: #fafaf8;
-  --bg-chip: #ebe9e4;
+  --bg-card: #fbf9f4;
+  --bg-chip: #e7e1d4;
   --fg: #1b1916;
-  --fg-muted: #575046;
-  --fg-subtle: #786f62;
-  --border: #d6d3cc;
-  --border-strong: #8c806e;
-  --accent: #8a4b3c;
-  --accent-soft: rgba(158, 42, 43, 0.12);
-  --lvl-a: #3b6245;
-  --lvl-b: #8f6824;
-  --lvl-c: #b84a24;
-  --lvl-p: #6d655a;
-  --scrim: rgba(248, 247, 244, 0.88);
-  --font-serif: 'Segoe UI Variable Display', 'Segoe UI', -apple-system, 'Helvetica Neue', system-ui, sans-serif;
+  --fg-muted: #463f36;
+  --fg-subtle: #595045;
+  --border: #cfc8b9;
+  --border-strong: #7d7261;
+  --accent: #8f2d26;
+  --accent-soft: rgba(143, 45, 38, 0.12);
+  --lvl-a: #285636;
+  --lvl-b: #745112;
+  --lvl-c: #9a3816;
+  --lvl-p: #544d43;
+  --scrim: rgba(248, 246, 241, 0.92);
+  --font-serif: 'Georgia', 'Times New Roman', serif;
   --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-mono: 'Consolas', 'SFMono-Regular', 'Menlo', monospace;
   --ease-std: cubic-bezier(0.2, 0, 0, 1);
@@ -41,20 +42,21 @@ html.noc, body.noc {
   --bg-panel: #171b21;
   --bg-card: #1e242c;
   --bg-chip: #252c36;
-  --fg: #e8ecf0;
-  --fg-muted: #a2aebd;
-  --fg-subtle: #738091;
+  --fg: #edf1f5;
+  --fg-muted: #b4c0ce;
+  --fg-subtle: #96a4b5;
   --border: #2c3542;
-  --border-strong: #4c5a6e;
-  --accent: #e07a38;
-  --accent-soft: rgba(224, 122, 56, 0.16);
-  --lvl-a: #5ea373;
-  --lvl-b: #d9a441;
-  --lvl-c: #e06d44;
-  --lvl-p: #7d8999;
-  --scrim: rgba(23, 27, 33, 0.92);
+  --border-strong: #526175;
+  --accent: #e68642;
+  --accent-soft: rgba(230, 134, 66, 0.17);
+  --lvl-a: #6cc286;
+  --lvl-b: #e2b253;
+  --lvl-c: #eb7e56;
+  --lvl-p: #9ba8b8;
+  --scrim: rgba(21, 25, 31, 0.94);
 }
 *, *::before, *::after { box-sizing: border-box; }
+:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
 html, body {
   margin: 0; padding: 0;
   width: 100%; height: 100%;
@@ -149,9 +151,10 @@ html, body {
   background: var(--bg-card);
   color: var(--fg);
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  padding: 4px 8px;
+  padding: 5px 9px;
+  min-height: 28px;
   border-radius: 2px;
   cursor: pointer;
   transition: background 160ms var(--ease-std), border-color 160ms var(--ease-std), color 160ms var(--ease-std);
@@ -187,17 +190,27 @@ body.noc .btn.active { color: #121519; font-weight: 700; }
   cursor: pointer;
 }
 
-/* ISO 128 Tehnički pečat (Schriftfeld / Title Block) u donjem levom uglu scene */
-#schriftfeld {
+/* Zajednički donji levi sidreni blok: Radar + Schriftfeld bez preklapanja */
+#hud-bottom-left {
   position: absolute;
   bottom: max(12px, env(safe-area-inset-bottom));
   left: max(12px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: min(500px, calc(100% - 330px));
+  pointer-events: none;
+  z-index: 18;
+}
+/* ISO 128 Tehnički pečat (Schriftfeld / Title Block) */
+#schriftfeld {
+  position: relative;
   background: var(--scrim);
   border: 1.5px solid var(--border-strong);
   padding: 8px 12px;
-  max-width: 520px;
+  max-width: 100%;
   pointer-events: auto;
-  z-index: 18;
 }
 .sf-top {
   display: flex;
@@ -372,13 +385,14 @@ body.noc .spatial-label.selected { color: #121519; font-weight: 700; }
 }
 .dos-title {
   font-family: var(--font-serif);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
+  letter-spacing: -0.015em;
   margin: 0 0 4px 0;
-  line-height: 1.22;
+  line-height: 1.2;
 }
 .dos-subtitle {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--fg-muted);
   margin: 0 0 8px 0;
 }
@@ -397,19 +411,63 @@ body.noc .spatial-label.selected { color: #121519; font-weight: 700; }
 }
 .metric-val {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   text-align: right;
   display: block;
 }
 .metric-lbl {
-  font-size: 9.5px;
+  font-size: 10.5px;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--fg-subtle);
   display: block;
 }
+.phase-isolate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 6px;
+}
+.s4-epistemic-note {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-left: 2.5px solid var(--accent);
+  padding: 4px 7px;
+  margin: 4px 0 6px;
+}
+#webgl-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  text-align: center;
+  background: var(--bg);
+  color: var(--fg);
+  z-index: 15;
+}
+#webgl-fallback.visible { display: flex; }
+#webgl-fallback .wfb-box {
+  max-width: 480px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-strong);
+  border-left: 4px solid var(--accent);
+  padding: 18px 20px;
+  text-align: left;
+}
+#webgl-fallback h2 {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  margin: 0 0 8px;
+}
+#webgl-fallback p { margin: 0 0 8px; font-size: 13.5px; color: var(--fg-muted); }
 
 /* Small Multiples traka faza u dosijeu (Tufte) */
 .phase-strip {
@@ -505,25 +563,27 @@ body.noc .spatial-label.selected { color: #121519; font-weight: 700; }
   margin-bottom: 4px;
 }
 .claim-text {
-  font-size: 12.5px;
-  margin-bottom: 5px;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 6px;
   color: var(--fg);
   overflow-wrap: anywhere;
 }
 .claim-bound {
-  font-size: 11px;
+  font-size: 12.5px;
+  line-height: 1.45;
   color: var(--fg-muted);
   background: var(--bg-panel);
-  padding: 4px 6px;
+  padding: 5px 8px;
   border-left: 2px solid var(--border-strong);
   margin-bottom: 6px;
   overflow-wrap: anywhere;
 }
 .ev-item {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--fg-muted);
-  padding: 3px 0;
+  padding: 4px 0;
   border-top: 1px dashed var(--border);
   overflow-wrap: anywhere;
   word-break: break-word;
@@ -532,12 +592,12 @@ body.noc .spatial-label.selected { color: #121519; font-weight: 700; }
 /* Indeks čvorova i pretraga */
 .search-input {
   width: 100%;
-  padding: 6px 8px;
+  padding: 7px 9px;
   border: 1px solid var(--border-strong);
   background: var(--bg-card);
   color: var(--fg);
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 13px;
   border-radius: 2px;
   margin-bottom: 8px;
 }
@@ -545,10 +605,17 @@ body.noc .spatial-label.selected { color: #121519; font-weight: 700; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 5px 7px;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--font-sans);
+  border: none;
   border-bottom: 1px solid var(--border);
+  padding: 7px 8px;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 13px;
 }
 .node-row:hover { background: var(--bg-card); }
 .node-row.active {
@@ -556,18 +623,31 @@ body.noc .spatial-label.selected { color: #121519; font-weight: 700; }
   font-weight: 700;
   border-left: 3px solid var(--accent);
 }
+.empty-state {
+  background: var(--bg-card);
+  border: 1px dashed var(--border-strong);
+  padding: 14px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--fg-muted);
+  margin: 8px 0;
+}
 .badge {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 10.5px;
   padding: 1px 5px;
   border-radius: 2px;
   border: 1px solid var(--border);
   background: var(--bg-chip);
+  color: var(--fg);
 }
+.mobile-only { display: none !important; }
+#btn-landscape-dos { display: none; }
 
-/* Mobilni raspored (< 960 px, uključujući 390×844 i 320 px): Gornja pozornica + Donji dosije */
+/* Mobilni raspored (< 960 px, uključujući 390×844, 320×700 i položeni 844×390) */
 @media (max-width: 960px) {
+  .mobile-only { display: inline-flex !important; align-items: center; }
   #app {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 100%;
@@ -577,10 +657,10 @@ body.noc .spatial-label.selected { color: #121519; font-weight: 700; }
   }
   #dossier {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-    height: 62%;
-    transform: translateY(calc(100% - 46px));
-    transition: transform 260ms var(--ease-std);
-    box-shadow: 0 -6px 24px rgba(0,0,0,0.12);
+    height: 68%;
+    transform: translateY(calc(100% - 66px));
+    transition: transform 240ms var(--ease-std);
+    box-shadow: 0 -6px 24px rgba(0,0,0,0.16);
     border-radius: 12px 12px 0 0;
     background: var(--bg-panel);
     width: 100%;
@@ -589,64 +669,123 @@ body.noc .spatial-label.selected { color: #121519; font-weight: 700; }
     border-left: none;
     border-top: 2px solid var(--border-strong);
   }
+  #dossier.open { transform: translateY(0); }
   #hud-top {
-    top: max(5px, env(safe-area-inset-top));
-    left: 5px;
-    right: 5px;
-    gap: 3px;
+    top: max(6px, env(safe-area-inset-top));
+    left: 6px;
+    right: 6px;
+    gap: 5px;
+    flex-direction: column;
+    align-items: stretch;
   }
   .hud-bar {
-    padding: 3px 5px;
-    gap: 2px;
+    padding: 4px 6px;
+    gap: 4px;
     max-width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
-  .hud-group-label {
-    font-size: 9px;
-    margin-right: 2px;
-  }
-  .btn {
-    font-size: 9.5px;
-    padding: 2px 5px;
+  .hud-bar::-webkit-scrollbar { display: none; }
+  .hud-bar .btn { flex: 0 0 auto; font-size: 12px; min-height: 36px; padding: 6px 10px; }
+  .hud-group-label { display: none; }
+  #hud-bar-phase, #hud-bar-tools { display: none; }
+  #hud-top.mobile-tools-open #hud-bar-phase,
+  #hud-top.mobile-tools-open #hud-bar-tools {
+    display: flex;
+    flex-wrap: wrap;
+    overflow-x: visible;
   }
   .slider-wrap { display: none; }
+  #hud-bottom-left {
+    bottom: 72px;
+    left: 6px;
+    right: 6px;
+    max-width: calc(100% - 12px);
+    gap: 4px;
+  }
+  #minimap-wrap { display: none; }
   #schriftfeld {
-    bottom: 5px;
-    left: 5px;
-    right: 5px;
-    max-width: calc(100% - 10px);
-    padding: 4px 7px;
+    padding: 5px 8px;
+    width: 100%;
   }
   .sf-top {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1px;
-    padding-bottom: 3px;
-    margin-bottom: 3px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: none;
   }
   .sf-title { font-size: 12px; }
-  .sf-coord { font-size: 9px; }
+  .sf-coord { display: none; }
   .sf-sentence { display: none; }
-  .sf-legend { gap: 6px; font-size: 9px; }
-  #tour-banner { display: none; }
-  #dossier.open { transform: translateY(0); }
-  .hud-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .hud-bar .btn { flex: 0 0 auto; }
-  #dossier .dos-header { cursor: pointer; }
-  #dossier .dos-header::before { content: ""; display: block; width: 36px; height: 4px; border-radius: 2px; background: var(--border-strong); margin: 0 auto 6px; }
-  #schriftfeld { bottom: 52px; }
-  #schriftfeld .sf-legend { display: none; }
-  .dos-header { padding: 7px 10px 6px; }
-  .dos-kicker { font-size: 9px; }
-  .dos-title { font-size: 14.5px; }
-  .dos-subtitle { font-size: 11px; margin-bottom: 5px; }
+  #schriftfeld .sf-legend { display: none; margin-top: 5px; padding-top: 4px; border-top: 1px solid var(--border); gap: 8px; font-size: 11px; }
+  #schriftfeld.legend-open .sf-legend { display: flex; }
+  #tour-banner {
+    display: none;
+    bottom: 62px;
+    left: 6px;
+    right: 6px;
+    width: auto;
+    z-index: 28;
+  }
+  #tour-banner.mobile-open { display: block; }
+  #dossier .dos-header { cursor: pointer; padding: 8px 12px 8px; }
+  #dossier .dos-header::before { content: ""; display: block; width: 38px; height: 4px; border-radius: 2px; background: var(--border-strong); margin: 0 auto 6px; }
+  .dos-kicker { font-size: 10px; }
+  .dos-title { font-size: 16px; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #dossier.open .dos-title { white-space: normal; }
+  .dos-subtitle { font-size: 12px; margin-bottom: 6px; }
   .dos-metrics { gap: 4px; }
-  .metric-box { padding: 3px 4px; }
-  .metric-val { font-size: 11.5px; }
-  .metric-lbl { font-size: 8.5px; letter-spacing: 0.02em; }
+  .metric-box { padding: 3px 5px; }
+  .metric-val { font-size: 12.5px; }
+  .metric-lbl { font-size: 9.5px; letter-spacing: 0.02em; }
   .phase-strip { gap: 3px; margin-top: 5px; }
-  .phase-cell { font-size: 9px; padding: 2px 3px; }
-  .dos-tab { font-size: 9.5px; padding: 6px 4px; }
-  .dos-body { padding: 7px 10px 12px; }
+  .phase-cell { font-size: 10px; padding: 3px 4px; }
+  .dos-tab { font-size: 11px; padding: 8px 6px; min-height: 38px; }
+  .dos-body { padding: 9px 12px 16px; }
+  #s4-strip { width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  #s4-strip .btn { flex: 0 0 auto; font-size: 11.5px; min-height: 36px; padding: 5px 9px; }
+}
+
+/* Položen telefon (npr. 844×390): bočna kolona pune visine umesto donjeg lista */
+@media (max-width: 960px) and (max-height: 500px) {
+  #dossier {
+    top: 0; bottom: 0; right: 0; left: auto;
+    width: min(370px, 54vw);
+    height: 100%;
+    border-radius: 0;
+    border-top: none;
+    border-left: 2px solid var(--border-strong);
+    transform: translateX(100%);
+  }
+  #dossier.open { transform: translateX(0); }
+  #dossier .dos-header::before { display: none; }
+  #dossier .dos-metrics, #dossier .phase-strip, #dossier .dos-subtitle { display: none; }
+  #dossier .dos-header { padding: 6px 10px; }
+  #dossier .dos-cite { padding: 4px 10px; }
+  #dossier .dos-tab { min-height: 32px; padding: 5px 4px; font-size: 10.5px; }
+  #dossier .dos-body { padding: 8px 10px 12px; }
+  #hud-bottom-left { bottom: 6px; max-width: calc(100% - 140px); }
+  #btn-landscape-dos {
+    display: inline-flex;
+    align-items: center;
+    position: fixed;
+    right: 8px;
+    bottom: 8px;
+    z-index: 32;
+    min-height: 38px;
+    padding: 6px 12px;
+    font-size: 12px;
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+  }
+  body.noc #btn-landscape-dos { color: #121519; }
+  #dossier.open ~ #btn-landscape-dos { right: calc(min(370px, 54vw) + 8px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -681,21 +820,19 @@ body.walking #tour-banner, body.walking #labels-layer, body.walking #schriftfeld
 @media (pointer: coarse) { .walk-joy { display: block; } .walk-hint { bottom: 196px; } .walk-prox { bottom: 232px; } }
 @media (pointer: fine) { .walk-exit { display: none; } }
 
-/* Interaktivna 2D Radar-Minimapa (orijentacija u prostoru i frustum kamere) */
+/* Interaktivna 2D Radar-Minimapa (unutar #hud-bottom-left, bez preklapanja sa Schriftfeldom) */
 #minimap-wrap {
-  position: absolute;
-  bottom: 148px;
-  left: 12px;
+  position: relative;
   width: 176px;
   background: var(--scrim);
   border: 1px solid var(--border-strong);
   border-radius: 3px;
   padding: 5px 6px 6px;
-  z-index: 18;
   pointer-events: auto;
   box-shadow: 0 2px 8px rgba(0,0,0,0.10);
 }
-body.walking #minimap-wrap { bottom: 18px; right: 12px; left: auto; }
+body.walking #hud-bottom-left { bottom: 18px; right: 12px; left: auto; max-width: none; }
+body.walking #schriftfeld { display: none; }
 .mm-head {
   display: flex;
   justify-content: space-between;
@@ -928,20 +1065,29 @@ body.noc .btn-about {
   <!-- LEVO / GORE: 3D INSTRUMENT POZORNICA -->
   <main id="stage" aria-label="3D Atlas Felix Romuliana">
     <canvas id="gl-canvas" tabindex="0" role="application" aria-label="Interaktivni 3D naučni instrument Romulijane — strelice ili miš za kretanje, 1-5 za razmeru"></canvas>
+    <div id="webgl-fallback" role="region" aria-label="3D prikaz nije dostupan">
+      <div class="wfb-box">
+        <h2>3D scena nije dostupna (WebGL je isključen)</h2>
+        <p>Ovaj pregledač ili uređaj trenutno ne podržava WebGL kontekst. Kompletna naučna baza Romulijane — svih 66 čvorova, 83 verifikovane tvrdnje, 226 dokaza i 82 izvora — potpuno je dostupna za čitanje, pretragu i citiranje u dosijeu.</p>
+        <p class="mono" style="font-size:11.5px">Savet: uključi hardversku akceleraciju u podešavanjima pregledača za 3D prikaz.</p>
+      </div>
+    </div>
     <div id="labels-layer" aria-hidden="true"></div>
 
     <!-- Komandna traka 4 ose -->
     <header id="hud-top">
-      <div class="hud-bar" role="toolbar" aria-label="Razmera prostora S0 do S4">
+      <div class="hud-bar" id="hud-bar-scale" role="toolbar" aria-label="Razmera prostora S0 do S4">
         <span class="hud-group-label">Razmera</span>
         <button class="btn" data-scale="S0" title="S0 Region: provincije, uporedne palate (Taster 1)">S0 Region</button>
         <button class="btn" data-scale="S1" title="S1 Okolina ≤15 km: DARMC putevi W76 i Magura (Taster 2)">S1 Putevi</button>
         <button class="btn active" data-scale="S2" title="S2 Lokalitet: utvrđenje, sonde, Magura (Taster 3)">S2 Lokalitet</button>
         <button class="btn" data-scale="S3" title="S3 Objekat: palate, hramovi, bedemi, crkve (Taster 4)">S3 Arhitektura</button>
         <button class="btn" data-scale="S4" title="S4 Predmet: arhivolta, porfir, mozaici (Taster 5)">S4 Predmeti</button>
+        <button class="btn mobile-only" id="btn-mobile-tools" aria-expanded="false" title="Prikaži faze, slojeve A/B/C i projekcije">Slojevi ▾</button>
+        <button class="btn mobile-only" id="btn-mobile-tour" aria-expanded="false" title="Otvori ili zatvori vođenu turu">Tura</button>
       </div>
 
-      <div class="hud-bar" role="toolbar" aria-label="Hronološka faza i Capta">
+      <div class="hud-bar" id="hud-bar-phase" role="toolbar" aria-label="Hronološka faza i Capta">
         <span class="hud-group-label">Faza</span>
         <button class="btn active" data-phase="SVE">Sve</button>
         <button class="btn" data-phase="F.PR" title="Pre utvrđenja: praistorija i rimska vila (W07, W09)">F.PR</button>
@@ -951,11 +1097,12 @@ body.noc .btn-about {
         <button class="btn" id="btn-capta" title="Capta (Johanna Drucker): prikaži sporna tumačenja kao superpoziciju">Capta: Sporovi</button>
       </div>
 
-      <div class="hud-bar" role="toolbar" aria-label="Epistemička sigurnost i analitički alati">
+      <div class="hud-bar" id="hud-bar-tools" role="toolbar" aria-label="Epistemička sigurnost i analitički alati">
         <span class="hud-group-label">Nivo</span>
         <button class="btn active" data-lvl="A" title="Nivo A: In situ / izmereno"><span class="btn-tag" style="background:var(--lvl-a)"></span>A</button>
         <button class="btn active" data-lvl="B" title="Nivo B: Proporcijska analogija (Čanak-Medić R06)"><span class="btn-tag" style="background:var(--lvl-b)"></span>B</button>
         <button class="btn active" data-lvl="C" title="Nivo C: Hipoteza"><span class="btn-tag" style="background:var(--lvl-c)"></span>C</button>
+        <button class="btn" id="btn-veze" title="Prostorni lukovi veza između čvorova (na zahtev)">Veze</button>
         <button class="btn active" id="btn-foto" title="Forensic Image Complex: 19 konusa fotografija sa Commonsa">Foto (19)</button>
         <button class="btn active" id="btn-planovi" title="Georeferencirani arhitektonski, geofizički i UNESCO planovi (16 rendera): taster P">Planovi (16)</button>
         <button class="btn active" id="btn-geofiz" title="Podzemna geofizika (W02/W17), UNESCO granice (W20) i OSM vektori (W77): taster G">Geofiz &amp; Zone</button>
@@ -992,30 +1139,32 @@ body.noc .btn-about {
       </div>
     </header>
 
-    <!-- ISO 128 Schriftfeld (Title Block) -->
-    <section id="schriftfeld" aria-label="Tehnički pečat i legenda sigurnosti">
-      <div class="sf-top">
-        <span class="sf-title">FELIX ROMVLIANA · 3D EPISTEMIČKI ATLAS</span>
-        <span class="sf-coord" id="sf-coords">W66 Pleiades 207395 · 43.8992°N 22.1858°E · CRS: Lokalni metri</span>
-      </div>
-      <p class="sf-sentence">Jedan prostor u kome se vidi šta se o Romulijani zna, odakle se to zna i koliko je sigurno, od provincije do jednog mozaika.</p>
-      <div class="sf-legend">
-        <span class="sf-leg-item"><span class="line-sample ls-a"></span><strong>A</strong> In situ / dokaz</span>
-        <span class="sf-leg-item"><span class="line-sample ls-b"></span><strong>B</strong> Proporcija (R06)</span>
-        <span class="sf-leg-item"><span class="line-sample ls-c"></span><strong>C</strong> Hipoteza</span>
-        <span class="sf-leg-item"><span class="line-sample ls-p"></span><strong>GF</strong> Geofizika (W02) &amp; UNESCO (W20)</span>
-        <span class="sf-leg-item"><span class="line-sample ls-axis"></span>DEM GLO-30 (W78) &amp; DARMC W76</span>
-      </div>
-    </section>
+    <!-- Donji levi sidreni blok: 2D Radar-Minimapa iznad ISO 128 Schriftfelda bez preklapanja -->
+    <div id="hud-bottom-left">
+      <aside id="minimap-wrap" aria-label="2D radar mapa lokaliteta i konus pogleda">
+        <div class="mm-head">
+          <span>2D Radar · Klik za skok</span>
+          <span id="mm-elev" class="mono">195m n.v.</span>
+        </div>
+        <canvas id="minimap-canvas" width="324" height="184" title="Klikni bilo gde na radar mapu (Utvrđenje levo, Tetrapilon u sredini, Magura desno) za trenutni prelaz kamere ili šetnje"></canvas>
+      </aside>
 
-    <!-- Interaktivna 2D Radar-Minimapa (Utvrđenje → Tetrapilon → Magura) -->
-    <aside id="minimap-wrap" aria-label="2D radar mapa lokaliteta i konus pogleda">
-      <div class="mm-head">
-        <span>2D Radar · Klik za skok</span>
-        <span id="mm-elev" class="mono">195m n.v.</span>
-      </div>
-      <canvas id="minimap-canvas" width="324" height="184" title="Klikni bilo gde na radar mapu (Utvrđenje levo, Tetrapilon u sredini, Magura desno) za trenutni prelaz kamere ili šetnje"></canvas>
-    </aside>
+      <section id="schriftfeld" aria-label="Tehnički pečat i legenda sigurnosti">
+        <div class="sf-top">
+          <span class="sf-title">FELIX ROMVLIANA · 3D EPISTEMIČKI ATLAS</span>
+          <span class="sf-coord" id="sf-coords">W66 Pleiades 207395 · 43.8992°N 22.1858°E · CRS: Lokalni metri</span>
+          <button class="btn mobile-only" id="btn-mobile-legend" style="min-height:28px;padding:3px 8px;font-size:11px" aria-expanded="false">Legenda A/B/C</button>
+        </div>
+        <p class="sf-sentence">Jedan prostor u kome se vidi šta se o Romulijani zna, odakle se to zna i koliko je sigurno, od provincije do jednog mozaika.</p>
+        <div class="sf-legend">
+          <span class="sf-leg-item"><span class="line-sample ls-a"></span><strong>A</strong> In situ / dokaz</span>
+          <span class="sf-leg-item"><span class="line-sample ls-b"></span><strong>B</strong> Proporcija (R06)</span>
+          <span class="sf-leg-item"><span class="line-sample ls-c"></span><strong>C</strong> Hipoteza</span>
+          <span class="sf-leg-item"><span class="line-sample ls-p"></span><strong>GF</strong> Geofizika (W02) &amp; UNESCO (W20)</span>
+          <span class="sf-leg-item"><span class="line-sample ls-axis"></span>DEM GLO-30 (W78) &amp; DARMC W76</span>
+        </div>
+      </section>
+    </div>
 
     <!-- Vođena naučna tura (Smithsonian Voyager / T-režim sa transkriptom, naracijom i 3D planom) -->
     <aside id="tour-banner" aria-label="Vođena naučna tura">
@@ -1078,6 +1227,10 @@ body.noc .btn-about {
         <div class="phase-cell on" data-p="F.KA">F.KA · IV–VI v.</div>
         <div class="phase-cell" data-p="F.SV">F.SV · X–XII v.</div>
       </div>
+      <div class="phase-isolate-row">
+        <button class="btn" id="btn-phase-isolate" style="font-size:11px;min-height:26px;padding:3px 8px" title="Izdvoji samo fazu ovog objekta ili vrati uporedni prikaz svih faza">Izdvoji ovu fazu</button>
+        <span id="dos-mobile-hint" class="mobile-only mono" style="font-size:10.5px;color:var(--accent)">Dokazi ↕</span>
+      </div>
     </div>
 
     <div class="dos-cite">
@@ -1087,12 +1240,13 @@ body.noc .btn-about {
     </div>
     <nav class="dos-tabs" role="tablist">
       <button class="dos-tab active" data-tab="dokazi" role="tab">Tvrdnje &amp; Dokazi (<span id="tab-cnt-tvr" class="num">6</span>)</button>
-      <button class="dos-tab" data-tab="cvorovi" role="tab">Čvorovi (<span class="num">66</span>)</button>
-      <button class="dos-tab" data-tab="izvori" role="tab">Izvori (<span class="num">81</span>) &amp; Slojevi</button>
+      <button class="dos-tab" data-tab="cvorovi" role="tab">Čvorovi (<span id="tab-cnt-cvr" class="num">66</span>)</button>
+      <button class="dos-tab" data-tab="izvori" role="tab">Izvori (<span id="tab-cnt-izv" class="num">82</span>) &amp; Slojevi</button>
     </nav>
 
     <div class="dos-body" id="dos-content" aria-live="polite"></div>
   </aside>
+  <button class="btn" id="btn-landscape-dos" aria-expanded="false" title="Otvori ili zatvori dosije pored kadra">Dosije ◂</button>
 </div>
 
 <!-- MODAL: O ATLASU · SVEMIR · METODOLOGIJA I POREKLO PODATAKA -->
@@ -1167,6 +1321,9 @@ function srMn(n, jedan, dva, pet) { n = Math.abs(Number(n) || 0); const d = n % 
   if (sp) sp.textContent = br((DATA.zbir || {}).pominjanja);
   if (sc) sc.textContent = br((DATA.cvorovi || []).length);
   if (s2) s2.textContent = `${br(k.tvrdnji)} ${srMn(k.tvrdnji, 'tvrdnja', 'tvrdnje', 'tvrdnji')} · ${br(k.dokaza)} ${srMn(k.dokaza, 'dokaz', 'dokaza', 'dokaza')}`;
+  const tc = document.getElementById('tab-cnt-cvr'), ti = document.getElementById('tab-cnt-izv');
+  if (tc) tc.textContent = String((DATA.cvorovi || []).length);
+  if (ti) ti.textContent = String((DATA.izvori || []).length);
 }
 
 /* ── Režim teme i reduced-motion ── */
@@ -1184,13 +1341,17 @@ const STATE = {
   phase: 'SVE',
   levels: { A: true, B: true, C: true },
   captaMode: false,
+  showArcs: false,
   showPhotos: true,
   showPlans: true,
   showGeofiz: true,
-  selectedId: 'L.U.IK',
+  selectedId: 'L.U.2',
+  selectedS4: null,
   activeTab: 'dokazi',
   searchQuery: '',
+  sourceQuery: '',
   tourIndex: 2,
+  tourActive: true,
   clipX: 980,
   lightElevation: 34,
   lightAzimuth: 52,
@@ -1202,29 +1363,52 @@ const STATE = {
 const cvorById = new Map(DATA.cvorovi.map(c => [c.id, c]));
 const izvorById = new Map(DATA.izvori.map(s => [s.id, s]));
 
-/* ── THREE.JS R186 POSTAVKA (WebGLRenderer, DPR <= 1.5, Render-on-Demand) ── */
+/* ── THREE.JS R186 POSTAVKA (WebGLRenderer sa rezervnim režimom, DPR <= 1.5, Render-on-Demand) ── */
 const canvas = document.getElementById('gl-canvas');
 const stageEl = document.getElementById('stage');
 const labelsLayer = document.getElementById('labels-layer');
 
-const renderer = new THREE.WebGLRenderer({
-  canvas,
-  antialias: true,
-  logarithmicDepthBuffer: true, // bez z-fightinga na mobilnim GPU (near 0.12 / far 28000)
-  powerPreference: 'high-performance',
-  preserveDrawingBuffer: true
-});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = isNight ? 1.12 : 1.04;
-renderer.localClippingEnabled = true;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+let renderer = null;
+let webglOk = true;
+try {
+  renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true,
+    logarithmicDepthBuffer: true, // bez z-fightinga na mobilnim GPU (near 0.12 / far 28000)
+    powerPreference: 'high-performance',
+    preserveDrawingBuffer: true
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = isNight ? 1.12 : 1.04;
+  renderer.localClippingEnabled = true;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+} catch (err) {
+  webglOk = false;
+  const fb = document.getElementById('webgl-fallback');
+  if (fb) fb.classList.add('visible');
+  canvas.style.display = 'none';
+}
 
 const scene = new THREE.Scene();
 const clipPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), STATE.clipX);
 
-const camera = new THREE.PerspectiveCamera(42, 1.6, 0.35, 28000);
+const perspCamera = new THREE.PerspectiveCamera(42, 1.6, 0.35, 28000);
+const orthoCamera = new THREE.OrthographicCamera(-180, 180, 110, -110, 0.35, 28000);
+let orthoHalfH = 120;
+let camera = perspCamera;
+function updateOrthoFrustum(halfH = orthoHalfH) {
+  orthoHalfH = Math.max(8, Math.min(3600, halfH));
+  const w = stageEl.clientWidth || window.innerWidth || 1280;
+  const h = stageEl.clientHeight || window.innerHeight || 720;
+  const aspect = w / Math.max(1, h);
+  orthoCamera.top = orthoHalfH;
+  orthoCamera.bottom = -orthoHalfH;
+  orthoCamera.left = -orthoHalfH * aspect;
+  orthoCamera.right = orthoHalfH * aspect;
+  orthoCamera.updateProjectionMatrix();
+}
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = false; // Koristimo sopstveni frame-rate independent eksponencijalni damping
 controls.maxPolarAngle = Math.PI * 0.485;
@@ -1300,35 +1484,49 @@ function flyTo(posArr, targetArr, immediate = false) {
   requestRender();
 }
 
-/* ── Svetlosna logika: 1 Directional (Raking/Sun sa senkama) + 1 Hemisphere + Fog ── */
-const hemiLight = new THREE.HemisphereLight(0xefe9dc, 0x8c7f6a, 0.88);
+/* ── Svetlosna logika: 1 Directional (Raking/Sun sa 2048px mekim senkama) + 1 Hemisphere + Fog ── */
+const hemiLight = new THREE.HemisphereLight(0xf3ede0, 0x8a7d68, 0.92);
 scene.add(hemiLight);
 
-const dirLight = new THREE.DirectionalLight(0xfff5e4, 2.15);
+const dirLight = new THREE.DirectionalLight(0xfff5e4, 2.05);
 dirLight.castShadow = true;
-dirLight.shadow.mapSize.set(1024, 1024);
-dirLight.shadow.camera.near = 50;
-dirLight.shadow.camera.far = 1400;
-dirLight.shadow.camera.left = -260;
-dirLight.shadow.camera.right = 260;
+dirLight.shadow.mapSize.set(2048, 2048);
+dirLight.shadow.camera.near = 20;
+dirLight.shadow.camera.far = 1600;
+dirLight.shadow.camera.left = -240;
+dirLight.shadow.camera.right = 240;
 dirLight.shadow.camera.top = 240;
 dirLight.shadow.camera.bottom = -240;
-dirLight.shadow.bias = -0.0008;
+dirLight.shadow.bias = -0.0003;
+dirLight.shadow.normalBias = 0.045;
 scene.add(dirLight);
+scene.add(dirLight.target);
 
-const rimLight = new THREE.DirectionalLight(0xd4e2ff, 0.55);
+const rimLight = new THREE.DirectionalLight(0xd4e2ff, 0.52);
 rimLight.position.set(-300, 180, -260);
 scene.add(rimLight);
 
 function updateLighting() {
   const elevRad = THREE.MathUtils.degToRad(STATE.lightElevation);
   const azimRad = THREE.MathUtils.degToRad(STATE.lightAzimuth);
-  const r = 600;
+  const focus = camGoal ? camGoal.target : new THREE.Vector3(0, 0, 0);
+  const cx = THREE.MathUtils.clamp(focus.x, -260, 1000);
+  const cz = THREE.MathUtils.clamp(focus.z, -260, 260);
+  const cy = Math.max(0, focus.y);
+  const r = STATE.scale === 'S4' ? 160 : 520;
+  const extent = STATE.scale === 'S4' ? 32 : (STATE.scale === 'S3' || window.__walkOn) ? 95 : STATE.scale === 'S2' ? 230 : 480;
+  dirLight.target.position.set(cx, cy, cz);
   dirLight.position.set(
-    Math.cos(elevRad) * Math.cos(azimRad) * r,
-    Math.sin(elevRad) * r,
-    Math.cos(elevRad) * Math.sin(azimRad) * r
+    cx + Math.cos(elevRad) * Math.cos(azimRad) * r,
+    cy + Math.sin(elevRad) * r,
+    cz + Math.cos(elevRad) * Math.sin(azimRad) * r
   );
+  dirLight.shadow.camera.left = -extent;
+  dirLight.shadow.camera.right = extent;
+  dirLight.shadow.camera.top = extent;
+  dirLight.shadow.camera.bottom = -extent;
+  dirLight.shadow.camera.far = r + extent * 2.5;
+  dirLight.shadow.camera.updateProjectionMatrix();
   requestRender();
 }
 updateLighting();
@@ -1387,19 +1585,37 @@ const matCapta2 = new THREE.MeshStandardMaterial({
   color: currentPal().capta2, roughness: 0.5, transparent: true, opacity: 0.45, clippingPlanes: [clipPlane]
 });
 const aoPadMat = new THREE.MeshBasicMaterial({
-  color: 0x1a1714, transparent: true, opacity: 0.14, depthWrite: false, clippingPlanes: [clipPlane]
+  color: 0x1a1714, transparent: true, opacity: 0.12, depthWrite: false,
+  polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2,
+  clippingPlanes: [clipPlane]
 });
 
-// Forenzički materijali za S4 predmete: carski porfir (RU-007), patinirana bronza/zlato i epigrafski reljef arhivolte FELIX ROMULIANA (RV-001)
+// Forenzički materijali za S4 predmete: uzorak materijala bez plastičnog sjaja (nalaz dokumentovan, oblik shematski)
 const porphyryMat = new THREE.MeshStandardMaterial({
-  color: 0x6e1e2e, roughness: 0.34, metalness: 0.12, clippingPlanes: [clipPlane], clipShadows: true
+  color: 0x6e2330, roughness: 0.86, metalness: 0.04, transparent: true, opacity: 0.44, depthWrite: false,
+  clippingPlanes: [clipPlane], clipShadows: false
 });
 const bronzeMat = new THREE.MeshStandardMaterial({
-  color: 0xb88938, roughness: 0.38, metalness: 0.62, clippingPlanes: [clipPlane], clipShadows: true
+  color: 0x9e7732, roughness: 0.72, metalness: 0.22, clippingPlanes: [clipPlane], clipShadows: true
 });
 const marbleSculptMat = new THREE.MeshStandardMaterial({
-  color: 0xede6d8, roughness: 0.48, metalness: 0.04, clippingPlanes: [clipPlane], clipShadows: true
+  color: 0xe6dfd0, roughness: 0.88, metalness: 0.02, transparent: true, opacity: 0.44, depthWrite: false,
+  clippingPlanes: [clipPlane], clipShadows: false
 });
+const stoneReliefMat = new THREE.MeshStandardMaterial({
+  color: 0xddd4c2, roughness: 0.82, metalness: 0.03, clippingPlanes: [clipPlane], clipShadows: true
+});
+const porphyryEdgeMat = new THREE.LineBasicMaterial({ color: 0x6e1e2e, clippingPlanes: [clipPlane] });
+const marbleEdgeMat = new THREE.LineBasicMaterial({ color: 0x3b352d, clippingPlanes: [clipPlane] });
+function addSchematicOutline(parent, mesh, edgeMat, nodeId, level = 'A') {
+  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 18), edgeMat);
+  edges.position.copy(mesh.position);
+  edges.rotation.copy(mesh.rotation);
+  edges.scale.copy(mesh.scale);
+  edges.userData = { level, nodeId, isEdge: true, customMat: true };
+  parent.add(edges);
+  return edges;
+}
 
 function createArchivoltReliefMaterial() {
   const cnv = document.createElement('canvas');
@@ -1747,7 +1963,7 @@ for (const p of (DATA.planovi_overlay || []).filter(x => !x.sloj || x.sloj === '
   if (p.fajl) {
     tex = textureLoader.load(p.fajl, () => requestRender(), undefined, () => {});
     tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); // bez moire šare pod oštrim uglom
+    tex.anisotropy = renderer ? renderer.capabilities.getMaxAnisotropy() : 1; // bez moire šare pod oštrim uglom
   }
   const mat = new THREE.MeshBasicMaterial({
     map: tex,
@@ -1854,7 +2070,8 @@ function buildNodeGeometry(c) {
     const padGeo = new THREE.PlaneGeometry(t.w + 2.4, t.d + 2.4);
     padGeo.rotateX(-Math.PI / 2);
     const padMesh = new THREE.Mesh(padGeo, aoPadMat);
-    padMesh.position.y = 0.04;
+    padMesh.position.y = 0.06;
+    padMesh.userData = { level: 'A', nodeId: c.id, customMat: true };
     g.add(padMesh);
   }
 
@@ -1977,7 +2194,7 @@ function buildNodeGeometry(c) {
     // N.FR: Arhivolta FELIX ROMULIANA (tufopeščar, jun 1984) — forenzičko postolje + 3D reljef + putanja nalaza RU-001 -> ugradnje RU-004
     addMeshWithEdges(g, new THREE.BoxGeometry(3.8, 1.35, 2.2), 'A', c.id, 0.68, 0, 0);
     // Blok arhivolte od tufopeščara (uvek u boji peščara tako da se reljef i natpis čitaju pod kosim svetlom)
-    const archBlock = new THREE.Mesh(new THREE.BoxGeometry(5.4, 3.1, 0.92), marbleSculptMat);
+    const archBlock = new THREE.Mesh(new THREE.BoxGeometry(5.4, 3.1, 0.92), stoneReliefMat);
     archBlock.position.set(0, 2.9, 0);
     archBlock.castShadow = true; archBlock.receiveShadow = true;
     archBlock.userData = { level: 'A', nodeId: c.id, customMat: true };
@@ -2016,26 +2233,26 @@ function buildNodeGeometry(c) {
     // Rekonstruisani položaj na vrhu timpanona galerije Zapadne kapije (RU-004, Čanak-Medić R04 str. 70)
     addMeshWithEdges(g, new THREE.BoxGeometry(4.8, 2.4, 0.8), 'C', c.id, 12.2, 16.0, 0);
   } else if (t.oblik === 'skulptura-sk') {
-    // N.SK: Carska skulptura — 1) Porfirni Galerije sa globom uz terme (88, 52)
+    // N.SK: Carska skulptura — 1) Porfirni Galerije sa globom uz terme (88, 52): svedena shematska kontura + uzorak porfira
     addMeshWithEdges(g, new THREE.CylinderGeometry(1.3, 1.5, 1.5, 12), 'A', c.id, 0.75, 0, 0);
-    const pHead = new THREE.Mesh(new THREE.SphereGeometry(0.96, 20, 18), porphyryMat);
-    pHead.scale.set(0.88, 1.18, 0.92);
-    pHead.position.set(0, 2.55, 0);
-    pHead.castShadow = true; pHead.receiveShadow = true;
+    const pHead = new THREE.Mesh(new THREE.CylinderGeometry(0.76, 0.62, 1.75, 12), porphyryMat);
+    pHead.position.set(0, 2.42, 0);
     pHead.userData = { level: 'A', nodeId: c.id, customMat: true };
     g.add(pHead); pickableMeshes.push(pHead);
+    addSchematicOutline(g, pHead, porphyryEdgeMat, c.id, 'A');
     // Lovorov venac sa ovalnim gemama na porfirnoj glavi (RV-006)
-    const pCrown = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.14, 10, 24), bronzeMat);
+    const pCrown = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.09, 8, 20), bronzeMat);
     pCrown.rotation.x = Math.PI / 2 - 0.15;
     pCrown.position.set(0, 2.95, 0.05);
     pCrown.userData = { level: 'A', nodeId: c.id, customMat: true };
     g.add(pCrown);
     // Leva šaka sa nebeskim globom na susednom postolju (RU-008)
     addMeshWithEdges(g, new THREE.CylinderGeometry(0.85, 1.0, 1.3, 10), 'A', c.id, 0.65, 2.6, 1.0);
-    const pGlobe = new THREE.Mesh(new THREE.SphereGeometry(0.72, 18, 18), porphyryMat);
+    const pGlobe = new THREE.Mesh(new THREE.IcosahedronGeometry(0.68, 1), porphyryMat);
     pGlobe.position.set(2.6, 2.0, 1.0);
-    pGlobe.castShadow = true; pGlobe.userData = { level: 'A', nodeId: c.id, customMat: true };
+    pGlobe.userData = { level: 'A', nodeId: c.id, customMat: true };
     g.add(pGlobe); pickableMeshes.push(pGlobe);
+    addSchematicOutline(g, pGlobe, porphyryEdgeMat, c.id, 'A');
   } else if (t.oblik === 'novac-no') {
     // N.NO: Numizmatički nalaz u podnožju tumula Romule (datovanje apoteoze 294/295. g., RU-018)
     addMeshWithEdges(g, new THREE.CylinderGeometry(1.2, 1.4, 1.3, 12), 'A', c.id, 0.65, 0, 0);
@@ -2113,6 +2330,7 @@ scene.add(s4ExtraGroup);
     new THREE.LineDashedMaterial({ color: 0x9e2a2b, dashSize: 2.5, gapSize: 1.2 })
   );
   provLine.computeLineDistances();
+  provLine.userData = { level: 'C', nodeId: 'N.FR' };
   s4ExtraGroup.add(provLine);
 
   // 2. Pilastar i arhivolta sa šest tetrarha ispred Istočne kapije (134, -4, RU-005 / RV-003)
@@ -2122,26 +2340,27 @@ scene.add(s4ExtraGroup);
   pilGroup.rotation.y = Math.PI / 4; // okrenut ka jugoistoku (prema prilazu Istočnoj kapiji i S4 kameri)
   const pilBase = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.1, 2.4), matA);
   pilBase.position.y = 0.55; pilBase.userData = { level: 'A', nodeId: 'N.SK' };
-  const pilShaft = new THREE.Mesh(new THREE.BoxGeometry(1.45, 4.5, 0.86), marbleSculptMat);
+  const pilShaft = new THREE.Mesh(new THREE.BoxGeometry(1.45, 4.5, 0.86), stoneReliefMat);
   pilShaft.position.y = 3.35; pilShaft.castShadow = true; pilShaft.userData = { level: 'A', nodeId: 'N.SK', customMat: true };
+  addSchematicOutline(pilGroup, pilShaft, marbleEdgeMat, 'N.SK', 'A');
   // Koplje rimskog vojnog stega (signum) po sredini pilastra
   const signumPole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 4.4, 10), bronzeMat);
   signumPole.position.set(0, 3.35, 0.44); signumPole.userData = { level: 'A', nodeId: 'N.SK', customMat: true };
   pilGroup.add(pilBase, pilShaft, signumPole); pickableMeshes.push(pilBase, pilShaft, signumPole);
-  // 3 medaljona na stegu sa po dva poprsja tetrarha (ukupno 6 tetrarha: Dioklecijan/Maksimijan, Galerije/Konstancije, Sever/Maksimin Daja)
+  // 3 medaljona na stegu sa po dva poprsja tetrarha (ukupno 6 tetrarha)
   for (const my of [2.05, 3.25, 4.45]) {
-    const wreath = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.08, 10, 22), bronzeMat);
+    const wreath = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.07, 8, 20), bronzeMat);
     wreath.position.set(0, my, 0.48); wreath.castShadow = true;
     wreath.userData = { level: 'A', nodeId: 'N.SK', customMat: true };
-    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.14, 20), marbleSculptMat);
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.14, 16), stoneReliefMat);
     disc.rotation.x = Math.PI / 2; disc.position.set(0, my, 0.45);
     disc.userData = { level: 'A', nodeId: 'N.SK', customMat: true };
-    // Dva reljefna poprsja tetrarha u svakom medaljonu
     for (const bx of [-0.15, 0.15]) {
-      const bust = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 12), porphyryMat);
+      const bust = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), porphyryMat);
       bust.position.set(bx, my + 0.04, 0.53);
       bust.userData = { level: 'A', nodeId: 'N.SK', customMat: true };
       pilGroup.add(bust);
+      addSchematicOutline(pilGroup, bust, porphyryEdgeMat, 'N.SK', 'A');
     }
     pilGroup.add(wreath, disc); pickableMeshes.push(wreath, disc);
   }
@@ -2153,10 +2372,13 @@ scene.add(s4ExtraGroup);
   herGroup.position.set(10, yHer, 72);
   const herPlinth = new THREE.Mesh(new THREE.BoxGeometry(3.8, 1.2, 2.4), matA);
   herPlinth.position.y = 0.6; herPlinth.userData = { level: 'A', nodeId: 'N.SK' };
-  const jupTorso = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.72, 2.5, 14), marbleSculptMat);
-  jupTorso.position.set(-0.9, 2.45, 0); jupTorso.castShadow = true; jupTorso.userData = { level: 'A', nodeId: 'N.SK', customMat: true };
-  const herHead = new THREE.Mesh(new THREE.SphereGeometry(0.76, 16, 14), marbleSculptMat);
-  herHead.position.set(0.95, 2.15, 0); herHead.castShadow = true; herHead.userData = { level: 'A', nodeId: 'N.SK', customMat: true };
+  addSchematicOutline(herGroup, herPlinth, lineMatA, 'N.SK', 'A');
+  const jupTorso = new THREE.Mesh(new THREE.BoxGeometry(1.35, 2.35, 0.92), marbleSculptMat);
+  jupTorso.position.set(-0.9, 2.42, 0); jupTorso.userData = { level: 'A', nodeId: 'N.SK', customMat: true };
+  addSchematicOutline(herGroup, jupTorso, marbleEdgeMat, 'N.SK', 'A');
+  const herHead = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.48, 1.42, 10), marbleSculptMat);
+  herHead.position.set(0.95, 1.95, 0); herHead.userData = { level: 'A', nodeId: 'N.SK', customMat: true };
+  addSchematicOutline(herGroup, herHead, marbleEdgeMat, 'N.SK', 'A');
   herGroup.add(herPlinth, jupTorso, herHead);
   pickableMeshes.push(herPlinth, jupTorso, herHead);
   s4ExtraGroup.add(herGroup);
@@ -2277,7 +2499,18 @@ function applySceneState() {
     }
   }
 
-  rebuildConstellationArcs(STATE.selectedId);
+  // Primeni vidljivost nivoa A/B/C i na sve dodatne S4 objekte (s4ExtraGroup)
+  s4ExtraGroup.traverse((obj) => {
+    if (obj === s4ExtraGroup || !obj.userData || !obj.userData.level) return;
+    const lvl = obj.userData.level;
+    if (lvl === 'A') obj.visible = STATE.levels.A;
+    else if (lvl === 'B') obj.visible = STATE.levels.B;
+    else if (lvl === 'C') obj.visible = STATE.levels.C || STATE.captaMode;
+  });
+
+  arcsGroup.visible = STATE.showArcs;
+  if (STATE.showArcs) rebuildConstellationArcs(STATE.selectedId);
+  else while (arcsGroup.children.length) arcsGroup.remove(arcsGroup.children[0]);
   requestRender();
 }
 
@@ -2292,7 +2525,7 @@ function updateSpatialLabels() {
   const rect = canvas.getBoundingClientRect();
   if (rect.width === 0 || rect.height === 0) return;
   const isMobile = rect.width < 680;
-  const maxLabels = isMobile ? 5 : 12;
+  const maxLabels = isMobile ? 3 : 6;
 
   const candidates = [];
   // Izabrani čvor je uvek prvi kandidat
@@ -2356,11 +2589,19 @@ function renderDossier() {
   const vezeCnt = DATA.graf.veze.filter(v => v.od === c.id || v.ka === c.id).length;
   document.getElementById('m-vez').textContent = String(vezeCnt);
 
-  // Small multiples faza
+  // Small multiples faza + dugme „Izdvoji ovu fazu“
   const fazeCvor = c.topo ? c.topo.faze : ['F.PR', 'F.T', 'F.KA', 'F.SV'];
   document.querySelectorAll('#dos-phases .phase-cell').forEach(el => {
     el.classList.toggle('on', fazeCvor.includes(el.dataset.p));
   });
+  const btnIso = document.getElementById('btn-phase-isolate');
+  if (btnIso) {
+    const primPhase = fazeCvor.includes('F.T') ? 'F.T' : (fazeCvor[0] || 'F.T');
+    btnIso.dataset.targetPhase = primPhase;
+    const isIsolated = STATE.phase === primPhase;
+    btnIso.textContent = isIsolated ? `Prikaži sve faze (sada: ${primPhase})` : `Izdvoji fazu ${primPhase}`;
+    btnIso.classList.toggle('active', isIsolated);
+  }
 
   // Tvrdnje za izabrani čvor (ili sve tvrdnje ako čvor nema sopstvenih)
   const directClaims = DATA.tvrdnje.filter(t => (t.cvorovi || []).includes(c.id));
@@ -2445,7 +2686,15 @@ function renderDossier() {
     }
 
     // S4 Forenzički 3D katalog predmeta i epigrafskih spomenika za izabrani čvor ili razmeru S4
-    const nodeS4 = (DATA.predmeti_s4 || []).filter(it => it.cvor === c.id || STATE.scale === 'S4').sort((x, y) => (y.cvor === c.id) - (x.cvor === c.id));
+    const nodeS4 = (DATA.predmeti_s4 || [])
+      .filter(it => it.cvor === c.id || STATE.scale === 'S4')
+      .sort((x, y) => {
+        if (STATE.selectedS4) {
+          if (x.id === STATE.selectedS4) return -1;
+          if (y.id === STATE.selectedS4) return 1;
+        }
+        return (y.cvor === c.id) - (x.cvor === c.id);
+      });
     if (nodeS4.length > 0) {
       const hS4 = document.createElement('div');
       hS4.className = 'section-h';
@@ -2454,13 +2703,14 @@ function renderDossier() {
       for (const s4 of nodeS4) {
         const s4Card = document.createElement('article');
         s4Card.className = 'claim-card';
-        s4Card.style.borderLeft = '3px solid #b88938';
+        s4Card.style.borderLeft = s4.id === STATE.selectedS4 ? '3px solid var(--accent)' : '3px solid #b88938';
         s4Card.innerHTML = `
           <div class="claim-head">
             <span>${s4.id} · ${s4.cvor}</span>
             <span class="badge">${s4.materijal}</span>
           </div>
           <div class="claim-text"><strong>${s4.naziv}</strong></div>
+          <div class="s4-epistemic-note">Nalaz dokumentovan · Oblik shematski · Mesto ugradnje prema navedenom tumačenju</div>
           <div class="claim-bound"><strong>Mesto nalaza:</strong> ${s4.nalaz_opis}<br><strong>Ugradnja / kontekst:</strong> ${s4.ugradnja_opis}</div>
           <div style="display:flex;gap:5px;margin-top:5px;">
             <button class="btn" data-focus-s4="${s4.id}">Fokus + Koso svetlo (${s4.kamera.lightElev}°)</button>
@@ -2509,26 +2759,36 @@ function renderDossier() {
     const inp = document.createElement('input');
     inp.type = 'search';
     inp.className = 'search-input';
-    inp.placeholder = 'Pretraži 66 čvorova (npr. L.H.V, Magura, Galerije, mozaik)…';
+    inp.setAttribute('aria-label', 'Pretraži čvorove');
+    inp.placeholder = `Pretraži ${DATA.cvorovi.length} čvorova (npr. L.H.V, Magura, Galerije, mozaik)…`;
     inp.value = STATE.searchQuery;
     inp.addEventListener('input', (e) => {
       STATE.searchQuery = e.target.value;
       renderDossier();
     });
     container.appendChild(inp);
-    inp.focus();
+    if (document.activeElement !== inp && STATE.searchQuery) inp.focus();
 
     const q = STATE.searchQuery.toLowerCase().trim();
     const filtered = DATA.cvorovi.filter(x => !q || x.id.toLowerCase().includes(q) || x.naziv.toLowerCase().includes(q));
-    for (const x of filtered) {
-      const row = document.createElement('div');
-      row.className = 'node-row' + (x.id === STATE.selectedId ? ' active' : '');
-      row.innerHTML = `
-        <span><strong class="mono">${x.id}</strong> · ${x.naziv}</span>
-        <span class="num badge">${x.broj_tvrdnji} tvr · ${x.pominjanja} pom</span>
-      `;
-      row.addEventListener('click', () => selectNode(x.id, true));
-      container.appendChild(row);
+    if (filtered.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.innerHTML = `<p style="margin:0 0 8px">Nema čvorova za upit „<strong>${STATE.searchQuery.replace(/[<>&]/g, '')}</strong>“.</p><button type="button" class="btn" id="btn-clear-search">Poništi pretragu</button>`;
+      empty.querySelector('#btn-clear-search').addEventListener('click', () => { STATE.searchQuery = ''; renderDossier(); });
+      container.appendChild(empty);
+    } else {
+      for (const x of filtered) {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'node-row' + (x.id === STATE.selectedId ? ' active' : '');
+        row.innerHTML = `
+          <span><strong class="mono">${x.id}</strong> · ${x.naziv}</span>
+          <span class="num badge">${x.broj_tvrdnji} tvr · ${x.pominjanja} pom</span>
+        `;
+        row.addEventListener('click', () => selectNode(x.id, true));
+        container.appendChild(row);
+      }
     }
   } else if (STATE.activeTab === 'izvori') {
     const poreklo = document.createElement('div');
@@ -2559,16 +2819,40 @@ function renderDossier() {
 
     const hI = document.createElement('div');
     hI.className = 'section-h';
-    hI.textContent = `Katalog registrovanih izvora (${DATA.izvori.length})`;
+    const sq = (STATE.sourceQuery || '').toLowerCase().trim();
+    const filteredSrc = DATA.izvori.filter(s => !sq || s.id.toLowerCase().includes(sq) || (s.naslov || '').toLowerCase().includes(sq) || (s.autori || '').toLowerCase().includes(sq));
+    hI.textContent = `Katalog registrovanih izvora (prikazano ${filteredSrc.length} od ${DATA.izvori.length})`;
     container.appendChild(hI);
-    for (const s of DATA.izvori.slice(0, 35)) {
-      const row = document.createElement('div');
-      row.className = 'node-row';
-      row.innerHTML = `
-        <span><strong class="mono">${s.id}</strong> [${(s.razmera || []).join(',')}] · ${s.naslov.slice(0, 52)}</span>
-        <span class="badge">${s.prava}</span>
-      `;
-      container.appendChild(row);
+
+    const srcInp = document.createElement('input');
+    srcInp.type = 'search';
+    srcInp.className = 'search-input';
+    srcInp.setAttribute('aria-label', 'Filtriraj katalog izvora');
+    srcInp.placeholder = `Filtriraj svih ${DATA.izvori.length} izvora (npr. R04, W79, Srejović, DEM)…`;
+    srcInp.value = STATE.sourceQuery || '';
+    srcInp.addEventListener('input', (e) => {
+      STATE.sourceQuery = e.target.value;
+      renderDossier();
+    });
+    container.appendChild(srcInp);
+
+    if (filteredSrc.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.innerHTML = `<p style="margin:0 0 8px">Nema izvora za upit „<strong>${(STATE.sourceQuery || '').replace(/[<>&]/g, '')}</strong>“.</p><button type="button" class="btn" id="btn-clear-src">Poništi filter</button>`;
+      empty.querySelector('#btn-clear-src').addEventListener('click', () => { STATE.sourceQuery = ''; renderDossier(); });
+      container.appendChild(empty);
+    } else {
+      for (const s of filteredSrc) {
+        const row = document.createElement('div');
+        row.className = 'node-row';
+        row.style.cursor = 'default';
+        row.innerHTML = `
+          <span><strong class="mono">${s.id}</strong> [${(s.razmera || []).join(',')}] · ${s.naslov}</span>
+          <span class="badge">${s.prava}</span>
+        `;
+        container.appendChild(row);
+      }
     }
   }
 }
@@ -2581,12 +2865,33 @@ function updateS4StripVisibility() {
   s4Strip.classList.toggle('open', show);
 }
 
-function focusS4Item(s4Id) {
+function computeFramingDistance(w, d, h) {
+  const vw = stageEl.clientWidth || window.innerWidth || 1280;
+  const vh = stageEl.clientHeight || window.innerHeight || 720;
+  const aspect = Math.max(0.35, vw / Math.max(1, vh));
+  const radius = Math.hypot(w * 0.5, d * 0.5, h * 0.5);
+  const vFovRad = THREE.MathUtils.degToRad(perspCamera.fov);
+  const hFovRad = 2 * Math.atan(Math.tan(vFovRad / 2) * aspect);
+  const minFov = Math.min(vFovRad, hFovRad);
+  const margin = aspect < 0.75 ? 1.55 : 1.32;
+  return Math.max(22, (radius / Math.sin(minFov / 2)) * margin);
+}
+
+function setTourBannerNeutral() {
+  STATE.tourActive = false;
+  const numEl = document.getElementById('tour-step-num');
+  if (numEl) numEl.textContent = `Ručni izbor (${STATE.tourIndex + 1}/${DATA.tura.length})`;
+  document.querySelectorAll('.tb-step-btn').forEach(b => b.classList.remove('active'));
+}
+
+function focusS4Item(s4Id, immediate = false) {
   const item = (DATA.predmeti_s4 || []).find(x => x.id === s4Id);
   if (!item) return;
   if (WALK.on) toggleWalk(false);
+  if (STATE.projMode !== '3D') setProjMode('3D', true);
   STATE.scale = 'S4';
   STATE.selectedId = item.cvor;
+  STATE.selectedS4 = item.id;
   document.querySelectorAll('[data-scale]').forEach(b => b.classList.toggle('active', b.dataset.scale === 'S4'));
   document.querySelectorAll('[data-s4]').forEach(b => b.classList.toggle('active', b.dataset.s4 === s4Id));
   if (item.kamera.lightElev) {
@@ -2595,13 +2900,18 @@ function focusS4Item(s4Id) {
     if (sl) sl.value = String(item.kamera.lightElev);
     const btnRak = document.getElementById('btn-raking');
     if (btnRak) btnRak.classList.toggle('active', STATE.lightElevation <= 18);
-    updateLighting();
   }
   const baseY = sampleDemHeight(item.kamera.target[0], item.kamera.target[2]);
-  flyTo(
-    [item.kamera.pos[0], baseY + item.kamera.pos[1], item.kamera.pos[2]],
-    [item.kamera.target[0], baseY + item.kamera.target[1], item.kamera.target[2]]
-  );
+  const vw = stageEl.clientWidth || window.innerWidth || 1280;
+  const vh = stageEl.clientHeight || window.innerHeight || 720;
+  const aspect = vw / Math.max(1, vh);
+  const pull = aspect < 0.75 ? 1.42 : 1.0;
+  const tx = item.kamera.target[0], ty = baseY + item.kamera.target[1], tz = item.kamera.target[2];
+  const px = tx + (item.kamera.pos[0] - tx) * pull;
+  const py = ty + (baseY + item.kamera.pos[1] - ty) * (aspect < 0.75 ? 1.18 : 1.0);
+  const pz = tz + (item.kamera.pos[2] - tz) * pull;
+  flyTo([px, py, pz], [tx, ty, tz], immediate);
+  updateLighting();
   updateS4StripVisibility();
   applySceneState();
   renderDossier();
@@ -2609,11 +2919,18 @@ function focusS4Item(s4Id) {
   playUiTone(880, 0.04);
 }
 
-function selectNode(id, moveCamera = true) {
+function selectNode(id, moveCamera = true, immediate = false) {
   if (!cvorById.has(id)) return;
   STATE.selectedId = id;
-  if (/^N\./.test(id)) STATE.scale = 'S4';
+  if (!/^N\./.test(id) && id !== 'L.P.MO') STATE.selectedS4 = null;
+  if (/^N\./.test(id)) {
+    STATE.scale = 'S4';
+    const matchS4 = (DATA.predmeti_s4 || []).find(x => x.cvor === id);
+    if (matchS4) STATE.selectedS4 = matchS4.id;
+  }
+  setTourBannerNeutral();
   document.querySelectorAll('[data-scale]').forEach(b => b.classList.toggle('active', b.dataset.scale === STATE.scale));
+  document.querySelectorAll('[data-s4]').forEach(b => b.classList.toggle('active', b.dataset.s4 === STATE.selectedS4));
   updateS4StripVisibility();
   playUiTone(820, 0.03);
   applySceneState();
@@ -2624,71 +2941,94 @@ function selectNode(id, moveCamera = true) {
     if (entry && entry.node.topo) {
       const t = entry.node.topo;
       const isArtifact = /^N\./.test(id);
-      const dist = isArtifact ? 14 : Math.max(65, Math.max(t.w, t.d) * 1.45);
+      const totalH = Math.max(t.hA || 2, t.hB || 2) + (t.hC || 0);
+      const dist = isArtifact ? 14 : computeFramingDistance(t.w || 20, t.d || 20, totalH);
       const baseY = sampleDemHeight(t.x, t.z);
       if (STATE.projMode === '2D') {
-        flyTo([t.x, baseY + dist * 2.9, t.z + 0.5], [t.x, baseY, t.z]);
+        updateOrthoFrustum(Math.max(t.w || 20, t.d || 20) * 0.85);
+        flyTo([t.x, baseY + 600, t.z + 0.05], [t.x, baseY, t.z], immediate);
       } else if (STATE.projMode === '25D') {
-        flyTo([t.x - dist * 1.55, baseY + dist * 1.45, t.z + dist * 1.55], [t.x, baseY + 3, t.z]);
+        updateOrthoFrustum(Math.max(t.w || 20, t.d || 20) * 0.95);
+        const od = 420;
+        flyTo([t.x - od, baseY + od * 0.8165, t.z + od], [t.x, baseY + totalH * 0.35, t.z], immediate);
+      } else if (t.oblik === 'hram-veliki' || t.oblik === 'hram') {
+        // Kadriranje hramova sa istoka–jugoistoka da istočna kolonada (6 / 4 stuba) bude jasno čitljiva
+        flyTo([t.x + dist * 0.78, baseY + dist * 0.44, t.z + dist * 0.62], [t.x, baseY + totalH * 0.36, t.z], immediate);
       } else {
-        flyTo([t.x - dist * 0.72, baseY + (isArtifact ? 5.2 : dist * 0.58), t.z + dist * 0.85], [t.x, baseY + (isArtifact ? 2.8 : 6), t.z]);
+        flyTo([t.x - dist * 0.66, baseY + (isArtifact ? 4.8 : dist * 0.52), t.z + dist * 0.78], [t.x, baseY + (isArtifact ? 2.6 : totalH * 0.38), t.z], immediate);
       }
+      updateLighting();
     }
   }
   updateHash();
 }
 
-function setProjMode(mode) {
+function setProjMode(mode, silent = false) {
   if (WALK.on) toggleWalk(false);
   STATE.projMode = mode;
   document.querySelectorAll('[data-proj]').forEach(b => b.classList.toggle('active', b.dataset.proj === mode));
-  playUiTone(620, 0.035);
+  if (!silent) playUiTone(620, 0.035);
 
   const tgt = camGoal.target.clone();
-  const curDist = Math.max(80, camGoal.pos.distanceTo(tgt));
+  const curDist = Math.max(45, camGoal.pos.distanceTo(tgt));
   if (mode === '2D') {
-    camera.fov = 14;
+    camera = orthoCamera;
+    controls.object = camera;
     controls.maxPolarAngle = Math.PI * 0.485;
+    updateOrthoFrustum(Math.min(340, Math.max(26, curDist * 0.42)));
     if (!STATE.showPlans) {
       STATE.showPlans = true;
       const bp = document.getElementById('btn-planovi');
       if (bp) bp.classList.add('active');
     }
-    flyTo([tgt.x, tgt.y + Math.max(480, curDist * 2.1), tgt.z + 0.8], [tgt.x, tgt.y, tgt.z]);
+    flyTo([tgt.x, tgt.y + 620, tgt.z + 0.05], [tgt.x, tgt.y, tgt.z]);
   } else if (mode === '25D') {
-    camera.fov = 16;
-    const d = Math.max(240, curDist * 1.15);
-    flyTo([tgt.x - d, tgt.y + d * 0.88, tgt.z + d], [tgt.x, tgt.y, tgt.z]);
+    camera = orthoCamera;
+    controls.object = camera;
+    updateOrthoFrustum(Math.min(340, Math.max(30, curDist * 0.45)));
+    const d = 480;
+    flyTo([tgt.x - d, tgt.y + d * 0.8165, tgt.z + d], [tgt.x, tgt.y, tgt.z]);
   } else {
-    camera.fov = 42;
-    const d = Math.min(420, Math.max(95, curDist * 0.52));
-    flyTo([tgt.x - d * 0.75, tgt.y + d * 0.56, tgt.z + d * 0.88], [tgt.x, tgt.y + 4, tgt.z]);
+    camera = perspCamera;
+    controls.object = camera;
+    perspCamera.fov = 42;
+    perspCamera.updateProjectionMatrix();
+    if (!silent) {
+      const d = Math.min(420, Math.max(75, orthoHalfH * 2.2));
+      flyTo([tgt.x - d * 0.72, tgt.y + d * 0.54, tgt.z + d * 0.84], [tgt.x, tgt.y + 4, tgt.z]);
+    }
   }
-  camera.updateProjectionMatrix();
+  controls.update();
   applySceneState();
+  updateHash();
 }
 
-function setScale(scaleId) {
+function setScale(scaleId, immediate = false) {
   if (WALK.on) toggleWalk(false);
   STATE.scale = scaleId;
+  if (scaleId !== 'S4') STATE.selectedS4 = null;
   document.querySelectorAll('[data-scale]').forEach(b => b.classList.toggle('active', b.dataset.scale === scaleId));
   playUiTone(540, 0.04);
 
   if (STATE.projMode !== '3D') {
     STATE.projMode = '3D';
-    camera.fov = 42;
-    camera.updateProjectionMatrix();
+    camera = perspCamera;
+    controls.object = camera;
+    perspCamera.fov = 42;
+    perspCamera.updateProjectionMatrix();
+    controls.update();
     document.querySelectorAll('[data-proj]').forEach(b => b.classList.toggle('active', b.dataset.proj === '3D'));
   }
 
-  if (scaleId === 'S0') flyTo([0, 2900, 3600], [200, 0, -200]);
-  else if (scaleId === 'S1') flyTo([450, 720, 1080], [420, 0, -80]);
-  else if (scaleId === 'S2') flyTo([-175, 130, 215], [18, 6, -12]);
-  else if (scaleId === 'S3') flyTo([-95, 58, 95], [-20, 8, -10]);
+  if (scaleId === 'S0') flyTo([0, 2900, 3600], [200, 0, -200], immediate);
+  else if (scaleId === 'S1') flyTo([450, 720, 1080], [420, 0, -80], immediate);
+  else if (scaleId === 'S2') flyTo([-175, 130, 215], [18, 6, -12], immediate);
+  else if (scaleId === 'S3') flyTo([-95, 58, 95], [-20, 8, -10], immediate);
   else if (scaleId === 'S4') {
-    focusS4Item('S4-FR');
+    focusS4Item(STATE.selectedS4 || 'S4-FR', immediate);
     return;
   }
+  updateLighting();
   updateS4StripVisibility();
   applySceneState();
   renderDossier();
@@ -2749,9 +3089,12 @@ function applyTourStep(idx) {
   const step = DATA.tura[idx];
   if (!step) return;
   STATE.tourIndex = idx;
+  STATE.tourActive = true;
   STATE.scale = step.razmera;
   STATE.phase = step.faza;
   STATE.selectedId = step.cvor;
+  STATE.selectedS4 = step.s4_id || (step.razmera === 'S4' ? 'S4-FR' : null);
+  if (STATE.projMode !== '3D') setProjMode('3D', true);
 
   document.querySelectorAll('[data-scale]').forEach(b => b.classList.toggle('active', b.dataset.scale === STATE.scale));
   document.querySelectorAll('[data-phase]').forEach(b => b.classList.toggle('active', b.dataset.phase === STATE.phase));
@@ -2791,10 +3134,11 @@ function applyTourStep(idx) {
     STATE.lightElevation = 14;
     const sl = document.getElementById('slider-light');
     if (sl) sl.value = '14';
-    updateLighting();
+    document.querySelectorAll('[data-s4]').forEach(b => b.classList.toggle('active', b.dataset.s4 === STATE.selectedS4));
   }
   updateS4StripVisibility();
   flyTo(step.kamera.pos, step.kamera.target);
+  updateLighting();
   applySceneState();
   renderDossier();
   updateHash();
@@ -2807,7 +3151,7 @@ function buildNodeCitation() {
   const claims = DATA.tvrdnje.filter(t => (t.cvorovi || []).includes(c.id));
   const datum = new Date().toISOString().slice(0, 10);
   const base = location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://3esign.github.io/romulijana/atlas/';
-  const link = `${base}#razmera=${STATE.scale}&cvor=${c.id}&faza=${STATE.phase}`;
+  const link = `${base}#razmera=${STATE.scale}&cvor=${c.id}&faza=${STATE.phase}${STATE.selectedS4 ? '&predmet=' + STATE.selectedS4 : ''}${STATE.projMode !== '3D' ? '&proj=' + STATE.projMode : ''}`;
   const kratko = `Romulijana — 3D epistemički atlas (Felix Romuliana, Gamzigrad), čvor ${c.id} „${c.naziv}“. doc. dr Bojan Končarević, doc. dr Semir Poturak (Univerzitet „Union – Nikola Tesla“, Fakultet za graditeljski menadžment; Arheološki institut, Beograd), ${DATA.generisano.slice(0, 10)}. ${link} (pristupljeno ${datum}).`;
   const koriste = new Set();
   const lines = [
@@ -2862,7 +3206,8 @@ function downloadNodeCard() {
 
 function updateHash() {
   try {
-    history.replaceState(null, '', `#razmera=${STATE.scale}&cvor=${STATE.selectedId}&faza=${STATE.phase}`);
+    const extra = `${STATE.selectedS4 ? '&predmet=' + STATE.selectedS4 : ''}${STATE.projMode !== '3D' ? '&proj=' + STATE.projMode : ''}`;
+    history.replaceState(null, '', `#razmera=${STATE.scale}&cvor=${STATE.selectedId}&faza=${STATE.phase}${extra}`);
   } catch { /* file:// ograničenje u nekim okruženjima */ }
 }
 
@@ -2942,14 +3287,74 @@ function playUiTone(freq = 660, dur = 0.035) {
 
 /* ── 12. DOGAĐAJI INTERFEJSA, PROJEKCIJE I MODALA "O ATLASU · SVEMIR" ── */
 const aboutModal = document.getElementById('about-modal');
+let aboutLastFocus = null;
 function toggleAbout(force) {
   const open = typeof force === 'boolean' ? force : !aboutModal.classList.contains('open');
+  if (open && !aboutModal.classList.contains('open')) aboutLastFocus = document.activeElement;
   aboutModal.classList.toggle('open', open);
   playUiTone(open ? 740 : 520, 0.03);
+  if (open) {
+    const closeBtn = document.getElementById('btn-about-close');
+    if (closeBtn) closeBtn.focus();
+  } else if (aboutLastFocus && typeof aboutLastFocus.focus === 'function') {
+    aboutLastFocus.focus();
+    aboutLastFocus = null;
+  }
 }
+aboutModal.addEventListener('keydown', (e) => {
+  if (!aboutModal.classList.contains('open') || e.key !== 'Tab') return;
+  const focusables = aboutModal.querySelectorAll('button, a[href], input, [tabindex]:not([tabindex="-1"])');
+  if (!focusables.length) return;
+  const first = focusables[0], last = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 document.getElementById('btn-about').addEventListener('click', () => toggleAbout(true));
 document.getElementById('btn-about-close').addEventListener('click', () => toggleAbout(false));
 aboutModal.addEventListener('click', (e) => { if (e.target === aboutModal) toggleAbout(false); });
+
+// Dugme Veze (prostorni lukovi na zahtev) i Izdvoji fazu u dosijeu
+document.getElementById('btn-veze')?.addEventListener('click', (e) => {
+  STATE.showArcs = !STATE.showArcs;
+  e.currentTarget.classList.toggle('active', STATE.showArcs);
+  applySceneState();
+  playUiTone(STATE.showArcs ? 760 : 500, 0.03);
+});
+document.getElementById('btn-phase-isolate')?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const target = e.currentTarget.dataset.targetPhase || 'F.T';
+  STATE.phase = STATE.phase === target ? 'SVE' : target;
+  document.querySelectorAll('[data-phase]').forEach(b => b.classList.toggle('active', b.dataset.phase === STATE.phase));
+  applySceneState();
+  renderDossier();
+  updateHash();
+  playUiTone(600, 0.035);
+});
+// Mobilne kontrole: Slojevi, Tura, Legenda, Položeni dosije
+document.getElementById('btn-mobile-tools')?.addEventListener('click', (e) => {
+  const hud = document.getElementById('hud-top');
+  const open = hud.classList.toggle('mobile-tools-open');
+  e.currentTarget.setAttribute('aria-expanded', String(open));
+  e.currentTarget.classList.toggle('active', open);
+});
+document.getElementById('btn-mobile-tour')?.addEventListener('click', (e) => {
+  const tb = document.getElementById('tour-banner');
+  const open = tb.classList.toggle('mobile-open');
+  e.currentTarget.setAttribute('aria-expanded', String(open));
+  e.currentTarget.classList.toggle('active', open);
+});
+document.getElementById('btn-mobile-legend')?.addEventListener('click', (e) => {
+  const sf = document.getElementById('schriftfeld');
+  const open = sf.classList.toggle('legend-open');
+  e.currentTarget.setAttribute('aria-expanded', String(open));
+  e.currentTarget.classList.toggle('active', open);
+});
+document.getElementById('btn-landscape-dos')?.addEventListener('click', (e) => {
+  const dos = document.getElementById('dossier');
+  const open = dos.classList.toggle('open');
+  e.currentTarget.setAttribute('aria-expanded', String(open));
+  e.currentTarget.textContent = open ? 'Nazad u kadar ▸' : 'Dosije ◂';
+});
 
 document.querySelectorAll('[data-proj]').forEach(btn => {
   btn.addEventListener('click', () => setProjMode(btn.dataset.proj));
@@ -3000,7 +3405,7 @@ document.getElementById('btn-theme').addEventListener('click', (e) => {
   document.documentElement.classList.toggle('noc', isNight);
   document.body.classList.toggle('noc', isNight);
   e.currentTarget.textContent = isNight ? 'Dan' : 'Noć';
-  renderer.toneMappingExposure = isNight ? 1.12 : 1.04;
+  if (renderer) renderer.toneMappingExposure = isNight ? 1.12 : 1.04;
   applySceneState();
 });
 document.getElementById('btn-audio').addEventListener('click', (e) => {
@@ -3182,6 +3587,17 @@ function walkHint() {
 function updateWalkProximity() {
   const proxEl = document.getElementById('walk-prox');
   if (!proxEl || !WALK.on) return;
+  // 1. Gledam: tačan raycast kroz nišan u sredini ekrana
+  let gaze = null;
+  ray.setFromCamera({ x: 0, y: 0 }, camera);
+  ray.far = 160;
+  const gHits = ray.intersectObjects(pickableMeshes, false);
+  const gHit = gHits.find(h => h.object.visible && h.object.parent && h.object.parent.visible && h.object.userData.nodeId && !h.object.userData.isPlan);
+  if (gHit) {
+    const gNode = cvorById.get(gHit.object.userData.nodeId);
+    if (gNode) gaze = { cid: gNode.id, node: gNode, dist: Math.round(gHit.distance) };
+  }
+  // 2. U blizini: najbliži prostorni objekat
   let best = null, bestScore = Infinity;
   const fwdX = -Math.sin(WALK.yaw), fwdZ = -Math.cos(WALK.yaw);
   for (const [cid, entry] of nodeGroups.entries()) {
@@ -3199,9 +3615,14 @@ function updateWalkProximity() {
     if (score < bestScore) { bestScore = score; best = { cid, node: entry.node, dist: Math.round(edgeDist) }; }
   }
   const absElev = (195 + WALK.feet.y).toFixed(1);
-  if (best) {
+  if (gaze && best && gaze.cid !== best.cid) {
+    proxEl.innerHTML = `Gledam: <span class="mono">${gaze.cid}</span> <strong>${gaze.node.naziv.split('—')[0].trim()}</strong> (${gaze.dist} m) · U blizini: <span class="mono">${best.cid}</span> (${best.dist} m) · <span class="mono">${absElev}m n.v.</span>`;
+  } else if (gaze) {
+    const lvl = gaze.node.topo ? gaze.node.topo.nivo : 'A';
+    proxEl.innerHTML = `Gledam: <span class="mono">${gaze.cid}</span> · <strong>${gaze.node.naziv.split('—')[0].trim()}</strong> · <span class="mono">${gaze.dist} m · Nivo ${lvl} · ${absElev}m n.v.</span>`;
+  } else if (best) {
     const lvl = best.node.topo ? best.node.topo.nivo : 'A';
-    proxEl.innerHTML = `<span class="mono">${best.cid}</span> · <strong>${best.node.naziv}</strong> · <span class="mono">${best.dist} m ispred · Nivo ${lvl} · ${absElev}m n.v. (oči +${WALK.eyeHeight.toFixed(2)}m)</span>`;
+    proxEl.innerHTML = `U blizini: <span class="mono">${best.cid}</span> · <strong>${best.node.naziv.split('—')[0].trim()}</strong> · <span class="mono">${best.dist} m · Nivo ${lvl} · ${absElev}m n.v.</span>`;
   } else {
     proxEl.innerHTML = `<span class="mono">FELIX ROMVLIANA · ${absElev}m n.v. · Oči +${WALK.eyeHeight.toFixed(2)}m</span>`;
   }
@@ -3281,6 +3702,8 @@ function toggleWalk(force) {
     camera.position.set(sx, baseY + WALK.eyeHeight, sz);
     camera.rotation.set(WALK.pitch, WALK.yaw, 0, 'YXZ');
     skyDome.position.copy(camera.position);
+    camera = perspCamera;
+    controls.object = camera;
     controls.enabled = false;
     camera.near = 0.2; camera.far = 6000; camera.fov = 68; camera.updateProjectionMatrix();
     updateWalkProximity();
@@ -3290,8 +3713,11 @@ function toggleWalk(force) {
     WALK.keys.clear();
     WALK.joy = { x: 0, y: 0, id: null };
     controls.enabled = true;
-    camera.near = 1.0; camera.far = 28000; camera.fov = STATE.projMode === '2D' ? 14 : STATE.projMode === '25D' ? 16 : 42;
-    camera.updateProjectionMatrix();
+    camera = (STATE.projMode === '2D' || STATE.projMode === '25D') ? orthoCamera : perspCamera;
+    controls.object = camera;
+    perspCamera.near = 0.35; perspCamera.far = 28000; perspCamera.fov = 42;
+    perspCamera.updateProjectionMatrix();
+    if (camera.isOrthographicCamera) updateOrthoFrustum();
     camCurrent.pos.copy(camera.position);
     camCurrent.target.copy(new THREE.Vector3(0, 0, -30).applyQuaternion(camera.quaternion).add(camera.position));
     flyTo(WALK.saved.pos.toArray(), WALK.saved.target.toArray());
@@ -3503,9 +3929,10 @@ function resize() {
   }
   const w = stageEl.clientWidth || window.innerWidth;
   const h = stageEl.clientHeight || window.innerHeight;
-  camera.aspect = w / Math.max(1, h);
-  camera.updateProjectionMatrix();
-  renderer.setSize(w, h, false);
+  perspCamera.aspect = w / Math.max(1, h);
+  perspCamera.updateProjectionMatrix();
+  updateOrthoFrustum(orthoHalfH);
+  if (renderer) renderer.setSize(w, h, false);
   requestRender();
 }
 window.addEventListener('resize', resize);
@@ -3513,14 +3940,38 @@ window.addEventListener('resize', resize);
 {
   const dos = document.getElementById('dossier');
   const mq = window.matchMedia('(max-width: 960px)');
-  dos.querySelector('.dos-header').addEventListener('click', () => { if (mq.matches) dos.classList.toggle('open'); });
-  canvas.addEventListener('pointerdown', () => { if (mq.matches) dos.classList.remove('open'); });
-  window.__openDossier = () => { if (mq.matches) dos.classList.add('open'); };
+  dos.querySelector('.dos-header').addEventListener('click', (e) => {
+    if (e.target && e.target.closest('button')) return;
+    if (mq.matches) {
+      const open = dos.classList.toggle('open');
+      const lb = document.getElementById('btn-landscape-dos');
+      if (lb) { lb.setAttribute('aria-expanded', String(open)); lb.textContent = open ? 'Nazad u kadar ▸' : 'Dosije ◂'; }
+    }
+  });
+  canvas.addEventListener('pointerdown', () => {
+    if (mq.matches) {
+      dos.classList.remove('open');
+      const lb = document.getElementById('btn-landscape-dos');
+      if (lb) { lb.setAttribute('aria-expanded', 'false'); lb.textContent = 'Dosije ◂'; }
+    }
+  });
+  window.__openDossier = () => {
+    if (mq.matches) {
+      dos.classList.add('open');
+      const lb = document.getElementById('btn-landscape-dos');
+      if (lb) { lb.setAttribute('aria-expanded', 'true'); lb.textContent = 'Nazad u kadar ▸'; }
+    }
+  };
 }
 
 function tick(now) {
   const dt = Math.min((now - lastTime) / 1000, 0.1);
   lastTime = now;
+
+  if (!webglOk || !renderer) {
+    animFrameId = null;
+    return;
+  }
 
   // Frame-rate independent eksponencijalni damping kamere
   const alpha = reducedMotion ? 1.0 : (1 - Math.exp(-8.5 * dt));
@@ -3552,8 +4003,14 @@ function tick(now) {
   }
 }
 
-window.__atlas = { camera, scene, WALK, STATE, sampleDemHeight, toggleAbout, setProjMode, focusS4Item, applyTourStep, setMosaicMode, buildNodeCitation }; // za automatske provere
-/* Inicijalizacija: čitanje početnog URL hash-a (#razmera=...&cvor=...&faza=...) */
+window.__atlas = {
+  get camera() { return camera; },
+  perspCamera, orthoCamera, scene, WALK, STATE, webglOk,
+  sampleDemHeight, toggleAbout, setProjMode, focusS4Item, selectNode, setScale, applyTourStep, setMosaicMode, buildNodeCitation
+}; // za automatske provere
+/* Inicijalizacija: čitanje početnog URL hash-a (#razmera=...&cvor=...&faza=...&predmet=...&proj=...) */
+document.getElementById('btn-theme').textContent = isNight ? 'Dan' : 'Noć';
+resize();
 {
   const initStep = DATA.tura[STATE.tourIndex] || DATA.tura[0];
   if (initStep) {
@@ -3564,18 +4021,29 @@ window.__atlas = { camera, scene, WALK, STATE, sampleDemHeight, toggleAbout, set
   const hScale = h.get('razmera');
   const hCvor = h.get('cvor');
   const hFaza = h.get('faza');
+  const hPredmet = h.get('predmet');
+  const hProj = h.get('proj');
   if (hFaza && ['SVE', 'F.PR', 'F.T', 'F.KA', 'F.SV'].includes(hFaza)) {
     STATE.phase = hFaza;
     document.querySelectorAll('[data-phase]').forEach(b => b.classList.toggle('active', b.dataset.phase === hFaza));
   }
-  if (hCvor && cvorById.has(hCvor)) STATE.selectedId = hCvor;
-  if (hScale && ['S0', 'S1', 'S2', 'S3', 'S4'].includes(hScale)) {
-    setScale(hScale);
+  if (hPredmet && (DATA.predmeti_s4 || []).some(x => x.id === hPredmet)) {
+    focusS4Item(hPredmet, true);
+  } else if (hScale === 'S4' && hCvor) {
+    const matchS4 = (DATA.predmeti_s4 || []).find(x => x.cvor === hCvor);
+    if (matchS4) focusS4Item(matchS4.id, true);
+    else focusS4Item('S4-FR', true);
+  } else if (hCvor && cvorById.has(hCvor)) {
+    if (hScale && ['S0', 'S1', 'S2', 'S3', 'S4'].includes(hScale)) STATE.scale = hScale;
+    selectNode(hCvor, true, true);
+  } else if (hScale && ['S0', 'S1', 'S2', 'S3', 'S4'].includes(hScale)) {
+    setScale(hScale, true);
+  }
+  if (hProj && ['2D', '25D', '3D'].includes(hProj) && hProj !== STATE.projMode) {
+    setProjMode(hProj, true);
   }
   updateS4StripVisibility();
 }
-document.getElementById('btn-theme').textContent = isNight ? 'Dan' : 'Noć';
-resize();
 applySceneState();
 renderDossier();
 requestRender();
