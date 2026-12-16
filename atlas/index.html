@@ -1913,20 +1913,31 @@ function buildNodeGeometry(c) {
     // Gornja galerija sa timpanonom/arhivoltom
     addMeshWithEdges(g, new THREE.BoxGeometry(t.w * 0.8, 3.6, t.d * 0.55), 'C', c.id, t.hB + 1.8, 0, 0);
   } else if (t.oblik === 'hram-veliki' || t.oblik === 'hram') {
-    // Veliki hram (L.H.V) i Mali hram (L.H.M): podijum + kolonada + timpanon
+    // Veliki hram (L.H.V) i Mali hram (L.H.M): duža osa istok–zapad (+X ulaz), podijum + cela + istočna kolonada + dvovodni timpanon
     addMeshWithEdges(g, new THREE.BoxGeometry(t.w, t.hA, t.d), baseLvl, c.id, t.hA / 2, 0, 0);
-    // Cela hrama (Nivo B)
-    addMeshWithEdges(g, new THREE.BoxGeometry(t.w * 0.72, t.hB - t.hA, t.d * 0.68), 'B', c.id, t.hA + (t.hB - t.hA) / 2, 0, -t.d * 0.08);
-    // Stubovi pronaosa
+    // Cela hrama (Nivo B), pomerena ka zapadu (-X) tako da pronaos i kolonada stoje na istočnoj strani (+X)
+    const wallH = t.hB - t.hA;
+    addMeshWithEdges(g, new THREE.BoxGeometry(t.w * 0.68, wallH, t.d * 0.72), 'B', c.id, t.hA + wallH / 2, -t.w * 0.08, 0);
+    // Stubovi pronaosa duž istočnog pročelja (+X), raspoređeni po osi sever–jug (Z)
     const cols = t.oblik === 'hram-veliki' ? 6 : 4;
+    const colRTop = t.oblik === 'hram-veliki' ? 0.55 : 0.36;
+    const colRBot = t.oblik === 'hram-veliki' ? 0.62 : 0.42;
     for (let i = 0; i < cols; i++) {
-      const cx = -t.w * 0.34 + (i / (cols - 1)) * (t.w * 0.68);
-      addMeshWithEdges(g, new THREE.CylinderGeometry(0.85, 0.95, t.hB - t.hA, 8), 'B', c.id, t.hA + (t.hB - t.hA) / 2, cx, t.d * 0.34);
+      const cz = -t.d * 0.34 + (i / (cols - 1)) * (t.d * 0.68);
+      addMeshWithEdges(g, new THREE.CylinderGeometry(colRTop, colRBot, wallH, 8), 'B', c.id, t.hA + wallH / 2, t.w * 0.36, cz);
     }
-    // Dvovodni krov / timpanon (Nivo C)
-    const roofGeo = new THREE.CylinderGeometry(t.w * 0.46, t.w * 0.46, t.d * 0.86, 3);
-    roofGeo.rotateX(Math.PI / 2);
-    addMeshWithEdges(g, roofGeo, 'C', c.id, t.hB + t.hC * 0.42, 0, 0);
+    // Dvovodni krov / timpanon (Nivo C): sleme po osi istok–zapad (X), zabati na istoku (+X) i zapadu (-X)
+    const halfSpanZ = t.d * 0.42;
+    const roofLenX = t.w * 0.86;
+    const roofShape = new THREE.Shape();
+    roofShape.moveTo(-halfSpanZ, 0);
+    roofShape.lineTo(halfSpanZ, 0);
+    roofShape.lineTo(0, t.hC);
+    roofShape.closePath();
+    const roofGeo = new THREE.ExtrudeGeometry(roofShape, { depth: roofLenX, bevelEnabled: false });
+    roofGeo.translate(0, 0, -roofLenX / 2);
+    roofGeo.rotateY(Math.PI / 2);
+    addMeshWithEdges(g, roofGeo, 'C', c.id, t.hB, -t.w * 0.02, 0);
   } else if (t.oblik === 'palata' || t.oblik === 'aula') {
     // Palata I/II i Aula sa apsidom
     addMeshWithEdges(g, new THREE.BoxGeometry(t.w, t.hA, t.d), baseLvl, c.id, t.hA / 2, 0, 0);
@@ -2359,6 +2370,20 @@ function renderDossier() {
   container.innerHTML = '';
 
   if (STATE.activeTab === 'dokazi') {
+    if (c.geometrija && c.geometrija.napomena) {
+      const geoCard = document.createElement('div');
+      geoCard.className = 'claim-card';
+      const dim = Array.isArray(c.geometrija.dimenzije_m) ? c.geometrija.dimenzije_m.map(n => String(n).replace('.', ',')).join(' × ') + ' m' : '—';
+      const ori = c.geometrija.orijentacija ? ` · ${c.geometrija.orijentacija.split(' (')[0].replace('-', '–')}` : '';
+      const head = document.createElement('div'); head.className = 'claim-head';
+      const sp1 = document.createElement('span'); sp1.textContent = `GEOMETRIJA · ${dim}${ori}`;
+      const sp2 = document.createElement('span'); sp2.className = 'badge'; sp2.textContent = c.geometrija.sigurnost || '—';
+      head.append(sp1, sp2);
+      const txt = document.createElement('div'); txt.className = 'claim-text'; txt.textContent = c.geometrija.napomena;
+      const bnd = document.createElement('div'); bnd.className = 'claim-bound'; bnd.textContent = `Izvor: ${c.geometrija.izvor || '—'}`;
+      geoCard.append(head, txt, bnd);
+      container.appendChild(geoCard);
+    }
     if (c.bez_tvrdnje) {
       const warn = document.createElement('div');
       warn.className = 'claim-card';
