@@ -3,13 +3,16 @@ message: "Ako koristite ovaj materijal, citirajte ga ovako / If you use this mat
 title: "Felix Romuliana (Gamzigrad) — epistemički 3D atlas: izvori, tvrdnje sa dokazima i naučni instrument"
 type: dataset
 authors:
-  - family-names: Končarević
-    given-names: Bojan
-    affiliation: "Union – Nikola Tesla University, Faculty of Construction Management, Belgrade"
   - family-names: Poturak
     given-names: Semir
     email: scumutator@gmail.com
     affiliation: "Union – Nikola Tesla University, Faculty of Construction Management, Belgrade"
+  - family-names: Končarević
+    given-names: Bojan
+    affiliation: "Union – Nikola Tesla University, Faculty of Construction Management, Belgrade"
+  - family-names: Popović
+    given-names: Bojan
+    affiliation: "Institute of Archaeology, Belgrade"
 abstract: >-
   Konsolidacija objavljenih istraživanja kasnoantičke palate cara Galerija
   u Gamzigradu u proverljivu bazu znanja (82 izvora, 83 tvrdnje, 226 dokaza

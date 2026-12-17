@@ -1045,6 +1045,7 @@ body.noc .btn-about {
 .about-credits .cred { display: flex; flex-direction: column; }
 .about-credits .cred span { color: var(--fg-muted); font-size: 11.5px; }
 .about-credits .cred .cred-n { color: var(--fg); font-size: 12.5px; }
+.about-credits .cred .cred-n ~ .cred-n { margin-top: 7px; }
 .about-credits .cred .cred-k { text-transform: uppercase; letter-spacing: .08em; font-size: 10px; }
 .about-foot {
   display: flex;
@@ -1286,14 +1287,16 @@ body.noc .btn-about {
     <div class="about-credits">
       <div class="cred" lang="sr">
         <span class="cred-k">Autori</span>
-        <span class="cred-n"><strong>doc. dr Bojan Končarević</strong> · <strong>doc. dr Semir Poturak</strong></span>
+        <span class="cred-n"><strong>doc. dr Semir Poturak</strong> · <strong>doc. dr Bojan Končarević</strong></span>
         <span>Univerzitet „Union – Nikola Tesla“, Fakultet za graditeljski menadžment, Beograd</span>
+        <span class="cred-n"><strong>dr Bojan Popović</strong>, naučni saradnik</span>
         <span>Arheološki institut, Beograd</span>
       </div>
       <div class="cred" lang="en">
         <span class="cred-k">Authors</span>
-        <span class="cred-n"><strong>Assist. Prof. Bojan Končarević, PhD</strong> · <strong>Assist. Prof. Semir Poturak, PhD</strong></span>
+        <span class="cred-n"><strong>Assist. Prof. Semir Poturak, PhD</strong> · <strong>Assist. Prof. Bojan Končarević, PhD</strong></span>
         <span>Union – Nikola Tesla University, Faculty of Construction Management, Belgrade</span>
+        <span class="cred-n"><strong>Bojan Popović, PhD</strong>, Research Associate</span>
         <span>Institute of Archaeology, Belgrade</span>
       </div>
     </div>
@@ -3152,7 +3155,7 @@ function buildNodeCitation() {
   const datum = new Date().toISOString().slice(0, 10);
   const base = location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://3esign.github.io/romulijana/atlas/';
   const link = `${base}#razmera=${STATE.scale}&cvor=${c.id}&faza=${STATE.phase}${STATE.selectedS4 ? '&predmet=' + STATE.selectedS4 : ''}${STATE.projMode !== '3D' ? '&proj=' + STATE.projMode : ''}`;
-  const kratko = `Romulijana — 3D epistemički atlas (Felix Romuliana, Gamzigrad), čvor ${c.id} „${c.naziv}“. doc. dr Bojan Končarević, doc. dr Semir Poturak (Univerzitet „Union – Nikola Tesla“, Fakultet za graditeljski menadžment; Arheološki institut, Beograd), ${DATA.generisano.slice(0, 10)}. ${link} (pristupljeno ${datum}).`;
+  const kratko = `Romulijana — 3D epistemički atlas (Felix Romuliana, Gamzigrad), čvor ${c.id} „${c.naziv}“. doc. dr Semir Poturak, doc. dr Bojan Končarević (Univerzitet „Union – Nikola Tesla“, Fakultet za graditeljski menadžment, Beograd), dr Bojan Popović (Arheološki institut, Beograd), ${DATA.generisano.slice(0, 10)}. ${link} (pristupljeno ${datum}).`;
   const koriste = new Set();
   const lines = [
     `# ${c.naziv} (${c.id})`, '',

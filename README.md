@@ -7,11 +7,13 @@
 - **Bratski projekat:** [Medijana (Naissus)](https://github.com/3esign/medijana)
 
 
-**Autori:** doc. dr Bojan Končarević · doc. dr Semir Poturak  
-Univerzitet „Union – Nikola Tesla“, Fakultet za graditeljski menadžment, Beograd · Arheološki institut, Beograd
+**Autori:**  
+**doc. dr Semir Poturak** · **doc. dr Bojan Končarević** — Univerzitet „Union – Nikola Tesla“, Fakultet za graditeljski menadžment, Beograd  
+**dr Bojan Popović**, naučni saradnik — Arheološki institut, Beograd
 
-**Authors:** Assist. Prof. Bojan Končarević, PhD · Assist. Prof. Semir Poturak, PhD  
-Union – Nikola Tesla University, Faculty of Construction Management, Belgrade · Institute of Archaeology, Belgrade
+**Authors:**
+**Assist. Prof. Semir Poturak, PhD** · **Assist. Prof. Bojan Končarević, PhD** — Union – Nikola Tesla University, Faculty of Construction Management, Belgrade
+**Bojan Popović, PhD**, Research Associate — Institute of Archaeology, Belgrade
 
 - **Arhitektura i sistem gradnje:** **Svemir** (*tehnodrom rada i znanja*, departman za arheologiju i Atelje Svemira)
 
@@ -71,8 +73,8 @@ pa otvoriti `http://localhost:8080/atlas/`.
 ---
 
 
-**Autori:** doc. dr Bojan Končarević · doc. dr Semir Poturak  
-Univerzitet „Union – Nikola Tesla“, Fakultet za graditeljski menadžment, Beograd · Arheološki institut, Beograd  
-*Authors:* Assist. Prof. Bojan Končarević, PhD · Assist. Prof. Semir Poturak, PhD  
-Union – Nikola Tesla University, Faculty of Construction Management, Belgrade · Institute of Archaeology, Belgrade  
+**Autori:** doc. dr Semir Poturak · doc. dr Bojan Končarević — Univerzitet „Union – Nikola Tesla“, Fakultet za graditeljski menadžment, Beograd  
+dr Bojan Popović, naučni saradnik — Arheološki institut, Beograd  
+*Authors:* Assist. Prof. Semir Poturak, PhD · Assist. Prof. Bojan Končarević, PhD — Union – Nikola Tesla University, Faculty of Construction Management, Belgrade  
+Bojan Popović, PhD, Research Associate — Institute of Archaeology, Belgrade  
 Izgrađeno u sistemu Svemir · Built with Svemir · 2026

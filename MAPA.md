@@ -413,5 +413,5 @@ Puna obnova indeksa iz teksta: `node alati/indeks.js` (sporo; čuva ručne dosij
 
 - Atlas: <https://3esign.github.io/romulijana/atlas/>
 - Repozitorijum: <https://github.com/3esign/romulijana>
-- Autori: doc. dr Bojan Končarević · doc. dr Semir Poturak. Deo podataka: Arheološki institut, Beograd.
+- Autori: doc. dr Semir Poturak · doc. dr Bojan Končarević (Univerzitet „Union – Nikola Tesla“, Fakultet za graditeljski menadžment, Beograd) · dr Bojan Popović, naučni saradnik (Arheološki institut, Beograd). Deo podataka: Arheološki institut, Beograd.
 - Javno ide samo kurirani paket: bez izvornih PDF-ova, snimaka, punog teksta i SQLite indeksa.
