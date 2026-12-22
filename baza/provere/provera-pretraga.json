@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-22T00:16:56.573Z",
+  "at": "2026-12-22T10:02:15.156Z",
   "tvrdnje": 88,
-  "dokazi": 250,
+  "dokazi": 323,
   "veze": 95,
   "slikeTvrdnji": 28,
   "strane": 2906,
@@ -9,8 +9,8 @@
   "stampanePokriveno": 1981,
   "recnikPojmova": 18,
   "objekti": 3,
-  "provereniLinkovi": 372,
-  "proverenaSidra": 63,
+  "provereniLinkovi": 373,
+  "proverenaSidra": 64,
   "departmanIzvori": 8,
   "pregledi": {
     "UMETNOST.md": "b098762f2655ec3b95e385c41c66acad80e40dfaceb1f87537073451d1b5b643",
@@ -19,7 +19,7 @@
     "PLANOVI.md": "8e7ed66b0764ff1a4f450f9d1da13c1e4da21d308254a2c4a322809d339c7642",
     "DATOVANJE-BAZILIKE.md": "a8870296ecfa99536dbb4f8d6270719b0e53a21afa566d919cdd23e8ddf38974",
     "PROVERA-SAZETKA.md": "0898bb80caa6cc8ea5317fe90818dec06227a395faf1c034dd69da3f7f263647",
-    "TOPOLOGIJA.md": "b806b9ed79d6e404096aa52ebdfbe7ae00f5886887319ae0fe209577be3cd6a2"
+    "TOPOLOGIJA.md": "7b4a392cf164b0f9ed4e5c4dc2e25a11edaa1bce17ff7ed47bdb1043e2c63c99"
   },
   "status": "ok",
   "granica": "Tehnička provera celog projekta, baze, heševa dokaza i slika, linkova i sidara; bez novog arheološkog zaključivanja."

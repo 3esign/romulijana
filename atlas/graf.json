@@ -4402,6 +4402,11 @@
    "tip": "dokazuje"
   },
   {
+   "od": "W79",
+   "ka": "RH-011",
+   "tip": "dokazuje"
+  },
+  {
    "od": "RH-011",
    "ka": "RH-010",
    "tip": "razjasnjava"
@@ -4957,11 +4962,6 @@
    "tip": "dokazuje"
   },
   {
-   "od": "R06",
-   "ka": "RT-001",
-   "tip": "dokazuje"
-  },
-  {
    "od": "RT-001",
    "ka": "RU-001",
    "tip": "oslanja_se_na"
@@ -5008,11 +5008,6 @@
   },
   {
    "od": "R04",
-   "ka": "RT-003",
-   "tip": "dokazuje"
-  },
-  {
-   "od": "R06",
    "ka": "RT-003",
    "tip": "dokazuje"
   },
@@ -5067,12 +5062,12 @@
    "tip": "o_cvoru"
   },
   {
-   "od": "R05",
+   "od": "R04",
    "ka": "RT-006",
    "tip": "dokazuje"
   },
   {
-   "od": "R04",
+   "od": "R05",
    "ka": "RT-006",
    "tip": "dokazuje"
   },

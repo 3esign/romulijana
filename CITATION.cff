@@ -15,7 +15,7 @@ authors:
     affiliation: "Institute of Archaeology, Belgrade"
 abstract: >-
   Konsolidacija objavljenih istraživanja kasnoantičke palate cara Galerija
-  u Gamzigradu u proverljivu bazu znanja (82 izvora, 88 tvrdnji, 250 dokaza
+  u Gamzigradu u proverljivu bazu znanja (82 izvora, 88 tvrdnji, 323 dokaza
   sa stranom i hešom) i interaktivni 3D instrument sa nivoima sigurnosti
   A/B/C. Deo obrađenih podataka (korpus R01–R08) dobijen je od Arheološkog
   instituta u Beogradu; prava na izvorne publikacije pripadaju autorima i
@@ -38,5 +38,5 @@ references:
     authors:
       - name: "Arheološki institut, Beograd (Institute of Archaeology, Belgrade)"
 repository-code: "https://github.com/3esign/romulijana"
-version: 0.3-metrologija
+version: 0.3.1-ispravke
 date-released: 2026-12-22

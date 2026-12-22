@@ -1,8 +1,8 @@
 # Romulijana · katalog za atlas
 
-Generisano: `node alati/atlas-inventar.js` · 2026-12-22 00:17 UTC. Ne menjati ručno; izvor istine je `baza/`. Mašinski oblik: baza/atlas-katalog.json, graf veza: [graf.json](graf.json).
+Generisano: `node alati/atlas-inventar.js` · 2026-12-22 10:02 UTC. Ne menjati ručno; izvor istine je `baza/`. Mašinski oblik: baza/atlas-katalog.json, graf veza: [graf.json](graf.json).
 
-**Zbir:** 82 izvora · 49 rendera · 88 tvrdnji · 66 čvorova · 3 objekta · 32256 pominjanja · 2119 datuma · graf 239 čvorova / 754 veza.
+**Zbir:** 82 izvora · 49 rendera · 88 tvrdnji · 66 čvorova · 3 objekta · 32256 pominjanja · 2119 datuma · graf 239 čvorova / 753 veza.
 
 Razmera: **S0** region (provincije, putevi carstva) · **S1** okolina do 25 km · **S2** lokalitet (utvrđenje, Magura, nekropole) · **S3** objekat (zgrada, kapija, crkva) · **S4** predmet (skulptura, mozaik, novac).
 
@@ -53,7 +53,7 @@ Razmera: **S0** region (provincije, putevi carstva) · **S1** okolina do 25 km �
 
 | ID | sloj | prava | naslov | čvorovi (pominjanja) | tvrdnje | razlog |
 |---|---|---|---|---|---|---|
-| R06 | dokaz, plan, rekonstrukcija | privatno | Gamzigrad. Kasnoantička palata. Arhitektura i prostorni sklop | L.P 655, L 644, L.U.K 558, L.U 556 | 18 | Čanak-Medić 1978: arhitektura i prostorni sklop, proporcijske rekonstrukcije, p… |
+| R06 | dokaz, plan, rekonstrukcija | privatno | Gamzigrad. Kasnoantička palata. Arhitektura i prostorni sklop | L.P 655, L 644, L.U.K 558, L.U 556 | 16 | Čanak-Medić 1978: arhitektura i prostorni sklop, proporcijske rekonstrukcije, p… |
 | W02 | dokaz, podzemlje | privatno | Geophysical and archaeological research at Gamzigrad: report of the 2… | L.U 125, L.P 43, L.U.K 26, L 16 | 0 | geofizika 2004–2007 van utvrđenja: kandidat za podzemni sloj (karte u PDF-u) |
 | W17 | dokaz, podzemlje | privatno | Gerda von Bülow, Sofija Petković (eds), Gamzigrad-Studien I. Ergebnis… | L.P 47, L 43, N.FR 24, N.SK 22 | 0 | Gamzigrad-Studien I: nemačka istraživanja |
 | W20 | dokaz, zona | privatno | Gamzigrad – Romuliana, Palace of Galerius: nomination dossier for ins… | L.P 430, L 410, L.U 266, L.U.K 264 | 2 | UNESCO dosije 1253: granice zaštićene i tampon zone |
@@ -109,7 +109,7 @@ Razmera: **S0** region (provincije, putevi carstva) · **S1** okolina do 25 km �
 | W62 | gradja | deli-isto | Gamzigrad — Istočna kapija (Pudelek 5) |  | 0 | fotografija stanja lokaliteta: referenca za materijal, razmeru i kadar |
 | W63 | gradja | deli-isto | Gamzigrad — Felix Romuliana (Pudelek 6) |  | 0 | fotografija stanja lokaliteta: referenca za materijal, razmeru i kadar |
 | W64 | gradja | deli-isto | Gamzigrad — Felix Romuliana (Pudelek 7) |  | 0 | fotografija stanja lokaliteta: referenca za materijal, razmeru i kadar |
-| W79 | dokaz, plan, rekonstrukcija | privatno | Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple… | L.H 77, L 37, L.P 21, L.H.V 10 | 11 | Stojković-Pavelka 1988/89: veliki hram — mere stereobata i kripte, nađeni eleme… |
+| W79 | dokaz, plan, rekonstrukcija | privatno | Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple… | L.H 77, L 37, L.P 21, L.H.V 10 | 12 | Stojković-Pavelka 1988/89: veliki hram — mere stereobata i kripte, nađeni eleme… |
 
 ## S4 · predmet (skulptura, mozaik, novac) (7)
 

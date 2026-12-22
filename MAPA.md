@@ -11,7 +11,7 @@ Generisano iz baze komandom `node alati/mapa.js`; ne menjati ručno. Otvorena pi
 | Izvori | 82 (jezgro 8, literatura 23, karte/podloge/foto 51) | [baza/izvori.json](baza/izvori.json) |
 | Indeksirane jedinice teksta | 2.906 | `tekst/<ID>/pNNN.txt`, baza/strane.jsonl |
 | Tvrdnje | 88 u 7 registara | `baza/tvrdnje-*.jsonl` |
-| Dokazi (izvor, strana, red, sidro, SHA-256) | 250 | uz svaku tvrdnju |
+| Dokazi (izvor, strana, red, sidro, SHA-256) | 323 | uz svaku tvrdnju |
 | Veze među tvrdnjama | 95 | uz svaku tvrdnju |
 | Čvorovi hijerarhije | 66 | [baza/hijerarhija.json](baza/hijerarhija.json) |
 | Stabilni objekti (crkve, krstionica) | 3 | [baza/objekti.json](baza/objekti.json) |
@@ -95,11 +95,11 @@ Generisano iz baze komandom `node alati/mapa.js`; ne menjati ručno. Otvorena pi
 | Registar | Tema | Tvrdnji | Dokaza | Statusi | Dosije |
 |---|---|---:|---:|---|---|
 | [datovanje](baza/tvrdnje-datovanje.jsonl) | Podovi, keramika i litijski krst | 10 | 24 | objavljeni dokazi sa ogranicenjima 10 | [DATOVANJE-BAZILIKE.md](pregled/DATOVANJE-BAZILIKE.md) |
-| [hramovi](baza/tvrdnje-hramovi.jsonl) | Veliki hram (W79 i literatura o hramovima) | 12 | 64 | potkrepljeno izvedenim tekstom 5; objavljeni dokazi sa ogranicenjima 6; vizuelno pregledano na reprodukciji 1 | HRAMOVI-LITERATURA.md |
-| [putevi](baza/tvrdnje-putevi.jsonl) | Putevi i prilaz | 2 | 12 | potkrepljeno izvedenim tekstom 2 | [PUTEVI.md](pregled/PUTEVI.md) |
-| [slojevi](baza/tvrdnje-slojevi.jsonl) | Slojevi posle palate | 19 | 40 | potkrepljeno izvedenim tekstom 19 | [SLOJEVI.md](pregled/SLOJEVI.md) |
-| [topologija](baza/tvrdnje-topologija.jsonl) | Topografija i prostorne celine | 13 | 28 | potkrepljeno izvedenim tekstom 13 | [TOPOLOGIJA.md](pregled/TOPOLOGIJA.md) |
-| [umetnost](baza/tvrdnje-umetnost.jsonl) | Natpis, skulptura i mozaici | 20 | 46 | potkrepljeno izvedenim tekstom 20 | [UMETNOST.md](pregled/UMETNOST.md) |
+| [hramovi](baza/tvrdnje-hramovi.jsonl) | Veliki hram (W79 i literatura o hramovima) | 12 | 68 | potkrepljeno izvedenim tekstom 5; objavljeni dokazi sa ogranicenjima 6; vizuelno pregledano na reprodukciji 1 | HRAMOVI-LITERATURA.md |
+| [putevi](baza/tvrdnje-putevi.jsonl) | Putevi i prilaz | 2 | 13 | potkrepljeno izvedenim tekstom 2 | [PUTEVI.md](pregled/PUTEVI.md) |
+| [slojevi](baza/tvrdnje-slojevi.jsonl) | Slojevi posle palate | 19 | 48 | potkrepljeno izvedenim tekstom 19 | [SLOJEVI.md](pregled/SLOJEVI.md) |
+| [topologija](baza/tvrdnje-topologija.jsonl) | Topografija i prostorne celine | 13 | 75 | potkrepljeno izvedenim tekstom 13 | [TOPOLOGIJA.md](pregled/TOPOLOGIJA.md) |
+| [umetnost](baza/tvrdnje-umetnost.jsonl) | Natpis, skulptura i mozaici | 20 | 59 | potkrepljeno izvedenim tekstom 20 | [UMETNOST.md](pregled/UMETNOST.md) |
 | [vizuelno](baza/tvrdnje-vizuelno.jsonl) | Vizuelna provera umetnosti | 12 | 36 | vizuelno pregledano na reprodukciji 12 | [UMETNOST-VIZUELNO.md](pregled/UMETNOST-VIZUELNO.md) |
 
 <details><summary>Sve tvrdnje (ID · tema · vrsta · izvori)</summary>
@@ -126,7 +126,7 @@ Generisano iz baze komandom `node alati/mapa.js`; ne menjati ručno. Otvorena pi
 | RH-008 | veliki hram — ulaz u celu: nesklad u izvoru | nesklad izvora | W79, R04 | L.H.V |
 | RH-009 | veliki hram — materijal, poreklo i teza o promeni projekta | objavljeni nalaz i tumacenje | W79 | L.H.V, F.T |
 | RH-010 | veliki hram — metrološka provera lakta | izvedena metroloska provera | W79, R04 | L.H.V |
-| RH-011 | veliki hram — poreklo „lakta“ od 47,2–47,7 cm | veza izvora | R06 | L.H.V, L.U.1, L.U.2, L.U.ZK, I.CM |
+| RH-011 | veliki hram — poreklo „lakta“ od 47,2–47,7 cm | veza izvora | R06, W79 | L.H.V, L.U.1, L.U.2, L.U.ZK, I.CM |
 | RH-012 | veliki hram — pročelje: tekst (205 cm, šest elemenata) prema crtežima | izvedeno merenje sa crteza | W79, R04 | L.H.V |
 | RP-001 | saobracajnice | usaglasenost teksta i merenja | R06, R05 | R.ZA, L.HO, R.DA |
 | RP-002 | prilazni_put | tumacenje autora | R06, R04 | R.ZA, L.HO, L.U |
@@ -149,12 +149,12 @@ Generisano iz baze komandom `node alati/mapa.js`; ne menjati ručno. Otvorena pi
 | RS-017 | groblja | objavljeni nalaz | R04 | F.SV, L.KN |
 | RS-018 | kraj srednjovekovnog naselja | autorska hipoteza | R02, R04 | F.SV, L.KN |
 | RS-019 | promena glavnog ulaza u utvrđenje u VI i X–XI veku | objavljeni nalaz i razgranicenje | W20, R04 | L.U.IK, L.U.ZK, F.KA, F.SV |
-| RT-001 | lokalitet_identifikacija | identifikacija i karakter celine | R04, R06 | L |
+| RT-001 | lokalitet_identifikacija | identifikacija i karakter celine | R04 | L |
 | RT-002 | starije_utvrdjenje | arhitektonska faza | R04, R06 | L.U.1, L.U |
-| RT-003 | mladje_utvrdjenje_kule | fortifikacioni sistem | R04, R06 | L.U.K, L.U |
+| RT-003 | mladje_utvrdjenje_kule | fortifikacioni sistem | R04 | L.U.K, L.U |
 | RT-004 | palacijalni_kompleks | prostorni sklop | R04, R06 | L.P |
 | RT-005 | peristil_palate | arhitektonska celina | R04 | L.P.PE, L.P |
-| RT-006 | juzne_javne_gradjevine | funkcionalna celina | R05, R04 | L.JB |
+| RT-006 | juzne_javne_gradjevine | funkcionalna celina | R04, R05 | L.JB |
 | RT-007 | sakralna_osa_hramova | urbanisticki koncept | R04, R06 | L.H |
 | RT-008 | mali_hram_diva_romula | sakralni objekat | R04, R06 | L.H.M, L.H |
 | RT-009 | mauzolej_1_magura | funerarni monument | R04 | L.MG.M1, L.MG |
@@ -286,7 +286,7 @@ Ostali čvorovi (39): faze `F.*`, nalazi `N.*`, ličnosti `O.*`, istraživači `
 | R03 | 1985 | Dragoslav Srejović | Felix Romuliana. Galerijeva palata u Gamzigradu | T2 | 17 | 1 |
 | R04 | 2010 | Ivana Popović (ur.); Maja Živić, Miroslav Lazić, Miodrag Sla | Felix Romuliana – Gamzigrad | T1 | 240 | 63 |
 | R05 | 1983 | Dragoslav Srejović, Đorđe Janković, Anka Lalović, Vidojko Jo | Gamzigrad – kasnoantički carski dvorac | T2 | 49 | 17 |
-| R06 | 1978 | Milka Čanak-Medić | Gamzigrad. Kasnoantička palata. Arhitektura i prostorni sklop | T1 | 302 | 18 |
+| R06 | 1978 | Milka Čanak-Medić | Gamzigrad. Kasnoantička palata. Arhitektura i prostorni sklop | T1 | 302 | 16 |
 | R07 | 2017 | Vesna Bikić, Josip Šarić (ur.) | Mnemosynon firmitatis. Sedamdeset godina Arheološkog instituta (1947–2017) | T2 | 300 | — |
 | R08 | 1993 | Dragoslav Srejović (priredio) | Rimski carski gradovi i palate u Srbiji | T2 | 182 | 9 |
 
@@ -316,7 +316,7 @@ Ostali čvorovi (39): faze `F.*`, nalazi `N.*`, ličnosti `O.*`, istraživači `
 | W20 | 2005 | Zavod za zaštitu spomenika kulture Srbije | Gamzigrad – Romuliana, Palace of Galerius: nomination dossier for inscription on the World | T1 | 289 | 2 |
 | W21 | 2011 | Sofija Petković | Late Roman Romuliana and mediaeval Gamzigrad from the end of the 4th to the 11th centuries | T1 | 17 | 1 |
 | W22 | 2011 | Orsolya Heinrich-Tamáska (Hrsg.) | Keszthely-Fenékpuszta im Kontext spätantiker Kontinuitätsforschung zwischen Noricum und Mo | T1 | 731 | — |
-| W79 | 1989 | Brana Stojković-Pavelka | Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) | T1 | 12 | 11 |
+| W79 | 1989 | Brana Stojković-Pavelka | Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) | T1 | 12 | 12 |
 
 ### Karte, podloge, snimci i geopodaci (51)
 
