@@ -1109,7 +1109,7 @@ body.noc .btn-about {
         <button class="btn active" id="btn-geofiz" title="Podzemna geofizika (W02/W17), UNESCO granice (W20) i OSM vektori (W77): taster G">Geofiz &amp; Zone</button>
         <label class="slider-wrap" title="Analitički presek A–A (Clipping Plane)">
           <span>Presek</span>
-          <input type="range" id="slider-clip" min="-150" max="980" value="980" step="5">
+          <input type="range" id="slider-clip" min="-150" max="1260" value="1260" step="5">
         </label>
         <label class="slider-wrap" title="Raking Light — ugao analitičkog svetla (5°–75°)">
           <span>Svetlo</span>
@@ -1180,7 +1180,7 @@ body.noc .btn-about {
       </div>
       <div class="tb-steps" id="tour-steps-pills" role="tablist" aria-label="Stanice vođene ture 1 do 7"></div>
       <div class="tb-title" id="tour-title">3 · S2 Dvostruki bedem: Cezar vs. Avgust</div>
-      <div class="tb-desc" id="tour-desc">Preklop Starijeg utvrđenja sa oktogonalnim kulama (L.U.1) i Mlađeg utvrđenja sa 20 poligonalnih kula (L.U.2).</div>
+      <div class="tb-desc" id="tour-desc">Preklop Starijeg utvrđenja sa 16 kula (L.U.1: osmougaone uz kapije, ostale pravougaone) i Mlađeg utvrđenja sa 20 poligonalnih kula (L.U.2).</div>
       <div class="tb-transcript" id="tour-transcript">
         <div id="tour-transcript-text"></div>
         <div class="tb-claims" id="tour-claims"></div>
@@ -1355,7 +1355,7 @@ const STATE = {
   sourceQuery: '',
   tourIndex: 2,
   tourActive: true,
-  clipX: 980,
+  clipX: 1260, // presek do x = 1260: Magura i tetrapilon su na 1120–1210 m (R04 Plan XLIV, 22.12.2026)
   lightElevation: 34,
   lightAzimuth: 52,
   mosaicMode: 'sken',
@@ -1816,19 +1816,14 @@ groundGroup.add(groundMesh);
 
 // Copernicus DEM GLO-30 (W78: 19×11 = 209 visinskih tačaka, 141–258 m n.v., centar 195 m) + brdo Magura
 // Ujednačena nenegativna površina tla (y >= 0 svuda): plato utvrđenja i prilaza do Tetrapilona je na y = 0,
-// a sveto brdo Magura (x ~ 880, z ~ -135) glatko se uzdiže do y = +24.5 m. Šetač ni objekti nikada nisu ispod tla!
-const maguraHillMat = new THREE.MeshStandardMaterial({ color: currentPal().maguraHill, roughness: 0.9, flatShading: true });
+// a sveto brdo Magura raste iz samog DEM-a (22.12.2026: ranije analitički konus od 24,5 m na [880, −135], gde DEM ima 203 m;
+// vrh sa mauzolejima i tumulima je na ~[1148, 27], tetrapilon na severnoj padini [1201, −240], R04 Plan XLIV + OSM). Šetač ni objekti nikada nisu ispod tla!
+const maguraHillMat = new THREE.MeshStandardMaterial({ color: currentPal().maguraHill, roughness: 0.9, flatShading: true, side: THREE.DoubleSide });
 function sampleDemHeight(x, z) {
-  // Analitički profil grebena Magure (usaglašen sa konusom Magure i spomenicima L.MG.* na y = 24.5 m)
-  const dxM = (x - 880) / 1.15;
-  const dzM = (z - (-135)) / 0.85;
-  const rM = Math.hypot(dxM, dzM);
-  const maguraY = rM < 260 ? 24.5 * Math.max(0, 1 - (rM / 260) * (rM / 260)) : 0;
-
   const dem = DATA.dem_glo30;
-  if (!dem || !dem.xs_m || !dem.zs_m || !dem.elev_m) return maguraY;
-  // Unutar utvrđenja i ceremonijalnog platoa ka Tetrapilonu (-165..465, -135..125) zaravni na y = 0
-  if (x >= -165 && x <= 465 && z >= -135 && z <= 125) return Math.max(0, maguraY);
+  if (!dem || !dem.xs_m || !dem.zs_m || !dem.elev_m) return 0;
+  // Unutar utvrđenja i platoa pred istočnom kapijom (-165..465, -135..125) zaravni na y = 0
+  if (x >= -165 && x <= 465 && z >= -135 && z <= 125) return 0;
   const distPalace = Math.max(Math.abs(x - 140) / 310, Math.abs(z) / 145);
   const blend = Math.min(1.0, Math.max(0, (distPalace - 1.0) / 0.65));
   const xs = dem.xs_m, zs = dem.zs_m;
@@ -1845,7 +1840,7 @@ function sampleDemHeight(x, z) {
   const e11 = dem.elev_m[r1 * dem.cols + c1] ?? dem.base_elevation_m;
   const elev = (e00 * (1 - tx) + e10 * tx) * (1 - tz) + (e01 * (1 - tx) + e11 * tx) * tz;
   const demPositive = Math.max(0, (elev - dem.base_elevation_m) * 0.45) * blend;
-  return Math.max(maguraY, demPositive);
+  return Math.max(0, demPositive);
 }
 
 if (DATA.dem_glo30) {
@@ -1867,15 +1862,20 @@ if (DATA.dem_glo30) {
   groundGroup.add(demWire);
 }
 
-const maguraGeo = new THREE.ConeGeometry(260, 24.5, 24, 2, true);
+// Puna površina Magure iz iste DEM funkcije (x 760..1200, z −420..240; DEM GLO-30 se završava na x = 1200)
+const maguraGeo = new THREE.PlaneGeometry(440, 660, 44, 66);
+maguraGeo.rotateX(-Math.PI / 2);
+{
+  const pa = maguraGeo.attributes.position;
+  for (let i = 0; i < pa.count; i++) {
+    const vx = pa.getX(i) + 980, vz = pa.getZ(i) - 90;
+    pa.setX(i, vx); pa.setZ(i, vz); pa.setY(i, sampleDemHeight(vx, vz) - 0.04);
+  }
+  maguraGeo.computeVertexNormals();
+}
 const maguraHill = new THREE.Mesh(maguraGeo, maguraHillMat);
-maguraHill.position.set(880, 12.25, -135);
-maguraHill.scale.set(1.15, 1.0, 0.85);
+maguraHill.receiveShadow = true;
 groundGroup.add(maguraHill);
-const maguraEdges = new THREE.LineSegments(new THREE.EdgesGeometry(maguraGeo, 8), lineMatB);
-maguraEdges.position.copy(maguraHill.position);
-maguraEdges.scale.copy(maguraHill.scale);
-groundGroup.add(maguraEdges);
 
 // Tehnički prstenovi udaljenosti oko W66 (100m, 250m, 1000m Magura, 2531m DARMC RP-001)
 const gridRingMat = new THREE.LineBasicMaterial({ color: currentPal().grid, transparent: true, opacity: 0.65 });
@@ -1891,17 +1891,31 @@ for (const radius of [120, 250, 500, 1000, 2531]) {
   groundGroup.add(ring);
 }
 
-// Osa apoteoze: Istočna kapija (118, -4) -> Tetrapilon (420, -65) -> Magura (880, -140)
+// Položaj iz baze geometrije (centar_xz ili deo), sa rezervom
+function geoXZ(id, deo, rez) {
+  const c = (DATA.cvorovi || []).find(n => n.id === id);
+  const q = c && c.geometrija ? (deo ? (c.geometrija.delovi || {})[deo] : c.geometrija) : null;
+  return q && Array.isArray(q.centar_xz) ? q.centar_xz : rez;
+}
+const P_ZK = geoXZ('L.U.ZK', null, [-123.63, 2]), P_IK = geoXZ('L.U.IK', null, [123.66, -4.13]);
+const P_TP = geoXZ('L.TP', null, [1201.3, -239.8]), P_G2 = geoXZ('L.MG', 'gradjevina 2', [1129.7, -104.2]);
+const P_M1 = geoXZ('L.MG.M1', null, [1150.7, -10.6]), P_M2 = geoXZ('L.MG.M2', null, [1169.2, 39.6]);
+const P_T4 = geoXZ('L.MG.K', 'tumul 4', [1140.5, 9.0]), P_T6 = geoXZ('L.MG.K', 'tumul 6', [1141.5, 51.8]);
+const v3 = ([x, z], dy = 0.5) => new THREE.Vector3(x, sampleDemHeight(x, z) + dy, z);
+// Put povorke (R04 str. 145, Plan XLIV): zapadna kapija -> istočna kapija -> tetrapilon na severnoj padini (raskršće)
+// -> skretanje ka vrhu: građevina sa dvorištem (2) -> mauzolej 1 i tumul 4 -> tumul 6 i mauzolej 2
 const axisMat = new THREE.LineDashedMaterial({ color: currentPal().accent, dashSize: 8, gapSize: 4 });
-const axisPts = [
-  new THREE.Vector3(-130, 0.3, 2),
-  new THREE.Vector3(118, 0.3, -4),
-  new THREE.Vector3(420, 0.3, -65),
-  new THREE.Vector3(905, sampleDemHeight(905, -135) + 0.5, -135)
-];
+const axisPts = [v3(P_ZK, 0.3), v3(P_IK, 0.3), v3(P_TP), v3(P_G2), v3(P_M1), v3(P_T4), v3(P_T6), v3(P_M2)];
 const axisLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(axisPts), axisMat);
 axisLine.computeLineDistances();
 groundGroup.add(axisLine);
+// Vizura kroz istočnu kapiju: normala na fasadu kula 1 i 2 (4,14° južno od istoka), 1.080 m; prolazi kroz južno podnožje tumula 6 (R04 sl. 104)
+const VIZ_UGAO = THREE.MathUtils.degToRad(4.14);
+const vizPts = [];
+for (let i = 0; i <= 54; i++) { const d = i * 20, x = P_IK[0] + Math.cos(VIZ_UGAO) * d, z = P_IK[1] + Math.sin(VIZ_UGAO) * d; vizPts.push(v3([x, z], 1.7)); }
+const vizLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(vizPts), new THREE.LineDashedMaterial({ color: 0x3b7ea1, dashSize: 3, gapSize: 5, transparent: true, opacity: 0.8 }));
+vizLine.computeLineDistances();
+groundGroup.add(vizLine);
 
 // Kontrolna linija upozorenja: južna ivica OSM pločica W36/W48/W50 na +146 m južno od W66
 const warnPts = [new THREE.Vector3(-340, 0.35, 146), new THREE.Vector3(340, 0.35, 146)];
@@ -1926,8 +1940,8 @@ for (const put of DATA.putevi) {
 // Prilazni put RP-002 (od najbliže tačke DARMC puta na 2531 m preko Tetrapilona do Istočne kapije)
 const approachPts = [
   new THREE.Vector3(1820, sampleDemHeight(1820, -1750) + 0.4, -1750),
-  new THREE.Vector3(420, 0.4, -65),
-  new THREE.Vector3(118, 0.4, -4)
+  v3(P_TP, 0.4),
+  v3(P_IK, 0.4)
 ];
 const approachLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(approachPts), axisMat);
 approachLine.computeLineDistances();
@@ -2060,6 +2074,102 @@ for (const v of (DATA.osm_vektori || [])) {
 const archGroup = new THREE.Group();
 scene.add(archGroup);
 
+/* ── 3a. SKLOPOVI IZ DELOVA BAZE (22.12.2026): palate D1–D5, južne građevine E/F/G/J, tumuli — umesto punih kutija obuhvata ── */
+// Ugao duže ose pravougaonika iz poligona (prva ivica), u stepenima prema X modela
+function ugaoPoligona(P) { return P && P.length > 1 ? THREE.MathUtils.radToDeg(Math.atan2(P[1][1] - P[0][1], P[1][0] - P[0][0])) : 0; }
+// Prsten zidova oko zaokrenutog pravougaonika: sačuvani deo (A) do hA i providna rekonstrukcija (B) do hB; unutrašnjost ostaje otvorena
+function zidniPrsten(g, nodeId, cx, cz, L, W, ugaoDeg, deb, hA, hB, y0 = 0, lvlA = 'A') {
+  const a = THREE.MathUtils.degToRad(ugaoDeg), d = [Math.cos(a), Math.sin(a)], n = [-d[1], d[0]], rot = -a;
+  for (const [u, v, len, uz] of [[0, -W / 2, L + deb, true], [0, W / 2, L + deb, true], [-L / 2, 0, W - deb, false], [L / 2, 0, W - deb, false]]) {
+    const x = cx + u * d[0] + v * n[0], z = cz + u * d[1] + v * n[1], r = uz ? rot : rot + Math.PI / 2;
+    addMeshWithEdges(g, new THREE.BoxGeometry(len, hA, deb), lvlA, nodeId, y0 + hA / 2, x, z, r);
+    if (hB > hA) addMeshWithEdges(g, new THREE.BoxGeometry(len, hB - hA, deb * 0.85), 'B', nodeId, y0 + hA + (hB - hA) / 2, x, z, r);
+  }
+}
+// Isprekidan obris obuhvata na tlu (obuhvat sloja nije zid; unutrašnji raspored nije u modelu)
+function obrisNaTlu(g, nodeId, P, ox, oz, y = 0.25) {
+  if (!P || P.length < 2) return;
+  const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(P.map(([x, z]) => new THREE.Vector3(x - ox, y, z - oz))), lineMatP);
+  line.computeLineDistances();
+  line.userData = { nodeId, level: 'P', isEdge: true };
+  g.add(line);
+}
+function centarDela(q) { return Array.isArray(q.centar_xz) ? q.centar_xz : null; }
+function buildPartsFromGeometry(g, c, t, dY) {
+  const D = c.geometrija.delovi, id = c.id;
+  if (id === 'L.P.1') {
+    // Palata I: obuhvat D1+D2 samo kao obris; dvorana D (prsten zidova iznad mozaika) i oktogon E. Peristil F = L.P.PE, aula G = L.P.AU.
+    obrisNaTlu(g, id, c.geometrija.poligon_xz, t.x, t.z);
+    const dD = D['D1-4 D'];
+    if (dD && centarDela(dD)) { const [L, W] = dD.dimenzije_m; zidniPrsten(g, id, dD.centar_xz[0] - t.x, dD.centar_xz[1] - t.z, L, W, ugaoPoligona(dD.poligon_xz), 1.1, t.hA, t.hB); }
+    const dE = D['D1-5 E'];
+    if (dE && centarDela(dE)) {
+      const r = Math.max(dE.dimenzije_m[0], dE.dimenzije_m[1]) / 2 + 1.0;
+      addMeshWithEdges(g, new THREE.CylinderGeometry(r, r, t.hA, 8, 1, true), 'A', id, t.hA / 2, dE.centar_xz[0] - t.x, dE.centar_xz[1] - t.z, Math.PI / 8);
+      addMeshWithEdges(g, new THREE.CylinderGeometry(r * 0.96, r * 0.96, t.hB - t.hA, 8, 1, true), 'B', id, t.hA + (t.hB - t.hA) / 2, dE.centar_xz[0] - t.x, dE.centar_xz[1] - t.z, Math.PI / 8);
+    }
+  } else if (id === 'L.P.2') {
+    // Palata II: D3 kao obodni zid zaokrenutog omotača sa otvorenim dvorištima (peristil 2, temenos malog hrama 5),
+    // D4 zgrada sa koridorom kao zgrada, D5 atrijum kao nizak prsten; unutrašnji raspored prostorija nije u modelu
+    obrisNaTlu(g, id, c.geometrija.poligon_xz, t.x, t.z);
+    for (const [k, deb, hA, hB] of [['D3', 1.2, t.hA, t.hB], ['D4', 1.0, t.hA, t.hB], ['D5', 0.8, Math.min(1.2, t.hA), 4.0]]) {
+      const q = D[k]; if (!q || !centarDela(q)) continue;
+      const [L, W] = q.dimenzije_m, y0 = dY(q.centar_xz[0], q.centar_xz[1]);
+      zidniPrsten(g, id, q.centar_xz[0] - t.x, q.centar_xz[1] - t.z, L, W, q.ugao_duze_ose_prema_X_deg || 0, deb, hA, hB, y0);
+      if (k === 'D4') addMeshWithEdges(g, new THREE.BoxGeometry(L * 0.98, 0.35, W * 0.98), 'C', id, y0 + hB + 0.2, q.centar_xz[0] - t.x, q.centar_xz[1] - t.z, -THREE.MathUtils.degToRad(q.ugao_duze_ose_prema_X_deg || 0));
+    }
+  } else if (id === 'L.JB') {
+    // Južne javne građevine E, F, G, J sa ključnog plana (zaokrenuti pravougaonici iz baze)
+    for (const [k, q] of Object.entries(D)) {
+      if (!q || !centarDela(q) || !q.dimenzije_m) continue;
+      const [L, W] = q.dimenzije_m, ug = q.ugao_x_deg || 0, cx = q.centar_xz[0] - t.x, cz = q.centar_xz[1] - t.z, y0 = dY(q.centar_xz[0], q.centar_xz[1]);
+      zidniPrsten(g, id, cx, cz, L, W, ug, 1.0, t.hA, k === 'gradjevina E' ? 3.2 : t.hB, y0);
+      const a = THREE.MathUtils.degToRad(ug), dd = [Math.cos(a), Math.sin(a)], nn = [-dd[1], dd[0]];
+      if (k === 'gradjevina E' && q.unutrasnja_zgrada) {
+        // krstoobrazna zgrada u središtu dvorišta (šematski krst)
+        const kr = q.unutrasnja_zgrada.krak_m || 17, sk = q.unutrasnja_zgrada.sirina_kraka_m || 7;
+        addMeshWithEdges(g, new THREE.BoxGeometry(kr, t.hA, sk), 'A', id, y0 + t.hA / 2, cx, cz, -a);
+        addMeshWithEdges(g, new THREE.BoxGeometry(sk, t.hA, kr), 'A', id, y0 + t.hA / 2, cx, cz, -a);
+        addMeshWithEdges(g, new THREE.BoxGeometry(kr, t.hB - t.hA, sk), 'B', id, y0 + t.hA + (t.hB - t.hA) / 2, cx, cz, -a);
+        addMeshWithEdges(g, new THREE.BoxGeometry(sk, t.hB - t.hA, kr), 'B', id, y0 + t.hA + (t.hB - t.hA) / 2, cx, cz, -a);
+      } else if (k === 'gradjevina F') {
+        // pet brodova: četiri reda stubaca duž duže ose (sever–jug)
+        for (let i = 1; i <= 4; i++) for (let j = 0; j < 7; j++) {
+          const v = -W / 2 + (i * W) / 5, u = -L / 2 + 7 + j * ((L - 12) / 6);
+          addMeshWithEdges(g, new THREE.BoxGeometry(1.1, t.hB, 1.1), 'B', id, y0 + t.hB / 2, cx + u * dd[0] + v * nn[0], cz + u * dd[1] + v * nn[1], -a);
+        }
+      } else if (k === 'gradjevina G' && q.portik) {
+        // portik duž severne fasade: zidani stupci 1,5 × 1,5 m (R04)
+        const p = q.portik, pa = THREE.MathUtils.degToRad(p.ugao_x_deg || ug), pd = [Math.cos(pa), Math.sin(pa)], pl = p.dimenzije_m[0];
+        for (let j = 0; j < 12; j++) { const u = -pl / 2 + (j * pl) / 11;
+          addMeshWithEdges(g, new THREE.BoxGeometry(1.5, t.hB, 1.5), 'B', id, y0 + t.hB / 2, p.centar_xz[0] - t.x + u * pd[0], p.centar_xz[1] - t.z + u * pd[1], -pa); }
+      }
+    }
+  } else if (id === 'L.MG.K') {
+    // Dva konsekraciona tumula sever–jug sa prečnicima iz OSM (Plan XLIV: 4 uz mauzolej 1, 6 uz mauzolej 2)
+    for (const q of Object.values(D)) {
+      if (!q || !centarDela(q) || !q.promer_m) continue;
+      const r = q.promer_m / 2, y0 = dY(q.centar_xz[0], q.centar_xz[1]), cx = q.centar_xz[0] - t.x, cz = q.centar_xz[1] - t.z;
+      addMeshWithEdges(g, new THREE.CylinderGeometry(r * 0.55, r, t.hA, 24), 'A', id, y0 + t.hA / 2, cx, cz);
+      addMeshWithEdges(g, new THREE.ConeGeometry(r * 0.55, t.hB - t.hA, 24), 'B', id, y0 + t.hA + (t.hB - t.hA) / 2, cx, cz);
+    }
+  }
+}
+// Peristil F Palate I: otvoreno dvorište — stilobat, stubovi trema i fontana (R04/R06: 23,50 × 15,30 m; fontana 2,56 m zapadno od centra, sud 1,74 m)
+function buildPeristyle(g, c, t) {
+  const p1 = (DATA.cvorovi || []).find(n => n.id === 'L.P.1'), D = p1 && p1.geometrija && p1.geometrija.delovi ? p1.geometrija.delovi : {};
+  const ug = D['D1-6 F'] ? ugaoPoligona(D['D1-6 F'].poligon_xz) : 0, a = THREE.MathUtils.degToRad(ug), dd = [Math.cos(a), Math.sin(a)], nn = [-dd[1], dd[0]];
+  const tr = 3.2, L = t.w - 2 * tr, W = t.d - 2 * tr;
+  zidniPrsten(g, c.id, 0, 0, L, W, ug, 0.9, 0.5, 0.5);
+  const nL = 8, nW = 5, colH = t.hB - 0.5;
+  for (let i = 0; i < nL; i++) for (const s of [-1, 1]) { const u = -L / 2 + (i * L) / (nL - 1), v = s * W / 2;
+    addMeshWithEdges(g, new THREE.CylinderGeometry(0.32, 0.36, colH, 10), 'B', c.id, 0.5 + colH / 2, u * dd[0] + v * nn[0], u * dd[1] + v * nn[1]); }
+  for (let j = 1; j < nW - 1; j++) for (const s of [-1, 1]) { const v = -W / 2 + (j * W) / (nW - 1), u = s * L / 2;
+    addMeshWithEdges(g, new THREE.CylinderGeometry(0.32, 0.36, colH, 10), 'B', c.id, 0.5 + colH / 2, u * dd[0] + v * nn[0], u * dd[1] + v * nn[1]); }
+  const fo = D.fontana && D.fontana.centar_xz ? [D.fontana.centar_xz[0] - t.x, D.fontana.centar_xz[1] - t.z] : [-2.56, 0];
+  addMeshWithEdges(g, new THREE.CylinderGeometry(0.87, 0.95, 0.7, 20), 'A', c.id, 0.35, fo[0], fo[1]);
+}
+
 function buildNodeGeometry(c) {
   const t = c.topo;
   if (!t) return;
@@ -2069,7 +2179,9 @@ function buildNodeGeometry(c) {
   archGroup.add(g);
 
   // Arhitektonska kontaktna stopa (AO plinth) na tlu radi jasnog uzemljenja volumena u šetnji i 3D prikazu
-  if (t.oblik !== 'teren-okvir' && t.oblik !== 'brdo' && t.oblik !== 'prsten-sp' && t.oblik !== 'prsten-un') {
+  const polSistem = t.oblik === 'prsten' && c.geometrija && Array.isArray(c.geometrija.poligon_xz) && c.geometrija.poligon_xz.length > 3 ? c.geometrija.poligon_xz : null;
+  const imaDelove = c.geometrija && c.geometrija.delovi && (t.oblik === 'palata' || t.oblik === 'skup-zgrada' || t.oblik === 'tumul');
+  if (t.oblik !== 'teren-okvir' && t.oblik !== 'brdo' && t.oblik !== 'prsten-sp' && t.oblik !== 'prsten-un' && t.oblik !== 'kula-vence' && !polSistem && !imaDelove) {
     const padGeo = new THREE.PlaneGeometry(t.w + 2.4, t.d + 2.4);
     padGeo.rotateX(-Math.PI / 2);
     const padMesh = new THREE.Mesh(padGeo, aoPadMat);
@@ -2081,8 +2193,40 @@ function buildNodeGeometry(c) {
   const isEmptyClaim = c.bez_tvrdnje;
   const baseLvl = isEmptyClaim ? 'P' : 'A';
 
-  if (t.oblik === 'prsten-sp') {
-    // L.U.2: Mlađe utvrđenje — trapezasto/pravougaoni bedem sa 16 poligonalnih kula po obodu
+  const polBedem = t.oblik === 'prsten-sp' && c.geometrija && Array.isArray(c.geometrija.poligon_xz) && c.geometrija.poligon_xz.length > 3 ? c.geometrija.poligon_xz : null;
+  const kuleIzmerene = t.oblik === 'kula-vence' && c.geometrija && c.geometrija.delovi ? Object.values(c.geometrija.delovi).filter(k => k && k.centar_xz && k.promer_m) : null;
+  // relativna visina tla u apsolutnoj tački modela (bedem i kule se protežu ~300 m, jedan baseY nije dovoljan)
+  const dY = (x, z) => sampleDemHeight(x, z) - baseY;
+
+  if (polSistem) {
+    // L.U (sistem odbrane) sa poligonom iz baze: ploča prati osu kurtina umesto osne kutije (koja bi virila van zidova)
+    const sh = new THREE.Shape(polSistem.slice(0, -1).map(([x, z]) => new THREE.Vector2(x - t.x, -(z - t.z))));
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.3, bevelEnabled: false }); // 22.12: tanka ploča (bila t.hA = 3,8 m i zatrpavala mozaike, stilobat i sačuvane zidove)
+    geo.rotateX(-Math.PI / 2);
+    addMeshWithEdges(g, geo, baseLvl, c.id, 0, 0, 0);
+  } else if (polBedem) {
+    // L.U.2 po ključnom planu (R04 Plan V) (21.12.2026): kurtine po osi šestougla iz baze, debljina iz baze; kule crta L.U.K na izmerenim mestima
+    const wallT = c.geometrija.debljina_kurtine_m || 3.7;
+    for (let i = 0; i < polBedem.length - 1; i++) {
+      const [x1, z1] = polBedem[i], [x2, z2] = polBedem[i + 1];
+      const len = Math.hypot(x2 - x1, z2 - z1);
+      if (len < 0.5) continue;
+      const rot = -Math.atan2(z2 - z1, x2 - x1);
+      const ax = (x1 + x2) / 2, az = (z1 + z2) / 2, y0 = dY(ax, az);
+      addMeshWithEdges(g, new THREE.BoxGeometry(len + wallT, t.hA, wallT), 'A', c.id, y0 + t.hA / 2, ax - t.x, az - t.z, rot);
+      addMeshWithEdges(g, new THREE.BoxGeometry(len, t.hB - t.hA, wallT * 0.82), 'B', c.id, y0 + t.hA + (t.hB - t.hA) / 2, ax - t.x, az - t.z, rot);
+    }
+  } else if (kuleIzmerene) {
+    // L.U.K: 20 kula mlađeg bedema na centrima sa ključnog plana (R04 Plan V) (ugaone 16-strane, ostale 10/12-strane)
+    for (const k of kuleIzmerene) {
+      const rT = k.promer_m / 2, n = k.strana || 10, [ax, az] = k.centar_xz, y0 = dY(ax, az);
+      const tx = ax - t.x, tz = az - t.z;
+      addMeshWithEdges(g, new THREE.CylinderGeometry(rT, rT * 1.02, t.hA, n), 'A', c.id, y0 + t.hA / 2, tx, tz);
+      addMeshWithEdges(g, new THREE.CylinderGeometry(rT * 0.94, rT * 0.96, t.hB - t.hA, n), 'B', c.id, y0 + t.hA + (t.hB - t.hA) / 2, tx, tz);
+      addMeshWithEdges(g, new THREE.ConeGeometry(rT * 0.98, t.hC, n), 'C', c.id, y0 + t.hB + t.hC / 2, tx, tz);
+    }
+  } else if (t.oblik === 'prsten-sp') {
+    // L.U.2 bez poligona u bazi (rezerva): pravougaoni bedem sa 14 šematskih kula po obodu
     const hw = t.w / 2, hd = t.d / 2, wallT = 3.6;
     // 4 kurtine bedema (Nivo A sačuvano + Nivo B šetna staza sa zupcima)
     const kurtine = [
@@ -2108,8 +2252,33 @@ function buildNodeGeometry(c) {
       addMeshWithEdges(g, new THREE.CylinderGeometry(rT * 0.94, rT * 0.96, t.hB - t.hA, 10), 'B', c.id, t.hA + 1.2 + (t.hB - t.hA) / 2, tx, tz);
       addMeshWithEdges(g, new THREE.ConeGeometry(rT * 1.02, t.hC + 1.5, 10), 'C', c.id, t.hB + 1.2 + (t.hC + 1.5) / 2, tx, tz);
     }
+  } else if (t.oblik === 'prsten-un' && c.geometrija && Array.isArray(c.geometrija.poligon_xz) && c.geometrija.poligon_xz.length > 3) {
+    // L.U.1 po ključnom planu (R04 Plan V) (22.12.2026): kurtine po osi iz baze (debljina 1,86 m), 16 kula I–XVI:
+    // osmougaone uz istočnu i zapadnu kapiju, ostale pravougaone (R04 str. 57), zaokrenute uz svoj bedem
+    const pol = c.geometrija.poligon_xz, wallT = c.geometrija.debljina_kurtine_m || 1.86;
+    for (let i = 0; i < pol.length - 1; i++) {
+      const [x1, z1] = pol[i], [x2, z2] = pol[i + 1];
+      const len = Math.hypot(x2 - x1, z2 - z1);
+      if (len < 0.5) continue;
+      const rot = -Math.atan2(z2 - z1, x2 - x1), ax = (x1 + x2) / 2, az = (z1 + z2) / 2, y0 = dY(ax, az);
+      addMeshWithEdges(g, new THREE.BoxGeometry(len + wallT, t.hA, wallT), baseLvl, c.id, y0 + t.hA / 2, ax - t.x, az - t.z, rot);
+      addMeshWithEdges(g, new THREE.BoxGeometry(len, t.hB - t.hA, wallT * 0.8), 'B', c.id, y0 + t.hA + (t.hB - t.hA) / 2, ax - t.x, az - t.z, rot);
+    }
+    for (const k of Object.values(c.geometrija.delovi || {})) {
+      if (!k || !Array.isArray(k.centar_xz)) continue;
+      const [ax, az] = k.centar_xz, y0 = dY(ax, az), tx = ax - t.x, tz = az - t.z, rot = -THREE.MathUtils.degToRad(k.ugao_x_deg || 0);
+      if (k.oblik === 'osmougaona') {
+        const r = (k.promer_m || 12.5) / 2;
+        addMeshWithEdges(g, new THREE.CylinderGeometry(r, r * 1.02, t.hA + 0.8, 8), baseLvl, c.id, y0 + (t.hA + 0.8) / 2, tx, tz, rot + Math.PI / 8);
+        addMeshWithEdges(g, new THREE.CylinderGeometry(r * 0.95, r * 0.95, t.hB - t.hA + 2, 8), 'B', c.id, y0 + t.hA + 0.8 + (t.hB - t.hA + 2) / 2, tx, tz, rot + Math.PI / 8);
+      } else {
+        const a = k.sirina_m || 12;
+        addMeshWithEdges(g, new THREE.BoxGeometry(a, t.hA + 0.8, a), baseLvl, c.id, y0 + (t.hA + 0.8) / 2, tx, tz, rot);
+        addMeshWithEdges(g, new THREE.BoxGeometry(a * 0.95, t.hB - t.hA + 2, a * 0.95), 'B', c.id, y0 + t.hA + 0.8 + (t.hB - t.hA + 2) / 2, tx, tz, rot);
+      }
+    }
   } else if (t.oblik === 'prsten-un') {
-    // L.U.1: Starije utvrđenje (zarotirano za ~2.5 stepena — "1% disorder" Vere Molnár!)
+    // L.U.1 bez poligona u bazi (rezerva): šematski pravougaonik
     g.rotation.y = THREE.MathUtils.degToRad(2.8);
     const hw = t.w / 2, hd = t.d / 2, wallT = 2.4;
     const kurtine = [
@@ -2158,6 +2327,10 @@ function buildNodeGeometry(c) {
     roofGeo.translate(0, 0, -roofLenX / 2);
     roofGeo.rotateY(Math.PI / 2);
     addMeshWithEdges(g, roofGeo, 'C', c.id, t.hB, -t.w * 0.02, 0);
+  } else if (imaDelove) {
+    buildPartsFromGeometry(g, c, t, dY);
+  } else if (t.oblik === 'peristil') {
+    buildPeristyle(g, c, t);
   } else if (t.oblik === 'palata' || t.oblik === 'aula') {
     // Palata I/II i Aula sa apsidom
     addMeshWithEdges(g, new THREE.BoxGeometry(t.w, t.hA, t.d), baseLvl, c.id, t.hA / 2, 0, 0);
@@ -2175,24 +2348,38 @@ function buildNodeGeometry(c) {
     // Verzija 2: Srednjovekovna obnova / druga faza (X–XI vek, zarotirana/uža superpozicija)
     addMeshWithEdges(g, new THREE.BoxGeometry(t.w * 0.68, t.hB + t.hC, t.d * 0.58), 'CAPTA2', c.id, t.hA + (t.hB + t.hC) / 2, 3, -2);
   } else if (t.oblik === 'tetrapilon') {
-    // L.TP: 4 masivna pilona sa stepenastim bazama (Nivo A), korintskim kapitelima i reljefnim arhivoltama (Nivo B) + piramidalni vrh (Nivo C)
-    for (const [px, pz] of [[-5, -5], [5, -5], [-5, 5], [5, 5]]) {
-      // Stepenaste profilisane baze pilona
-      addMeshWithEdges(g, new THREE.BoxGeometry(5.2, 0.7, 5.2), 'A', c.id, 0.35, px, pz);
-      addMeshWithEdges(g, new THREE.BoxGeometry(4.6, 0.6, 4.6), 'A', c.id, 1.0, px, pz);
-      addMeshWithEdges(g, new THREE.BoxGeometry(4.2, t.hA + 0.5, 4.2), 'A', c.id, 1.3 + (t.hA + 0.5) / 2, px, pz);
-      // Telo pilona (Nivo B)
-      const shaftH = t.hB - t.hA;
-      addMeshWithEdges(g, new THREE.BoxGeometry(3.8, shaftH, 3.8), 'B', c.id, t.hA + 1.5 + shaftH / 2, px, pz);
-      // Korintski kapiteli sa abakusom i prstenom akantusovog lišća
-      const capY = t.hA + 1.5 + shaftH;
-      addMeshWithEdges(g, new THREE.CylinderGeometry(2.55, 1.95, 1.15, 12), 'B', c.id, capY + 0.55, px, pz);
-      addMeshWithEdges(g, new THREE.BoxGeometry(4.5, 0.42, 4.5), 'B', c.id, capY + 1.25, px, pz);
+    // L.TP po R04 str. 145 (sl. 108 „idealna rekonstrukcija fasade“) i R08 snimak 74:
+    //  temelj t.w × t.d (10,64 × 11,65 m); u uglovima četiri stupca na temeljnim stopama 3,60 × 3,60 × 0,90 m (Nivo A do t.hA);
+    //  stupci se završavaju kruništima, sa kojih na ~6 m od tla polazi kameni luk između po dva stupca (Nivo B);
+    //  iznad kruništa gornji deo fasade do t.hB = 10,65 m (36 rimskih stopa), pa piramidalni krov t.hC = 2,67 m
+    //  (9 stopa; u tekstu „oko 3 m“) — vrh t.hB + t.hC = 13,32 m (45 rimskih stopa). Tetrapilon nije imao programske reljefe (R04).
+    const stopa = 3.6, stopaH = 0.9, krunaY = 6.0, krunaH = 0.5, vencaH = 0.35, stub = stopa - 0.6;
+    const ox = (t.w - stopa) / 2, oz = (t.d - stopa) / 2;
+    for (const [px, pz] of [[-ox, -oz], [ox, -oz], [-ox, oz], [ox, oz]]) {
+      // Temeljna stopa 3,60 × 3,60 × 0,90 m i sačuvani donji deo stupca do t.hA (Nivo A)
+      addMeshWithEdges(g, new THREE.BoxGeometry(stopa, stopaH, stopa), 'A', c.id, stopaH / 2, px, pz);
+      addMeshWithEdges(g, new THREE.BoxGeometry(stopa - 0.3, t.hA - stopaH, stopa - 0.3), 'A', c.id, stopaH + (t.hA - stopaH) / 2, px, pz);
+      // Telo stupca od t.hA do kruništa (Nivo B)
+      const telo = krunaY - krunaH - t.hA;
+      addMeshWithEdges(g, new THREE.BoxGeometry(stub, telo, stub), 'B', c.id, t.hA + telo / 2, px, pz);
+      // Krunište stupca: gornja ivica = polazak luka na ~6 m
+      addMeshWithEdges(g, new THREE.BoxGeometry(stub + 0.4, krunaH, stub + 0.4), 'B', c.id, krunaY - krunaH / 2, px, pz);
     }
-    // Ukršteni svod i arhitrav sa reljefnim vencem
-    addMeshWithEdges(g, new THREE.BoxGeometry(15.5, 2.8, 15.5), 'B', c.id, t.hB + 2.4, 0, 0);
-    addMeshWithEdges(g, new THREE.BoxGeometry(16.4, 0.6, 16.4), 'B', c.id, t.hB + 4.0, 0, 0);
-    addMeshWithEdges(g, new THREE.ConeGeometry(11.0, t.hC + 2.0, 4), 'C', c.id, t.hB + 4.3 + (t.hC + 2.0) / 2, 0, 0, Math.PI / 4);
+    // Gornji deo fasade: četiri zida debljine stupca sa kamenim lukom (polukrug, polazak na krunaY) između po dva stupca
+    const gornjaH = t.hB - vencaH - krunaY;
+    const zidSaLukom = (duz, raspon) => {
+      const s = new THREE.Shape(), hl = duz / 2, r = raspon / 2;
+      s.moveTo(-hl, 0); s.lineTo(-r, 0); s.absarc(0, 0, r, Math.PI, 0, true); s.lineTo(hl, 0);
+      s.lineTo(hl, gornjaH); s.lineTo(-hl, gornjaH); s.lineTo(-hl, 0);
+      return new THREE.ExtrudeGeometry(s, { depth: stub, bevelEnabled: false, curveSegments: 16 }).translate(0, 0, -stub / 2);
+    };
+    const ivX = t.w / 2 - 0.3 - stub / 2, ivZ = t.d / 2 - 0.3 - stub / 2;
+    for (const sz of [-1, 1]) addMeshWithEdges(g, zidSaLukom(t.w - 0.6, t.w - 0.6 - 2 * stub), 'B', c.id, krunaY, 0, sz * ivZ);
+    for (const sx of [-1, 1]) addMeshWithEdges(g, zidSaLukom(t.d - 0.6, t.d - 0.6 - 2 * stub), 'B', c.id, krunaY, sx * ivX, 0, Math.PI / 2);
+    // Venac fasade u granicama temelja; gornja ivica tačno na t.hB = 10,65 m
+    addMeshWithEdges(g, new THREE.BoxGeometry(t.w, vencaH, t.d), 'B', c.id, t.hB - vencaH / 2, 0, 0);
+    // Piramidalni krov visine t.hC nad osnovom t.w × t.d (Nivo C); vrh na t.hB + t.hC = 13,32 m
+    addMeshWithEdges(g, new THREE.ConeGeometry(Math.SQRT1_2, t.hC, 4).rotateY(Math.PI / 4).scale(t.w, 1, t.d), 'C', c.id, t.hB + t.hC / 2, 0, 0);
   } else if (t.oblik === 'arhivolta-fr') {
     // N.FR: Arhivolta FELIX ROMULIANA (tufopeščar, jun 1984) — forenzičko postolje + 3D reljef + putanja nalaza RU-001 -> ugradnje RU-004
     addMeshWithEdges(g, new THREE.BoxGeometry(3.8, 1.35, 2.2), 'A', c.id, 0.68, 0, 0);
@@ -2288,6 +2475,12 @@ function buildNodeGeometry(c) {
       addMeshWithEdges(g, new THREE.ConeGeometry(15.5, t.hA, 16), 'A', c.id, t.hA / 2, dx, 0);
       addMeshWithEdges(g, new THREE.CylinderGeometry(11.0, 14.5, t.hB - t.hA, 16), 'B', c.id, t.hA + (t.hB - t.hA) / 2, dx, 0);
     }
+  } else if (t.oblik === 'brdo' && c.geometrija && c.geometrija.delovi && c.geometrija.delovi['gradjevina 2']) {
+    // L.MG: građevina sa centralnim dvorištem (2) na putu od tetrapilona ka vrhu (R04 str. 145–147: 23 × 18 m, dvorište 11 × 9 m; orijentacija nije merena)
+    const d2 = c.geometrija.delovi['gradjevina 2'], [ax, az] = d2.centar_xz, y0 = dY(ax, az);
+    const [L2, W2] = d2.dimenzije_m || [23, 18], [Ld, Wd] = d2.dvoriste_m || [11, 9];
+    zidniPrsten(g, c.id, ax - t.x, az - t.z, L2, W2, 0, 0.9, 1.2, 4.2, y0);
+    zidniPrsten(g, c.id, ax - t.x, az - t.z, Ld, Wd, 0, 0.6, 1.0, 3.6, y0);
   } else if (t.oblik !== 'teren-okvir' && t.oblik !== 'brdo' && t.oblik !== 'podijum') {
     // Ostali prostorni čvorovi (terme, horeum, peristil, mozaici, južne zgrade, kula-venac)
     addMeshWithEdges(g, new THREE.BoxGeometry(t.w, Math.max(0.8, t.hA), t.d), baseLvl, c.id, Math.max(0.8, t.hA) / 2, 0, 0);
@@ -2315,18 +2508,22 @@ for (const c of DATA.cvorovi) {
 const s4ExtraGroup = new THREE.Group();
 scene.add(s4ExtraGroup);
 {
-  // 1. Forenzička putanja arhivolte FELIX ROMULIANA: mesto nalaza JZ Građevina E (-48, 42, RU-001) -> Zapadna kapija (-126, 2, RU-004)
-  const yFind = sampleDemHeight(-48, 42);
-  const yGate = sampleDemHeight(-126, 2);
+  // 1. Forenzička putanja arhivolte FELIX ROMULIANA: mesto nalaza = dvorište građevine E (RU-001, položaj iz baze L.JB.delovi)
+  //    -> spoljno lice zapadne kapije (RU-004, L.U.ZK iz baze); ranije (-48, 42) -> (-134, 2)
+  const P_E = geoXZ('L.JB', 'gradjevina E', [-68.76, 60.22]);
+  const zkW = ((DATA.cvorovi || []).find(n => n.id === 'L.U.ZK') || {}).topo;
+  const P_ZKs = [P_ZK[0] - (zkW && zkW.w ? zkW.w / 2 : 9) - 1, P_ZK[1]];
+  const yFind = sampleDemHeight(P_E[0], P_E[1]);
+  const yGate = sampleDemHeight(P_ZKs[0], P_ZKs[1]);
   const findMarker = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.6, 1.2, 12), porphyryMat);
-  findMarker.position.set(-48, yFind + 0.6, 42);
+  findMarker.position.set(P_E[0] + 9, yFind + 0.6, P_E[1] + 9); // u dvorištu E, van krstoobrazne zgrade
   findMarker.userData = { level: 'A', nodeId: 'N.FR' };
   s4ExtraGroup.add(findMarker); pickableMeshes.push(findMarker);
 
   const provCurve = new THREE.QuadraticBezierCurve3(
-    new THREE.Vector3(-48, yFind + 1.5, 42),
-    new THREE.Vector3(-92, Math.max(yFind, yGate) + 22, 22),
-    new THREE.Vector3(-134, yGate + 3.8, 2)
+    new THREE.Vector3(P_E[0] + 9, yFind + 1.5, P_E[1] + 9),
+    new THREE.Vector3((P_E[0] + P_ZKs[0]) / 2, Math.max(yFind, yGate) + 22, (P_E[1] + P_ZKs[1]) / 2),
+    new THREE.Vector3(P_ZKs[0], yGate + 3.8, P_ZKs[1])
   );
   const provLine = new THREE.Line(
     new THREE.BufferGeometry().setFromPoints(provCurve.getPoints(36)),
@@ -2336,10 +2533,12 @@ scene.add(s4ExtraGroup);
   provLine.userData = { level: 'C', nodeId: 'N.FR' };
   s4ExtraGroup.add(provLine);
 
-  // 2. Pilastar i arhivolta sa šest tetrarha ispred Istočne kapije (134, -4, RU-005 / RV-003)
-  const yPil = sampleDemHeight(134, -4);
+  // 2. Pilastar i arhivolta sa šest tetrarha ispred Istočne kapije (spoljno lice L.U.IK + 1,4 m, RU-005 / RV-003)
+  const ikW = ((DATA.cvorovi || []).find(n => n.id === 'L.U.IK') || {}).topo;
+  const P_PIL = [P_IK[0] + (ikW && ikW.w ? ikW.w / 2 : 9) + 1.4, P_IK[1]];
+  const yPil = sampleDemHeight(P_PIL[0], P_PIL[1]);
   const pilGroup = new THREE.Group();
-  pilGroup.position.set(134, yPil, -4);
+  pilGroup.position.set(P_PIL[0], yPil, P_PIL[1]);
   pilGroup.rotation.y = Math.PI / 4; // okrenut ka jugoistoku (prema prilazu Istočnoj kapiji i S4 kameri)
   const pilBase = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.1, 2.4), matA);
   pilBase.position.y = 0.55; pilBase.userData = { level: 'A', nodeId: 'N.SK' };
@@ -2369,10 +2568,11 @@ scene.add(s4ExtraGroup);
   }
   s4ExtraGroup.add(pilGroup);
 
-  // 3. Kolosalni mermerni Jupiter sa orlom, Herkul i bakljonoše ispred Velikog hrama (10, 72, RU-009 / RU-017 / RV-005)
-  const yHer = sampleDemHeight(10, 72);
+  // 3. Kolosalni mermerni Jupiter sa orlom, Herkul i bakljonoše ispred Velikog hrama (RU-009 / RU-017 / RV-005)
+  //    R04: „na prostoru oko velikog hrama“ — tačka je šematska, ispred istočnog ulaza; ranije (10, 72) je posle premera pala na južni zid građevine G
+  const yHer = sampleDemHeight(33, 32);
   const herGroup = new THREE.Group();
-  herGroup.position.set(10, yHer, 72);
+  herGroup.position.set(33, yHer, 32);
   const herPlinth = new THREE.Mesh(new THREE.BoxGeometry(3.8, 1.2, 2.4), matA);
   herPlinth.position.y = 0.6; herPlinth.userData = { level: 'A', nodeId: 'N.SK' };
   addSchematicOutline(herGroup, herPlinth, lineMatA, 'N.SK', 'A');
@@ -2481,7 +2681,7 @@ function applySceneState() {
   const mosaicCut = STATE.selectedId === 'L.P.MO' && STATE.scale === 'S4';
   for (const [cid, entry] of nodeGroups.entries()) {
     const faze = entry.node.topo.faze || [];
-    const phaseMatch = (STATE.phase === 'SVE' || faze.includes(STATE.phase)) && !(mosaicCut && cid !== 'L.P.MO' && Math.abs(entry.node.topo.x + 52) < entry.node.topo.w / 2 + 4 && Math.abs(entry.node.topo.z + 50) < entry.node.topo.d / 2 + 4);
+    const phaseMatch = (STATE.phase === 'SVE' || faze.includes(STATE.phase)) && !(mosaicCut && cid !== 'L.P.MO' && Math.abs(entry.node.topo.x + 27.9) < entry.node.topo.w / 2 + 4 && Math.abs(entry.node.topo.z + 49.5) < entry.node.topo.d / 2 + 4);
     entry.group.visible = phaseMatch;
     if (!phaseMatch) continue;
 
@@ -3024,7 +3224,7 @@ function setScale(scaleId, immediate = false) {
   }
 
   if (scaleId === 'S0') flyTo([0, 2900, 3600], [200, 0, -200], immediate);
-  else if (scaleId === 'S1') flyTo([450, 720, 1080], [420, 0, -80], immediate);
+  else if (scaleId === 'S1') flyTo([640, 620, 760], [620, 0, -100], immediate);
   else if (scaleId === 'S2') flyTo([-175, 130, 215], [18, 6, -12], immediate);
   else if (scaleId === 'S3') flyTo([-95, 58, 95], [-20, 8, -10], immediate);
   else if (scaleId === 'S4') {
@@ -3671,13 +3871,13 @@ function toggleWalk(force) {
     const selEntry = nodeGroups.get(STATE.selectedId);
     let focusX = controls.target.x, focusZ = controls.target.z;
     const isContainerNode = ['L', 'L.U', 'L.U.1', 'L.U.2', 'L.P', 'L.H', 'L.MG'].includes(STATE.selectedId);
-    if (STATE.scale === 'S1' && Math.hypot(focusX - 420, focusZ - (-65)) < 120) {
-      // U S1 pogledu fokus je kod Tetrapilona (L.TP): postavi šetača ispred Tetrapilona na y = 0
-      focusX = 420; focusZ = -65;
+    if (STATE.scale === 'S1' && Math.hypot(focusX - P_TP[0], focusZ - P_TP[1]) < 120) {
+      // U S1 pogledu fokus je kod Tetrapilona (L.TP): postavi šetača ispred Tetrapilona na tlo
+      focusX = P_TP[0]; focusZ = P_TP[1];
     } else if (selEntry && selEntry.node.topo && !isContainerNode) {
       focusX = selEntry.node.topo.x;
       focusZ = selEntry.node.topo.z;
-    } else if (Math.abs(focusX) > 950 || Math.abs(focusZ) > 550) {
+    } else if (Math.abs(focusX) > 1300 || Math.abs(focusZ) > 550) {
       focusX = -18; focusZ = -8; // Unutrašnja promenada palate prema Palati I i Velikom hramu
     }
     // Postavi šetača na slobodno tlo ~28 m ispred fokusne tačke, uvek na y >= 0
@@ -3819,7 +4019,7 @@ document.addEventListener('mousemove', (e) => {
 /* ── 12c. INTERAKTIVNA 2D RADAR-MINIMAPA (Utvrđenje, Tetrapilon, Magura i konus kamere) ── */
 const mmCanvas = document.getElementById('minimap-canvas');
 const mmCtx = mmCanvas ? mmCanvas.getContext('2d') : null;
-const MM_BOUNDS = { xMin: -230, xMax: 1040, zMin: -280, zMax: 240 };
+const MM_BOUNDS = { xMin: -230, xMax: 1260, zMin: -300, zMax: 240 };
 
 function worldToMm(x, z) {
   const w = mmCanvas.width, h = mmCanvas.height;
@@ -3842,18 +4042,18 @@ function drawMinimap() {
   mmCtx.fillRect(0, 0, w, h);
 
   // Osa apoteoze
-  const [ax0, az0] = worldToMm(-130, 2);
-  const [ax1, az1] = worldToMm(905, -135);
   mmCtx.strokeStyle = isNight ? 'rgba(224,122,56,0.45)' : 'rgba(158,42,43,0.42)';
   mmCtx.lineWidth = 1.5;
   mmCtx.setLineDash([4, 3]);
-  mmCtx.beginPath(); mmCtx.moveTo(ax0, az0); mmCtx.lineTo(ax1, az1); mmCtx.stroke();
+  mmCtx.beginPath();
+  [P_ZK, P_IK, P_TP, P_G2, P_M1, P_T4, P_T6, P_M2].forEach(([x, z], i) => { const [px, pz] = worldToMm(x, z); if (i) mmCtx.lineTo(px, pz); else mmCtx.moveTo(px, pz); });
+  mmCtx.stroke();
   mmCtx.setLineDash([]);
 
-  // Brdo Magura kontura
-  const [mx, mz] = worldToMm(880, -135);
+  // Brdo Magura kontura (vrh sa mauzolejima i tumulima, R04 Plan XLIV / OSM)
+  const [mx, mz] = worldToMm(geoXZ('L.MG.MZ', null, [1148, 27])[0], geoXZ('L.MG.MZ', null, [1148, 27])[1]);
   mmCtx.strokeStyle = isNight ? '#445264' : '#b8ad98';
-  mmCtx.beginPath(); mmCtx.arc(mx, mz, 36, 0, Math.PI * 2); mmCtx.stroke();
+  mmCtx.beginPath(); mmCtx.arc(mx, mz, 22, 0, Math.PI * 2); mmCtx.stroke();
 
   // Arhitektonski čvorovi
   for (const c of DATA.cvorovi) {
@@ -3863,7 +4063,21 @@ function drawMinimap() {
     const rw = Math.max(3, (t.w / (MM_BOUNDS.xMax - MM_BOUNDS.xMin)) * w);
     const rd = Math.max(3, (t.d / (MM_BOUNDS.zMax - MM_BOUNDS.zMin)) * h);
     const isSel = c.id === STATE.selectedId;
-    if (c.id === 'L.U.2' || c.id === 'L.U.1') {
+    const polMm = (c.id === 'L.U.2' || c.id === 'L.U.1') && c.geometrija && Array.isArray(c.geometrija.poligon_xz) && c.geometrija.poligon_xz.length > 3 ? c.geometrija.poligon_xz : null;
+    const kuleMm = c.id === 'L.U.K' && c.geometrija && c.geometrija.delovi ? Object.values(c.geometrija.delovi).filter(k => k && k.centar_xz) : null;
+    if (polMm) {
+      mmCtx.strokeStyle = isSel ? (isNight ? '#e07a38' : '#9e2a2b') : (isNight ? '#8fa0b2' : '#4a4339');
+      mmCtx.lineWidth = c.id === 'L.U.2' ? 2 : 1;
+      mmCtx.beginPath();
+      polMm.forEach(([x, z], i) => { const [px, pz] = worldToMm(x, z); if (i) mmCtx.lineTo(px, pz); else mmCtx.moveTo(px, pz); });
+      mmCtx.stroke();
+    } else if (kuleMm) {
+      mmCtx.fillStyle = isSel ? (isNight ? '#e07a38' : '#9e2a2b') : (isNight ? '#6e7b8a' : '#8c7e6a');
+      for (const k of kuleMm) {
+        const [px, pz] = worldToMm(k.centar_xz[0], k.centar_xz[1]);
+        mmCtx.beginPath(); mmCtx.arc(px, pz, Math.max(1.5, ((k.promer_m || 22) / 2 / (MM_BOUNDS.xMax - MM_BOUNDS.xMin)) * w), 0, Math.PI * 2); mmCtx.fill();
+      }
+    } else if (c.id === 'L.U.2' || c.id === 'L.U.1') {
       mmCtx.strokeStyle = isSel ? (isNight ? '#e07a38' : '#9e2a2b') : (isNight ? '#8fa0b2' : '#4a4339');
       mmCtx.lineWidth = c.id === 'L.U.2' ? 2 : 1;
       mmCtx.strokeRect(cx - rw / 2, cz - rd / 2, rw, rd);
@@ -4045,6 +4259,9 @@ resize();
   if (hProj && ['2D', '25D', '3D'].includes(hProj) && hProj !== STATE.projMode) {
     setProjMode(hProj, true);
   }
+  // Ponovljiv pogled za dokaz (npr. kroz istočnu kapiju ka Maguri): #kamera=x,y,z,tx,ty,tz u metrima modela
+  const hKam = (h.get('kamera') || '').split(',').map(Number);
+  if (hKam.length === 6 && hKam.every(Number.isFinite)) flyTo(hKam.slice(0, 3), hKam.slice(3), true);
   updateS4StripVisibility();
 }
 applySceneState();

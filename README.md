@@ -38,8 +38,16 @@ Ostali izvori (`W01–W79`) potiču iz javnih naučnih baza; licenca svakog stoj
 Atlas je izgrađen u sistemu **Svemir** — istraživačkoj i inženjerskoj arhitekturi procesa koju razvija **Semir Poturak**. U Svemiru više nezavisnih AI umova, domenskih departmana Univerziteta Svemira (`svemir-arheologija`, `svemir-web-3d`, `svemir-design`, `svemir-lepota`, `svemir-bim-cad-gis`) i determinističkih alata za proveru sarađuje po pravilu **dokaz pre piksela**:
 
 1. **82 izvora i 2.906 strana** indeksirano je sa mapiranjem štampanih strana (`1.981/2.906` jedinica) i FTS5 pretragom (`32.256` pominjanja kroz `66` čvorova).
-2. **83 formalizovane tvrdnje sa 226 dokaza** vezuje svaku prostornu i hronološku odluku za tačan izvor, stranu, citat/sidro, SHA-256 heš i eksplicitnu granicu zaključka.
+2. **88 formalizovanih tvrdnji sa 250 dokaza** vezuje svaku prostornu i hronološku odluku za tačan izvor, stranu, citat/sidro, SHA-256 heš i eksplicitnu granicu zaključka.
 3. **Kontinuum projekcija (`2D Nacrt` ↔ `2.5D Aksonometrija` ↔ `3D Perspektiva` ↔ `Šetnja u prvom licu` na 1,65 m)** uz interaktivnu **2D radar-minimapu**, sunčeve senke pod kontrolom ugla svetla (*Raking Light*), analitički presek i modal **`O atlasu · Svemir`**.
+
+## Faza 7 · Metrologija i prostorna tačnost (decembar 2026)
+
+- **Mere proverene prema planovima.** Veliki hram (7 × 5 modula, lakat 47,2 cm), tetrapilon, peristil, terme, horeum i mali hram. Dve mere iz literature pripadale su drugim lokalitetima (terme iz Sirmijuma, peristil iz Medijane) i zamenjene su merama sa Plana V.
+- **Utvrđenje po objavljenim planovima.** Mlađi bedem kao šestougao ose kurtina sa 20 kula i obe kapije, stariji bedem sa 16 kula (I–XVI), Palata I (dvorana D nad mozaicima, oktogon, otvoren peristil sa stubovima i fontanom), Palata II (D3 pod ~14°, D4, D5, mali hram slobodan u dvorištu) i južne građevine E, F, G, J.
+- **Sveta osa Magure.** Mauzoleji i konsekracioni tumuli na vrhu Magure (R04 Plan XLIV i © OpenStreetMap), tetrapilon na severnoj padini, put povorke i vizura kroz istočnu kapiju; brdo se gradi iz visinskog modela.
+- **Poreklo položaja.** Položaji i obrisi preuzeti su sa objavljenih planova (R04 Plan V, VI, XXXII, XXXIV, XLI–XLIV; UNESCO dosije #1253, str. 55) kao činjenice uz navod izvora, sa nesigurnošću oko ±5 m (vidi tačku 5 u [`LICENSE`](LICENSE)).
+- Sporno i otvoreno je vidljivo u [`MAPA.md`](MAPA.md): npr. širina građevine F (R04 19,40 m prema planu ~32,8 m) i mere mauzoleja.
 
 ## Šta je ovde
 
@@ -47,9 +55,9 @@ Atlas je izgrađen u sistemu **Svemir** — istraživačkoj i inženjerskoj arhi
 |---|---|
 | [`atlas/index.html`](atlas/index.html) | Interaktivni 3D instrument (Three.js r186, bez mrežnih zahteva, radi i na telefonu): reljef Copernicus GLO-30, 27 prostornih celina sa nivoom sigurnosti A/B/C, 16 georeferenciranih planova (taster `P`), geofizika i UNESCO zone (taster `G`), rimski putevi DARMC, graf veza znanja. |
 | [`SAZETAK.md`](SAZETAK.md) | Sažetak na jednoj strani, proveren prema korpusu ([`pregled/PROVERA-SAZETKA.md`](pregled/PROVERA-SAZETKA.md)). |
-| [`MAPA.md`](MAPA.md) · [`baza/otvoreno.json`](baza/otvoreno.json) | Mapa svega što projekat ima i 12 otvorenih pitanja sa stanjem i tvrdnjama na koje se oslanjaju. |
+| [`MAPA.md`](MAPA.md) · [`baza/otvoreno.json`](baza/otvoreno.json) | Mapa svega što projekat ima i 15 otvorenih pitanja sa stanjem i tvrdnjama na koje se oslanjaju. |
 | [`IZVORI.md`](IZVORI.md) · [`baza/izvori.json`](baza/izvori.json) | Katalog 82 izvora (8 R + 74 W): autor, godina, izdanje, nivo T1–T3, licenca, SHA-256. |
-| `baza/tvrdnje-*.jsonl` | **83 tvrdnje, 226 dokaza**: umetnost, vizuelno, slojevi, datovanje bazilike, topologija, putevi, veliki hram. Svaki dokaz nosi izvor, PDF i štampanu stranu, citat, sidro i heš. |
+| `baza/tvrdnje-*.jsonl` | **88 tvrdnji, 250 dokaza**: umetnost, vizuelno, slojevi, datovanje bazilike, topologija, putevi, hramovi i metrologija. Svaki dokaz nosi izvor, PDF i štampanu stranu, citat, sidro i heš. |
 | `baza/geometrija.json` · `baza/georef/` | Obrisi i visine 27 celina, 9 geomagnetskih anomalija, UNESCO poligoni; kontrolne tačke i afine transformacije planova. |
 | [`pregled/`](pregled/) | 6 tematskih forenzičkih dosijea (TOPOLOGIJA, UMETNOST, SLOJEVI, DATOVANJE-BAZILIKE, PLANOVI, PUTEVI) i automatski pregledi čvorova (indeks pominjanja: izvor i PDF strana, bez doslovnih isečaka). |
 | [`atlas/ATLAS.md`](atlas/ATLAS.md) · [`INSTRUMENT.md`](atlas/INSTRUMENT.md) · [`ART_BIBLE.md`](atlas/ART_BIBLE.md) | Rečenica atlasa, razmere S0–S4, teorija instrumenta, vizuelni ugovor. |

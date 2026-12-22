@@ -18,6 +18,7 @@ svog porekla. This repository is licensed by layer, as follows.
    graf i katalog atlasa. Navod: Končarević B., Poturak S., Felix Romuliana —
    epistemički 3D atlas (CITATION.cff).
    BY-SA čuva otvorenost: izvedena dela ostaju pod istom licencom.
+   Izuzetak: položaji i obrisi iz tačke 5 nisu sopstveni podatak.
 
 3. Izvedeni slojevi trećih lica / Third-party derived layers
    Zadržavaju licencu izvora. Licenca svakog izvora stoji u
@@ -39,6 +40,27 @@ svog porekla. This repository is licensed by layer, as follows.
    fotografije pripadaju autorima i izdavačima i ova licenca ih ne
    obuhvata. Slike strana iz tih publikacija nisu u repozitorijumu dok
    nosilac prava pisano ne potvrdi objavu (izvori/renderi/PRAVA.md).
+
+5. Položaji i obrisi sa objavljenih planova / Positions and outlines from
+   published plans
+   Centri, zaokreti, pravougaoni obrisi, osa bedema i centri kula koji u
+   baza/geometrija.json i atlas/atlas-podaci.js nose oznaku MERA-PLAN
+   izmereni su na situacionom planu Republičkog zavoda za zaštitu spomenika
+   kulture, objavljenom kao Plan V u R04 (Arheološki institut, 2010,
+   PDF str. 55) i u UNESCO nominaciji 1253 (W20, str. 55–60), i na
+   detaljnim osnovama iz R04 (planovi VI, XXXII, XXXIV, XLI–XLIII).
+   Nesigurnost položaja je ±5 m. To su činjenične mere uz navod izvora,
+   a ne autorsko delo autora atlasa, pa ih tačka 2 ne obuhvata. Planovi
+   ostaju delo svojih nosilaca prava; u repozitorijumu nema ni samih
+   planova, ni njihovih slika, ni precrtanih linija.
+   Positions, rotations, rectangular outlines, the wall axis and tower
+   centres marked MERA-PLAN were measured on the site plan of the Republic
+   Institute for the Protection of Cultural Monuments, published as Plan V
+   in R04 and in UNESCO nomination 1253 (W20), and on the detailed plans
+   in R04. Positional uncertainty is ±5 m. They are factual measurements
+   with attribution, not a work of the atlas authors, and are not covered
+   by item 2. The plans themselves, their images and traced linework are
+   not in this repository.
 
 ----------------------------------------------------------------------
 

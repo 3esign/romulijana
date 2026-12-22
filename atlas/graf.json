@@ -1490,6 +1490,13 @@
    "registar": "tvrdnje-datovanje.jsonl"
   },
   {
+   "id": "RD-010",
+   "tip": "tvrdnja",
+   "tema": "mlađa bazilika — oblik apside i odsustvo kamenog ukrasa",
+   "status": "objavljeni_dokazi_sa_ogranicenjima",
+   "registar": "tvrdnje-datovanje.jsonl"
+  },
+  {
    "id": "RH-001",
    "tip": "tvrdnja",
    "tema": "veliki hram — platforma, jezgro i stereobat",
@@ -1714,6 +1721,13 @@
    "registar": "tvrdnje-slojevi.jsonl"
   },
   {
+   "id": "RS-019",
+   "tip": "tvrdnja",
+   "tema": "promena glavnog ulaza u utvrđenje u VI i X–XI veku",
+   "status": "potkrepljeno_izvedenim_tekstom",
+   "registar": "tvrdnje-slojevi.jsonl"
+  },
+  {
    "id": "RT-001",
    "tip": "tvrdnja",
    "tema": "lokalitet_identifikacija",
@@ -1794,6 +1808,13 @@
    "id": "RT-012",
    "tip": "tvrdnja",
    "tema": "tetrapilon_prilaz",
+   "status": "potkrepljeno_izvedenim_tekstom",
+   "registar": "tvrdnje-topologija.jsonl"
+  },
+  {
+   "id": "RT-013",
+   "tip": "tvrdnja",
+   "tema": "orijentacija_osa_i_zaokret_dekumanusa",
    "status": "potkrepljeno_izvedenim_tekstom",
    "registar": "tvrdnje-topologija.jsonl"
   },
@@ -2004,6 +2025,20 @@
    "id": "RV-010",
    "tip": "tvrdnja",
    "tema": "raspored_mozaika",
+   "status": "vizuelno_pregledano_na_reprodukciji",
+   "registar": "tvrdnje-vizuelno.jsonl"
+  },
+  {
+   "id": "RV-011",
+   "tip": "tvrdnja",
+   "tema": "romulina_apoteoza_i_datumi_r08",
+   "status": "vizuelno_pregledano_na_reprodukciji",
+   "registar": "tvrdnje-vizuelno.jsonl"
+  },
+  {
+   "id": "RV-012",
+   "tip": "tvrdnja",
+   "tema": "orijentacija_lomace_2_plan_sl83_fig16a",
    "status": "vizuelno_pregledano_na_reprodukciji",
    "registar": "tvrdnje-vizuelno.jsonl"
   },
@@ -4132,6 +4167,51 @@
    "tip": "povezuje"
   },
   {
+   "od": "RD-010",
+   "ka": "L.HR",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RD-010",
+   "ka": "L.P.1",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RD-010",
+   "ka": "F.KA",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RD-010",
+   "ka": "F.SV",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "R06",
+   "ka": "RD-010",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "R04",
+   "ka": "RD-010",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "RD-010",
+   "ka": "RS-009",
+   "tip": "dopunjuje"
+  },
+  {
+   "od": "RD-010",
+   "ka": "RS-012",
+   "tip": "dopunjuje"
+  },
+  {
+   "od": "RD-010",
+   "ka": "RD-008",
+   "tip": "povezuje"
+  },
+  {
    "od": "RH-001",
    "ka": "L.H.V",
    "tip": "o_cvoru"
@@ -4277,9 +4357,19 @@
    "tip": "dokazuje"
   },
   {
+   "od": "R04",
+   "ka": "RH-010",
+   "tip": "dokazuje"
+  },
+  {
    "od": "RH-010",
    "ka": "RH-001",
    "tip": "dopunjuje"
+  },
+  {
+   "od": "RH-010",
+   "ka": "RH-011",
+   "tip": "povezuje"
   },
   {
    "od": "RH-011",
@@ -4817,6 +4907,46 @@
    "tip": "zavrsava"
   },
   {
+   "od": "RS-019",
+   "ka": "L.U.IK",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RS-019",
+   "ka": "L.U.ZK",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RS-019",
+   "ka": "F.KA",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RS-019",
+   "ka": "F.SV",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "W20",
+   "ka": "RS-019",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "R04",
+   "ka": "RS-019",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "RS-019",
+   "ka": "RH-008",
+   "tip": "razgranicava"
+  },
+  {
+   "od": "RS-019",
+   "ka": "RS-015",
+   "tip": "povezuje"
+  },
+  {
    "od": "RT-001",
    "ka": "L",
    "tip": "o_cvoru"
@@ -5070,6 +5200,66 @@
    "od": "RT-012",
    "ka": "RP-002",
    "tip": "povezuje_trasu"
+  },
+  {
+   "od": "RT-013",
+   "ka": "L.U.1",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-013",
+   "ka": "L.U.2",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-013",
+   "ka": "L.H.V",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-013",
+   "ka": "L.H.M",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-013",
+   "ka": "L.MG",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-013",
+   "ka": "L.U.ZK",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "R06",
+   "ka": "RT-013",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "R02",
+   "ka": "RT-013",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "R08",
+   "ka": "RT-013",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "W20",
+   "ka": "RT-013",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "RT-013",
+   "ka": "RT-007",
+   "tip": "povezuje"
+  },
+  {
+   "od": "RT-013",
+   "ka": "RT-002",
+   "tip": "povezuje"
   },
   {
    "od": "RU-001",
@@ -5750,6 +5940,96 @@
    "od": "RV-010",
    "ka": "RU-015",
    "tip": "potvrdjuje"
+  },
+  {
+   "od": "RV-011",
+   "ka": "L.MG.K",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RV-011",
+   "ka": "L.MG.M1",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RV-011",
+   "ka": "O.RO",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RV-011",
+   "ka": "O.GA",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RV-011",
+   "ka": "O.LA",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "R08",
+   "ka": "RV-011",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "R01",
+   "ka": "RV-011",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "R04",
+   "ka": "RV-011",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "RV-011",
+   "ka": "RU-018",
+   "tip": "precizira"
+  },
+  {
+   "od": "RV-011",
+   "ka": "RT-011",
+   "tip": "povezuje"
+  },
+  {
+   "od": "RV-012",
+   "ka": "L.MG.K",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RV-012",
+   "ka": "L.MG.M2",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RV-012",
+   "ka": "O.GA",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "R08",
+   "ka": "RV-012",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "R01",
+   "ka": "RV-012",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "R04",
+   "ka": "RV-012",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "RV-012",
+   "ka": "RT-011",
+   "tip": "dopunjuje"
+  },
+  {
+   "od": "RV-012",
+   "ka": "RT-013",
+   "tip": "povezuje"
   },
   {
    "od": "L.P.1",

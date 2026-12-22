@@ -46,12 +46,12 @@
     "L.U": {
       "tip": "Polygon",
       "centar_xz": [
-        0,
-        0
+        1.33,
+        -9.36
       ],
       "dimenzije_m": [
-        236,
-        192
+        237.7,
+        200.7
       ],
       "visine_m": {
         "A": 3.8,
@@ -59,41 +59,66 @@
         "C": 2.2
       },
       "sigurnost": "A",
-      "izvor": "R05 str. 36–37 (PDF p010), R06, W20-p055",
+      "izvor": "situacioni plan Zavoda za zaštitu spomenika kulture (objavljen kao R04 Plan V, PDF str. 55, i W20 str. 55), mlađi bedem (37 lica kurtina u 6 pravaca, debljina 3,70 m); R05 str. 36–37 (PDF p010), R06, W20-p055",
       "strana": 55,
-      "napomena": "Pravougaonik 236 × 192 m je uopštenje zakošenog romboida utvrđenja po dužinama samih kurtina bez izbačenih ugaonih kula (R05 PDF p010 / št. 36–37: južni bedem ~240 m / sa kulama 285 m, severni ~237 m / sa kulama 282 m, zapadni i istočni ~200 m / sa kulama ~250 m; DWG ključni plan NOVI_BEDEMI potvrđuje mere sa kulama na 1–3 %, dok pravougaoni opseg celog romboida sa kulama iznosi 314,6 × 265,4 m).",
+      "napomena": "MERA-PLAN 2026-12-21: poligon = osa kurtina mlađeg bedema (sredina spoljnog i unutrašnjeg lica, debljina 3,70 m), šest pravaca preseknuto u temena JZ, SZ, severni vrh (kod kule 10), SI, istočna kapija i JI. Dužine osa: jug 237,7 m, zapad 200,7 m, sever 149,8 + 82,5 m (lom kod kule 10), istok 102,1 + 98,6 m (lom kod istočne kapije). dimenzije_m = [jug, zapad] po osi, kao i ranije dužine kurtina; obuhvat ose 255,8 × 229,2 m, sa kulama 302,6 × 273,2 m. Kontrola prema R05 PDF p010 / št. 36–37: jug ~240 (R04 Plan V 237,7), zapad i istok ~200 (R04 Plan V 200,7 i 200,7), sever ~237 (R04 Plan V 232,3 po lomljenoj osi); sa kulama jug 285 (R04 Plan V 283,1), zapad ~250 (R04 Plan V 244,4). Pravci prema X modela: jug -2,82°, zapad 98,25°, sever -11,77° i 12,83°; trakt D3 (L.P.2.delovi, 13,75°) je paralelan sa SI delom severnog bedema (12,83°), kako kaže R04 p057. Prevođenje: ključni plan → model preko ose kapija (kao L.T, L.H.M, L.P), neizvesnost položaja ±5 m. Ranije: pravougaonik 236 × 192 m na [0, 0], uopštenje po dužinama kurtina R05; severna ivica D3 (z ≈ −101) bila je 5 m van njega, a sada je 2,8 m unutar unutrašnjeg lica. L.U (sistem odbrane) nosi isti poligon kao mlađi bedem L.U.2; stariji bedem L.U.1 (stariji bedem, R04 Plan VI (PDF str. 58)) ovim korakom nije meren.",
       "poligon_xz": [
         [
-          -118,
-          -96
+          -126.58,
+          105.22
         ],
         [
-          118,
-          -96
+          -97.77,
+          -93.39
         ],
         [
-          118,
-          96
+          48.83,
+          -123.93
         ],
         [
-          -118,
-          96
+          129.25,
+          -105.61
         ],
         [
-          -118,
-          -96
+          111.04,
+          -5.1
+        ],
+        [
+          110.87,
+          93.52
+        ],
+        [
+          -126.58,
+          105.22
         ]
+      ],
+      "debljina_kurtine_m": 3.7,
+      "stranice_ose_m": {
+        "Z": 200.7,
+        "SZ": 149.8,
+        "SI": 82.5,
+        "IS": 102.1,
+        "I": 98.6,
+        "J": 237.7
+      },
+      "obuhvat_ose_m": [
+        255.8,
+        229.2
+      ],
+      "obuhvat_sa_kulama_m": [
+        302.6,
+        273.2
       ]
     },
     "L.U.1": {
       "tip": "Polygon",
       "centar_xz": [
-        -4,
-        2
+        3.03,
+        -12.37
       ],
       "dimenzije_m": [
-        196,
-        158
+        214.4,
+        177.81
       ],
       "visine_m": {
         "A": 2.2,
@@ -101,40 +126,233 @@
         "C": 1.5
       },
       "sigurnost": "A",
-      "izvor": "R06, W20-p060",
+      "izvor": "situacioni plan Zavoda za zaštitu spomenika kulture (objavljen kao R04 Plan V, PDF str. 55, i W20 str. 55), stariji bedem, R04 Plan VI (PDF str. 58) (oznake kula I–XVI); R04 str. 57 (PDF p059) oblik kula; R06, W20-p060",
       "strana": 60,
       "poligon_xz": [
         [
-          -102,
-          -77
+          -111.87,
+          90.16
         ],
         [
-          94,
-          -77
+          -84.82,
+          -85.59
         ],
         [
-          94,
-          81
+          -12.64,
+          -96.79
         ],
         [
-          -102,
-          81
+          41.08,
+          -114.9
         ],
         [
-          -102,
-          -77
+          117.93,
+          -97.6
+        ],
+        [
+          96.45,
+          -11.31
+        ],
+        [
+          102.43,
+          83.8
+        ],
+        [
+          -111.87,
+          90.16
         ]
-      ]
+      ],
+      "debljina_kurtine_m": 1.86,
+      "stranice_ose_m": {
+        "Z": 177.81,
+        "S1": 73.04,
+        "S2": 56.69,
+        "S3": 78.78,
+        "I1": 88.93,
+        "I2": 95.3,
+        "J": 214.4
+      },
+      "obuhvat_ose_m": [
+        229.8,
+        205.06
+      ],
+      "delovi": {
+        "kula I": {
+          "centar_xz": [
+            101.99,
+            0.02
+          ],
+          "oblik": "osmougaona",
+          "promer_m": 12.5,
+          "strana": 8,
+          "ugao_x_deg": -93.6,
+          "uloga": "kapijska (osmougaona, R04)"
+        },
+        "kula II": {
+          "centar_xz": [
+            102.91,
+            -16.37
+          ],
+          "oblik": "osmougaona",
+          "promer_m": 12.5,
+          "strana": 8,
+          "ugao_x_deg": 103.98,
+          "uloga": "kapijska (osmougaona, R04)"
+        },
+        "kula III": {
+          "centar_xz": [
+            100.77,
+            41.71
+          ],
+          "oblik": "pravougaona",
+          "sirina_m": 12,
+          "ugao_x_deg": -93.6,
+          "uloga": "kurtinska ili ugaona (pravougaona, R04)"
+        },
+        "kula IV": {
+          "centar_xz": [
+            109.16,
+            -57.87
+          ],
+          "oblik": "pravougaona",
+          "sirina_m": 12,
+          "ugao_x_deg": 103.98,
+          "uloga": "kurtinska ili ugaona (pravougaona, R04)"
+        },
+        "kula V": {
+          "centar_xz": [
+            103.37,
+            83.03
+          ],
+          "oblik": "pravougaona",
+          "sirina_m": 12,
+          "ugao_x_deg": -1.7,
+          "uloga": "kurtinska ili ugaona (pravougaona, R04)"
+        },
+        "kula VI": {
+          "centar_xz": [
+            118.11,
+            -99.29
+          ],
+          "oblik": "pravougaona",
+          "sirina_m": 12,
+          "ugao_x_deg": 103.98,
+          "uloga": "kurtinska ili ugaona (pravougaona, R04)"
+        },
+        "kula VII": {
+          "centar_xz": [
+            31.78,
+            87.18
+          ],
+          "oblik": "pravougaona",
+          "sirina_m": 12,
+          "ugao_x_deg": -1.7,
+          "uloga": "kurtinska ili ugaona (pravougaona, R04)"
+        },
+        "kula VIII": {
+          "centar_xz": [
+            50.42,
+            -115.52
+          ],
+          "oblik": "pravougaona",
+          "sirina_m": 12,
+          "ugao_x_deg": -18.63,
+          "uloga": "kurtinska ili ugaona (pravougaona, R04)"
+        },
+        "kula IX": {
+          "centar_xz": [
+            -40.73,
+            89.4
+          ],
+          "oblik": "pravougaona",
+          "sirina_m": 12,
+          "ugao_x_deg": -1.7,
+          "uloga": "kurtinska ili ugaona (pravougaona, R04)"
+        },
+        "kula X": {
+          "centar_xz": [
+            -13.9,
+            -96.44
+          ],
+          "oblik": "pravougaona",
+          "sirina_m": 12,
+          "ugao_x_deg": -18.63,
+          "uloga": "kurtinska ili ugaona (pravougaona, R04)"
+        },
+        "kula XI": {
+          "centar_xz": [
+            -113.55,
+            89.11
+          ],
+          "oblik": "pravougaona",
+          "sirina_m": 12,
+          "ugao_x_deg": -1.7,
+          "uloga": "kurtinska ili ugaona (pravougaona, R04)"
+        },
+        "kula XII": {
+          "centar_xz": [
+            -88.61,
+            -85.27
+          ],
+          "oblik": "pravougaona",
+          "sirina_m": 12,
+          "ugao_x_deg": 171.18,
+          "uloga": "kurtinska ili ugaona (pravougaona, R04)"
+        },
+        "kula XIII": {
+          "centar_xz": [
+            -105.95,
+            47.6
+          ],
+          "oblik": "pravougaona",
+          "sirina_m": 12,
+          "ugao_x_deg": -81.25,
+          "uloga": "kurtinska ili ugaona (pravougaona, R04)"
+        },
+        "kula XIV": {
+          "centar_xz": [
+            -89.6,
+            -44.36
+          ],
+          "oblik": "pravougaona",
+          "sirina_m": 12,
+          "ugao_x_deg": -81.25,
+          "uloga": "kurtinska ili ugaona (pravougaona, R04)"
+        },
+        "kula XV": {
+          "centar_xz": [
+            -102.84,
+            4.64
+          ],
+          "oblik": "osmougaona",
+          "promer_m": 12.5,
+          "strana": 8,
+          "ugao_x_deg": -81.25,
+          "uloga": "kapijska (osmougaona, R04)"
+        },
+        "kula XVI": {
+          "centar_xz": [
+            -98.71,
+            -10.97
+          ],
+          "oblik": "osmougaona",
+          "promer_m": 12.5,
+          "strana": 8,
+          "ugao_x_deg": -81.25,
+          "uloga": "kapijska (osmougaona, R04)"
+        }
+      },
+      "napomena": "MERA-PLAN 2026-12-22: poligon = osa kurtina starijeg bedema (sredina dva lica, debljina 1,86 m; na S vrhu–SI izmereno samo spoljno lice, osa uzeta 0,9 m unutra). Sedam pravaca: zapad 177,8, sever 73,0 + 56,7 + 78,8 (lom kod kule X i vrh kod kule VIII, paralelno sa mlađim bedemom), istok 88,9 + 95,3 (lom kod istočne kapije), jug 214,4 m; obuhvat ose 229,8 × 205,1 m. dimenzije_m = [jug, zapad] po osi, kao kod L.U.2. 16 kula I–XVI po oznakama ključnog plana: kapijske I, II (istok) i XV, XVI (zapad) osmougaone, ostalih 12 pravougaone, kako kaže R04 str. 57 (PDF p059); pravougaone na crtežu ~12 × 12 m, osmougaone ~12,5 m. Kontrola R04 str. 53 (mlađi bedem „na 10,95 m, uporedo“): razmak lica na crtežu 7,8–14,7 m, na severozapadu 10,99 m. Prevođenje kao kod L.U.2 (osa kapija), neizvesnost ±5 m. Ranije: pravougaonik 196 × 158 m na [−4, 2], zaokrenut +2,8° (na suprotnu stranu od bedema), sa 6 šematskih kula."
     },
     "L.U.2": {
       "tip": "Polygon",
       "centar_xz": [
-        0,
-        0
+        1.33,
+        -9.36
       ],
       "dimenzije_m": [
-        232,
-        188
+        237.7,
+        200.7
       ],
       "visine_m": {
         "A": 4.5,
@@ -142,41 +360,66 @@
         "C": 2.5
       },
       "sigurnost": "A",
-      "izvor": "R05 str. 36–37 (PDF p010), R06, W02-p003",
+      "izvor": "situacioni plan Zavoda za zaštitu spomenika kulture (objavljen kao R04 Plan V, PDF str. 55, i W20 str. 55), mlađi bedem (37 lica kurtina u 6 pravaca, debljina 3,70 m); R05 str. 36–37 (PDF p010), R06, W02-p003",
       "strana": 3,
-      "napomena": "Pravougaoni 3D model 232 × 188 m je uopštenje romboida mlađeg utvrđenja (R05 PDF p010 / št. 36–37: kurtine ~240/237 × ~200 m, sa ugaonim kulama ~285/282 × ~250 m; istočna i zapadna strana su u DWG ključnom planu zakošene za 31–41 m po X).",
+      "napomena": "MERA-PLAN 2026-12-21: poligon = osa kurtina mlađeg bedema (sredina spoljnog i unutrašnjeg lica, debljina 3,70 m), šest pravaca preseknuto u temena JZ, SZ, severni vrh (kod kule 10), SI, istočna kapija i JI. Dužine osa: jug 237,7 m, zapad 200,7 m, sever 149,8 + 82,5 m (lom kod kule 10), istok 102,1 + 98,6 m (lom kod istočne kapije). dimenzije_m = [jug, zapad] po osi, kao i ranije dužine kurtina; obuhvat ose 255,8 × 229,2 m, sa kulama 302,6 × 273,2 m. Kontrola prema R05 PDF p010 / št. 36–37: jug ~240 (R04 Plan V 237,7), zapad i istok ~200 (R04 Plan V 200,7 i 200,7), sever ~237 (R04 Plan V 232,3 po lomljenoj osi); sa kulama jug 285 (R04 Plan V 283,1), zapad ~250 (R04 Plan V 244,4). Pravci prema X modela: jug -2,82°, zapad 98,25°, sever -11,77° i 12,83°; trakt D3 (L.P.2.delovi, 13,75°) je paralelan sa SI delom severnog bedema (12,83°), kako kaže R04 p057. Prevođenje: ključni plan → model preko ose kapija (kao L.T, L.H.M, L.P), neizvesnost položaja ±5 m. Ranije: pravougaonik 236 × 192 m na [0, 0], uopštenje po dužinama kurtina R05; severna ivica D3 (z ≈ −101) bila je 5 m van njega, a sada je 2,8 m unutar unutrašnjeg lica.",
       "poligon_xz": [
         [
-          -116,
-          -94
+          -126.58,
+          105.22
         ],
         [
-          116,
-          -94
+          -97.77,
+          -93.39
         ],
         [
-          116,
-          94
+          48.83,
+          -123.93
         ],
         [
-          -116,
-          94
+          129.25,
+          -105.61
         ],
         [
-          -116,
-          -94
+          111.04,
+          -5.1
+        ],
+        [
+          110.87,
+          93.52
+        ],
+        [
+          -126.58,
+          105.22
         ]
+      ],
+      "debljina_kurtine_m": 3.7,
+      "stranice_ose_m": {
+        "Z": 200.7,
+        "SZ": 149.8,
+        "SI": 82.5,
+        "IS": 102.1,
+        "I": 98.6,
+        "J": 237.7
+      },
+      "obuhvat_ose_m": [
+        255.8,
+        229.2
+      ],
+      "obuhvat_sa_kulama_m": [
+        302.6,
+        273.2
       ]
     },
     "L.U.K": {
       "tip": "Polygon",
       "centar_xz": [
-        0,
-        -94
+        -5.25,
+        -124.7
       ],
       "dimenzije_m": [
-        22,
-        22
+        22.74,
+        22.74
       ],
       "visine_m": {
         "A": 5.2,
@@ -184,52 +427,291 @@
         "C": 3.5
       },
       "sigurnost": "B",
-      "izvor": "R06, W02-p012",
+      "izvor": "situacioni plan Zavoda za zaštitu spomenika kulture (objavljen kao R04 Plan V, PDF str. 55, i W20 str. 55), mlađi bedem (37 lica kurtina u 6 pravaca, debljina 3,70 m); R06, W02-p012",
       "strana": 12,
       "poligon_xz": [
         [
-          11,
-          -94
+          6.12,
+          -124.7
         ],
         [
-          7.8,
-          -86.2
+          4.6,
+          -119.01
         ],
         [
-          0,
-          -83
+          0.43,
+          -114.85
         ],
         [
-          -7.8,
-          -86.2
+          -5.25,
+          -113.33
         ],
         [
-          -11,
-          -94
+          -10.94,
+          -114.85
         ],
         [
-          -7.8,
-          -101.8
+          -15.1,
+          -119.01
         ],
         [
-          0,
-          -105
+          -16.62,
+          -124.7
         ],
         [
-          7.8,
-          -101.8
+          -15.1,
+          -130.38
         ],
         [
-          11,
-          -94
+          -10.94,
+          -134.54
+        ],
+        [
+          -5.25,
+          -136.07
+        ],
+        [
+          0.43,
+          -134.54
+        ],
+        [
+          4.6,
+          -130.38
+        ],
+        [
+          6.12,
+          -124.7
         ]
-      ]
+      ],
+      "napomena": "MERA-PLAN 2026-12-21: 20 kula mlađeg bedema izmereno na ključnom planu (fit kruga na poligonalni obris, odstupanje temena ≤ 0,25 m; kontrola: centar koncentričnih krugova u 16 kula, razlika ≤ 0,52 m). Ugaone kule 5, 6, 15 i 16 su 16-strane, prečnika ~26,4 m; kurtinske i kapijske 10- i 12-strane, ~22,7 m (natpisi „16/12/10 стр“ na planu). Kutija čvora je kula 12 na severnom bedemu; svih 20 je u delovi. Ranije: jedna šematska kutija 22 × 22 m na [0, −94], unutar kompleksa palate.",
+      "delovi": {
+        "kula 1": {
+          "centar_xz": [
+            122.58,
+            10.72
+          ],
+          "promer_m": 22.8,
+          "strana": 12,
+          "uloga": "kapijska",
+          "fit_odstupanje_m": 0.19,
+          "kontrola_krug_m": 0.15
+        },
+        "kula 2": {
+          "centar_xz": [
+            124.73,
+            -18.98
+          ],
+          "promer_m": 22.78,
+          "strana": 12,
+          "uloga": "kapijska",
+          "fit_odstupanje_m": 0.25,
+          "kontrola_krug_m": 0.19
+        },
+        "kula 3": {
+          "centar_xz": [
+            122.67,
+            53.59
+          ],
+          "promer_m": 22.59,
+          "strana": 10,
+          "uloga": "kurtinska",
+          "fit_odstupanje_m": 0.23,
+          "kontrola_krug_m": 0.14
+        },
+        "kula 4": {
+          "centar_xz": [
+            133.81,
+            -66.07
+          ],
+          "promer_m": 22.57,
+          "strana": 10,
+          "uloga": "kurtinska",
+          "fit_odstupanje_m": 0.24,
+          "kontrola_krug_m": 0.16
+        },
+        "kula 5": {
+          "centar_xz": [
+            120.2,
+            102.51
+          ],
+          "promer_m": 26.39,
+          "strana": 16,
+          "uloga": "ugaona",
+          "fit_odstupanje_m": 0.04,
+          "kontrola_krug_m": null
+        },
+        "kula 6": {
+          "centar_xz": [
+            139.97,
+            -113.29
+          ],
+          "promer_m": 26.39,
+          "strana": 16,
+          "uloga": "ugaona",
+          "fit_odstupanje_m": 0.04,
+          "kontrola_krug_m": null
+        },
+        "kula 7": {
+          "centar_xz": [
+            68.51,
+            107.51
+          ],
+          "promer_m": 22.61,
+          "strana": 10,
+          "uloga": "kurtinska",
+          "fit_odstupanje_m": 0.2,
+          "kontrola_krug_m": 0.34
+        },
+        "kula 8": {
+          "centar_xz": [
+            96.11,
+            -125.27
+          ],
+          "promer_m": 22.6,
+          "strana": 10,
+          "uloga": "kurtinska",
+          "fit_odstupanje_m": 0.21,
+          "kontrola_krug_m": 0.35
+        },
+        "kula 9": {
+          "centar_xz": [
+            19.49,
+            109.98
+          ],
+          "promer_m": 22.75,
+          "strana": 12,
+          "uloga": "kurtinska",
+          "fit_odstupanje_m": 0.2,
+          "kontrola_krug_m": 0.33
+        },
+        "kula 10": {
+          "centar_xz": [
+            42.29,
+            -134.71
+          ],
+          "promer_m": 22.75,
+          "strana": 12,
+          "uloga": "kurtinska",
+          "fit_odstupanje_m": 0.2,
+          "kontrola_krug_m": 0.14
+        },
+        "kula 11": {
+          "centar_xz": [
+            -30.35,
+            112.48
+          ],
+          "promer_m": 22.75,
+          "strana": 12,
+          "uloga": "kurtinska",
+          "fit_odstupanje_m": 0.19,
+          "kontrola_krug_m": 0.33
+        },
+        "kula 12": {
+          "centar_xz": [
+            -5.25,
+            -124.7
+          ],
+          "promer_m": 22.74,
+          "strana": 12,
+          "uloga": "kurtinska",
+          "fit_odstupanje_m": 0.21,
+          "kontrola_krug_m": 0.15
+        },
+        "kula 13": {
+          "centar_xz": [
+            -79.79,
+            114.8
+          ],
+          "promer_m": 22.61,
+          "strana": 10,
+          "uloga": "kurtinska",
+          "fit_odstupanje_m": 0.21,
+          "kontrola_krug_m": 0.34
+        },
+        "kula 14": {
+          "centar_xz": [
+            -52.98,
+            -114.73
+          ],
+          "promer_m": 22.6,
+          "strana": 10,
+          "uloga": "kurtinska",
+          "fit_odstupanje_m": 0.22,
+          "kontrola_krug_m": 0.42
+        },
+        "kula 15": {
+          "centar_xz": [
+            -136.26,
+            113.96
+          ],
+          "promer_m": 26.39,
+          "strana": 16,
+          "uloga": "ugaona",
+          "fit_odstupanje_m": 0.04,
+          "kontrola_krug_m": null
+        },
+        "kula 16": {
+          "centar_xz": [
+            -106.73,
+            -102.02
+          ],
+          "promer_m": 26.36,
+          "strana": 16,
+          "uloga": "ugaona",
+          "fit_odstupanje_m": 0.14,
+          "kontrola_krug_m": null
+        },
+        "kula 17": {
+          "centar_xz": [
+            -132.14,
+            62.13
+          ],
+          "promer_m": 22.59,
+          "strana": 10,
+          "uloga": "kurtinska",
+          "fit_odstupanje_m": 0.23,
+          "kontrola_krug_m": 0.52
+        },
+        "kula 18": {
+          "centar_xz": [
+            -115.44,
+            -53.61
+          ],
+          "promer_m": 22.6,
+          "strana": 10,
+          "uloga": "kurtinska",
+          "fit_odstupanje_m": 0.22,
+          "kontrola_krug_m": 0.51
+        },
+        "kula 19": {
+          "centar_xz": [
+            -125.62,
+            17.47
+          ],
+          "promer_m": 22.75,
+          "strana": 12,
+          "uloga": "kapijska",
+          "fit_odstupanje_m": 0.23,
+          "kontrola_krug_m": 0.3
+        },
+        "kula 20": {
+          "centar_xz": [
+            -121.63,
+            -13.47
+          ],
+          "promer_m": 22.76,
+          "strana": 12,
+          "uloga": "kapijska",
+          "fit_odstupanje_m": 0.19,
+          "kontrola_krug_m": 0.29
+        }
+      }
     },
     "L.U.IK": {
       "tip": "Polygon",
       "centar_xz": [
-        118,
-        -4
+        123.66,
+        -4.13
       ],
       "dimenzije_m": [
         18,
@@ -241,35 +723,36 @@
         "C": 3.2
       },
       "sigurnost": "A",
-      "izvor": "R06, R04",
+      "izvor": "situacioni plan Zavoda za zaštitu spomenika kulture (objavljen kao R04 Plan V, PDF str. 55, i W20 str. 55), mlađi bedem (37 lica kurtina u 6 pravaca, debljina 3,70 m); R06, R04",
       "strana": 58,
       "poligon_xz": [
         [
-          109,
-          -21
+          114.66,
+          -21.13
         ],
         [
-          127,
-          -21
+          132.66,
+          -21.13
         ],
         [
-          127,
-          13
+          132.66,
+          12.87
         ],
         [
-          109,
-          13
+          114.66,
+          12.87
         ],
         [
-          109,
-          -21
+          114.66,
+          -21.13
         ]
-      ]
+      ],
+      "napomena": "MERA-PLAN 2026-12-21: centar kapije = sredina kula 1 i 2 (razmak centara 29,8 m) na ključnom planu, isto sidro kao osa kapija u prevođenju; ranije [118, −4]. Mere kutije 18 × 34 m nisu merene."
     },
     "L.U.ZK": {
       "tip": "Polygon",
       "centar_xz": [
-        -118,
+        -123.63,
         2
       ],
       "dimenzije_m": [
@@ -282,40 +765,41 @@
         "C": 3
       },
       "sigurnost": "B",
-      "izvor": "R06, RU-004",
+      "izvor": "situacioni plan Zavoda za zaštitu spomenika kulture (objavljen kao R04 Plan V, PDF str. 55, i W20 str. 55), mlađi bedem (37 lica kurtina u 6 pravaca, debljina 3,70 m); R06, RU-004",
       "strana": 58,
       "poligon_xz": [
         [
-          -127,
+          -132.63,
           -14
         ],
         [
-          -109,
+          -114.63,
           -14
         ],
         [
-          -109,
+          -114.63,
           18
         ],
         [
-          -127,
+          -132.63,
           18
         ],
         [
-          -127,
+          -132.63,
           -14
         ]
-      ]
+      ],
+      "napomena": "MERA-PLAN 2026-12-21: centar kapije = sredina kula 19 i 20 (razmak centara 31,2 m) na ključnom planu, isto sidro kao osa kapija u prevođenju; ranije [−118, 2]. Mere kutije 18 × 32 m nisu merene."
     },
     "L.P": {
       "tip": "Polygon",
       "centar_xz": [
-        -24,
-        -38
+        16.4,
+        -56.6
       ],
       "dimenzije_m": [
-        110,
-        78
+        174.7,
+        89.1
       ],
       "visine_m": {
         "A": 1.2,
@@ -323,40 +807,41 @@
         "C": 0
       },
       "sigurnost": "A",
-      "izvor": "R04-p199, R06",
-      "strana": 199,
+      "izvor": "situacioni plan Zavoda za zaštitu spomenika kulture (objavljen kao R04 Plan V, PDF str. 55, i W20 str. 55), obrisi Д1–Д5 (obuhvat obrisa Д1–Д5, 3317 tačaka); R04-p056/p057 (Čanak-Medić i Stojković-Pavelka: palata D1,2, palata D3, zgrada sa koridorom D4, atrijum D5)",
+      "strana": 57,
       "poligon_xz": [
         [
-          -79,
-          -77
+          -70.95,
+          -101.15
         ],
         [
-          31,
-          -77
+          103.75,
+          -101.15
         ],
         [
-          31,
-          1
+          103.75,
+          -12.05
         ],
         [
-          -79,
-          1
+          -70.95,
+          -12.05
         ],
         [
-          -79,
-          -77
+          -70.95,
+          -101.15
         ]
-      ]
+      ],
+      "napomena": "MERA-PLAN 2026-12-21: kompleks palate = pravougaonik oko svih tačaka obrisa Д1–Д5 ključnog plana (Palata I D1–D2 = L.P.1, Palata II D3–D5 = L.P.2), prevedenih u model; mali hram C stoji između dve palate, u dvorištu D3. Prevođenje: ključni plan → model preko ose kapija (kao L.T, L.H.M i L.P.1), neizvesnost položaja ±5 m; kutija je osno poravnata, zaokrenuti omotači trakta su u delovi. Severna ivica D3 (z ≈ −101) izlazi oko 5 m van kutije bedema L.U (z −96): bedem je u modelu pravougaonik, a stvarni severoistočni bedem je izbačen ka severu; bedem nije meren u ovom koraku. Ranija kutija 110 × 78 m na [−24, −38] bila je topološka i nije obuhvatala istočni deo D3 ni sever L.P.1."
     },
     "L.P.1": {
       "tip": "Polygon",
       "centar_xz": [
-        -52,
-        -42
+        -27.9,
+        -49.5
       ],
       "dimenzije_m": [
-        64,
-        58
+        86,
+        74.9
       ],
       "visine_m": {
         "A": 2.6,
@@ -364,40 +849,201 @@
         "C": 3.2
       },
       "sigurnost": "A",
-      "izvor": "R04-p199, R05-p031",
+      "izvor": "situacioni plan Zavoda za zaštitu spomenika kulture (objavljen kao R04 Plan V, PDF str. 55, i W20 str. 55) i detaljna osnova Palate I (R04 Plan XXXIV, PDF str. 91) (obuhvat obrisa D1 i D2, 1999 tačaka), R04-p199, R05-p031",
       "strana": 199,
       "poligon_xz": [
         [
-          -84,
-          -71
+          -70.9,
+          -86.95
         ],
         [
-          -20,
-          -71
+          15.1,
+          -86.95
         ],
         [
-          -20,
-          -13
+          15.1,
+          -12.05
         ],
         [
-          -84,
-          -13
+          -70.9,
+          -12.05
         ],
         [
-          -84,
-          -71
+          -70.9,
+          -86.95
         ]
-      ]
+      ],
+      "napomena": "MERA-PLAN 2026-12-21: obuhvat Palate I = pravougaonik oko svih tačaka obrisa D1 i D2 ključnog plana (hijerarhija: Palata I = D1–D2), prevedenih u model. Ranija kutija 64 × 58 m na [−52, −42] bila je topološka. Prevođenje: detaljna tabla → ključni plan (kruto, 6 parova u A/D/G, rms 0,39 m) → model preko ose kapija (kao L.T i L.H.M), neizvesnost položaja ±5 m; zaokret ose palate −2,0° prema X modela zanemaren u kutiji (ispod neizvesnosti), tačan zaokrenut poligon u L.P.1.delovi. Severna ivica (z ≈ -87) izlazi oko 10 m van kutije L.P (z −77), koja još nije izmerena.",
+      "delovi": {
+        "D1-4 D": {
+          "naziv": "Dvorana sa nišom (prestona/prijemna), dvoja vrata ka peristilu",
+          "centar_xz": [
+            -32.06,
+            -38.93
+          ],
+          "dimenzije_m": [
+            36.06,
+            10.95
+          ],
+          "poligon_xz": [
+            [
+              -49.89,
+              -32.83
+            ],
+            [
+              -13.85,
+              -34.08
+            ],
+            [
+              -14.23,
+              -45.03
+            ],
+            [
+              -50.27,
+              -43.78
+            ],
+            [
+              -49.89,
+              -32.83
+            ]
+          ],
+          "izvor": "R04-p091 36,06 × 10,95 m; R05-p010 36,13 × 10,97 m; R04 Plan XXXIV 35,95–36,65 × 10,77–11,09"
+        },
+        "D1-5 E": {
+          "naziv": "Oktogon (unutrašnji rasponi)",
+          "centar_xz": [
+            -16.37,
+            -30.36
+          ],
+          "dimenzije_m": [
+            6,
+            5.64
+          ],
+          "poligon_xz": [
+            [
+              -19.27,
+              -27.44
+            ],
+            [
+              -13.27,
+              -27.65
+            ],
+            [
+              -13.47,
+              -33.28
+            ],
+            [
+              -19.46,
+              -33.08
+            ],
+            [
+              -19.27,
+              -27.44
+            ]
+          ],
+          "izvor": "R04 Plan XXXIV unutrašnji rasponi 6,00 × 5,64 m; R04-p135 razdvaja D, E i G"
+        },
+        "D1-6 F": {
+          "naziv": "Peristil = L.P.PE",
+          "centar_xz": [
+            -24.69,
+            -53.76
+          ],
+          "dimenzije_m": [
+            23.5,
+            15.3
+          ],
+          "poligon_xz": [
+            [
+              -36.17,
+              -45.71
+            ],
+            [
+              -12.68,
+              -46.52
+            ],
+            [
+              -13.21,
+              -61.82
+            ],
+            [
+              -36.69,
+              -61
+            ],
+            [
+              -36.17,
+              -45.71
+            ]
+          ],
+          "izvor": "R04-p094, R06-p136"
+        },
+        "D1-7 G": {
+          "naziv": "Severna apsidalna dvorana = L.P.AU (bez apside)",
+          "centar_xz": [
+            -27.89,
+            -71.17
+          ],
+          "dimenzije_m": [
+            11,
+            18.5
+          ],
+          "poligon_xz": [
+            [
+              -33.07,
+              -61.74
+            ],
+            [
+              -22.08,
+              -62.12
+            ],
+            [
+              -22.72,
+              -80.61
+            ],
+            [
+              -33.71,
+              -80.23
+            ],
+            [
+              -33.07,
+              -61.74
+            ]
+          ],
+          "izvor": "R04-p095, R04-p135"
+        },
+        "fontana": {
+          "centar_xz": [
+            -27.25,
+            -53.7
+          ],
+          "izvor": "detaljna osnova (R04 Plan XXXIV), centar pet krugova; R06 št. 106 (sud 1,74 m)"
+        },
+        "prag_G": {
+          "centar_xz": [
+            -27.63,
+            -62
+          ],
+          "izvor": "detaljna osnova (R04 Plan XXXIV), prag G 3,32 m"
+        },
+        "apsida_G_teme": {
+          "centar_xz": [
+            -28.38,
+            -85.3
+          ],
+          "izvor": "R04 Plan XXXIV, unutrašnji luk tetiva 9,66, dubina 4,86 m"
+        },
+        "napomena": "Zaokrenuti poligoni (osa palate −2,0°) u koordinatama modela; mere objavljene, položaj iz R04 Plan XXXIV. Nisu zasebni čvorovi hijerarhije ni parametri matrice (ugovor 135); matrica ih vodi kao entitete L.P.1.D/E/G sa kuriranim merama."
+      }
     },
     "L.P.2": {
       "tip": "Polygon",
       "centar_xz": [
-        38,
-        -44
+        48.7,
+        -59.4
       ],
       "dimenzije_m": [
-        54,
-        50
+        110.2,
+        83.5
       ],
       "visine_m": {
         "A": 2,
@@ -405,40 +1051,149 @@
         "C": 2.4
       },
       "sigurnost": "B",
-      "izvor": "R04, W20-p057",
+      "izvor": "situacioni plan Zavoda za zaštitu spomenika kulture (objavljen kao R04 Plan V, PDF str. 55, i W20 str. 55), obrisi Д1–Д5 (obuhvat obrisa Д3–Д5, 1318 tačaka); R04-p057/p058 (D3, D4, D5; D3 naknadno spojena sa temenosom malog hrama C); R08-p063 (trakti D4 i D5, Romulijana: D4 80 × 18 m)",
       "strana": 57,
       "poligon_xz": [
         [
-          11,
-          -69
+          -6.4,
+          -101.15
         ],
         [
-          65,
-          -69
+          103.8,
+          -101.15
         ],
         [
-          65,
-          -19
+          103.8,
+          -17.65
         ],
         [
-          11,
-          -19
+          -6.4,
+          -17.65
         ],
         [
-          11,
-          -69
+          -6.4,
+          -101.15
         ]
-      ]
+      ],
+      "napomena": "MERA-PLAN 2026-12-21: Palata II = obuhvat D3 (privatna palata u SI četvrti, trasirana uporedo sa bedemima, zato zaokrenuta oko 14° prema X modela), D4 (dugačka zgrada sa koridorom južno od D3) i D5 (atrijum koji D4 povezuje sa Palatom I). Kontrola: zaokrenut omotač D4 na crtežu 80.21 × 18.94 m prema R08 p063 80 × 18 m (+0,3 % po dužini; širina uključuje spoljne zidove). Osna kutija 110.2 × 83.5 m je veća od zbira trakta zbog zaokreta D3; tačni omotači su u delovi. Prevođenje: ključni plan → model preko ose kapija (kao L.T, L.H.M i L.P.1), neizvesnost položaja ±5 m; kutija je osno poravnata, zaokrenuti omotači trakta su u delovi. Severna ivica D3 (z ≈ −101) izlazi oko 5 m van kutije bedema L.U (z −96): bedem je u modelu pravougaonik, a stvarni severoistočni bedem je izbačen ka severu; bedem nije meren u ovom koraku. Ranija kutija 54 × 50 m na [38, −44] bila je topološka (R04, W20-p057).",
+      "delovi": {
+        "D3": {
+          "naziv": "Palata II (privatna): dvorište sa peristilom 2, apsidalna dvorana 3, dvorište 5 = temenos malog hrama C; 21+ prostorija",
+          "centar_xz": [
+            52.19,
+            -72.12
+          ],
+          "dimenzije_m": [
+            98.51,
+            55.01
+          ],
+          "ugao_duze_ose_prema_X_deg": 13.75,
+          "poligon_xz": [
+            [
+              10.88,
+              -110.55
+            ],
+            [
+              106.57,
+              -87.13
+            ],
+            [
+              93.5,
+              -33.69
+            ],
+            [
+              -2.19,
+              -57.11
+            ],
+            [
+              10.88,
+              -110.55
+            ]
+          ],
+          "izvor": "R04-p056/p057/p058; R04 Plan V, Д3 (zaokrenut omotač)"
+        },
+        "D4": {
+          "naziv": "Zgrada sa koridorom: koridor 1 širok 4 m na jugu, sedam prostorija 2–8, velika dvorana 2 dugačka 30 m i široka 10 m",
+          "centar_xz": [
+            50.06,
+            -34.19
+          ],
+          "dimenzije_m": [
+            80.21,
+            18.94
+          ],
+          "ugao_duze_ose_prema_X_deg": 10.31,
+          "poligon_xz": [
+            [
+              12.3,
+              -50.68
+            ],
+            [
+              91.21,
+              -36.33
+            ],
+            [
+              87.82,
+              -17.69
+            ],
+            [
+              8.91,
+              -32.05
+            ],
+            [
+              12.3,
+              -50.68
+            ]
+          ],
+          "izvor": "R08-p063 (80 × 18 m, sondažno istražena); R04-p057; R04 Plan V, Д4"
+        },
+        "D5": {
+          "naziv": "Atrijum D5: trapezoidni atrijum 1 sa tremovima, predvorje 3,00 × 4,75 m, veza D4 → dvorište 14 i kriptoportik 16 Palate I",
+          "centar_xz": [
+            2.24,
+            -42.11
+          ],
+          "dimenzije_m": [
+            17.72,
+            16.8
+          ],
+          "ugao_duze_ose_prema_X_deg": -81.9,
+          "poligon_xz": [
+            [
+              11.81,
+              -49.7
+            ],
+            [
+              9.31,
+              -32.16
+            ],
+            [
+              -7.32,
+              -34.53
+            ],
+            [
+              -4.82,
+              -52.06
+            ],
+            [
+              11.81,
+              -49.7
+            ]
+          ],
+          "izvor": "R08-p063; R04-p057; R04 Plan V, Д5"
+        },
+        "napomena": "Zaokrenuti pravougaonici najmanje površine oko tačaka svakog sloja, u koordinatama modela. Nisu zasebni čvorovi hijerarhije ni parametri matrice (ugovor 135)."
+      }
     },
     "L.P.PE": {
       "tip": "Polygon",
       "centar_xz": [
-        -52,
-        -36
+        -24.7,
+        -53.8
       ],
       "dimenzije_m": [
-        32,
-        30
+        23.5,
+        15.3
       ],
       "visine_m": {
         "A": 1.8,
@@ -446,40 +1201,41 @@
         "C": 1.8
       },
       "sigurnost": "B",
-      "izvor": "R04-p199, R06",
+      "izvor": "R04-p094 (23,50 × 15,30 m), R06-p136 (Čanak-Medić 1978, št. 102), R05-p010 (23,25 × 15,25 m); položaj: situacioni plan Zavoda za zaštitu spomenika kulture (objavljen kao R04 Plan V, PDF str. 55, i W20 str. 55) i detaljna osnova Palate I (R04 Plan XXXIV, PDF str. 91)",
       "strana": 199,
       "poligon_xz": [
         [
-          -68,
-          -51
+          -36.45,
+          -61.45
         ],
         [
-          -36,
-          -51
+          -12.95,
+          -61.45
         ],
         [
-          -36,
-          -21
+          -12.95,
+          -46.15
         ],
         [
-          -68,
-          -21
+          -36.45,
+          -46.15
         ],
         [
-          -68,
-          -51
+          -36.45,
+          -61.45
         ]
-      ]
+      ],
+      "napomena": "MERA-PLAN 2026-12-21: peristil F 23,50 × 15,30 m (R04 p094 / R06 p136), detaljna osnova (R04 Plan XXXIV) 23,51–23,62 × 15,25–15,28 m, površina 359,7 m² prema 356,5 m² (Živić, R04 p135, +0,9 %). Centar [-24.7, -53.8] je prosek četiri ugla F; fontana je 2,56 m zapadno od njega, na osi praga dvorane G (L.P.1.delovi). Prevođenje: detaljna tabla → ključni plan (kruto, 6 parova u A/D/G, rms 0,39 m) → model preko ose kapija (kao L.T i L.H.M), neizvesnost položaja ±5 m; zaokret ose palate −2,0° prema X modela zanemaren u kutiji (ispod neizvesnosti), tačan zaokrenut poligon u L.P.1.delovi. ISPRAVKA: vrednost 62 × 35,4 m (R08 snimak p079) opisuje peristil vile na Medijani, ne Romulijanu (6,16 puta veća površina); položaj [−48, −38] bio je centar table bazilika PLAN-R04-P199, ne peristila; pomak 28,1 m."
     },
     "L.P.AU": {
       "tip": "Polygon",
       "centar_xz": [
-        -56,
-        -62
+        -27.9,
+        -71.2
       ],
       "dimenzije_m": [
-        24,
-        32
+        11,
+        18.5
       ],
       "visine_m": {
         "A": 2.8,
@@ -487,40 +1243,41 @@
         "C": 3.6
       },
       "sigurnost": "A",
-      "izvor": "R04-p199, R06",
+      "izvor": "R04-p095 (18,50 × 11,12 m), R04-p135 (11 m, apsida posebno), R05-p020 (Dionis na gozbi u G, RU-013); položaj: situacioni plan Zavoda za zaštitu spomenika kulture (objavljen kao R04 Plan V, PDF str. 55, i W20 str. 55) i detaljna osnova Palate I (R04 Plan XXXIV, PDF str. 91)",
       "strana": 199,
       "poligon_xz": [
         [
-          -68,
-          -78
+          -33.4,
+          -80.45
         ],
         [
-          -44,
-          -78
+          -22.4,
+          -80.45
         ],
         [
-          -44,
-          -46
+          -22.4,
+          -61.95
         ],
         [
-          -68,
-          -46
+          -33.4,
+          -61.95
         ],
         [
-          -68,
-          -78
+          -33.4,
+          -80.45
         ]
-      ]
+      ],
+      "napomena": "MERA-PLAN 2026-12-21: aula/triklinijum = severna apsidalna dvorana G (D1–7), jer R05 smešta mozaik Dionisa na gozbi u G (RU-013, RV-007). Kutija je pravougaoni deo 11 × 18,5 m bez apside (R04 Plan XXXIV 11,05–11,07 × 18,35); polukružna apsida (tetiva 9,66 m, dubina 4,86 m) nastavlja se ka severu do z ≈ -85.3. Prag G [-27.63, -62] je 8,31 m severno od fontane. Prevođenje: detaljna tabla → ključni plan (kruto, 6 parova u A/D/G, rms 0,39 m) → model preko ose kapija (kao L.T i L.H.M), neizvesnost položaja ±5 m; zaokret ose palate −2,0° prema X modela zanemaren u kutiji (ispod neizvesnosti), tačan zaokrenut poligon u L.P.1.delovi. ISPRAVKA: ranija kutija 24 × 32 m na [−56, −62] mešala je dvoranu sa nišom D (D1–4), oktogon E (D1–5) i dvoranu G; D i E su sada u L.P.1.delovi."
     },
     "L.P.MO": {
       "tip": "Polygon",
       "centar_xz": [
-        -52,
-        -50
+        -32.1,
+        -38.9
       ],
       "dimenzije_m": [
-        18,
-        14
+        36.06,
+        10.95
       ],
       "visine_m": {
         "A": 0.6,
@@ -528,40 +1285,108 @@
         "C": 0
       },
       "sigurnost": "A",
-      "izvor": "R04, W20-p061",
-      "strana": 61,
+      "izvor": "R04-p130/p132/p135/p136 (Živić: mozaički podovi Palate I, 1.586 m² od 3.260 m²); R05-p020 (paneli); položaj: situacioni plan Zavoda za zaštitu spomenika kulture (objavljen kao R04 Plan V, PDF str. 55, i W20 str. 55), detaljna osnova Palate I (R04 Plan XXXIV, PDF str. 91) i ključni plan",
+      "strana": 132,
       "poligon_xz": [
         [
-          -61,
-          -57
+          -50.13,
+          -44.375
         ],
         [
-          -43,
-          -57
+          -14.07,
+          -44.375
         ],
         [
-          -43,
-          -43
+          -14.07,
+          -33.425
         ],
         [
-          -61,
-          -43
+          -50.13,
+          -33.425
         ],
         [
-          -61,
-          -57
+          -50.13,
+          -44.375
         ]
-      ]
+      ],
+      "napomena": "MERA-PLAN 2026-12-21: kutija L.P.MO = mozaički pod dvorane D (D1–4, 36,06 × 10,95 m, ceo pod 394 m²; 11 panela sa scenama lova, Venatori i Leopard u skoku okrenuti vratima ka oktogonu E), najveći celovit mozaik i mesto tri od četiri izmerena panela (RV-007). Svi mozaički podovi Palate I su u delovi sa centrima iz premera (A, D, F, G) ili sa oznaka prostorija ključnog plana (C, 8, 9, 15; ±3 m). Zbir objavljenih površina (D 394, C 231,8, F 112, G 206,6 + 39,3, 9 22,2 = 1.005,9 m²) ostavlja 580,1 m² za A, 8 i 15, koje R04 ne razdvaja. Ranija kutija 18 × 14 m na [−52, −50] bila je šematska.",
+      "delovi": {
+        "D1-1 A": {
+          "naziv": "Vestibul: dva bočna tepiha (dijagonalni oktogoni) i središnji tepih sa lavirintom 1,80 × 1,80 m (2,50 × 2,30 sa bordurom), usmerava ka zapadu",
+          "centar_xz": [
+            -27.98,
+            -18.73
+          ],
+          "izvor": "R04-p131/p132 (lavirint u Narodnom muzeju Zaječar)"
+        },
+        "D1-3 C": {
+          "naziv": "Poprečna sala, ceo pod 231,8 m², ortogonalni zvezdoliki rombovi",
+          "centar_xz": [
+            -55.13,
+            -30.54
+          ],
+          "izvor": "R04-p132"
+        },
+        "D1-4 D": {
+          "naziv": "Svečana dvorana sa nišom, ceo pod 394 m², 11 panela lova; Venatori 2,54 × 1,12 i Leopard 2,47 × 1,55 m",
+          "centar_xz": [
+            -32.06,
+            -38.93
+          ],
+          "izvor": "R04-p132/p135; R05-p020"
+        },
+        "D1-6 F": {
+          "naziv": "Peristil: 112 m² mozaika pod tremovima, geometrijske šare; sredina mermer sa fontanom",
+          "centar_xz": [
+            -24.69,
+            -53.76
+          ],
+          "izvor": "R04-p135"
+        },
+        "D1-7 G": {
+          "naziv": "Triklinijum: 206,6 m² + 39,3 m² u apsidi; Dionis na gozbi 1,98 × 1,74 m uz prag, opus sectile 7,5 × 3,4 m u sredini, tepih sa psom",
+          "centar_xz": [
+            -27.89,
+            -71.17
+          ],
+          "izvor": "R04-p135/p136; R05-p020"
+        },
+        "D1-8": {
+          "naziv": "Atrijum 18,40 × 14,10 m, mozaik pod tremom (krstasto prepletene trake)",
+          "centar_xz": [
+            -16.25,
+            -72.12
+          ],
+          "izvor": "R04-p135/p136"
+        },
+        "D1-9": {
+          "naziv": "Kružno predvorje Ø 5,32 m, ceo pod 22,2 m², iluzionistički štit",
+          "centar_xz": [
+            -4.2,
+            -71.68
+          ],
+          "izvor": "R04-p136"
+        },
+        "D1-15": {
+          "naziv": "Mala dvorana sa apsidom, delimično očuvan figuralni i geometrijski mozaik, hipokaust",
+          "centar_xz": [
+            6.62,
+            -55.15
+          ],
+          "izvor": "R04-p136"
+        },
+        "napomena": "Centri u koordinatama modela; nisu čvorovi ni parametri matrice. Dvorane 10 i 11 imaju opus sectile, ne mozaik (R04-p136)."
+      }
     },
     "L.JB": {
       "tip": "Polygon",
       "centar_xz": [
-        -48,
-        48
+        -8.23,
+        45.56
       ],
       "dimenzije_m": [
-        58,
-        42
+        155.42,
+        64.47
       ],
       "visine_m": {
         "A": 1.9,
@@ -569,30 +1394,194 @@
         "C": 2.5
       },
       "sigurnost": "B",
-      "izvor": "R06, W20-p059",
+      "izvor": "situacioni plan Zavoda za zaštitu spomenika kulture (objavljen kao R04 Plan V, PDF str. 55, i W20 str. 55) (oznake грађевина Е, Ф, Г, Ј); R04 str. 85, 99–100; R06, W20-p059",
       "strana": 59,
       "poligon_xz": [
         [
-          -77,
-          27
+          -85.94,
+          13.33
         ],
         [
-          -19,
-          27
+          69.48,
+          13.33
         ],
         [
-          -19,
-          69
+          69.48,
+          77.8
         ],
         [
-          -77,
-          69
+          -85.94,
+          77.8
         ],
         [
-          -77,
-          27
+          -85.94,
+          13.33
         ]
-      ]
+      ],
+      "delovi": {
+        "gradjevina E": {
+          "naziv": "Građevina E: ograđeno dvorište sa krstoobraznom zgradom u sredini (mesto nalaza arhivolte FELIX ROMULIANA, 1984)",
+          "centar_xz": [
+            -68.76,
+            60.22
+          ],
+          "dimenzije_m": [
+            32.84,
+            33.69
+          ],
+          "ugao_x_deg": -2.64,
+          "poligon_xz": [
+            [
+              -85.94,
+              44.15
+            ],
+            [
+              -53.13,
+              42.64
+            ],
+            [
+              -51.58,
+              76.29
+            ],
+            [
+              -84.39,
+              77.8
+            ],
+            [
+              -85.94,
+              44.15
+            ]
+          ],
+          "izvor": "R04 str. 85, plan XXXII; R04 Plan XXXII, oznaka „грађевина Е“",
+          "unutrasnja_zgrada": {
+            "oblik": "krst",
+            "krak_m": 17,
+            "sirina_kraka_m": 7,
+            "izvor": "R04 Plan XXXII, krstoobrazna zgrada u središtu dvorišta (šematski krst 17 × 7 m)"
+          }
+        },
+        "gradjevina F": {
+          "naziv": "Petobrodna građevina F zapadno od velikog hrama, duža osa sever–jug, predvorje na severu",
+          "centar_xz": [
+            -31.86,
+            39.93
+          ],
+          "dimenzije_m": [
+            32.83,
+            51.59
+          ],
+          "ugao_x_deg": -2.93,
+          "poligon_xz": [
+            [
+              -49.57,
+              15.01
+            ],
+            [
+              -16.78,
+              13.33
+            ],
+            [
+              -14.15,
+              64.85
+            ],
+            [
+              -46.94,
+              66.53
+            ],
+            [
+              -49.57,
+              15.01
+            ]
+          ],
+          "izvor": "R04 str. 99 (PDF p101), plan XLII; R04 Plan XLII, oznaka „грађевина Ф“",
+          "spor": "R04 str. 99 navodi za F 51,20 × 19,40 m (iste mere kao G); na crtežu F je 51,6 × 32,8 m sa četiri reda stubaca (pet brodova). Širina je sporna; model drži crtež."
+        },
+        "gradjevina G": {
+          "naziv": "Građevina sa portikom G južno od velikog hrama, duža osa istok–zapad, podno grejanje",
+          "centar_xz": [
+            16.56,
+            60.69
+          ],
+          "dimenzije_m": [
+            52.85,
+            19.54
+          ],
+          "ugao_x_deg": -4.69,
+          "poligon_xz": [
+            [
+              -10.58,
+              53.11
+            ],
+            [
+              42.1,
+              48.79
+            ],
+            [
+              43.7,
+              68.27
+            ],
+            [
+              -8.98,
+              72.59
+            ],
+            [
+              -10.58,
+              53.11
+            ]
+          ],
+          "izvor": "R04 str. 99 (PDF p101), plan XLI; R05 p014; R08 p066; R04 Plan XLI, oznaka „грађевина Г“",
+          "objavljeno": "R04/R05/R08: 51,20 × 19,40 m; crtež 52,85 × 19,54 m (+3 % / +1 %)",
+          "portik": {
+            "centar_xz": [
+              17.95,
+              47.58
+            ],
+            "dimenzije_m": [
+              46.64,
+              1.5
+            ],
+            "ugao_x_deg": -4.04,
+            "izvor": "R04 Plan XLI red stubaca uz severnu fasadu (R04: portik dubine 4 m, stupci 1,5 × 1,5 m)"
+          }
+        },
+        "gradjevina J": {
+          "naziv": "Građevina J sa tremom između G i termi H",
+          "centar_xz": [
+            57.51,
+            56.95
+          ],
+          "dimenzije_m": [
+            23.71,
+            23.63
+          ],
+          "ugao_x_deg": 0.56,
+          "poligon_xz": [
+            [
+              45.77,
+              45.02
+            ],
+            [
+              69.48,
+              45.25
+            ],
+            [
+              69.25,
+              68.88
+            ],
+            [
+              45.54,
+              68.65
+            ],
+            [
+              45.77,
+              45.02
+            ]
+          ],
+          "izvor": "R04 str. 100; R04 Plan V, oznaka „грађевина Ј“"
+        },
+        "napomena": "Zaokrenuti pravougaonici najmanje površine oko linija svake građevine na ključnom planu, u koordinatama modela; nisu zasebni čvorovi hijerarhije ni parametri matrice (ugovor 135)."
+      },
+      "napomena": "MERA-PLAN 2026-12-22: L.JB = obuhvat četiri južne građevine E, F, G i J (155,4 × 64,5 m); svaka je u delovi sa merom i zaokretom sa ključnog plana. G 52,85 × 19,54 m prema R04 51,20 × 19,40 m; F 51,6 × 32,8 m prema R04 51,20 × 19,40 m (sporno, vidi delovi); E 32,8 × 33,7 m (dvorište; R04 31,5 × 31,5 m); J 23,7 × 23,6 m. Obuhvat zahvata i veliki hram L.H.V koji stoji između F i G; 3D crta samo građevine. Neizvesnost položaja ±5 m. Ranije: jedna kutija 58 × 42 m na [−48, 48] (F i E spojeni)."
     },
     "L.H": {
       "tip": "Polygon",
@@ -638,8 +1627,8 @@
     "L.H.M": {
       "tip": "Polygon",
       "centar_xz": [
-        -18,
-        -24
+        18,
+        -76.5
       ],
       "dimenzije_m": [
         16.57,
@@ -652,29 +1641,29 @@
         "C": 3.4
       },
       "sigurnost": "B",
-      "izvor": "R04 str. 77 (p079), RT-008",
+      "izvor": "R04 str. 77 (p079), RT-008; položaj: situacioni plan Zavoda za zaštitu spomenika kulture (objavljen kao R04 Plan V, PDF str. 55, i W20 str. 55)",
       "strana": 79,
-      "napomena": "Pravougaona osnova podnožja sa stepenišnim prostorom 10,45 × 16,57 m (R04 št. 77 / PDF str. 79), postavljena dužom stranom 16,57 m u pravcu istok–zapad (+X), širinom 10,45 m sever–jug (+Z), ulaz na istočnoj strani i žrtvenik na 8,25 m istočno. Mere osnove su izmerene in situ; položaj centra [-18, -24] je topološki.",
+      "napomena": "Pravougaona osnova podnožja sa stepenišnim prostorom 10,45 × 16,57 m (R04 št. 77 / PDF str. 79), postavljena dužom stranom 16,57 m u pravcu istok–zapad (+X), širinom 10,45 m sever–jug (+Z), ulaz na istočnoj strani i žrtvenik na 8,25 m istočno. Mere osnove su izmerene in situ (R04); ključni plan (R04 Plan V) („мали храм Ц“) daje 16,54 × 10,44 m (odstupanje 3 cm), osa zaokrenuta −6,4° prema osi kapija, žrtvenik ~9 m istočno od podijuma. MERA-PLAN 2026-12-21: centar [18, −76,5] izmeren na ključnom planu i preveden u model preko sredina parova kula kod zapadne i istočne kapije (osa kapija → GCP-02/03, razmera 1); kontrola: Veliki hram iz istog prevođenja pada na [11,8, 30,4] prema [10, 32] u modelu. Neizvesnost položaja ±5 m (razmak kapija R04 Plan V 247,2 m prema 236 m u modelu, nagib ose 3,1°). Stoji u dvorištu 5 građevine Д3 na severu, ne uz Veliki hram; raniji topološki položaj [−18, −24] i procena [−9, −24] zamenjeni.",
       "poligon_xz": [
         [
-          -26.285,
-          -29.225
+          9.715,
+          -81.725
         ],
         [
-          -9.715,
-          -29.225
+          26.285,
+          -81.725
         ],
         [
-          -9.715,
-          -18.775
+          26.285,
+          -71.275
         ],
         [
-          -26.285,
-          -18.775
+          9.715,
+          -71.275
         ],
         [
-          -26.285,
-          -29.225
+          9.715,
+          -81.725
         ]
       ]
     },
@@ -697,7 +1686,7 @@
       "sigurnost": "A",
       "izvor": "W79 str. 136 (p002), R04 str. 80 (p082), RH-001",
       "strana": 82,
-      "napomena": "Temeljna platforma 32,4 × 23,8 m (W79 str. 136 / p002; R04 št. 80 / PDF str. 82; RH-001), duža osa istok–zapad (+X), ulazno stepenište na istočnoj strani i žrtvenik na 9 m istočno; rekonstruisani stereobat 30,20 × 21,76 m (W79 str. 138; DWG 31,2–31,6 × 21,6–21,9 m). Položaj centra [10, 32] je topološki (~12 m severnije od ranijeg [10, 44], usklađeno sa DWG ključnim planom ±3 m).",
+      "napomena": "Temeljna platforma 32,4 × 23,8 m (W79 str. 136 / p002; R04 št. 80 / PDF str. 82; RH-001), duža osa istok–zapad (+X), ulazno stepenište na istočnoj strani i žrtvenik na 9 m istočno; rekonstruisani stereobat 30,20 × 21,76 m (W79 str. 138; R04 Plan V 31,2–31,6 × 21,6–21,9 m). Položaj centra [10, 32] je topološki (~12 m severnije od ranijeg [10, 44], usklađeno sa ključnog plana (R04 Plan V) ±3 m).",
       "poligon_xz": [
         [
           -6.2,
@@ -724,12 +1713,12 @@
     "L.T": {
       "tip": "Polygon",
       "centar_xz": [
-        64,
-        52
+        75.5,
+        60
       ],
       "dimenzije_m": [
-        36,
-        32
+        21,
+        30
       ],
       "visine_m": {
         "A": 2.6,
@@ -737,40 +1726,41 @@
         "C": 2.2
       },
       "sigurnost": "A",
-      "izvor": "R04, W10",
+      "izvor": "situacioni plan Zavoda za zaštitu spomenika kulture (objavljen kao R04 Plan V, PDF str. 55, i W20 str. 55) (objekat „терме Х“), R04, W10",
       "strana": 287,
       "poligon_xz": [
         [
-          46,
-          36
+          65,
+          45
         ],
         [
-          82,
-          36
+          86,
+          45
         ],
         [
-          82,
-          68
+          86,
+          75
         ],
         [
-          46,
-          68
+          65,
+          75
         ],
         [
-          46,
-          36
+          65,
+          45
         ]
-      ]
+      ],
+      "napomena": "MERA-PLAN 2026-12-21: terme Х na ključnom planu 21,0 × 30,0 m (kompleks sa apsidama uz istočni bedem, južno od istočne kapije; zapadno od njih građevina Ј, zajedno 34,8 × 29,8 m), osa −1,2° prema osi kapija; centar [75,5, 60] preveden u model kao kod L.H.M, neizvesnost ±5 m. ISPRAVKA: vrednost 58,5 × 72 m (R08 snimak p049) odnosi se na carske terme u Sirmijumu, ne na Romulijanu; uneta 21.12 ujutru greškom. Ranija vrednost 36 × 32 m nije imala sidro. Tekstualni izvor mera romulijanskih termi u bazi nije nađen."
     },
     "L.HO": {
       "tip": "Polygon",
       "centar_xz": [
-        -76,
-        22
+        118,
+        -310
       ],
       "dimenzije_m": [
-        28,
-        40
+        65,
+        26
       ],
       "visine_m": {
         "A": 2.1,
@@ -778,30 +1768,31 @@
         "C": 1.8
       },
       "sigurnost": "B",
-      "izvor": "R06, W02-p003",
-      "strana": 3,
+      "izvor": "W02 str. 233–234 (Fig. 1 #14, anomalija GF-08), W17 str. 206",
+      "strana": 233,
       "poligon_xz": [
         [
-          -90,
-          2
+          85.5,
+          -323
         ],
         [
-          -62,
-          2
+          150.5,
+          -323
         ],
         [
-          -62,
-          42
+          150.5,
+          -297
         ],
         [
-          -90,
-          42
+          85.5,
+          -297
         ],
         [
-          -90,
-          2
+          85.5,
+          -323
         ]
-      ]
+      ],
+      "napomena": "Veliki trobrodni horreum (~65 × 26 m) leži severoistočno VAN bedema (W02 #14, W17), a ne uz zapadni bedem: položaj je georeferencirana geomagnetska anomalija GF-08 (x 118, z -310, obuhvat 68 × 28 m), duža osa istok–zapad. Ranija vrednost 28 × 40 m na [-76, 22] nije imala sidro; ta kutija je bila i pogrešno orijentisana i pogrešno smeštena."
     },
     "L.HR": {
       "tip": "Polygon",
@@ -810,8 +1801,8 @@
         -26
       ],
       "dimenzije_m": [
-        44,
-        26
+        31.5,
+        27.2
       ],
       "visine_m": {
         "A": 2.2,
@@ -819,30 +1810,31 @@
         "C": 3.5
       },
       "sigurnost": "C",
-      "izvor": "R04-p199, R05-p031, R06-p185",
-      "strana": 199,
+      "izvor": "R05-p031 (objavljena osnova 31,5 × 27,2 m), R04-p199, R06-p185",
+      "strana": 31,
       "poligon_xz": [
         [
-          -58,
-          -39
+          -51.75,
+          -39.6
         ],
         [
-          -14,
-          -39
+          -20.25,
+          -39.6
         ],
         [
-          -14,
-          -13
+          -20.25,
+          -12.4
         ],
         [
-          -58,
-          -13
+          -51.75,
+          -12.4
         ],
         [
-          -58,
-          -39
+          -51.75,
+          -39.6
         ]
-      ]
+      ],
+      "napomena": "Dimenzije 31,5 × 27,2 m (R05, osnova sa apsidom i krstionicom); ranija vrednost 44 × 26 m (+39,7 % po dužini). Centar [-36, -26] zajednički je centar georeferenciranih planova PLAN-R04-P207, R05-P035 i R06-P179/P185, pa je položaj topološki."
     },
     "L.KN": {
       "tip": "Polygon",
@@ -888,53 +1880,56 @@
     "L.TP": {
       "tip": "Polygon",
       "centar_xz": [
-        420,
-        -65
+        1201.3,
+        -239.8
       ],
       "dimenzije_m": [
-        18,
-        18
+        10.64,
+        11.65
       ],
+      "orijentacija": "strane prema stranama sveta (sever/jug 10,64 m po X, istok/zapad 11,65 m po Z)",
       "visine_m": {
         "A": 2.2,
-        "B": 9.5,
-        "C": 3
+        "B": 10.65,
+        "C": 2.67
       },
       "sigurnost": "A",
-      "izvor": "W20-p055, R04",
-      "strana": 55,
+      "izvor": "R04 Plan XLIV (str. 141, I. Popović): položaj spomenika na Maguri, prenet relativno prema tumulima 4 i 6 iz OSM (razmera 1,13 m/px; kontrola: mauzolej 1 0,4 m, mauzolej 2 1,8 m od OSM); R08 snimak 74 (IM000086.JPG, št. 160–161), R04 str. 145 (p145)",
+      "strana": 74,
+      "napomena": "Temeljni pravougaonik 10,64 × 11,65 m (R08 snimak 74 / IM000086.JPG: „странице, мерене у темељном делу: северна и јужна 10,64 m, а источна и западна 11,65 m“), strane uz neznatna odstupanja orijentisane prema stranama sveta; u uglovima četiri samostalna stupca na temeljnim stopama 3,60 × 3,60 m, visine 0,90 m (R08 isto; R04 str. 145: baze stubova 3,60 × 3,60 m). Ranija vrednost 18 × 18 m (W20-p055) nije imala sidro u tekstu i odstupala je +69 % / +55 % od iskopanog temelja. Visine po R04 str. 145 (sl. 108): B = vrh fasade 10,65 m (36 rimskih stopa), C = piramidalni krov 2,67 m (9 stopa; u tekstu „oko 3 m“), vrh 13,32 m (45 stopa); luk između stubova polazi sa kruništa na ~6 m. Ranije B 9,5 / C 3,0 nisu imale sidro, a scena je crtala vrh na 18,8 m (+41 %). A = 2,2 m nije menjano. Položaj centra [420, -65] je topološki.",
       "poligon_xz": [
         [
-          411,
-          -74
+          1195.98,
+          -245.63
         ],
         [
-          429,
-          -74
+          1206.62,
+          -245.63
         ],
         [
-          429,
-          -56
+          1206.62,
+          -233.98
         ],
         [
-          411,
-          -56
+          1195.98,
+          -233.98
         ],
         [
-          411,
-          -74
+          1195.98,
+          -245.63
         ]
-      ]
+      ],
+      "polozaj_napomena": "POLOŽAJ 2026-12-22: tetrapilon (1) na severnoj padini/sedlu Magure, 234,7 m SSI od mauzoleja 1 (R04 str. 145: „oko 230 m severoistočno od objekata na vrhu“; str. 147: mauzolej 1 „oko 230 m jugozapadno“ od tetrapilona); OSM staza sa vrha prolazi 7,3 m od njega. Kota: 239 m (B. Popović 2020, Gamzigrad-Studien I); DEM GLO-30 u mreži 100 m daje ~227 m. Ranije [420, −65] „na pola puta“, u dolini potoka (~185 m), 800 m od stvarnog mesta."
     },
     "L.MG": {
       "tip": "Polygon",
       "centar_xz": [
-        880,
-        -140
+        1146.58,
+        -20.75
       ],
       "dimenzije_m": [
-        160,
-        140
+        96.75,
+        224.9
       ],
       "visine_m": {
         "A": 12,
@@ -942,40 +1937,83 @@
         "C": 0
       },
       "sigurnost": "A",
-      "izvor": "W20-p055, R04",
+      "izvor": "R04 Plan XLIV (str. 141, I. Popović): položaj spomenika na Maguri, prenet relativno prema tumulima 4 i 6 iz OSM (razmera 1,13 m/px; kontrola: mauzolej 1 0,4 m, mauzolej 2 1,8 m od OSM); OpenStreetMap (ODbL) iz izvori/internet/mape/osm-overpass-romulijana-geom.geojson, WGS84 → model ekvirektangularno oko W66; W20-p055, R04",
       "strana": 55,
       "poligon_xz": [
         [
-          800,
-          -210
+          1098.2,
+          -133.2
         ],
         [
-          960,
-          -210
+          1194.95,
+          -133.2
         ],
         [
-          960,
-          -70
+          1194.95,
+          91.7
         ],
         [
-          800,
-          -70
+          1098.2,
+          91.7
         ],
         [
-          800,
-          -210
+          1098.2,
+          -133.2
         ]
-      ]
+      ],
+      "delovi": {
+        "gradjevina 2": {
+          "naziv": "Građevina sa centralnim dvorištem (2)",
+          "centar_xz": [
+            1129.7,
+            -104.2
+          ],
+          "dimenzije_m": [
+            23,
+            18
+          ],
+          "dvoriste_m": [
+            11,
+            9
+          ],
+          "poligon_xz": [
+            [
+              1118.2,
+              -113.2
+            ],
+            [
+              1141.2,
+              -113.2
+            ],
+            [
+              1141.2,
+              -95.2
+            ],
+            [
+              1118.2,
+              -95.2
+            ],
+            [
+              1118.2,
+              -113.2
+            ]
+          ],
+          "izvor": "R04 str. 145 i 147 (23 × 18 m, dvorište 11 × 9 m, plan XLV), položaj Plan XLIV (2); orijentacija nije merena",
+          "napomena": "Plan XLIV daje 153,3 m od tetrapilona; tekst R04 str. 145 „na oko 130 m“ (verovatno duž puta)."
+        },
+        "napomena": "Delovi brda koji nisu čvorovi matrice (ugovor 135)."
+      },
+      "polozaj_napomena": "POLOŽAJ 2026-12-22: brdo = obuhvat građevine 2, mauzoleja i tumula na vrhu sa pojasom od 20 m; tetrapilon L.TP je na severnoj padini, van obuhvata. DEM GLO-30 (100 m): vrh oko tumula 242–247 m, greben se južno penje do 256–258 m. Ranije [880, −140] — na tom mestu DEM daje 203 m (padina doline)."
     },
     "L.MG.MZ": {
       "tip": "Polygon",
       "centar_xz": [
-        870,
-        -140
+        1148.28,
+        27.16
       ],
       "dimenzije_m": [
-        80,
-        60
+        53.35,
+        89.07
       ],
       "visine_m": {
         "A": 1.5,
@@ -983,36 +2021,37 @@
         "C": 0
       },
       "sigurnost": "A",
-      "izvor": "W20-p055, R04",
+      "izvor": "OpenStreetMap (ODbL) iz izvori/internet/mape/osm-overpass-romulijana-geom.geojson, WGS84 → model ekvirektangularno oko W66; R04 Plan XLIV (3–6); W20-p055, R04",
       "strana": 55,
       "poligon_xz": [
         [
-          830,
-          -170
+          1121.61,
+          -17.37
         ],
         [
-          910,
-          -170
+          1174.95,
+          -17.37
         ],
         [
-          910,
-          -110
+          1174.95,
+          71.69
         ],
         [
-          830,
-          -110
+          1121.61,
+          71.69
         ],
         [
-          830,
-          -170
+          1121.61,
+          -17.37
         ]
-      ]
+      ],
+      "polozaj_napomena": "POLOŽAJ 2026-12-22: obuhvat mauzoleja 1 i 2 i tumula 4 i 6 na vrhu Magure (ranije 80 × 60 m na [870, −140])."
     },
     "L.MG.M1": {
       "tip": "Polygon",
       "centar_xz": [
-        845,
-        -165
+        1150.7,
+        -10.6
       ],
       "dimenzije_m": [
         22,
@@ -1024,36 +2063,37 @@
         "C": 3.5
       },
       "sigurnost": "B",
-      "izvor": "R06, R04, W20-p055",
+      "izvor": "OpenStreetMap (ODbL) iz izvori/internet/mape/osm-overpass-romulijana-geom.geojson, WGS84 → model ekvirektangularno oko W66 (way 536292410, osnova 11,3 × 9,8 m, zaokret 23,9°); R04 Plan XLIV (3), str. 147 (kvadratni podijum ~9,55 m); R06, R04, W20-p055",
       "strana": 55,
       "poligon_xz": [
         [
-          834,
-          -176
+          1139.7,
+          -21.6
         ],
         [
-          856,
-          -176
+          1161.7,
+          -21.6
         ],
         [
-          856,
-          -154
+          1161.7,
+          0.4
         ],
         [
-          834,
-          -154
+          1139.7,
+          0.4
         ],
         [
-          834,
-          -176
+          1139.7,
+          -21.6
         ]
-      ]
+      ],
+      "polozaj_napomena": "POLOŽAJ 2026-12-22: mauzolej 1 = Plan XLIV (3), na najvišem vrhu Magure (R04 str. 147), OSM kvadratna osnova; ranije [845, −165]. Mere kutije nisu menjane."
     },
     "L.MG.M2": {
       "tip": "Polygon",
       "centar_xz": [
-        905,
-        -120
+        1169.2,
+        39.6
       ],
       "dimenzije_m": [
         26,
@@ -1065,52 +2105,37 @@
         "C": 4.2
       },
       "sigurnost": "B",
-      "izvor": "R06, R04, W20-p055",
+      "izvor": "OpenStreetMap (ODbL) iz izvori/internet/mape/osm-overpass-romulijana-geom.geojson, WGS84 → model ekvirektangularno oko W66 (way 476022473, kružni prsten Ø 11,5 m = temelj 2 × 5,65 m); R04 Plan XLIV (5); R06, R04, W20-p055",
       "strana": 55,
       "poligon_xz": [
         [
-          918,
-          -120
+          1156.2,
+          26.6
         ],
         [
-          914.2,
-          -110.8
+          1182.2,
+          26.6
         ],
         [
-          905,
-          -107
+          1182.2,
+          52.6
         ],
         [
-          895.8,
-          -110.8
+          1156.2,
+          52.6
         ],
         [
-          892,
-          -120
-        ],
-        [
-          895.8,
-          -129.2
-        ],
-        [
-          905,
-          -133
-        ],
-        [
-          914.2,
-          -129.2
-        ],
-        [
-          918,
-          -120
+          1156.2,
+          26.6
         ]
-      ]
+      ],
+      "polozaj_napomena": "POLOŽAJ 2026-12-22: mauzolej 2 = Plan XLIV (5), istočno od tumula 6; OSM prsten Ø 11,5 m slaže se sa temeljem 11,30 m (R08/R04); ranije [905, −120]. Mere kutije nisu menjane."
     },
     "L.MG.K": {
       "tip": "Polygon",
       "centar_xz": [
-        875,
-        -95
+        1141.5,
+        51.8
       ],
       "dimenzije_m": [
         32,
@@ -1122,46 +2147,51 @@
         "C": 2.5
       },
       "sigurnost": "A",
-      "izvor": "R04, W20-p055",
+      "izvor": "OpenStreetMap (ODbL) iz izvori/internet/mape/osm-overpass-romulijana-geom.geojson, WGS84 → model ekvirektangularno oko W66 (way 476022483 i 405940144, krugovi); R04 Plan XLIV (4, 6); R04, W20-p055",
       "strana": 55,
       "poligon_xz": [
         [
-          891,
-          -95
+          1125.5,
+          35.8
         ],
         [
-          886.3,
-          -83.7
+          1157.5,
+          35.8
         ],
         [
-          875,
-          -79
+          1157.5,
+          67.8
         ],
         [
-          863.7,
-          -83.7
+          1125.5,
+          67.8
         ],
         [
-          859,
-          -95
-        ],
-        [
-          863.7,
-          -106.3
-        ],
-        [
-          875,
-          -111
-        ],
-        [
-          886.3,
-          -106.3
-        ],
-        [
-          891,
-          -95
+          1125.5,
+          35.8
         ]
-      ]
+      ],
+      "delovi": {
+        "tumul 4": {
+          "naziv": "Konsekrativni spomenik 1 (uz mauzolej 1, Romula)",
+          "centar_xz": [
+            1140.5,
+            9
+          ],
+          "promer_m": 30.5,
+          "izvor": "OSM way 476022483; R04 Plan XLIV (4)"
+        },
+        "tumul 6": {
+          "naziv": "Konsekrativni spomenik 2 (uz mauzolej 2, Galerije; lomača 2)",
+          "centar_xz": [
+            1141.5,
+            51.8
+          ],
+          "promer_m": 39.8,
+          "izvor": "OSM way 405940144; R04 Plan XLIV (6)"
+        }
+      },
+      "polozaj_napomena": "POLOŽAJ 2026-12-22: dva tumula su jedan iza drugog sever–jug (centri 42,8 m), Ø 30,5 i 39,8 m po OSM; kutija čvora stoji na tumulu 6 (lomača 2, na koju se odnose kurirane mere), mere kutije nisu menjane; oba tumula su u delovi. Osa istočne kapije (normala na fasadu kula 1–2, 4,14° južno od istoka) prolazi 17,7 m južno od centra tumula 6, kroz njegovo južno podnožje (R04 sl. 104: pogled na tumule kroz istočnu kapiju). Ranije [875, −95] sa tumulima istok–zapad."
     }
   },
   "geofizika": [

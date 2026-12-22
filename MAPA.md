@@ -10,21 +10,25 @@ Generisano iz baze komandom `node alati/mapa.js`; ne menjati ručno. Otvorena pi
 |---|---:|---|
 | Izvori | 82 (jezgro 8, literatura 23, karte/podloge/foto 51) | [baza/izvori.json](baza/izvori.json) |
 | Indeksirane jedinice teksta | 2.906 | `tekst/<ID>/pNNN.txt`, baza/strane.jsonl |
-| Tvrdnje | 83 u 7 registara | `baza/tvrdnje-*.jsonl` |
-| Dokazi (izvor, strana, red, sidro, SHA-256) | 226 | uz svaku tvrdnju |
-| Veze među tvrdnjama | 83 | uz svaku tvrdnju |
+| Tvrdnje | 88 u 7 registara | `baza/tvrdnje-*.jsonl` |
+| Dokazi (izvor, strana, red, sidro, SHA-256) | 250 | uz svaku tvrdnju |
+| Veze među tvrdnjama | 95 | uz svaku tvrdnju |
 | Čvorovi hijerarhije | 66 | [baza/hijerarhija.json](baza/hijerarhija.json) |
 | Stabilni objekti (crkve, krstionica) | 3 | [baza/objekti.json](baza/objekti.json) |
-| Otvorena pitanja | 12 | [baza/otvoreno.json](baza/otvoreno.json) |
+| Otvorena pitanja | 15 | [baza/otvoreno.json](baza/otvoreno.json) |
 
 ## 2. Otvorena pitanja (stanje znanja)
 
-### sporno u izvorima (3)
+### sporno u izvorima (4)
 
 - **O-03 · Pilastar sa tetrarsima.** Druga tetrarhija (305/306) ili treća (308, posle Karnuntuma), i šta znači prazan medaljon?
   - Imamo: Živić/Srejović: druga tetrarhija (RU-005); Čanak-Medić/Stojković-Pavelka: treća (RU-006); vizuelna provera reljefa (RV-002, RV-003).
   - Nedostaje: Nezavisna ikonografska studija; u korpusu nema presude.
   - Tvrdnje: RU-005, RU-006, RV-002, RV-003 · dosije: [pregled/UMETNOST.md](pregled/UMETNOST.md)
+- **O-04 · Romulina apoteoza.** Na čemu počiva datum apoteoze 294/295?
+  - Imamo: Tri datuma iste škole na istom nalazu 15 zlatnika sa lomače 1 (najmlađi poč. 294): „neposredno pre 306“ (R08 snimak 22 / št. 49, vizuelno potvrđeno na IM000033.JPG — u štampi je 305/306, pre 306 i 303 za trijumf; R01 št. 141 gde je 294 TPQ), „leto 303“ (R04 št. 163) i „294/poč. 295“ (R04 št. 53 nap. 18 po Vasić 2007; št. 153, odsustvo reformisanih aureusa). Laktancije DMP 11 (R04 št. 215 nap. 11) govori u imperfektu i ne dokazuje da je Romula živa 302/303 (RU-018, RT-011, RV-011).
+  - Nedostaje: Izvorni rad M. Vasić 2007 (u literaturi za teren već zaveden pod J21/J69) i primarno citirani radovi u R04 št. 153 nap. 23–29 (Borić-Brešković 1994, 160–179; 2009, 343–357; Vasić M. 2008, 57–62); ¹⁴C datovanje ugljenisanog drveta sa lomače 1 i tipologija fibula iz konteksta.
+  - Tvrdnje: RU-018, RT-011, RU-019, RV-011 · dosije: [pregled/UMETNOST.md](pregled/UMETNOST.md)
 - **O-05 · Kome je posvećen mali hram (C).** Kult Dive Romule (R01/R04) ili Kibele sa taurobolijumom (R02/R05)?
   - Imamo: Tvrdnja o malom hramu i Divi Romuli (RT-008) i sakralna osa hramova (RT-007); razilaženje je zapisano u rečniku (RECNIK.jsonl, „Mali hram (C)“).
   - Nedostaje: Epigrafski ili kultni nalaz koji presuđuje; u korpusu ga nema.
@@ -37,11 +41,11 @@ Generisano iz baze komandom `node alati/mapa.js`; ne menjati ručno. Otvorena pi
 ### delimično razrešeno (3)
 
 - **O-01 · Datovanje mlađe bazilike (ROM-CH-P1-LATE).** Da li je mlađa trobrodna bazilika nad južnim dvoranama Palate I podignuta u VI veku (Petković) ili u X–XI veku (Janković)?
-  - Imamo: Oba datovanja u istom zborniku R04 (RS-011, RS-012); Janković revidira sopstveno datovanje iz R05 (RS-010). Podovi, keramika i litijski krst ne presuđuju (RD-001–RD-008). W21 (Petković 2011) daje gradnju sredinom VI veka uz moguću obnovu u X veku (RD-009).
-  - Nedostaje: Profili i dnevnik iskopavanja, karton inv. 851.
-  - Tvrdnje: RS-009, RS-010, RS-011, RS-012, RD-007, RD-008, RD-009 · dosije: [pregled/DATOVANJE-BAZILIKE.md](pregled/DATOVANJE-BAZILIKE.md)
+  - Imamo: Oba datovanja u istom zborniku R04 (RS-011, RS-012); Janković u R04 št. 205 nap. 16 revidira sopstveno datovanje iz R05 (RS-010). Čanak-Medić (R06 št. 138: apsida spolja trapezasta) i Janković (R04 št. 205: spolja petougaona) nezavisno beleže odsustvo ukrasa VI veka odn. kamenog ukrasa i antičkih stubova i dopuštaju da crkva nije dovršena (RD-010). Podovi, keramika i litijski krst ne presuđuju (RD-001–RD-008). W21 (Petković 2011) daje gradnju sredinom VI veka uz moguću obnovu u X veku (RD-009).
+  - Nedostaje: Profili i dnevnik iskopavanja, karton inv. 851; stratigrafski odnos grobova i temeljnih rovova, ¹⁴C ugljena iz maltera i keramika iz zapune temelja.
+  - Tvrdnje: RS-009, RS-010, RS-011, RS-012, RD-007, RD-008, RD-009, RD-010 · dosije: [pregled/DATOVANJE-BAZILIKE.md](pregled/DATOVANJE-BAZILIKE.md)
 - **O-07 · Veliki hram — metrologija.** Kojom merom je projektovan veliki hram i zašto se brojevi W79 ne slažu?
-  - Imamo: Poreklo „lakta“ 47,2–47,7 cm: stopa mlađeg utvrđenja 31,5–31,8 cm × 1,5, R06 (RH-011). Nesklad 63 × 45 lakata ≠ 30,20 × 21,76 m ostaje (RH-010). Zapažanje (nije tvrdnja): raspon bočnog trema 18,70 m = 63 rimske stope; prečnik mermernog stuba 47 cm ≈ „lakat“.
+  - Imamo: Poreklo „lakta“ 47,2–47,7 cm: stopa zapadne kapije i kule mlađeg utvrđenja 31,5–31,8 cm × 1,5, R06 nap. 130 (RH-011). Prividni nesklad između donjeg stereobata (30,20 × 21,76 m = 64 × 46 lakata = 96 × 69 stopa od 31,5 cm) i 63 × 45 lakata u W79 str. 138 razrešava zakošenje sokla u 2. redu od 24 cm (≈ 1/2 lakta) sa svake strane (Sl. 3): ravan ortostata (29,72 × 21,28 m) iznosi tačno 63 × 45 lakata i čini autorkinu modularnu mrežu 7 × 5 modula od 9 × 9 lakata (7:5 ≈ √2, RH-010). Naspram toga opeka, stariji bedem i tetrapilon (rekonstruisana visina 13,32 m = 45 stopa u R04 s.145; iskopana osnova 10,64 × 11,65 m u R08 s.161) prate rimsku stopu ~29,6–29,7 cm. Zapažanje: raspon bočnog trema 18,70 m = 63 rimske stope; prečnik mermernog stuba 47 cm ≈ „lakat“.
   - Nedostaje: Premer hrama sa kotama; Wilson Jones, dodatak B (tabele stubova).
   - Tvrdnje: RH-001, RH-006, RH-010, RH-011, RH-012 · dosije: HRAMOVI-LITERATURA.md
 - **O-09 · Veliki hram — razmak stubova 205 cm na pročelju.** Da li je 205 cm svetli ili osovinski razmak?
@@ -49,16 +53,12 @@ Generisano iz baze komandom `node alati/mapa.js`; ne menjati ručno. Otvorena pi
   - Nedostaje: Crtež prve (klasične) varijante sa šest elemenata; u korpusu ga nema.
   - Tvrdnje: RH-005, RH-006, RH-012 · dosije: HRAMOVI-LITERATURA.md
 
-### otvoreno, traži izvor van korpusa (5)
+### otvoreno, traži izvor van korpusa (7)
 
 - **O-02 · Torzo u oklopu i Jupiterova statua.** Da li fragmenti „muškarca u oklopu“ iz R02 pripadaju Jupiterovoj statui ili carskom torzu?
   - Imamo: Herkul iz R02 = R04 sl. 72; Jupiter (R04 sl. 69 = R08 br. 76) je drugi predmet (RU-017, RV-004, RV-005); torzo imperatora u oklopu (RU-020).
   - Nedostaje: Katalog skulpture Živić 2005/2007.
   - Tvrdnje: RU-009, RU-017, RU-020, RV-004, RV-005 · dosije: [pregled/UMETNOST-VIZUELNO.md](pregled/UMETNOST-VIZUELNO.md)
-- **O-04 · Romulina apoteoza.** Na čemu počiva datum apoteoze 294/295?
-  - Imamo: Datum preko R04 (RU-018) i veza tumula sa apoteozom (RT-011).
-  - Nedostaje: Izvorni rad M. Vasić 2007.
-  - Tvrdnje: RU-018, RT-011, RU-019 · dosije: [pregled/UMETNOST.md](pregled/UMETNOST.md)
 - **O-10 · Veliki hram — sirijske analogije.** Da li su tremovi sa tri strane i zasvedena kripta preuzeti iz hramova Hosn Sfiri, Kalat Fakra i Hibarija?
   - Imamo: Teza iz R04 str. 87 (Čanak-Medić i Stojković-Pavelka); bibliografski opis Segal 2013, Stamper 2005, Wilson Jones 2000, Orlin 1997, Mierse 1999 u HRAMOVI-LITERATURA.md.
   - Nedostaje: Bibliotečki primerci: Segal 2013 (br. 14–16, 18–19), Krencker i Zschietzschmann 1938, Ward-Perkins 1974 sl. 349.
@@ -71,24 +71,36 @@ Generisano iz baze komandom `node alati/mapa.js`; ne menjati ručno. Otvorena pi
   - Imamo: Regionalni čvorovi R.* i paralele u hijerarhiji; bratski projekat Medijana.
   - Nedostaje: Uporedna analiza; nije rađena.
   - Tvrdnje: — · dosije: [SAZETAK.md](SAZETAK.md)
+- **O-13 · Orijentacija i kalendar.** Da li su ose hramova, mauzoleja i kapija vezane za kalendarske datume (carski praznici, 1. maj 305, dvadesetogodisnjica vladavine)?
+  - Imamo: U korpusu nema izmerenih azimuta hramova ni mauzoleja; orijentacije su relacione (R02 št. 79, R08 s.23, W20 s.8), a jedini brojčani ugao je zaokret dekumanusa za ~3° u mlađoj fazi (R06 št. 164; RT-013). Lomača 2 razrešena na planu R08 sl. 83 (IM000086.JPG) i R01 Fig. 16a: pravac je gotovo sever–jug (~5° istočno od severa; tekst R08 „sever–jug“ odgovara planu, dok je „severoistok–jugozapad“ iz R01/R04 usmeno preuveličavanje blagog otklona; RV-012). T7: izračunati izlasci sunca za 305. g. za 12 datuma; poklapanje bez unapred zapisane hipoteze nema dokaznu vrednost.
+  - Nedostaje: Georeferenciranje osa (baza/georef) i profil horizonta; pun tekst Mladenović 2009 (AJA — zapis i sažetak su već u literatura-teren pod J05).
+  - Tvrdnje: RT-013, RV-012 · dosije: [SAZETAK.md](SAZETAK.md)
+- **O-14 · Put povorke palata - Magura.** Kojim je putem isla povorka od palate do mauzoleja na Maguri i koje je prostore i kapije presecala?
+  - Imamo: Prostorni odnos palate i Magure u hijerarhiji; tumuli apoteoze nad lomacama.
+  - Nedostaje: Rekonstrukcija trase, kapije i visinske razlike.
+  - Tvrdnje: — · dosije: [SAZETAK.md](SAZETAK.md)
+- **O-15 · Vreme kao uslov dozivljaja.** Kakvo je bilo vreme na dan ceremonija i kako ono menja dozivljaj prostora?
+  - Imamo: Nista u korpusu (0 pogodaka za klimu i vreme u 546 zapisa).
+  - Nedostaje: Tri sloja: klima epohe iz prirodnih zapisa, danasnji mesecni podaci stanice Zajecar kao poredjenje, pisani trag o vremenu na samim dogadjajima.
+  - Tvrdnje: — · dosije: [SAZETAK.md](SAZETAK.md)
 
 ### razrešeno (1)
 
 - **O-08 · Veliki hram — ulaz u celu.** Da li se u celu ulazilo sa zapada (W79, str. 144)?
-  - Imamo: Fasada, stepenište i crteži W79 i R04 str. 82 stavljaju ulaz na istok; rečenica sa str. 144 je verovatno štamparska greška (naš zaključak).
-  - Tvrdnje: RH-008 · dosije: HRAMOVI-LITERATURA.md
+  - Imamo: Fasada, stepenište i crteži W79 i R04 str. 82 stavljaju ulaz u celu Velikog hrama na istok; rečenica „sa zapada“ u W79 str. 144 je verovatno štamparska greška za samu celu (RH-008). Razgraničenje: podatak W20 str. 22 da zapadna kapija postaje glavni ulaz u Justinijanovoj fazi (a u X–XI v. je zazidana, R04 št. 205) odnosi se na kapije utvrđenja (RS-019 / O-14), ne na celu Velikog hrama.
+  - Tvrdnje: RH-008, RS-019 · dosije: HRAMOVI-LITERATURA.md
 
 ## 3. Tvrdnje po temama
 
 | Registar | Tema | Tvrdnji | Dokaza | Statusi | Dosije |
 |---|---|---:|---:|---|---|
-| [datovanje](baza/tvrdnje-datovanje.jsonl) | Podovi, keramika i litijski krst | 9 | 20 | objavljeni dokazi sa ogranicenjima 9 | [DATOVANJE-BAZILIKE.md](pregled/DATOVANJE-BAZILIKE.md) |
-| [hramovi](baza/tvrdnje-hramovi.jsonl) | Veliki hram (W79 i literatura o hramovima) | 12 | 60 | potkrepljeno izvedenim tekstom 5; objavljeni dokazi sa ogranicenjima 6; vizuelno pregledano na reprodukciji 1 | HRAMOVI-LITERATURA.md |
+| [datovanje](baza/tvrdnje-datovanje.jsonl) | Podovi, keramika i litijski krst | 10 | 24 | objavljeni dokazi sa ogranicenjima 10 | [DATOVANJE-BAZILIKE.md](pregled/DATOVANJE-BAZILIKE.md) |
+| [hramovi](baza/tvrdnje-hramovi.jsonl) | Veliki hram (W79 i literatura o hramovima) | 12 | 64 | potkrepljeno izvedenim tekstom 5; objavljeni dokazi sa ogranicenjima 6; vizuelno pregledano na reprodukciji 1 | HRAMOVI-LITERATURA.md |
 | [putevi](baza/tvrdnje-putevi.jsonl) | Putevi i prilaz | 2 | 12 | potkrepljeno izvedenim tekstom 2 | [PUTEVI.md](pregled/PUTEVI.md) |
-| [slojevi](baza/tvrdnje-slojevi.jsonl) | Slojevi posle palate | 18 | 37 | potkrepljeno izvedenim tekstom 18 | [SLOJEVI.md](pregled/SLOJEVI.md) |
-| [topologija](baza/tvrdnje-topologija.jsonl) | Topografija i prostorne celine | 12 | 24 | potkrepljeno izvedenim tekstom 12 | [TOPOLOGIJA.md](pregled/TOPOLOGIJA.md) |
+| [slojevi](baza/tvrdnje-slojevi.jsonl) | Slojevi posle palate | 19 | 40 | potkrepljeno izvedenim tekstom 19 | [SLOJEVI.md](pregled/SLOJEVI.md) |
+| [topologija](baza/tvrdnje-topologija.jsonl) | Topografija i prostorne celine | 13 | 28 | potkrepljeno izvedenim tekstom 13 | [TOPOLOGIJA.md](pregled/TOPOLOGIJA.md) |
 | [umetnost](baza/tvrdnje-umetnost.jsonl) | Natpis, skulptura i mozaici | 20 | 46 | potkrepljeno izvedenim tekstom 20 | [UMETNOST.md](pregled/UMETNOST.md) |
-| [vizuelno](baza/tvrdnje-vizuelno.jsonl) | Vizuelna provera umetnosti | 10 | 27 | vizuelno pregledano na reprodukciji 10 | [UMETNOST-VIZUELNO.md](pregled/UMETNOST-VIZUELNO.md) |
+| [vizuelno](baza/tvrdnje-vizuelno.jsonl) | Vizuelna provera umetnosti | 12 | 36 | vizuelno pregledano na reprodukciji 12 | [UMETNOST-VIZUELNO.md](pregled/UMETNOST-VIZUELNO.md) |
 
 <details><summary>Sve tvrdnje (ID · tema · vrsta · izvori)</summary>
 
@@ -103,6 +115,7 @@ Generisano iz baze komandom `node alati/mapa.js`; ne menjati ručno. Otvorena pi
 | RD-007 | promena datovanja krsta | autorska revizija | R04 | L.HR, L.P.1, F.KA, F.SV |
 | RD-008 | šta bi razrešilo datovanje | nasa sinteza i otvoreno pitanje | R04, R06 | L.HR, L.P.1, F.KA, F.SV |
 | RD-009 | datovanje bazilike II — podignuta sredina VI veka, moguća obnova u X veku | objavljeni nalaz | W21 | L.HR, L.P.1, F.KA, F.SV |
+| RD-010 | mlađa bazilika — oblik apside i odsustvo kamenog ukrasa | uporedni objavljeni nalaz | R06, R04 | L.HR, L.P.1, F.KA, F.SV |
 | RH-001 | veliki hram — platforma, jezgro i stereobat | objavljeni nalaz merenje | W79 | L.H.V |
 | RH-002 | veliki hram — dvojna kripta | objavljeni nalaz merenje | W79 | L.H.V |
 | RH-003 | veliki hram — zidovi cele, ante i aditon | objavljeni nalaz merenje | W79 | L.H.V |
@@ -112,7 +125,7 @@ Generisano iz baze komandom `node alati/mapa.js`; ne menjati ručno. Otvorena pi
 | RH-007 | veliki hram — svod cele i krov | rekonstrukcija predlog | W79 | L.H.V |
 | RH-008 | veliki hram — ulaz u celu: nesklad u izvoru | nesklad izvora | W79, R04 | L.H.V |
 | RH-009 | veliki hram — materijal, poreklo i teza o promeni projekta | objavljeni nalaz i tumacenje | W79 | L.H.V, F.T |
-| RH-010 | veliki hram — metrološka provera lakta | izvedena metroloska provera | W79 | L.H.V |
+| RH-010 | veliki hram — metrološka provera lakta | izvedena metroloska provera | W79, R04 | L.H.V |
 | RH-011 | veliki hram — poreklo „lakta“ od 47,2–47,7 cm | veza izvora | R06 | L.H.V, L.U.1, L.U.2, L.U.ZK, I.CM |
 | RH-012 | veliki hram — pročelje: tekst (205 cm, šest elemenata) prema crtežima | izvedeno merenje sa crteza | W79, R04 | L.H.V |
 | RP-001 | saobracajnice | usaglasenost teksta i merenja | R06, R05 | R.ZA, L.HO, R.DA |
@@ -135,6 +148,7 @@ Generisano iz baze komandom `node alati/mapa.js`; ne menjati ručno. Otvorena pi
 | RS-016 | stanovanje i preuređenje | objavljeni nalaz i tumacenje | R04 | F.SV, L.KN, L.P.1, L.P.2 |
 | RS-017 | groblja | objavljeni nalaz | R04 | F.SV, L.KN |
 | RS-018 | kraj srednjovekovnog naselja | autorska hipoteza | R02, R04 | F.SV, L.KN |
+| RS-019 | promena glavnog ulaza u utvrđenje u VI i X–XI veku | objavljeni nalaz i razgranicenje | W20, R04 | L.U.IK, L.U.ZK, F.KA, F.SV |
 | RT-001 | lokalitet_identifikacija | identifikacija i karakter celine | R04, R06 | L |
 | RT-002 | starije_utvrdjenje | arhitektonska faza | R04, R06 | L.U.1, L.U |
 | RT-003 | mladje_utvrdjenje_kule | fortifikacioni sistem | R04, R06 | L.U.K, L.U |
@@ -147,6 +161,7 @@ Generisano iz baze komandom `node alati/mapa.js`; ne menjati ručno. Otvorena pi
 | RT-010 | mauzolej_2_magura | funerarni monument | R04 | L.MG.M2, L.MG |
 | RT-011 | tumuli_apoteoze | sakralni spomenik | R04 | L.MG.K, L.MG |
 | RT-012 | tetrapilon_prilaz | monumentalna kapija | R04 | L.TP |
+| RT-013 | orijentacija_osa_i_zaokret_dekumanusa | objavljeni nalaz i granica korpusa | R06, R02, R08, W20 | L.U.1, L.U.2, L.H.V, L.H.M, L.MG, L.U.ZK |
 | RU-001 | natpis | objavljeni nalaz | R03, R04 | N.FR |
 | RU-002 | natpis | objavljeni opis | R04 | N.FR |
 | RU-003 | natpis | tumacenje autora | R08, R04 | N.FR, O.RO, O.GA |
@@ -177,6 +192,8 @@ Generisano iz baze komandom `node alati/mapa.js`; ne menjati ručno. Otvorena pi
 | RV-008 | uporedni_stil | atribucija sa snimka | R08 | L.P.MO |
 | RV-009 | natpis | zavisnost izvora | R08, R04 | N.FR, N.SK, O.GA |
 | RV-010 | raspored_mozaika | objavljeni podatak | R04 | L.P.MO, L.P.1 |
+| RV-011 | romulina_apoteoza_i_datumi_r08 | vizuelna provera i nesklad izvora | R08, R01, R04 | L.MG.K, L.MG.M1, O.RO, O.GA, O.LA |
+| RV-012 | orijentacija_lomace_2_plan_sl83_fig16a | vizuelna provera plana | R08, R01, R04 | L.MG.K, L.MG.M2, O.GA |
 
 </details>
 
@@ -188,29 +205,29 @@ Generisano iz baze komandom `node alati/mapa.js`; ne menjati ručno. Otvorena pi
 |---|---|---|---|
 | `L` | Felix Romuliana (Gamzigrad) | 1: RT-001 | [L](pregled/L.md) |
 | `L.U` | Utvrđenje i bedemi | 3: RP-002, RT-002, RT-003 | [L.U](pregled/L.U.md) |
-| `L.U.1` | Stariji (unutrašnji) bedem — Galerije cezar | 2: RH-011, RT-002 | [L.U.1](pregled/L.U.1.md) |
-| `L.U.2` | Mlađi (spoljni) bedem — Galerije avgust | 2: RH-011, RU-006 | [L.U.2](pregled/L.U.2.md) |
+| `L.U.1` | Stariji (unutrašnji) bedem — Galerije cezar | 3: RH-011, RT-002, RT-013 | [L.U.1](pregled/L.U.1.md) |
+| `L.U.2` | Mlađi (spoljni) bedem — Galerije avgust | 3: RH-011, RT-013, RU-006 | [L.U.2](pregled/L.U.2.md) |
 | `L.U.K` | Kule | 1: RT-003 | [L.U.K](pregled/L.U.K.md) |
-| `L.U.IK` | Istočna kapija | 4: RU-005, RU-006, RV-002, RV-003 | [L.U.IK](pregled/L.U.IK.md) |
-| `L.U.ZK` | Zapadna kapija | 2: RH-011, RU-004 | [L.U.ZK](pregled/L.U.ZK.md) |
+| `L.U.IK` | Istočna kapija | 5: RS-019, RU-005, RU-006, RV-002, RV-003 | [L.U.IK](pregled/L.U.IK.md) |
+| `L.U.ZK` | Zapadna kapija | 4: RH-011, RS-019, RT-013, RU-004 | [L.U.ZK](pregled/L.U.ZK.md) |
 | `L.P` | Palata (carski dvorac) | 2: RT-004, RT-005 | [L.P](pregled/L.P.md) |
-| `L.P.1` | Palata I (severozapadna četvrt, D1–D2) | 13: RD-001, RD-002, RD-003, RD-004, RD-007, RD-008, RD-009, RS-005, RS-007, RS-008, RS-016, RU-011, RV-010 | [L.P.1](pregled/L.P.1.md) |
+| `L.P.1` | Palata I (severozapadna četvrt, D1–D2) | 14: RD-001, RD-002, RD-003, RD-004, RD-007, RD-008, RD-009, RD-010, RS-005, RS-007, RS-008, RS-016, RU-011, RV-010 | [L.P.1](pregled/L.P.1.md) |
 | `L.P.2` | Palata II i zgrada sa koridorom (severoistočna četvrt, D3–D5) | 2: RD-006, RS-016 | [L.P.2](pregled/L.P.2.md) |
 | `L.P.PE` | Peristil | 1: RT-005 | [L.P.PE](pregled/L.P.PE.md) |
 | `L.P.AU` | Aula / triklinijum / apsidalna dvorana | 1: RU-013 | [L.P.AU](pregled/L.P.AU.md) |
 | `L.P.MO` | Mozaici | 9: RU-011, RU-012, RU-013, RU-014, RU-015, RU-016, RV-007, RV-008, RV-010 | [L.P.MO](pregled/L.P.MO.md) |
 | `L.JB` | Južne javne građevine (tribunal/pretorijum G, petobrodna zgrada F) | 1: RT-006 | [L.JB](pregled/L.JB.md) |
 | `L.H` | Hramovi | 2: RT-007, RT-008 | [L.H](pregled/L.H.md) |
-| `L.H.V` | Veliki hram (Divus Galerius) | 15: RH-001, RH-002, RH-003, RH-004, RH-005, RH-006, RH-007, RH-008, RH-009, RH-010, RH-011, RH-012, RU-009, RV-004, RV-005 | [L.H.V](pregled/L.H.V.md) |
-| `L.H.M` | Mali hram (Diva Romula) | 1: RT-008 | [L.H.M](pregled/L.H.M.md) |
+| `L.H.V` | Veliki hram (Divus Galerius) | 16: RH-001, RH-002, RH-003, RH-004, RH-005, RH-006, RH-007, RH-008, RH-009, RH-010, RH-011, RH-012, RT-013, RU-009, RV-004, RV-005 | [L.H.V](pregled/L.H.V.md) |
+| `L.H.M` | Mali hram (Diva Romula) | 2: RT-008, RT-013 | [L.H.M](pregled/L.H.M.md) |
 | `L.T` | Terme | 2: RU-007, RU-010 | [L.T](pregled/L.T.md) |
 | `L.HO` | Horeum i ekonomski objekti | 2: RP-001, RP-002 | [L.HO](pregled/L.HO.md) |
-| `L.HR` | Ranohrišćanski objekti (bazilika, crkve) | 17: RD-001, RD-002, RD-003, RD-004, RD-005, RD-006, RD-007, RD-008, RD-009, RS-004, RS-007, RS-008, RS-009, RS-010, RS-011, RS-012, RS-013 | [L.HR](pregled/L.HR.md) |
+| `L.HR` | Ranohrišćanski objekti (bazilika, crkve) | 18: RD-001, RD-002, RD-003, RD-004, RD-005, RD-006, RD-007, RD-008, RD-009, RD-010, RS-004, RS-007, RS-008, RS-009, RS-010, RS-011, RS-012, RS-013 | [L.HR](pregled/L.HR.md) |
 | `L.KN` | Kasnije naselje (vizantijsko, srednjovekovno) | 11: RS-001, RS-002, RS-003, RS-004, RS-005, RS-006, RS-014, RS-015, RS-016, RS-017, RS-018 | [L.KN](pregled/L.KN.md) |
-| `L.MG` | Magura — memorijalni kompleks | 6: RT-009, RT-010, RT-011, RU-017, RU-019, RU-020 | [L.MG](pregled/L.MG.md) |
-| `L.MG.M1` | Mauzolej 1 (Romula) | 1: RT-009 | [L.MG.M1](pregled/L.MG.M1.md) |
-| `L.MG.M2` | Mauzolej 2 (Galerije) | 1: RT-010 | [L.MG.M2](pregled/L.MG.M2.md) |
-| `L.MG.K` | Konsekracioni spomenici (tumuli) | 1: RT-011 | [L.MG.K](pregled/L.MG.K.md) |
+| `L.MG` | Magura — memorijalni kompleks | 7: RT-009, RT-010, RT-011, RT-013, RU-017, RU-019, RU-020 | [L.MG](pregled/L.MG.md) |
+| `L.MG.M1` | Mauzolej 1 (Romula) | 2: RT-009, RV-011 | [L.MG.M1](pregled/L.MG.M1.md) |
+| `L.MG.M2` | Mauzolej 2 (Galerije) | 2: RT-010, RV-012 | [L.MG.M2](pregled/L.MG.M2.md) |
+| `L.MG.K` | Konsekracioni spomenici (tumuli) | 3: RT-011, RV-011, RV-012 | [L.MG.K](pregled/L.MG.K.md) |
 | `L.MG.MZ` | Mauzoleji (opšte) | 1: RU-018 | [L.MG.MZ](pregled/L.MG.MZ.md) |
 | `L.TP` | Tetrapilon | 1: RT-012 | [L.TP](pregled/L.TP.md) |
 
@@ -224,13 +241,13 @@ Ostali čvorovi (39): faze `F.*`, nalazi `N.*`, ličnosti `O.*`, istraživači `
 | `N.SK` | Skulptura i portreti | 13 |
 | `N.ZL` | Zlatni nakit i carske insignije | 0 |
 | `O` | Osobe | 0 |
-| `O.GA` | Galerije | 7 |
-| `O.RO` | Romula (Galerijeva majka) | 4 |
+| `O.GA` | Galerije | 9 |
+| `O.RO` | Romula (Galerijeva majka) | 5 |
 | `O.DI` | Dioklecijan | 2 |
 | `O.KO` | Konstantin | 0 |
 | `O.MD` | Maksimin Daja | 0 |
 | `O.LI` | Licinije | 0 |
-| `O.LA` | Laktancije / Aurelije Viktor (antički pisci) | 0 |
+| `O.LA` | Laktancije / Aurelije Viktor (antički pisci) | 1 |
 | `I` | Istraživači | 0 |
 | `I.SR` | Dragoslav Srejović | 0 |
 | `I.CM` | Milka Čanak-Medić | 1 |
@@ -244,8 +261,8 @@ Ostali čvorovi (39): faze `F.*`, nalazi `N.*`, ličnosti `O.*`, istraživači `
 | `F` | Faze i hronologija | 0 |
 | `F.T` | Tetrarhija (293–311) | 5 |
 | `F.PR` | Pre utvrđenja (praistorija, rani rimski) | 0 |
-| `F.KA` | Kasnoantičko-ranovizantijsko (IV–VI v.) | 22 |
-| `F.SV` | Srednji vek (X–XII v.) | 17 |
+| `F.KA` | Kasnoantičko-ranovizantijsko (IV–VI v.) | 24 |
+| `F.SV` | Srednji vek (X–XII v.) | 19 |
 | `R` | Regionalni kontekst | 0 |
 | `R.SA` | Šarkamen | 0 |
 | `R.RG` | Rgotina | 0 |
@@ -264,14 +281,14 @@ Ostali čvorovi (39): faze `F.*`, nalazi `N.*`, ličnosti `O.*`, istraživači `
 
 | ID | Godina | Autor(i) | Naslov | Nivo | Jedinica | Tvrdnji |
 |---|---|---|---|---|---:|---:|
-| R01 | 1994 | Dragoslav Srejović, Čedomir Vasić | Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) | T2 | 19 | — |
-| R02 | 1980 | Dragoslav Srejović, Anka Lalović, Đorđe Janković (Gamzigrad) | Gamzigrad (+ Rgotina, antičko nalazište; Istraživanje spomenika u Vrelu, Šarkamen) | T3 | 38 | 9 |
+| R01 | 1994 | Dragoslav Srejović, Čedomir Vasić | Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) | T2 | 19 | 2 |
+| R02 | 1980 | Dragoslav Srejović, Anka Lalović, Đorđe Janković (Gamzigrad) | Gamzigrad (+ Rgotina, antičko nalazište; Istraživanje spomenika u Vrelu, Šarkamen) | T3 | 38 | 10 |
 | R03 | 1985 | Dragoslav Srejović | Felix Romuliana. Galerijeva palata u Gamzigradu | T2 | 17 | 1 |
-| R04 | 2010 | Ivana Popović (ur.); Maja Živić, Miroslav Lazić, Miodrag Sla | Felix Romuliana – Gamzigrad | T1 | 240 | 58 |
+| R04 | 2010 | Ivana Popović (ur.); Maja Živić, Miroslav Lazić, Miodrag Sla | Felix Romuliana – Gamzigrad | T1 | 240 | 63 |
 | R05 | 1983 | Dragoslav Srejović, Đorđe Janković, Anka Lalović, Vidojko Jo | Gamzigrad – kasnoantički carski dvorac | T2 | 49 | 17 |
-| R06 | 1978 | Milka Čanak-Medić | Gamzigrad. Kasnoantička palata. Arhitektura i prostorni sklop | T1 | 302 | 16 |
+| R06 | 1978 | Milka Čanak-Medić | Gamzigrad. Kasnoantička palata. Arhitektura i prostorni sklop | T1 | 302 | 18 |
 | R07 | 2017 | Vesna Bikić, Josip Šarić (ur.) | Mnemosynon firmitatis. Sedamdeset godina Arheološkog instituta (1947–2017) | T2 | 300 | — |
-| R08 | 1993 | Dragoslav Srejović (priredio) | Rimski carski gradovi i palate u Srbiji | T2 | 182 | 6 |
+| R08 | 1993 | Dragoslav Srejović (priredio) | Rimski carski gradovi i palate u Srbiji | T2 | 182 | 9 |
 
 ### Literatura sa interneta (članci, monografije, sveske) (23)
 
@@ -296,7 +313,7 @@ Ostali čvorovi (39): faze `F.*`, nalazi `N.*`, ličnosti `O.*`, istraživači `
 | W17 | 2021 | Alfred Twardecki (recenzija) | Gerda von Bülow, Sofija Petković (eds), Gamzigrad-Studien I. Ergebnisse der deutschserbisc | T2 | 10 | — |
 | W18 | 2008 | D. Mihajlović, M. Mitrović, Ž. Cvijetinović, M. Vojinović | Photogrammetry of archaeological site Felix Romuliana at Gamzigrad using aerial digital ca | T2 | 4 | — |
 | W19 | — | — | Archaeological Site of Gamzigrad (Felix Romuliana) | T4 | 4 | — |
-| W20 | 2005 | Zavod za zaštitu spomenika kulture Srbije | Gamzigrad – Romuliana, Palace of Galerius: nomination dossier for inscription on the World | T1 | 289 | — |
+| W20 | 2005 | Zavod za zaštitu spomenika kulture Srbije | Gamzigrad – Romuliana, Palace of Galerius: nomination dossier for inscription on the World | T1 | 289 | 2 |
 | W21 | 2011 | Sofija Petković | Late Roman Romuliana and mediaeval Gamzigrad from the end of the 4th to the 11th centuries | T1 | 17 | 1 |
 | W22 | 2011 | Orsolya Heinrich-Tamáska (Hrsg.) | Keszthely-Fenékpuszta im Kontext spätantiker Kontinuitätsforschung zwischen Noricum und Mo | T1 | 731 | — |
 | W79 | 1989 | Brana Stojković-Pavelka | Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) | T1 | 12 | 11 |

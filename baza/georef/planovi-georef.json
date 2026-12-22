@@ -55,23 +55,23 @@
     },
     {
       "id": "GCP-06",
-      "naziv": "Tetrapilon L.TP na raskrsnici ka Maguri",
-      "lat": 43.89979,
-      "lon": 22.190985,
-      "x": 420,
-      "z": -65,
-      "elev_m": 218,
-      "izvor": "W20-p055, R04, RP-002"
+      "naziv": "Tetrapilon L.TP na severnoj padini Magure (R04 Plan XLIV)",
+      "lat": 43.901363,
+      "lon": 22.200727,
+      "x": 1201.3,
+      "z": -239.8,
+      "elev_m": 239,
+      "izvor": "R04 Plan XLIV (str. 141) prema OSM tumulima; kota B. Popović 2020 (DEM 100 m: ~227); ranije 43.89979 / 22.190985, x 420, z −65, 218 m"
     },
     {
       "id": "GCP-07",
       "naziv": "Magura — Mauzolej 2 (Galerije, kota 254 m)",
-      "lat": 43.900284,
-      "lon": 22.197031,
-      "x": 905,
-      "z": -120,
+      "lat": 43.89885,
+      "lon": 22.200326,
+      "x": 1169.2,
+      "z": 39.6,
       "elev_m": 254,
-      "izvor": "W20-p055, R04, RT-010"
+      "izvor": "OSM way 476022473 (prsten Ø 11,5 m), R04 Plan XLIV (5); kota 254 m po W20 (DEM 100 m: ~247); ranije 43.900284 / 22.197031, x 905, z −120"
     }
   ],
   "planovi": [
