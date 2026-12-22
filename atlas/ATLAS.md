@@ -73,7 +73,7 @@ Uži kontekst je čvor sa svojim tvrdnjama, planovima i predmetima. Širi kontek
 
 ## Ispravljeno u ovom krugu (registar `baza/izvori.json`)
 
-Kopija pre izmene: `data/sessions/c1793407199300pn7k/izvori.pre-atlas-01.json`.
+Kopija pre izmene: `radni-zapis/izvori.pre-atlas-01.json`.
 
 - **W26–W30:** vrsta je promenjena iz „istorijska karta“ u „fotografija“. To su fotografije Carole Raddato.
 - **W36:** autor, licenca i url pripadali su Droysenovoj karti. Sada su OSM saradnici, ODbL i pločica z13/4600/2981.

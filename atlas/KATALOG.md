@@ -1,6 +1,6 @@
 # Romulijana · katalog za atlas
 
-Generisano: `node alati/atlas-inventar.js` · 2026-12-22 00:02 UTC. Ne menjati ručno; izvor istine je `baza/`. Mašinski oblik: baza/atlas-katalog.json, graf veza: [graf.json](graf.json).
+Generisano: `node alati/atlas-inventar.js` · 2026-12-22 00:17 UTC. Ne menjati ručno; izvor istine je `baza/`. Mašinski oblik: baza/atlas-katalog.json, graf veza: [graf.json](graf.json).
 
 **Zbir:** 82 izvora · 49 rendera · 88 tvrdnji · 66 čvorova · 3 objekta · 32256 pominjanja · 2119 datuma · graf 239 čvorova / 754 veza.
 

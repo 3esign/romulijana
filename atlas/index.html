@@ -1118,6 +1118,7 @@ body.noc .btn-about {
         <button class="btn" data-proj="2D" title="2D analitički tlocrt (ortografski CAD pogled odozgo bez perspektivnog skraćenja)">2D Nacrt</button>
         <button class="btn" data-proj="25D" title="2.5D aksonometrija (paralelna izometrijska projekcija 35.26° / 45°)">2.5D Akson.</button>
         <button class="btn active" data-proj="3D" title="3D perspektivna kamera (orbit + let)">3D</button>
+        <button class="btn" id="btn-kapija" title="Pogled kroz Istočnu kapiju ka Maguri: oči na 1,7 m, 20 m unutar kapije, po osi kapije (normala kula 1–2, 4,14° južno od istoka); objektiv 28° (Taster K)">Kapija (K)</button>
         <button class="btn" id="btn-walk" title="Šetnja u prvom licu (1,65 m): WASD/strelice, miš gleda, Shift trči, E visina (1.65m/6m), C sudari, F ili Esc izlaz">Šetnja (F)</button>
         <button class="btn" id="btn-theme" title="Promeni svetlosni režim (Dan / Noć)">Noć</button>
         <button class="btn" id="btn-audio" title="Parametarski vetar Magure i mikro-tonovi (0 KB Web Audio)">Zvuk: Isklj</button>
@@ -1487,6 +1488,30 @@ function flyTo(posArr, targetArr, immediate = false) {
   requestRender();
 }
 
+// Kadar u visini očiju (22.12.2026): OrbitControls ne dozvoljava pogled iznad horizonta (maxPolarAngle 0,485π) i podigao bi
+// kameru na ~90 m; za zadati kadar granica se popušta, a vraća se (i fov 42°) pri prvom pomeranju kamere rukom.
+function kadarOci(pos, target, fov) {
+  if (STATE.projMode !== '3D') setProjMode('3D', true);
+  controls.maxPolarAngle = Math.PI * 0.62;
+  if (fov && fov >= 10 && fov <= 90) { perspCamera.fov = fov; perspCamera.updateProjectionMatrix(); }
+  flyTo(pos, target, true);
+  const vrati = () => {
+    controls.removeEventListener('start', vrati);
+    controls.maxPolarAngle = Math.PI * 0.485;
+    if (perspCamera.fov !== 42) { perspCamera.fov = 42; perspCamera.updateProjectionMatrix(); }
+    requestRender();
+  };
+  controls.addEventListener('start', vrati);
+}
+// Osa Istočne kapije iz izmerenih kula 1–2 (L.U.IK, 4,14° južno od istoka) ka grebenu Magure (tumul 6, OSM)
+function pogledKapijaMagura() {
+  const ik = ((DATA.cvorovi.find(n => n.id === 'L.U.IK') || {}).geometrija || {}).centar_xz || [123.66, -4.13];
+  const ugao = 4.14 * Math.PI / 180, dx = Math.cos(ugao), dz = Math.sin(ugao);
+  const cx = ik[0] - 20 * dx, cz = ik[1] - 20 * dz;
+  const tx = 1141.5, tz = ik[1] + (tx - ik[0]) * dz / dx;
+  kadarOci([cx, sampleDemHeight(cx, cz) + 1.7, cz], [tx, sampleDemHeight(tx, tz) + 6, tz], 28);
+}
+
 /* ── Svetlosna logika: 1 Directional (Raking/Sun sa 2048px mekim senkama) + 1 Hemisphere + Fog ── */
 const hemiLight = new THREE.HemisphereLight(0xf3ede0, 0x8a7d68, 0.92);
 scene.add(hemiLight);
@@ -1819,6 +1844,10 @@ groundGroup.add(groundMesh);
 // a sveto brdo Magura raste iz samog DEM-a (22.12.2026: ranije analitički konus od 24,5 m na [880, −135], gde DEM ima 203 m;
 // vrh sa mauzolejima i tumulima je na ~[1148, 27], tetrapilon na severnoj padini [1201, −240], R04 Plan XLIV + OSM). Šetač ni objekti nikada nisu ispod tla!
 const maguraHillMat = new THREE.MeshStandardMaterial({ color: currentPal().maguraHill, roughness: 0.9, flatShading: true, side: THREE.DoubleSide });
+// Visinska razmera reljefa 1:1 (22.12.2026; ranije 0,45 je spljoštavalo Maguru na ~25 m iznad platoa umesto ~56 m po DEM-u:
+// tvrđava ~189–195 m n.v., vrh sa tumulima ~247–256 m). Iza istočne ivice DEM-a (x > 1200) brdo se šematski spušta na 0 kroz 260 m,
+// da se ne vidi odsečena ivica; to spuštanje nije merenje.
+const DEM_VERT = 1.0, DEM_ISTOK_X = 1200, DEM_SPUST_M = 260;
 function sampleDemHeight(x, z) {
   const dem = DATA.dem_glo30;
   if (!dem || !dem.xs_m || !dem.zs_m || !dem.elev_m) return 0;
@@ -1839,7 +1868,8 @@ function sampleDemHeight(x, z) {
   const e01 = dem.elev_m[r1 * dem.cols + c0] ?? dem.base_elevation_m;
   const e11 = dem.elev_m[r1 * dem.cols + c1] ?? dem.base_elevation_m;
   const elev = (e00 * (1 - tx) + e10 * tx) * (1 - tz) + (e01 * (1 - tx) + e11 * tx) * tz;
-  const demPositive = Math.max(0, (elev - dem.base_elevation_m) * 0.45) * blend;
+  const spust = x > DEM_ISTOK_X ? Math.max(0, 1 - (x - DEM_ISTOK_X) / DEM_SPUST_M) : 1;
+  const demPositive = Math.max(0, (elev - dem.base_elevation_m) * DEM_VERT) * blend * (spust * spust * (3 - 2 * spust));
   return Math.max(0, demPositive);
 }
 
@@ -1862,13 +1892,13 @@ if (DATA.dem_glo30) {
   groundGroup.add(demWire);
 }
 
-// Puna površina Magure iz iste DEM funkcije (x 760..1200, z −420..240; DEM GLO-30 se završava na x = 1200)
-const maguraGeo = new THREE.PlaneGeometry(440, 660, 44, 66);
+// Puna površina Magure iz iste DEM funkcije (x 760..1460, z −420..240; DEM GLO-30 se završava na x = 1200, dalje šematski spust)
+const maguraGeo = new THREE.PlaneGeometry(700, 660, 70, 66);
 maguraGeo.rotateX(-Math.PI / 2);
 {
   const pa = maguraGeo.attributes.position;
   for (let i = 0; i < pa.count; i++) {
-    const vx = pa.getX(i) + 980, vz = pa.getZ(i) - 90;
+    const vx = pa.getX(i) + 1110, vz = pa.getZ(i) - 90;
     pa.setX(i, vx); pa.setZ(i, vz); pa.setY(i, sampleDemHeight(vx, vz) - 0.04);
   }
   maguraGeo.computeVertexNormals();
@@ -2207,14 +2237,42 @@ function buildNodeGeometry(c) {
   } else if (polBedem) {
     // L.U.2 po ključnom planu (R04 Plan V) (21.12.2026): kurtine po osi šestougla iz baze, debljina iz baze; kule crta L.U.K na izmerenim mestima
     const wallT = c.geometrija.debljina_kurtine_m || 3.7;
+    // Otvori kapija (22.12.2026): kurtina se prekida između lica dve kapijske kule (centri i prečnici iz baze, L.U.K.delovi),
+    // da se kroz istočnu kapiju vidi osa ka Maguri. Centar kapije je ~12,6 m ispred ose kurtine (kule izlaze napolje), zato tolerancija 16 m. Širina = razmak centara − zbir poluprečnika (~7 m); sam prolaz kapije nije meren.
+    const kuleSve = Object.values(((DATA.cvorovi.find(n => n.id === 'L.U.K') || {}).geometrija || {}).delovi || {}).filter(k => k && k.centar_xz && k.promer_m);
+    const otvori = ['L.U.IK', 'L.U.ZK'].map(id => (DATA.cvorovi.find(n => n.id === id) || {}).geometrija).filter(gk => gk && gk.centar_xz).map(gk => {
+      const [gx, gz] = gk.centar_xz;
+      const dve = kuleSve.map(k => ({ k, d: Math.hypot(k.centar_xz[0] - gx, k.centar_xz[1] - gz) })).sort((p, q) => p.d - q.d).slice(0, 2);
+      if (dve.length < 2) return null;
+      const [k1, k2] = dve.map(p => p.k);
+      const sir = Math.hypot(k1.centar_xz[0] - k2.centar_xz[0], k1.centar_xz[1] - k2.centar_xz[1]) - (k1.promer_m + k2.promer_m) / 2;
+      return sir > 1 ? { gx, gz, pola: sir / 2 } : null;
+    }).filter(Boolean);
+    window.__otvoriKapija = otvori.map(o => +(o.pola * 2).toFixed(2));
+    // komad kurtine od s0 do s1 duž segmenta; pun ugao (+wallT/2) samo na kraju koji nije presečen kapijom
+    const komad = (x1, z1, ux, uz, s0, s1, ugao0, ugao1) => {
+      const len = s1 - s0;
+      if (len < 0.5) return;
+      const rot = -Math.atan2(uz, ux);
+      const e0 = ugao0 ? wallT / 2 : 0, e1 = ugao1 ? wallT / 2 : 0;
+      const m = (s0 - e0 + s1 + e1) / 2, ax = x1 + ux * m, az = z1 + uz * m, y0 = dY(ax, az);
+      addMeshWithEdges(g, new THREE.BoxGeometry(len + e0 + e1, t.hA, wallT), 'A', c.id, y0 + t.hA / 2, ax - t.x, az - t.z, rot);
+      const mb = (s0 + s1) / 2;
+      addMeshWithEdges(g, new THREE.BoxGeometry(len, t.hB - t.hA, wallT * 0.82), 'B', c.id, y0 + t.hA + (t.hB - t.hA) / 2, x1 + ux * mb - t.x, z1 + uz * mb - t.z, rot);
+    };
     for (let i = 0; i < polBedem.length - 1; i++) {
       const [x1, z1] = polBedem[i], [x2, z2] = polBedem[i + 1];
       const len = Math.hypot(x2 - x1, z2 - z1);
       if (len < 0.5) continue;
-      const rot = -Math.atan2(z2 - z1, x2 - x1);
-      const ax = (x1 + x2) / 2, az = (z1 + z2) / 2, y0 = dY(ax, az);
-      addMeshWithEdges(g, new THREE.BoxGeometry(len + wallT, t.hA, wallT), 'A', c.id, y0 + t.hA / 2, ax - t.x, az - t.z, rot);
-      addMeshWithEdges(g, new THREE.BoxGeometry(len, t.hB - t.hA, wallT * 0.82), 'B', c.id, y0 + t.hA + (t.hB - t.hA) / 2, ax - t.x, az - t.z, rot);
+      const ux = (x2 - x1) / len, uz = (z2 - z1) / len;
+      // intervali otvora na ovom segmentu (kapija može pasti i na teme poligona, npr. lom istočne strane)
+      const rupe = otvori.map(o => {
+        const s = (o.gx - x1) * ux + (o.gz - z1) * uz, n = Math.abs((o.gx - x1) * uz - (o.gz - z1) * ux);
+        return n < 16 && s > -o.pola && s < len + o.pola ? [Math.max(0, s - o.pola), Math.min(len, s + o.pola)] : null;
+      }).filter(Boolean).sort((p, q) => p[0] - q[0]);
+      let s0 = 0, ugao0 = true;
+      for (const [r0, r1] of rupe) { komad(x1, z1, ux, uz, s0, r0, ugao0, false); s0 = r1; ugao0 = false; }
+      komad(x1, z1, ux, uz, s0, len, ugao0, true);
     }
   } else if (kuleIzmerene) {
     // L.U.K: 20 kula mlađeg bedema na centrima sa ključnog plana (R04 Plan V) (ugaone 16-strane, ostale 10/12-strane)
@@ -2295,12 +2353,24 @@ function buildNodeGeometry(c) {
       addMeshWithEdges(g, new THREE.CylinderGeometry(5.2, 5.2, t.hB - t.hA, 8), 'B', c.id, t.hA + 0.8 + (t.hB - t.hA) / 2, tx, tz);
     }
   } else if (t.oblik === 'kapija') {
-    // Istočna (L.U.IK) i Zapadna kapija (L.U.ZK)
-    addMeshWithEdges(g, new THREE.BoxGeometry(t.w, t.hA, t.d), 'A', c.id, t.hA / 2, 0, 0);
-    addMeshWithEdges(g, new THREE.CylinderGeometry(8.5, 9.0, t.hB, 10), 'B', c.id, t.hB / 2, 0, -t.d * 0.42);
-    addMeshWithEdges(g, new THREE.CylinderGeometry(8.5, 9.0, t.hB, 10), 'B', c.id, t.hB / 2, 0, t.d * 0.42);
-    // Gornja galerija sa timpanonom/arhivoltom
-    addMeshWithEdges(g, new THREE.BoxGeometry(t.w * 0.8, 3.6, t.d * 0.55), 'C', c.id, t.hB + 1.8, 0, 0);
+    // Istočna (L.U.IK) i Zapadna kapija (L.U.ZK), 22.12.2026: prolaz između lica dve kapijske kule (L.U.K.delovi, izmerene),
+    // a ne puna kutija 18 × 34 m (nije merena) sa dva šematska valjka koji su dvostruko crtali već izmerene kule.
+    // Dovratnici i galerija iznad prolaza su šema (dubina t.w i visina galerije nisu merene).
+    const kule2 = Object.values(((DATA.cvorovi.find(n => n.id === 'L.U.K') || {}).geometrija || {}).delovi || {})
+      .filter(k => k && k.centar_xz && k.promer_m)
+      .map(k => ({ k, d: Math.hypot(k.centar_xz[0] - t.x, k.centar_xz[1] - t.z) })).sort((p, q) => p.d - q.d).slice(0, 2).map(p => p.k);
+    if (kule2.length === 2) {
+      const [a1, a2] = kule2;
+      const dx = a2.centar_xz[0] - a1.centar_xz[0], dz = a2.centar_xz[1] - a1.centar_xz[1], L = Math.hypot(dx, dz);
+      const ux = dx / L, uz = dz / L, pola = Math.max(1.5, (L - (a1.promer_m + a2.promer_m) / 2) / 2);
+      const rot = -Math.atan2(-ux, uz); // lokalna x osa = smer prolaza (normala na liniju kula)
+      for (const sgn of [-1, 1]) {
+        const ox = ux * sgn * (pola + 1.5), oz = uz * sgn * (pola + 1.5);
+        addMeshWithEdges(g, new THREE.BoxGeometry(t.w, t.hA, 3.0), 'A', c.id, t.hA / 2, ox, oz, rot);
+      }
+      addMeshWithEdges(g, new THREE.BoxGeometry(t.w * 0.8, 3.6, 2 * pola + 6), 'C', c.id, t.hB + 1.8, 0, 0, rot);
+      window.__prolazKapija = Object.assign(window.__prolazKapija || {}, { [c.id]: +(2 * pola).toFixed(2) });
+    }
   } else if (t.oblik === 'hram-veliki' || t.oblik === 'hram') {
     // Veliki hram (L.H.V) i Mali hram (L.H.M): duža osa istok–zapad (+X ulaz), podijum + cela + istočna kolonada + dvovodni timpanon
     addMeshWithEdges(g, new THREE.BoxGeometry(t.w, t.hA, t.d), baseLvl, c.id, t.hA / 2, 0, 0);
@@ -2533,9 +2603,12 @@ scene.add(s4ExtraGroup);
   provLine.userData = { level: 'C', nodeId: 'N.FR' };
   s4ExtraGroup.add(provLine);
 
-  // 2. Pilastar i arhivolta sa šest tetrarha ispred Istočne kapije (spoljno lice L.U.IK + 1,4 m, RU-005 / RV-003)
+  // 2. Pilastar i arhivolta sa šest tetrarha na fasadi Istočne kapije (spoljno lice L.U.IK + 1,4 m, RU-005 / RV-003).
+  //    22.12.2026: pomeren sa ose prolaza (stajao je slobodno nasred puta i zatvarao pogled kroz kapiju) uz severni dovratnik;
+  //    tačno mesto na fasadi nije izmereno (šema).
   const ikW = ((DATA.cvorovi || []).find(n => n.id === 'L.U.IK') || {}).topo;
-  const P_PIL = [P_IK[0] + (ikW && ikW.w ? ikW.w / 2 : 9) + 1.4, P_IK[1]];
+  const pilBok = ((window.__prolazKapija || {})['L.U.IK'] || 7) / 2 + 1.5;
+  const P_PIL = [P_IK[0] + (ikW && ikW.w ? ikW.w / 2 : 9) + 1.4, P_IK[1] - pilBok];
   const yPil = sampleDemHeight(P_PIL[0], P_PIL[1]);
   const pilGroup = new THREE.Group();
   pilGroup.position.set(P_PIL[0], yPil, P_PIL[1]);
@@ -2648,7 +2721,7 @@ function applySceneState() {
   scene.background = new THREE.Color(pal.bg);
   scene.fog = new THREE.FogExp2(pal.fog, STATE.scale === 'S0' || STATE.scale === 'S1' ? 0.00012 : 0.00048);
   if (document.body.classList.contains('walking')) {
-    scene.fog = new THREE.FogExp2(pal.fog, 0.0011); // u visini očiju vazdušna perspektiva daje dubinu
+    scene.fog = new THREE.FogExp2(pal.fog, 0.0006); // u visini očiju vazdušna perspektiva daje dubinu (0,0011 je brisalo Maguru na 1 km: 70 % magle; sada 30 %)
     if (window.__walkEnv) window.__walkEnv(pal);
   }
 
@@ -3726,6 +3799,7 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'i' || e.key === 'I' || e.key === '?') { toggleAbout(true); return; }
   if (e.key === 'f' || e.key === 'F') { toggleWalk(); return; }
   if (WALK.on) { if (e.key === 'Escape') toggleWalk(false); return; }
+  if (e.key === 'k' || e.key === 'K') { pogledKapijaMagura(); return; }
   if (e.key === '1') setScale('S0');
   else if (e.key === '2') setScale('S1');
   else if (e.key === '3') setScale('S2');
@@ -3963,6 +4037,7 @@ function walkLook(dx, dy, sens) {
   WALK.pitch = THREE.MathUtils.clamp(WALK.pitch - dy * sens, -1.35, 1.35);
 }
 document.getElementById('btn-walk').addEventListener('click', () => toggleWalk());
+document.getElementById('btn-kapija').addEventListener('click', () => { if (WALK.on) toggleWalk(); pogledKapijaMagura(); });
 document.getElementById('walk-exit').addEventListener('click', () => toggleWalk(false));
 window.addEventListener('keydown', (e) => {
   if (!WALK.on || (e.target && e.target.tagName === 'INPUT')) return;
@@ -4261,7 +4336,9 @@ resize();
   }
   // Ponovljiv pogled za dokaz (npr. kroz istočnu kapiju ka Maguri): #kamera=x,y,z,tx,ty,tz u metrima modela
   const hKam = (h.get('kamera') || '').split(',').map(Number);
-  if (hKam.length === 6 && hKam.every(Number.isFinite)) flyTo(hKam.slice(0, 3), hKam.slice(3), true);
+  const hFov = Number(h.get('fov'));
+  if (h.get('pogled') === 'kapija') pogledKapijaMagura();
+  else if (hKam.length === 6 && hKam.every(Number.isFinite)) kadarOci(hKam.slice(0, 3), hKam.slice(3), Number.isFinite(hFov) ? hFov : 0);
   updateS4StripVisibility();
 }
 applySceneState();

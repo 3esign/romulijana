@@ -1,6 +1,6 @@
 # Romulijana · 3D Atlas kao interaktivni naučni instrument, rekonstrukcija i vizuelizacija podataka
 
-**Stanje:** 2026-11-02 · **Projekat:** [Romulijana](../README.md) (`C:\Svemir\!Projekti\Romulijana`)  
+**Stanje:** 2026-11-02 · **Projekat:** [Romulijana](../README.md)   
 **Veza:** [ATLAS.md](ATLAS.md) · OPREMA.md · [ART_BIBLE.md](ART_BIBLE.md) · [KATALOG.md](KATALOG.md) · [graf.json](graf.json) · [index.html](index.html)
 
 ---

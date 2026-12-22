@@ -1408,7 +1408,7 @@
    "nivo": "M",
    "vrsta": "geopodaci (GeoJSON, izvedeni sloj)",
    "licenca": "CC BY-NC 3.0 (nasledjena od osnove W69, nekomercijalno)",
-   "poreklo": "izvedeno lokalno skriptom putevi-02-mreza.js iz W69 .shp — invertovana Europe Lambert Conformal Conic (ED50), samoprovera inverzije <1e-9 stepena; log: data/sessions/c1793407199300pn7k/internet-talas-01/putevi-02-log.json",
+   "poreklo": "izvedeno lokalno skriptom putevi-02-mreza.js iz W69 .shp — invertovana Europe Lambert Conformal Conic (ED50), samoprovera inverzije <1e-9 stepena; log: radni-zapis/internet-talas-01/putevi-02-log.json",
    "url": "izvedeno lokalno, bez mreznog preuzimanja",
    "velicina": 6850,
    "sha256": "sha256:fa9cd37f3b7b8096123ebf491ed5842303391518c7216ec080f215f47e355009",
