@@ -1,0 +1,16 @@
+{
+ "opis": "Vertikalni podaci peristila F (D1–6) iz izvora. Popis: sesija <sesija>, studio/k25/K25_VISINE_PALATE_I.md (22.12.2026). Nivo: L1 izmereno na nalazu, L2 izvedeno računom iz L1, L3 proračun autora, L5 pretpostavka modela.",
+ "v": {
+  "V1":  {"m": [0.5, 1.5], "nivo": "L1", "sta": "sačuvana visina zidova ulazne dvorane A (za F nije objavljena)", "izvor": "R06 p131:26–27"},
+  "V11": {"m": [0.10, 0.15], "nivo": "L1", "sta": "plinte iznad stilobata", "izvor": "R06 p136:25; R04 p094:28"},
+  "V12": {"m": 0.335, "nivo": "L1", "sta": "plinte II i III pred G", "izvor": "R06 p136:31"},
+  "V13a": {"m": 0.185, "nivo": "L1", "sta": "veća baza (ulomak)", "izvor": "R06 p137:6"},
+  "V13b": {"m": 0.155, "nivo": "L1", "sta": "manja baza (ulomak)", "izvor": "R06 p137:8"},
+  "V14": {"m": 0.175, "nivo": "L1", "sta": "jonski kapitel", "izvor": "R06 p137:40"},
+  "V15": {"m": 0.885, "nivo": "L1", "sta": "udubljenje za gredu ispod vrha višeg stabla", "izvor": "R04 p094:9; R06 p137:27"},
+  "V16": {"m": 2.93, "nivo": "L3", "sta": "manje stablo (15 modula)", "izvor": "R06 p139:12–13"},
+  "V17": {"m": 3.83, "nivo": "L3", "sta": "veći stubovi severnog trema", "izvor": "R06 p139:27–28"},
+  "V18": {"m": 3.58, "nivo": "L3", "sta": "niži stub sa plintom, kapitelom i gredom = dubina trema", "izvor": "R04 p094:9"}
+ },
+ "bez_izvora": ["visina zidova F", "krov trema i njegov nagib", "visina korintskog kapitela višeg para", "visina kamenog suda", "prečnik stabala u visini oka (koristi se simbol iz crteža)", "greda nad višim parom"]
+}

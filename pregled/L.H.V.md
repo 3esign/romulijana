@@ -4,7 +4,7 @@
 
 Putanja: Felix Romuliana (Gamzigrad) › Hramovi › Veliki hram (Divus Galerius)
 
-Oblici: `velik\w* hram`, `large temple`, `great temple`, `grand temple`, `big temple` · ukupno 182 pominjanja u 13 izvora.
+Oblici: `velik\w* hram`, `large temple`, `great temple`, `grand temple`, `big temple` · ukupno 183 pominjanja u 14 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -67,3 +67,7 @@ Oblici: `velik\w* hram`, `large temple`, `great temple`, `grand temple`, `big te
 ## W79 · Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) (1989)
 
 - PDF strane: 1, 3 (2×), 5, 7, 9, 10, 11 (3×)
+
+## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
+
+- PDF strane: 121

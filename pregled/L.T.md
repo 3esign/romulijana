@@ -4,7 +4,7 @@
 
 Putanja: Felix Romuliana (Gamzigrad) › Terme
 
-Oblici: `term[aeiu]`, `termam`, `kupatil`, `therm`, `bath`, `balnea` · ukupno 718 pominjanja u 23 izvora.
+Oblici: `term[aeiu]`, `termam`, `kupatil`, `therm`, `bath`, `balnea` · ukupno 721 pominjanja u 24 izvora.
 
 ## R02 · Gamzigrad (+ Rgotina, antičko nalazište; Istraživanje spomenika u Vrelu, Šarkamen) (1980)
 
@@ -121,3 +121,7 @@ Oblici: `term[aeiu]`, `termam`, `kupatil`, `therm`, `bath`, `balnea` · ukupno 7
 - PDF strane: 31, 46, 177 (2×), 179, 181, 187, 189, 193, 194, 196, 200
 
 - … još 52+ u bazi
+
+## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
+
+- PDF strane: 121 (2×), 160

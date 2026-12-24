@@ -4,7 +4,7 @@
 
 Putanja: Faze i hronologija › Pre utvrđenja (praistorija, rani rimski)
 
-Oblici: `praistorij`, `prehistor`, `rimsk\w* vil`, `villa rustic` · ukupno 416 pominjanja u 19 izvora.
+Oblici: `praistorij`, `prehistor`, `rimsk\w* vil`, `villa rustic` · ukupno 417 pominjanja u 20 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -97,3 +97,7 @@ Oblici: `praistorij`, `prehistor`, `rimsk\w* vil`, `villa rustic` · ukupno 416 
 - PDF strane: 61, 103, 162, 283, 559, 572 (2×), 584, 585, 587, 605, 649
 
 - … još 2+ u bazi
+
+## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
+
+- PDF strane: 339

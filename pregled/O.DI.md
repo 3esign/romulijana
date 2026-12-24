@@ -4,7 +4,7 @@
 
 Putanja: Osobe › Dioklecijan
 
-Oblici: `dioklecij`, `dioclet`, `diocleti` · ukupno 423 pominjanja u 19 izvora.
+Oblici: `dioklecij`, `dioclet`, `diocleti` · ukupno 426 pominjanja u 20 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -91,3 +91,7 @@ Oblici: `dioklecij`, `dioclet`, `diocleti` · ukupno 423 pominjanja u 19 izvora.
 ## W79 · Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) (1989)
 
 - PDF strane: 3 (3×), 7, 9, 11, 12
+
+## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
+
+- PDF strane: 121 (2×), 345

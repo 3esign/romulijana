@@ -4,7 +4,7 @@
 
 Putanja: Osobe › Konstantin
 
-Oblici: `konstantin`, `constantin` · ukupno 488 pominjanja u 19 izvora.
+Oblici: `konstantin`, `constantin` · ukupno 494 pominjanja u 20 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -97,3 +97,7 @@ Oblici: `konstantin`, `constantin` · ukupno 488 pominjanja u 19 izvora.
 - PDF strane: 18, 24, 25, 26, 39, 53, 63, 64, 65, 67 (2×), 69
 
 - … još 146+ u bazi
+
+## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
+
+- PDF strane: 2 (2×), 339 (2×), 342 (2×)

@@ -4,7 +4,7 @@
 
 Putanja: Felix Romuliana (Gamzigrad) › Utvrđenje i bedemi › Kule
 
-Oblici: `kul[aeiu]`, `kulam`, `tower`, `tour` · ukupno 1611 pominjanja u 23 izvora.
+Oblici: `kul[aeiu]`, `kulam`, `tower`, `tour` · ukupno 1617 pominjanja u 24 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -123,3 +123,7 @@ Oblici: `kul[aeiu]`, `kulam`, `tower`, `tour` · ukupno 1611 pominjanja u 23 izv
 ## W79 · Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) (1989)
 
 - PDF strane: 9
+
+## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
+
+- PDF strane: 121 (2×), 122, 160 (2×), 345

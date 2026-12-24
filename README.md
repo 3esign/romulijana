@@ -2,7 +2,8 @@
 
 **Kasnoantički carski dvorac i memorijalni kompleks cara Galerija (UNESCO #1253), složen u proverljiv sistem znanja: izvori → tvrdnje sa dokazima → interaktivni 3D naučni instrument.**
 
-- **Živi 3D atlas (GitHub Pages):** **[https://3esign.github.io/romulijana/atlas/](https://3esign.github.io/romulijana/atlas/)**
+- **Studio — digitalni blizanac (GitHub Pages):** **[https://3esign.github.io/romulijana/studio/](https://3esign.github.io/romulijana/studio/)** (srpski i engleski)
+- **Živi 3D atlas:** **[https://3esign.github.io/romulijana/atlas/](https://3esign.github.io/romulijana/atlas/)**
 - **Mapa projekta:** [MAPA.md](MAPA.md): izvori, tvrdnje, celine, otvorena pitanja
 - **Bratski projekat:** [Medijana (Naissus)](https://github.com/3esign/medijana)
 
@@ -31,14 +32,14 @@
 
 **Licenca:** kod je pod MIT, sopstveni podaci pod CC BY-SA 4.0, a izvedeni slojevi trećih lica zadržavaju licencu izvora. Zbog DARMC sloja (CC BY-NC 3.0) atlas u celini nije za komercijalnu upotrebu. Detalji su u [`LICENSE`](LICENSE).
 
-Ostali izvori (`W01–W79`) potiču iz javnih naučnih baza; licenca svakog stoji u `baza/izvori.json` (Copernicus GLO-30 DEM, © OpenStreetMap saradnici ODbL, DARMC Harvard CC BY-NC 3.0, Pleiades CC BY 3.0, Wikimedia Commons CC BY-SA, UNESCO dosije #1253, nemačka geofizička istraživanja 2004–2007 i dr.).
+Ostali izvori (`W01–W80`) potiču iz javnih naučnih baza; licenca svakog stoji u `baza/izvori.json` (Copernicus GLO-30 DEM, © OpenStreetMap saradnici ODbL, DARMC Harvard CC BY-NC 3.0, Pleiades CC BY 3.0, Wikimedia Commons CC BY-SA, UNESCO dosije #1253, nemačka geofizička istraživanja 2004–2007 i dr.).
 
 ## Kako je atlas izgrađen (Svemir)
 
 Atlas je izgrađen u sistemu **Svemir** — istraživačkoj i inženjerskoj arhitekturi procesa koju razvija **Semir Poturak**. U Svemiru više nezavisnih AI umova, domenskih departmana Univerziteta Svemira (`svemir-arheologija`, `svemir-web-3d`, `svemir-design`, `svemir-lepota`, `svemir-bim-cad-gis`) i determinističkih alata za proveru sarađuje po pravilu **dokaz pre piksela**:
 
-1. **82 izvora i 2.906 strana** indeksirano je sa mapiranjem štampanih strana (`1.981/2.906` jedinica) i FTS5 pretragom (`32.256` pominjanja kroz `66` čvorova).
-2. **88 formalizovanih tvrdnji sa 323 dokaza** vezuje svaku prostornu i hronološku odluku za tačan izvor, stranu, citat/sidro, SHA-256 heš i eksplicitnu granicu zaključka.
+1. **83 izvora i 2.914 strana** indeksirano je sa mapiranjem štampanih strana (`1.989/2.914` jedinica) i FTS5 pretragom (`32.431` pominjanja kroz `66` čvorova).
+2. **90 formalizovanih tvrdnji sa 344 dokaza** vezuje svaku prostornu i hronološku odluku za tačan izvor, stranu, citat/sidro, SHA-256 heš i eksplicitnu granicu zaključka.
 3. **Kontinuum projekcija (`2D Nacrt` ↔ `2.5D Aksonometrija` ↔ `3D Perspektiva` ↔ `Šetnja u prvom licu` na 1,65 m)** uz interaktivnu **2D radar-minimapu**, sunčeve senke pod kontrolom ugla svetla (*Raking Light*), analitički presek i modal **`O atlasu · Svemir`**.
 
 ## Faza 7 · Metrologija i prostorna tačnost (decembar 2026)
@@ -50,6 +51,17 @@ Atlas je izgrađen u sistemu **Svemir** — istraživačkoj i inženjerskoj arhi
 - **Ispravke tvrdnji (22.12.2026).** Tekst 26 tvrdnji pročitan je rečenicu po rečenicu naspram navedenih strana i prepisan po izvoru; svaki dokaz sada nosi doslovno sidro u redu strane. Najvažnije: mauzolej 1 je kvadratne osnove, podijum ~9,55 m (11,54 m je visina, ne prečnik); tetrapilon nije ukrašen reljefima i stoji na padini Magure, ~230 m od mauzoleja 1; mali hram se tumači kao *fossa sanguinis*, ne grobna kripta; natpis FELIX ROMULIANA vezan je za zapadnu kapiju; tabla T. IV (ne T. V); prekid memorijalne ose je zaključak ovog atlasa, ne tvrdnja UNESCO dosijea.
 - Sporno i otvoreno je vidljivo u [`MAPA.md`](MAPA.md): npr. širina građevine F (R04 19,40 m prema planu ~32,8 m) i mere mauzoleja.
 
+## Studio — digitalni blizanac (24.12.2026)
+
+[`studio/`](studio/) je isti svet kao atlas, sa slojem koji znanje vodi kroz prostor:
+
+- **Čitanja (7).** Mesta gde se izvori ne slažu ili je model ispravljen: 20 ili 12 kula mlađeg utvrđenja, tri čitanja potresa, mlađa bazilika u VI ili XI veku, mali hram, peristil, širina građevine F, visine mauzoleja. Svako čitanje nosi svoj dokaz sa stranom i svoj prikaz u sceni. Studio ne bira pobednika.
+- **Otvoreno (15).** Pitanja koja korpus ne zatvara.
+- **Izlaganje.** Vođeni prolaz kroz lokalitet i čitanja, tasteri `PageDown` / `PageUp`.
+- **Srpski i engleski.** Sloj studija ima oba jezika; navodi ostaju na jeziku izvora.
+
+Šta javna verzija **ne nosi**: zidove Palate I i osnovu Velikog hrama iz premera crteža (stanja Građa, Proračun, Hipoteza, Doživljaj; pogled sa praga; ogled „korak u stranu“) i tekst strana korpusa. Ta građa je u lokalnoj verziji studija i izlazi javno tek uz pisanu saglasnost nosilaca prava. Do tada Palata I i Veliki hram stoje kao mase atlasa po objavljenim planovima (±5 m), a dokaz se čita kao kratak navod sa stranom i SHA-256.
+
 ## Šta je ovde
 
 | Deo | Sadržaj |
@@ -57,8 +69,8 @@ Atlas je izgrađen u sistemu **Svemir** — istraživačkoj i inženjerskoj arhi
 | [`atlas/index.html`](atlas/index.html) | Interaktivni 3D instrument (Three.js r186, bez mrežnih zahteva, radi i na telefonu): reljef Copernicus GLO-30, 27 prostornih celina sa nivoom sigurnosti A/B/C, 16 georeferenciranih planova (taster `P`), geofizika i UNESCO zone (taster `G`), rimski putevi DARMC, graf veza znanja. |
 | [`SAZETAK.md`](SAZETAK.md) | Sažetak na jednoj strani, proveren prema korpusu ([`pregled/PROVERA-SAZETKA.md`](pregled/PROVERA-SAZETKA.md)). |
 | [`MAPA.md`](MAPA.md) · [`baza/otvoreno.json`](baza/otvoreno.json) | Mapa svega što projekat ima i 15 otvorenih pitanja sa stanjem i tvrdnjama na koje se oslanjaju. |
-| [`IZVORI.md`](IZVORI.md) · [`baza/izvori.json`](baza/izvori.json) | Katalog 82 izvora (8 R + 74 W): autor, godina, izdanje, nivo T1–T3, licenca, SHA-256. |
-| `baza/tvrdnje-*.jsonl` | **88 tvrdnji, 323 dokaza**: umetnost, vizuelno, slojevi, datovanje bazilike, topologija, putevi, hramovi i metrologija. Svaki dokaz nosi izvor, PDF i štampanu stranu, citat, sidro i heš. |
+| [`IZVORI.md`](IZVORI.md) · [`baza/izvori.json`](baza/izvori.json) | Katalog 83 izvora (8 R + 75 W): autor, godina, izdanje, nivo T1–T3, licenca, SHA-256. |
+| `baza/tvrdnje-*.jsonl` | **90 tvrdnji, 344 dokaza**: umetnost, vizuelno, slojevi, datovanje bazilike, topologija, putevi, hramovi i metrologija. Svaki dokaz nosi izvor, PDF i štampanu stranu, citat, sidro i heš. |
 | `baza/geometrija.json` · `baza/georef/` | Obrisi i visine 27 celina, 9 geomagnetskih anomalija, UNESCO poligoni; kontrolne tačke i afine transformacije planova. |
 | [`pregled/`](pregled/) | 6 tematskih forenzičkih dosijea (TOPOLOGIJA, UMETNOST, SLOJEVI, DATOVANJE-BAZILIKE, PLANOVI, PUTEVI) i automatski pregledi čvorova (indeks pominjanja: izvor i PDF strana, bez doslovnih isečaka). |
 | [`atlas/ATLAS.md`](atlas/ATLAS.md) · [`INSTRUMENT.md`](atlas/INSTRUMENT.md) · [`ART_BIBLE.md`](atlas/ART_BIBLE.md) | Rečenica atlasa, razmere S0–S4, teorija instrumenta, vizuelni ugovor. |

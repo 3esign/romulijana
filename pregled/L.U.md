@@ -4,7 +4,7 @@
 
 Putanja: Felix Romuliana (Gamzigrad) › Utvrđenje i bedemi
 
-Oblici: `bedem`, `utvrdjenj`, `utvrden`, `fortifikac`, `fortification`, `enceinte`, `rampart`, `wall`, `kurtin`, `curtain` · ukupno 2677 pominjanja u 31 izvora.
+Oblici: `bedem`, `utvrdjenj`, `utvrden`, `fortifikac`, `fortification`, `enceinte`, `rampart`, `wall`, `kurtin`, `curtain` · ukupno 2712 pominjanja u 32 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -169,3 +169,9 @@ Oblici: `bedem`, `utvrdjenj`, `utvrden`, `fortifikac`, `fortification`, `enceint
 ## W79 · Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) (1989)
 
 - PDF strane: 1, 5, 9, 10, 11
+
+## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
+
+- PDF strane: 2, 20 (3×), 121 (5×), 122 (3×)
+
+- … još 23+ u bazi

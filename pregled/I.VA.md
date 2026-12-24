@@ -4,7 +4,7 @@
 
 Putanja: Istraživači › Čedomir Vasić
 
-Oblici: `vasi(?:c|ca|cu|cem)\b` · ukupno 345 pominjanja u 16 izvora.
+Oblici: `vasi(?:c|ca|cu|cem)\b` · ukupno 346 pominjanja u 17 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -79,3 +79,7 @@ Oblici: `vasi(?:c|ca|cu|cem)\b` · ukupno 345 pominjanja u 16 izvora.
 - PDF strane: 264, 267, 268, 269, 277, 279, 283, 284 (4×), 698
 
 - … još 13+ u bazi
+
+## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
+
+- PDF strane: 121

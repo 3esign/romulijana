@@ -4,7 +4,7 @@
 
 Putanja: Felix Romuliana (Gamzigrad) › Kasnije naselje (vizantijsko, srednjovekovno)
 
-Oblici: `vizantij`, `byzanti`, `srednjovekovn`, `medieval`, `slovensk`, `slav` · ukupno 1237 pominjanja u 26 izvora.
+Oblici: `vizantij`, `byzanti`, `srednjovekovn`, `medieval`, `slovensk`, `slav` · ukupno 1254 pominjanja u 27 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -129,3 +129,9 @@ Oblici: `vizantij`, `byzanti`, `srednjovekovn`, `medieval`, `slovensk`, `slav` �
 - PDF strane: 12, 20, 21, 23, 26, 28, 29, 30 (2×), 63 (2×), 72
 
 - … još 295+ u bazi
+
+## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
+
+- PDF strane: 2 (4×), 20 (4×), 122 (3×), 160
+
+- … još 5+ u bazi

@@ -1467,6 +1467,24 @@
    "strane": 12,
    "velicina": 832765,
    "sha256": "8007928ae019168747971d2fb13d253c043bb2f5ce7c307ab157907025d32e16"
+  },
+  {
+   "id": "W80",
+   "fajl": "izvori/internet/pdf/ciglenecki-2023-between-ravenna-and-constantinople.pdf",
+   "naslov": "Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns",
+   "autori": "Slavko Ciglenečki",
+   "godina": 2023,
+   "objavljeno": "Opera Instituti Archaeologici Sloveniae 46, Založba ZRC, ZRC SAZU, Ljubljana 2023 (ISBN 978-961-05-0736-9 pdf)",
+   "jezik": "en",
+   "nivo": "T2",
+   "url": "https://omp.zrc-sazu.si/zalozba/catalog/download/2067/8459/2089",
+   "doi": "10.3986/9789610507369",
+   "poreklo": "omp.zrc-sazu.si, otvorena monografija CC BY-NC-SA 4.0 (kolofon str. 2); preuzeto 2026-12-24 kroz lib/incognito.js",
+   "prva_strana": 1,
+   "status": "novo 2026-12-24 — K3 sesije <sesija>; pun PDF (432 str.) sa SHA-256; tekst izvučen samo za 8 strana (2, 20, 121, 122, 160, 339, 342, 345): kolofon i strane sa iskazom o Romulijani; strane sa usputnim pominjanjem (21, 23, 161, 263, 268), bibliografija i indeks izostavljeni da indeks pominjanja ne puni tekst o drugim lokalitetima; štampana strana = PDF strana.",
+   "strane": 432,
+   "velicina": 76171649,
+   "sha256": "6dd1d192c6bbc4f19e0fc6bc97e15c8b6a24c846c7e5376e5da826017a738783"
   }
  ]
 }

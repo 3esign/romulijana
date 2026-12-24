@@ -4,7 +4,7 @@
 
 Putanja: Regionalni kontekst › Medijana / Naissus
 
-Oblici: `medijan`, `mediana`, `naiss`, `nis\b` · ukupno 342 pominjanja u 13 izvora.
+Oblici: `medijan`, `mediana`, `naiss`, `nis\b` · ukupno 344 pominjanja u 14 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -73,3 +73,7 @@ Oblici: `medijan`, `mediana`, `naiss`, `nis\b` · ukupno 342 pominjanja u 13 izv
 - PDF strane: 91, 218, 220, 228, 230 (4×), 239, 247, 298 (2×)
 
 - … još 5+ u bazi
+
+## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
+
+- PDF strane: 339, 342

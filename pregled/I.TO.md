@@ -4,7 +4,7 @@
 
 Putanja: Istraživači › Gerda von Bülow / Stefan Pop-Lazić / Sofija Petković
 
-Oblici: `bulow`, `bülow`, `pop-lazi`, `petkovi` · ukupno 660 pominjanja u 17 izvora.
+Oblici: `bulow`, `bülow`, `pop-lazi`, `petkovi` · ukupno 665 pominjanja u 18 izvora.
 
 ## R04 · Felix Romuliana – Gamzigrad (2010)
 
@@ -95,3 +95,7 @@ Oblici: `bulow`, `bülow`, `pop-lazi`, `petkovi` · ukupno 660 pominjanja u 17 i
 - PDF strane: 9, 12 (2×), 100, 103, 251, 259 (2×), 260 (2×), 261 (2×)
 
 - … još 102+ u bazi
+
+## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
+
+- PDF strane: 20, 121 (3×)

@@ -4,7 +4,7 @@
 
 Putanja: Istraživači › Ivana Popović
 
-Oblici: `popovi(?:c|ca|cu|eva|evoj)\b` · ukupno 442 pominjanja u 11 izvora.
+Oblici: `popovi(?:c|ca|cu|eva|evoj)\b` · ukupno 445 pominjanja u 12 izvora.
 
 ## R04 · Felix Romuliana – Gamzigrad (2010)
 
@@ -67,3 +67,7 @@ Oblici: `popovi(?:c|ca|cu|eva|evoj)\b` · ukupno 442 pominjanja u 11 izvora.
 - PDF strane: 90, 93, 94 (4×), 95 (3×), 97, 98 (2×)
 
 - … još 48+ u bazi
+
+## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
+
+- PDF strane: 20, 121, 122

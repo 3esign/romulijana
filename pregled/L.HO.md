@@ -4,7 +4,7 @@
 
 Putanja: Felix Romuliana (Gamzigrad) › Horeum i ekonomski objekti
 
-Oblici: `horre`, `horeu`, `magacin`, `skladist`, `granar` · ukupno 324 pominjanja u 15 izvora.
+Oblici: `horre`, `horeu`, `magacin`, `skladist`, `granar` · ukupno 325 pominjanja u 16 izvora.
 
 ## R04 · Felix Romuliana – Gamzigrad (2010)
 
@@ -67,3 +67,7 @@ Oblici: `horre`, `horeu`, `magacin`, `skladist`, `granar` · ukupno 324 pominjan
 - PDF strane: 9, 12 (2×), 25, 44, 70, 82, 99, 102, 105, 117, 118
 
 - … još 224+ u bazi
+
+## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
+
+- PDF strane: 121

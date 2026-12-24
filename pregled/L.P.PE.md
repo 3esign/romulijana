@@ -4,7 +4,7 @@
 
 Putanja: Felix Romuliana (Gamzigrad) › Palata (carski dvorac) › Peristil
 
-Oblici: `peristil`, `peristyl` · ukupno 127 pominjanja u 9 izvora.
+Oblici: `peristil`, `peristyl` · ukupno 129 pominjanja u 10 izvora.
 
 ## R04 · Felix Romuliana – Gamzigrad (2010)
 
@@ -51,3 +51,7 @@ Oblici: `peristil`, `peristyl` · ukupno 127 pominjanja u 9 izvora.
 ## W79 · Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) (1989)
 
 - PDF strane: 7
+
+## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
+
+- PDF strane: 121, 342

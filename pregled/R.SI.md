@@ -4,7 +4,7 @@
 
 Putanja: Regionalni kontekst › Sirmijum
 
-Oblici: `sirmij`, `sirmium` · ukupno 399 pominjanja u 12 izvora.
+Oblici: `sirmij`, `sirmium` · ukupno 401 pominjanja u 13 izvora.
 
 ## R04 · Felix Romuliana – Gamzigrad (2010)
 
@@ -65,3 +65,7 @@ Oblici: `sirmij`, `sirmium` · ukupno 399 pominjanja u 12 izvora.
 - PDF strane: 9, 11, 18 (2×), 19, 21, 22 (3×), 23, 67 (2×)
 
 - … još 156+ u bazi
+
+## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
+
+- PDF strane: 160, 345

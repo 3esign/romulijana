@@ -4,7 +4,7 @@
 
 Putanja: Osobe › Licinije
 
-Oblici: `licinij`, `licini` · ukupno 106 pominjanja u 16 izvora.
+Oblici: `licinij`, `licini` · ukupno 107 pominjanja u 17 izvora.
 
 ## R02 · Gamzigrad (+ Rgotina, antičko nalazište; Istraživanje spomenika u Vrelu, Šarkamen) (1980)
 
@@ -73,3 +73,7 @@ Oblici: `licinij`, `licini` · ukupno 106 pominjanja u 16 izvora.
 ## W22 · Keszthely-Fenékpuszta im Kontext spätantiker Kontinuitätsforschung zwischen Noricum und Moesia (CPP 2) (2011)
 
 - PDF strane: 65, 66, 67, 69 (2×), 79, 215, 604, 623, 624 (3×)
+
+## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
+
+- PDF strane: 339

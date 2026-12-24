@@ -4,7 +4,7 @@
 
 Putanja: Felix Romuliana (Gamzigrad) › Hramovi
 
-Oblici: `hram`, `temple`, `templ`, `svetilist`, `sanctuar` · ukupno 1112 pominjanja u 23 izvora.
+Oblici: `hram`, `temple`, `templ`, `svetilist`, `sanctuar` · ukupno 1114 pominjanja u 24 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -117,3 +117,7 @@ Oblici: `hram`, `temple`, `templ`, `svetilist`, `sanctuar` · ukupno 1112 pominj
 - PDF strane: 1 (6×), 2, 3 (5×)
 
 - … još 65+ u bazi
+
+## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
+
+- PDF strane: 121

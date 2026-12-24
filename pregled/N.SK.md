@@ -4,7 +4,7 @@
 
 Putanja: Natpisi i nalazi › Skulptura i portreti
 
-Oblici: `skulptur`, `sculptur`, `portret`, `portrait`, `glava od porfir`, `porfir`, `porphyr`, `statu` · ukupno 907 pominjanja u 22 izvora.
+Oblici: `skulptur`, `sculptur`, `portret`, `portrait`, `glava od porfir`, `porfir`, `porphyr`, `statu` · ukupno 911 pominjanja u 23 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -119,3 +119,7 @@ Oblici: `skulptur`, `sculptur`, `portret`, `portrait`, `glava od porfir`, `porfi
 ## W79 · Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) (1989)
 
 - PDF strane: 3 (2×)
+
+## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
+
+- PDF strane: 20 (3×), 160

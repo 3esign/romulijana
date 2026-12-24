@@ -4,7 +4,7 @@
 
 Putanja: Felix Romuliana (Gamzigrad) › Hramovi › Mali hram (Diva Romula)
 
-Oblici: `mal\w* hram`, `small temple`, `petit temple` · ukupno 66 pominjanja u 9 izvora.
+Oblici: `mal\w* hram`, `small temple`, `petit temple` · ukupno 67 pominjanja u 10 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -43,3 +43,7 @@ Oblici: `mal\w* hram`, `small temple`, `petit temple` · ukupno 66 pominjanja u 
 - PDF strane: 7, 17, 21, 23, 28 (2×), 29 (2×), 32, 46 (2×), 93
 
 - … još 12+ u bazi
+
+## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
+
+- PDF strane: 121

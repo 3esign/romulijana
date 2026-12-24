@@ -1,0 +1,734 @@
+{
+ "schema": "romulijana-studio/v1",
+ "javno": true,
+ "generisano": "2026-12-24T18:59:35.640Z",
+ "generator": "studio-blizanac/alati/gradi.cjs",
+ "atlas_index_sha256": "dc6998daf91477224fe7cd3bbd0d979b2bf3d9f02fabd731c1682ec2bb87fa2c",
+ "brojevi": {
+  "tvrdnji": 90,
+  "dokaza": 344,
+  "veza": 99,
+  "izvora": 83,
+  "otvorenih": 15,
+  "cvorova": 66,
+  "atlas_paket_tvrdnji": 90
+ },
+ "palata": {
+  "fontana_xz": [
+   -27.25,
+   -53.7
+  ],
+  "ugao_rad": -0.03446910099950811,
+  "poreklo": "fontana i ugao ivice peristila F iz L.P.1.delovi (premer 21.12.2026, položaj ±5 m prema modelu, rms prenosa 0,39 m)"
+ },
+ "hram": {
+  "dokazi": [
+   {
+    "tvrdnja": null,
+    "izvor": "R04",
+    "strana": 82,
+    "stampana": null,
+    "autor": "",
+    "fajl": "tekst/R04/p082.txt",
+    "red": 18,
+    "sidro": "da je ortostat bio izveden u tehnici opus quadratum. Stereobat visine 4,5 m, obrazovao je širok podijum uz bočne",
+    "sha256": "8bc7f6c41caba581…"
+   },
+   {
+    "tvrdnja": null,
+    "izvor": "R04",
+    "strana": 82,
+    "stampana": null,
+    "autor": "",
+    "fajl": "tekst/R04/p082.txt",
+    "red": 15,
+    "sidro": "strani i masivnim žrtvenikom na 9 m ispred ulaza. Temelj hrama, kojim je obrazovana podloga, je u blagom nagibu prema istoku i ima veličinu 32,4 × 23,8 m. Nad njim su",
+    "sha256": "8bc7f6c41caba581…"
+   }
+  ]
+ },
+ "otvoreno": [
+  {
+   "id": "O-01",
+   "pitanje": "Da li je mlađa trobrodna bazilika nad južnim dvoranama Palate I podignuta u VI veku (Petković) ili u X–XI veku (Janković)?",
+   "en": "Was the later three-aisled basilica above the southern halls of Palace I built in the 6th century (Petković) or in the 10th–11th century (Janković)?"
+  },
+  {
+   "id": "O-02",
+   "pitanje": "Da li fragmenti „muškarca u oklopu“ iz R02 pripadaju Jupiterovoj statui ili carskom torzu?",
+   "en": "Do the fragments of the “man in armour” in R02 belong to a statue of Jupiter or to an imperial torso?"
+  },
+  {
+   "id": "O-03",
+   "pitanje": "Druga tetrarhija (305/306) ili treća (308, posle Karnuntuma), i šta znači prazan medaljon?",
+   "en": "Second tetrarchy (305/306) or third (308, after Carnuntum), and what does the empty medallion mean?"
+  },
+  {
+   "id": "O-04",
+   "pitanje": "Na čemu počiva datum apoteoze 294/295?",
+   "en": "What is the date of the apotheosis in 294/295 based on?"
+  },
+  {
+   "id": "O-05",
+   "pitanje": "Kult Dive Romule (R01/R04) ili Kibele sa taurobolijumom (R02/R05)?",
+   "en": "Cult of Diva Romula (R01/R04) or of Cybele with a taurobolium (R02/R05)?"
+  },
+  {
+   "id": "O-06",
+   "pitanje": "Jedan desetogodišnji proces gradnje ili dve etape („Romulianum“ 297–306 / palata 306–316); mlađi bedem tetrarhijski ili Konstantinov?",
+   "en": "One ten-year building process or two stages (“Romulianum” 297–306 / palace 306–316); is the later wall Tetrarchic or Constantinian?"
+  },
+  {
+   "id": "O-07",
+   "pitanje": "Kojom merom je projektovan veliki hram i zašto se brojevi W79 ne slažu?",
+   "en": "With what unit of measure was the large temple designed, and why do the figures in W79 not agree?"
+  },
+  {
+   "id": "O-08",
+   "pitanje": "Da li se u celu ulazilo sa zapada (W79, str. 144)?",
+   "en": "Was the cella entered from the west (W79, p. 144)?"
+  },
+  {
+   "id": "O-09",
+   "pitanje": "Da li je 205 cm svetli ili osovinski razmak?",
+   "en": "Is 205 cm a clear span or an axial spacing?"
+  },
+  {
+   "id": "O-10",
+   "pitanje": "Da li su tremovi sa tri strane i zasvedena kripta preuzeti iz hramova Hosn Sfiri, Kalat Fakra i Hibarija?",
+   "en": "Were the porticoes on three sides and the vaulted crypt taken over from the temples of Hosn Sfiri, Qalaat Faqra and Hibariye?"
+  },
+  {
+   "id": "O-11",
+   "pitanje": "Šta dodaju radovi koje korpus citira, a nemamo ih?",
+   "en": "What do the works cited by the corpus, but missing from it, add?"
+  },
+  {
+   "id": "O-12",
+   "pitanje": "Kako se Romulijana odnosi prema Medijani, Šarkamenu, Solunu i Splitu?",
+   "en": "How does Romuliana relate to Mediana, Šarkamen, Thessaloniki and Split?"
+  },
+  {
+   "id": "O-13",
+   "pitanje": "Da li su ose hramova, mauzoleja i kapija vezane za kalendarske datume (carski praznici, 1. maj 305, dvadesetogodisnjica vladavine)?",
+   "en": "Are the axes of the temples, mausolea and gates tied to calendar dates (imperial festivals, 1 May 305, the twentieth anniversary of rule)?"
+  },
+  {
+   "id": "O-14",
+   "pitanje": "Kojim je putem isla povorka od palate do mauzoleja na Maguri i koje je prostore i kapije presecala?",
+   "en": "Which route did the procession take from the palace to the mausolea on Magura, and which spaces and gates did it cross?"
+  },
+  {
+   "id": "O-15",
+   "pitanje": "Kakvo je bilo vreme na dan ceremonija i kako ono menja dozivljaj prostora?",
+   "en": "What was the weather on the days of the ceremonies, and how does it change the experience of the space?"
+  }
+ ],
+ "citanja": [
+  {
+   "id": "kule",
+   "vrsta": "neslaganje izvora",
+   "cvor": "L.U.K",
+   "tvrdnja": "RT-014",
+   "naslov": "Mlađe utvrđenje: 20 ili 12 kula",
+   "uvod": "Za broj kula mlađeg utvrđenja korpus daje dvadeset: UNESCO nominacioni dosije („comprises twenty towers“), evaluacija ICOMOS-a na engleskom i francuskom i francuski rezime Čanak-Medić 1978 („vingt tours“), a raspored iz R04 (četiri kule uz vrata, četiri ugaone, po jedna između na istočnoj i zapadnoj strani, po četiri na južnoj i severnoj) sabira se u isti broj. Ciglenečki 2023 (Between Ravenna and Constantinople, Opera Instituti Archaeologici Sloveniae 46) za isto utvrđenje piše „twelve polygonal protruding towers“, dok mu se ostale mere slažu sa korpusom: bedem 3,6 m, ugaone kule prečnika 26 m, površina 234 × 195 m.",
+   "granica": "Neslaganje je zabeleženo, ne razrešeno. Projektna pretpostavka (nedokazana) je zamena broja kula brojem strana: dosije navodi osam dvanaestougaonih kula (W20 str. 13, red 34). Ciglenečki 2023 je u korpusu kao W80 (pun PDF sa SHA-256, str. 121); on za broj ne navodi izvor, a u istom pasusu citira Srejović i Vasić 1994, Ćurčić 2010 i Bülow 2011b. Premer crteža Zavoda (20 kula) nije objavljen i nije naveden kao dokaz.",
+   "citanja": [
+    {
+     "oznaka": "20 kula",
+     "ko": "UNESCO dosije, Čanak-Medić 1978, raspored iz R04",
+     "prikaz": "kule-20",
+     "dokazi": [
+      {
+       "tvrdnja": "RT-014",
+       "izvor": "W20",
+       "strana": 13,
+       "stampana": null,
+       "autor": "",
+       "fajl": "tekst/W20/p013.txt",
+       "red": 28,
+       "sidro": "comprises twenty towers connected with ramparts",
+       "sha256": "dd3213659f775b3cabcc3f0831209296453f7b7de94cf23307e2696edc284dce"
+      },
+      {
+       "tvrdnja": "RT-014",
+       "izvor": "R06",
+       "strana": 269,
+       "stampana": 224,
+       "autor": "",
+       "fajl": "tekst/R06/p269.txt",
+       "red": 30,
+       "sidro": "vingt tours de forme circulaire ou polygonale",
+       "sha256": "349af6a3d97a4d092129375f1febaebf683c7372a987eefec60e1d75053d879e"
+      },
+      {
+       "tvrdnja": "RT-014",
+       "izvor": "R04",
+       "strana": 66,
+       "stampana": 64,
+       "autor": "",
+       "fajl": "tekst/R04/p066.txt",
+       "red": 29,
+       "sidro": "dvostruko veći, tako da na tim stranama između ugaonih",
+       "sha256": "f65dc9343fd7d2e42a28e4a43bbb3783551fe52c1509f345852836b5bbec38c1"
+      }
+     ],
+     "en": {
+      "oznaka": "20 towers",
+      "ko": "UNESCO dossier, Čanak-Medić 1978, layout in R04"
+     }
+    },
+    {
+     "oznaka": "12 kula",
+     "ko": "Ciglenečki 2023; za broj ne navodi izvor",
+     "prikaz": "kule-12",
+     "dokazi": [
+      {
+       "tvrdnja": "RT-014",
+       "izvor": "W80",
+       "strana": 121,
+       "stampana": 121,
+       "autor": "",
+       "fajl": "tekst/W80/p121.txt",
+       "red": 4,
+       "sidro": "reinforced with twelve polygonal protruding towers",
+       "sha256": "fe83e675ab810843abe7cd1a89892e063809872867fd6ab152a77640562e2e48"
+      },
+      {
+       "tvrdnja": "RT-014",
+       "izvor": "W20",
+       "strana": 13,
+       "stampana": null,
+       "autor": "",
+       "fajl": "tekst/W20/p013.txt",
+       "red": 34,
+       "sidro": "eight twelve-sided towers in all",
+       "sha256": "dd3213659f775b3cabcc3f0831209296453f7b7de94cf23307e2696edc284dce"
+      }
+     ],
+     "en": {
+      "oznaka": "12 towers",
+      "ko": "Ciglenečki 2023; no source given for the number"
+     }
+    }
+   ],
+   "model": "Model crta 20 kula na mestima izmerenim na situacionom planu Zavoda (objavljen kao R04 Plan V). U premeru je 8 dvanaestougaonih kula; koje bi bile „dvanaest“ izvor ne kaže, pa se to čitanje ne može nacrtati kao raspored.",
+   "kule12": [
+    "kula 1",
+    "kula 2",
+    "kula 9",
+    "kula 10",
+    "kula 11",
+    "kula 12",
+    "kula 19",
+    "kula 20"
+   ],
+   "en": {
+    "naslov": "Later fortification: 20 or 12 towers",
+    "uvod": "For the number of towers of the later fortification the corpus gives twenty: the UNESCO nomination dossier (“comprises twenty towers”), the ICOMOS evaluation in English and French, and the French summary of Čanak-Medić 1978 (“vingt tours”); the layout in R04 (four towers at the gates, four corner towers, one in between on the east and west sides, four each on the south and north) adds up to the same number. Ciglenečki 2023 (Between Ravenna and Constantinople, Opera Instituti Archaeologici Sloveniae 46) writes “twelve polygonal protruding towers” for the same fortification, while his other dimensions agree with the corpus: wall 3.6 m, corner towers 26 m in diameter, area 234 × 195 m.",
+    "granica": "The disagreement is recorded, not resolved. A project hypothesis (unproven) is that the number of towers was confused with the number of sides: the dossier mentions eight twelve-sided towers (W20 p. 13, line 34). Ciglenečki 2023 is in the corpus as W80 (full PDF with SHA-256, p. 121); he gives no source for the number and in the same paragraph cites Srejović and Vasić 1994, Ćurčić 2010 and Bülow 2011b. The survey of the Institute drawing (20 towers) is unpublished and is not cited as evidence.",
+    "model": "The model draws 20 towers at the positions measured on the Institute site plan (published as R04 Plan V). The survey has 8 twelve-sided towers; the source does not say which would be the “twelve”, so that reading cannot be drawn as a layout.",
+    "van_korpusa": "",
+    "vrsta": "sources disagree"
+   }
+  },
+  {
+   "id": "potres",
+   "vrsta": "neslaganje izvora",
+   "cvor": "L.U.1",
+   "tvrdnja": "RT-015",
+   "naslov": "Potres: tri čitanja",
+   "uvod": "Čanak-Medić 1978 beleži na građevinama prvog razdoblja gradnje jake pukotine i pomeranje zidova kao posledicu jačih tektonskih poremećaja i predlaže, uz ogradu, da je prvo utvrđenje oštećeno zemljotresom. R04 (Čanak-Medić i Stojković-Pavelka 2010) taj tektonski poremećaj, koji je mogao izazvati i požare, posle isključenja pretpostavke o Romulinoj smrti 303/304. ostavlja kao najverovatniji povod napuštanja prvog utvrđenja. UNESCO nominacioni dosije, u odeljku o prirodnim nepogodama, navodi da područje lokaliteta ne leži u seizmičkoj zoni. Ciglenečki 2023 zemljotres i razaranje rane vile datuje neposredno pre gradnje Galerijeve palate.",
+   "granica": "Dosije govori o današnjem riziku za spomenik, ne o istoriji gradnje, pa to nije neposredno opovrgavanje nego napetost u korpusu. Ograda iz 1978: pukotine postoje i na višeugaonoj kuli mlađeg utvrđenja, a mogle su nastati i padom svodova (R06 str. 169). Ciglenečki 2023 (W80 str. 339) vezuje zemljotres za razaranje rane vile neposredno pre gradnje Galerijeve palate, a ne za prvo utvrđenje; to je treće čitanje istog događaja. Arheoseizmološka studija Hinzen i Bülow 2026 (nagnuti temelji severno od palate) nije u korpusu: pun tekst 24.12.2026 nije preuzet (Springer 503) i nije dokaz ove tvrdnje.",
+   "citanja": [
+    {
+     "oznaka": "Tektonski poremećaj ošteti prvo utvrđenje",
+     "ko": "Čanak-Medić 1978; Čanak-Medić i Stojković-Pavelka 2010",
+     "prikaz": "cvor",
+     "dokazi": [
+      {
+       "tvrdnja": "RT-015",
+       "izvor": "R06",
+       "strana": 215,
+       "stampana": 169,
+       "autor": "",
+       "fajl": "tekst/R06/p215.txt",
+       "red": 3,
+       "sidro": "последица јачих тектонских поремећаја",
+       "sha256": "ae8bf9ce62ece999dc283f943bd5b2017fc4938ce284d115341464a77dddbb3d"
+      },
+      {
+       "tvrdnja": "RT-015",
+       "izvor": "R06",
+       "strana": 215,
+       "stampana": 169,
+       "autor": "",
+       "fajl": "tekst/R06/p215.txt",
+       "red": 8,
+       "sidro": "предложити уз извесну ограду, јер постоје пукотине и на вишеугаоној",
+       "sha256": "ae8bf9ce62ece999dc283f943bd5b2017fc4938ce284d115341464a77dddbb3d"
+      },
+      {
+       "tvrdnja": "RT-015",
+       "izvor": "R04",
+       "strana": 55,
+       "stampana": 53,
+       "autor": "",
+       "fajl": "tekst/R04/p055.txt",
+       "red": 35,
+       "sidro": "toga najverovatnije da je pomenuti tektonski poremećaj",
+       "sha256": "74a333166ca92eebd326cad7d82a73d5e395fa14371ea2ed2c5890d8c16f8ad9"
+      }
+     ],
+     "en": {
+      "oznaka": "A tectonic disturbance damages the first fortification",
+      "ko": "Čanak-Medić 1978; Čanak-Medić and Stojković-Pavelka 2010"
+     }
+    },
+    {
+     "oznaka": "Područje nije u seizmičkoj zoni",
+     "ko": "UNESCO nominacioni dosije (o današnjem riziku)",
+     "prikaz": "cvor",
+     "dokazi": [
+      {
+       "tvrdnja": "RT-015",
+       "izvor": "W20",
+       "strana": 34,
+       "stampana": null,
+       "autor": "",
+       "fajl": "tekst/W20/p034.txt",
+       "red": 11,
+       "sidro": "The area of the site does not lie in an earthquake zone",
+       "sha256": "e5803ea2930b41a4cff8056745a5ccd39ac00fd4fd2d93bf38821413b4678031"
+      }
+     ],
+     "en": {
+      "oznaka": "The area is not in a seismic zone",
+      "ko": "UNESCO nomination dossier (on present-day risk)"
+     }
+    },
+    {
+     "oznaka": "Zemljotres ruši ranu vilu pre gradnje palate",
+     "ko": "Ciglenečki 2023",
+     "prikaz": "cvor",
+     "dokazi": [
+      {
+       "tvrdnja": "RT-015",
+       "izvor": "W80",
+       "strana": 339,
+       "stampana": 339,
+       "autor": "",
+       "fajl": "tekst/W80/p339.txt",
+       "red": 5,
+       "sidro": "In Gamzigrad, the earthquake and destruction of the early villa dates just before the construction of the Palace of Galerius",
+       "sha256": "7907768eaee86835be2a8f531146da4e72f237d08c4aaf1545621b29e183cfb0"
+      }
+     ],
+     "en": {
+      "oznaka": "An earthquake destroys the early villa before the palace is built",
+      "ko": "Ciglenečki 2023"
+     }
+    }
+   ],
+   "van_korpusa": "Hinzen i Bülow 2026 (arheoseizmologija Gamzigrada) nije u korpusu: server izdavača je 24.12.2026 vraćao grešku 503. Rad se zato ne navodi kao dokaz.",
+   "en": {
+    "naslov": "Earthquake: three readings",
+    "uvod": "Čanak-Medić 1978 records strong cracks and displaced walls on buildings of the first construction period as the result of stronger tectonic disturbances and suggests, with reservation, that the first fortification was damaged by an earthquake. R04 (Čanak-Medić and Stojković-Pavelka 2010), after excluding the hypothesis of Romula’s death in 303/304, keeps this tectonic disturbance, which could also have caused fires, as the most likely reason for abandoning the first fortification. The UNESCO nomination dossier, in its section on natural hazards, states that the site does not lie in a seismic zone. Ciglenečki 2023 dates an earthquake and the destruction of the early villa immediately before the construction of Galerius’s palace.",
+    "granica": "The dossier speaks of today’s risk to the monument, not of the building history, so it is a tension in the corpus rather than a direct refutation. The 1978 reservation: cracks also exist on a polygonal tower of the later fortification and could have been caused by collapsing vaults (R06 p. 169). Ciglenečki 2023 (W80 p. 339) links the earthquake to the destruction of the early villa just before Galerius’s palace was built, not to the first fortification; it is a third reading of the same event. The archaeoseismological study Hinzen and Bülow 2026 (tilted foundations north of the palace) is not in the corpus: the full text could not be downloaded on 24 Dec 2026 (Springer 503) and is not evidence for this claim.",
+    "model": "",
+    "van_korpusa": "Hinzen and Bülow 2026 (archaeoseismology of Gamzigrad) is not in the corpus: the publisher’s server returned error 503 on 24 Dec 2026, so the paper is not cited as evidence.",
+    "vrsta": "sources disagree"
+   }
+  },
+  {
+   "id": "bazilika",
+   "vrsta": "neslaganje autora",
+   "cvor": "L.HR",
+   "tvrdnja": "RS-011",
+   "naslov": "Mlađa bazilika: VI ili XI vek",
+   "uvod": "Petković u R04 Baziliku II sa tetrakonhalnom krstionicom datuje u VI vek, najverovatnije u vreme Justinijanove obnove. Navodi nedostatak stratigrafskih podataka i detaljne analize faza crkava. Janković u R04 crkvu sa četvorolisnom krstionicom nad prestonom dvoranom obrađuje kao novu srednjovekovnu baziliku; u napomeni 16 izričito menja svoje ranovizantijsko opredeljenje iz 1983. U napomeni 17 navodi da je litijski krst ranije pogrešno opredeljen u ranovizantijsko doba, a po njemu zaključuje da je u crkvi obavljana liturgija; samo datovanje u XI vek daje potpis slike 177, ne napomena.",
+   "granica": "To je različito tumačenje od Petković u istom R04. Nije potvrđeno nezavisnim pregledom planova i nalaza. Autor i dalje ostavlja nejasnim da li je crkva dovršena i da li joj prethodi starija.",
+   "citanja": [
+    {
+     "oznaka": "VI vek (Justinijanova obnova)",
+     "ko": "Sofija Petković, R04",
+     "prikaz": "faza:F.KA",
+     "dokazi": [
+      {
+       "tvrdnja": "RS-011",
+       "izvor": "R04",
+       "strana": 198,
+       "stampana": 196,
+       "autor": "",
+       "fajl": "tekst/R04/p198.txt",
+       "red": 21,
+       "sidro": "Bazilika II nastala je u VI veku",
+       "sha256": "26d13625fa19cace6492c9b3f46d226d44cc4ffcaf4a70bd535522d9d4b91f75"
+      },
+      {
+       "tvrdnja": "RS-011",
+       "izvor": "R04",
+       "strana": 199,
+       "stampana": 197,
+       "autor": "",
+       "fajl": "tekst/R04/p199.txt",
+       "red": 22,
+       "sidro": "nedostaju stratigrafski",
+       "sha256": "fb32ee13333e2d3381ecb3defe3a2c5d1e5dd54f53b9dc08afbb2b7f3c4d22d4"
+      }
+     ],
+     "en": {
+      "oznaka": "6th century (Justinian’s renewal)",
+      "ko": "Sofija Petković, R04"
+     }
+    },
+    {
+     "oznaka": "XI vek (nova srednjovekovna bazilika)",
+     "ko": "Đorđe Janković, R04",
+     "prikaz": "faza:F.SV",
+     "dokazi": [
+      {
+       "tvrdnja": "RS-012",
+       "izvor": "R04",
+       "strana": 207,
+       "stampana": 205,
+       "autor": "",
+       "fajl": "tekst/R04/p207.txt",
+       "red": 54,
+       "sidro": "Svojevremeno sam ovu crkvu",
+       "sha256": "50229091275ed834446e5b68078ff1a2fdf313ef2a96fbac5430337fa4e4467e"
+      },
+      {
+       "tvrdnja": "RS-012",
+       "izvor": "R04",
+       "strana": 208,
+       "stampana": 206,
+       "autor": "",
+       "fajl": "tekst/R04/p208.txt",
+       "red": 4,
+       "sidro": "ukrašen urezivanjem i utiskivanjem, XI vek",
+       "sha256": "25cccc310502dfda9f5c89d7bd69c983219e9383fc6948e499f1a3641fc7eb1d"
+      }
+     ],
+     "en": {
+      "oznaka": "11th century (new medieval basilica)",
+      "ko": "Đorđe Janković, R04"
+     }
+    }
+   ],
+   "model": "Isti zidovi stoje u dve faze modela. Dugme čitanja prebacuje fazu, a geometrija ostaje ista.",
+   "en": {
+    "naslov": "Later basilica: 6th or 11th century",
+    "uvod": "In R04 Petković dates Basilica II with its tetraconch baptistery to the 6th century, most likely to Justinian’s renewal, and notes the lack of stratigraphic data and of a detailed phase analysis of the churches. In R04 Janković treats the church with the quatrefoil baptistery above the throne hall as a new medieval basilica; in note 16 he explicitly revises his early Byzantine attribution of 1983. In note 17 he states that the processional cross was earlier wrongly attributed to the early Byzantine period and concludes from it that liturgy was held in the church; the 11th-century date itself is given only by the caption of figure 177, not by the note.",
+    "granica": "This is an interpretation different from Petković’s in the same R04. It has not been confirmed by an independent review of the plans and finds. The author still leaves open whether the church was completed and whether an older one preceded it.",
+    "model": "The same walls stand in two phases of the model. The reading button switches the phase; the geometry stays the same.",
+    "van_korpusa": "",
+    "vrsta": "authors disagree"
+   }
+  },
+  {
+   "id": "mali-hram",
+   "vrsta": "tumačenje",
+   "cvor": "L.H.M",
+   "tvrdnja": "RT-008",
+   "naslov": "Mali hram: Diva Romula ili Kibela",
+   "uvod": "Mali hram (C) je tetrastilni prostilos smešten između palata D1 i D3, uklopljen u raster pravaca zidova palate D3; palata D3 je naknadno spojena sa temenosom malog hrama. Dužom stranom postavljen je istok–zapad, sa ulazom na istoku i žrtvenikom 8,25 m istočno od hrama. Podnožje, visoko oko 2 m, ima osnovu 10,45 × 16,57 m, a cela 7,07 × 7,24 m. U podnožju je kripta krstoobrazne osnove sa malom zasvedenom nišom i recipijentom od mermernih ploča, koju R04, po analogiji sa svetilištima Magne Mater (Kibele), tumači kao fossa sanguinis, u koju je silazio samo sveštenik.",
+   "granica": "Tumačenje kripte i kulta je analogija, ne nalaz: R04 pretpostavlja da je Kibelin kult bio vezan sa kultom imperatora, a Galerije je majku Romulu poistovetio sa Kibelom (Magna Mater) (R04 str. 139). Pripisivanje hrama kultu Dive Romule nije doslovno na pregledanim stranama (spor O-05). Tragovi stepenika za silaz u kriptu nisu nađeni.",
+   "citanja": [
+    {
+     "oznaka": "Kripta kao fossa sanguinis; Romula poistovećena sa Kibelom",
+     "ko": "R04",
+     "prikaz": "cvor",
+     "dokazi": [
+      {
+       "tvrdnja": "RT-008",
+       "izvor": "R04",
+       "strana": 79,
+       "stampana": 77,
+       "autor": "",
+       "fajl": "tekst/R04/p079.txt",
+       "red": 20,
+       "sidro": "fossa sanguinis",
+       "sha256": "a3289b22aaaf1de72bf822847c7034f262bb94c2d0a283668d7622c9ed78e556"
+      },
+      {
+       "tvrdnja": "RT-008",
+       "izvor": "R04",
+       "strana": 141,
+       "stampana": 139,
+       "autor": "",
+       "fajl": "tekst/R04/p141.txt",
+       "red": 33,
+       "sidro": "poistovećena sa Kibelom",
+       "sha256": "1ace01c5232948e115a93cdf7630fbe65c125aaaed02138ba75eca6525477f34"
+      },
+      {
+       "tvrdnja": "RT-008",
+       "izvor": "R04",
+       "strana": 79,
+       "stampana": 77,
+       "autor": "",
+       "fajl": "tekst/R04/p079.txt",
+       "red": 53,
+       "sidro": "veličine 7,07 × 7,24 m",
+       "sha256": "a3289b22aaaf1de72bf822847c7034f262bb94c2d0a283668d7622c9ed78e556"
+      }
+     ],
+     "en": {
+      "oznaka": "Crypt as fossa sanguinis; Romula identified with Cybele",
+      "ko": "R04"
+     }
+    }
+   ],
+   "model": "Mere podnožja i cele su iz izvora. Kult je analogija i ne menja geometriju.",
+   "en": {
+    "naslov": "Small temple: Diva Romula or Cybele",
+    "uvod": "The small temple (C) is a tetrastyle prostyle between palaces D1 and D3, fitted into the grid of wall directions of palace D3; palace D3 was later joined to the temenos of the small temple. Its long side runs east–west, with the entrance on the east and the altar 8.25 m east of the temple. The podium, about 2 m high, measures 10.45 × 16.57 m, the cella 7.07 × 7.24 m. In the podium is a cruciform crypt with a small vaulted niche and a receptacle of marble slabs, which R04, by analogy with sanctuaries of Magna Mater (Cybele), interprets as a fossa sanguinis entered only by the priest.",
+    "granica": "The interpretation of the crypt and the cult is an analogy, not a find: R04 assumes that the cult of Cybele was linked to the imperial cult and that Galerius identified his mother Romula with Cybele (Magna Mater) (R04 p. 139). The attribution of the temple to the cult of Diva Romula is not literally on the reviewed pages (dispute O-05). No traces of steps leading down into the crypt were found.",
+    "model": "The dimensions of the podium and the cella come from the source. The cult is an analogy and does not change the geometry.",
+    "van_korpusa": "",
+    "vrsta": "interpretation"
+   }
+  },
+  {
+   "id": "peristil",
+   "vrsta": "ispravka modela",
+   "cvor": "L.P.PE",
+   "tvrdnja": "RT-005",
+   "naslov": "Peristil: visina i broj stubova",
+   "uvod": "Javni atlas od 22.12 crta 22 stuba do 6,2 m. Izvor daje 12 plinti na stilobatu i niži stub koji sa plintom, kapitelom i gredom ima 3,58 m; samo par pred dvoranom G je viši. Studio crta peristil iz popisa visina, red po red.",
+   "granica": "Celina trema rekonstruisana je iz nekoliko desetina ulomaka dve vrste baza, brojnih komada stabala stubova, više delova jonskih kapitela i jednog oštećenog korintskog kapitela (idealna rekonstrukcija, planovi XXXVI–XXXVII). Poređenje sa spojevima arkada i stubova, protironom i lučnim konstrukcijama peristila u Splitu (R04 str. 84) odnosi se na veliki hram, a ne na ovaj peristil.",
+   "citanja": [
+    {
+     "oznaka": "Niži stub sa gredom 3,58 m",
+     "ko": "R04, proračun autora",
+     "prikaz": "stanje:izvedeno",
+     "dokazi": [
+      {
+       "tvrdnja": null,
+       "izvor": "R04",
+       "strana": 94,
+       "stampana": null,
+       "autor": "",
+       "fajl": "tekst/R04/p094.txt",
+       "red": 9,
+       "sidro": "sa višim na 88,5 cm ispod njihove završne ravni, gredama koje su bile užljebljene u viša stabla. Oni su, zajedno sa plintom, kapitelom i gornjom gredom, bili visoki 3,58 m, koliko iznosi i dubina tremova.",
+       "sha256": "485f4a9b5deb2bdd…"
+      },
+      {
+       "tvrdnja": "RT-005",
+       "izvor": "R04",
+       "strana": 94,
+       "stampana": 92,
+       "autor": "",
+       "fajl": "tekst/R04/p094.txt",
+       "red": 23,
+       "sidro": "Peristil je pravougaonog oblika, sa kraćom stranom",
+       "sha256": "485f4a9b5deb2bdd192222a250ba1e5d9822175c22a6b24f09b840939987e6aa"
+      }
+     ],
+     "en": {
+      "oznaka": "Lower column with beam 3.58 m",
+      "ko": "R04, authors’ calculation"
+     }
+    },
+    {
+     "oznaka": "Na mestu su nađene samo plinte",
+     "ko": "R06 (Čanak-Medić 1978)",
+     "prikaz": "stanje:gradja",
+     "dokazi": [
+      {
+       "tvrdnja": null,
+       "izvor": "R06",
+       "strana": 136,
+       "stampana": null,
+       "autor": "",
+       "fajl": "tekst/R06/p136.txt",
+       "red": 25,
+       "sidro": "постоља стубова употребљени су кубични блокови, који су 10 до 15 cm",
+       "sha256": "a48a4ca7fd054ce0…"
+      },
+      {
+       "tvrdnja": null,
+       "izvor": "R06",
+       "strana": 136,
+       "stampana": null,
+       "autor": "",
+       "fajl": "tekst/R06/p136.txt",
+       "red": 31,
+       "sidro": "квадратна, величине 75X75, a висина износи 33,5 cm. Плинте стубова су",
+       "sha256": "a48a4ca7fd054ce0…"
+      }
+     ],
+     "en": {
+      "oznaka": "Only the plinths were found in place",
+      "ko": "R06 (Čanak-Medić 1978)"
+     }
+    }
+   ],
+   "model": "Zidovi iznad otiska, krov trema i kapitel višeg para nemaju visinu u izvoru. U studiju su to ručice, nacrtane kao hipoteza.",
+   "en": {
+    "naslov": "Peristyle: height and number of columns",
+    "uvod": "Since 22 Dec the public atlas draws 22 columns up to 6.2 m. The source gives 12 plinths on the stylobate and a lower column that with plinth, capital and beam reaches 3.58 m; only the pair in front of hall G is taller. The studio draws the peristyle from the inventory of heights, line by line.",
+    "granica": "The portico as a whole was reconstructed from several dozen fragments of two types of bases, numerous pieces of column shafts, several parts of Ionic capitals and one damaged Corinthian capital (ideal reconstruction, plans XXXVI–XXXVII). The comparison with the junctions of arcades and columns, the prothyron and the arched structures of the peristyle in Split (R04 p. 84) refers to the large temple, not to this peristyle.",
+    "model": "Walls above the footprint, the portico roof and the capital of the taller pair have no height in the source. In the studio they are handles, drawn as hypothesis.",
+    "van_korpusa": "",
+    "vrsta": "model correction"
+   }
+  },
+  {
+   "id": "gradjevina-f",
+   "vrsta": "otvorena mera",
+   "cvor": "L.JB",
+   "tvrdnja": null,
+   "naslov": "Građevina F: široka 19,40 ili 32,8 m",
+   "uvod": "R04 str. 99 navodi za F 51,20 × 19,40 m (iste mere kao G); na crtežu F je 51,6 × 32,8 m sa četiri reda stubaca (pet brodova). Širina je sporna; model drži crtež.",
+   "granica": "Mera sa crteža je premer objavljenog plana (R04 Plan XLII), ±5 m. Mera iz teksta nije proverena na terenu.",
+   "citanja": [
+    {
+     "oznaka": "Crtež: 51,59 × 32,83 m",
+     "ko": "ključni plan Zavoda (model)",
+     "prikaz": "f-crtez",
+     "dokazi": [],
+     "en": {
+      "oznaka": "Drawing: 51.59 × 32.83 m",
+      "ko": "Institute key plan (model)"
+     }
+    },
+    {
+     "oznaka": "Tekst: 51,20 × 19,40 m",
+     "ko": "R04 str. 99",
+     "prikaz": "f-tekst",
+     "dokazi": [
+      {
+       "tvrdnja": null,
+       "izvor": "R04",
+       "strana": 101,
+       "stampana": null,
+       "autor": "",
+       "fajl": "tekst/R04/p101.txt",
+       "red": 3,
+       "sidro": "Građevina sa portikom (G) smeštena je južno od peripterosa (velikog hrama I). Samo je delimično istražena. Ona je pravougaone sheme osnove, veličine 19,40 ×",
+       "sha256": "fe5ac206f00c90a0…"
+      }
+     ],
+     "en": {
+      "oznaka": "Text: 51.20 × 19.40 m",
+      "ko": "R04 p. 99"
+     }
+    }
+   ],
+   "model": "Oba obrisa se crtaju na tlu, na istom središtu i sa istim zaokretom. Model drži crtež.",
+   "f": {
+    "centar_xz": [
+     -31.86,
+     39.93
+    ],
+    "ugao_x_deg": -2.93,
+    "crtez_m": [
+     32.83,
+     51.59
+    ],
+    "tekst_m": [
+     19.4,
+     51.2
+    ]
+   },
+   "en": {
+    "naslov": "Building F: 19.40 or 32.8 m wide",
+    "uvod": "R04 p. 99 gives 51.20 × 19.40 m for F (the same dimensions as G); on the drawing F is 51.6 × 32.8 m with four rows of piers (five aisles). The width is disputed; the model follows the drawing.",
+    "granica": "The dimension from the drawing is a measurement on the published plan (R04 Plan XLII), ±5 m. The dimension from the text has not been checked in the field.",
+    "model": "Both outlines are drawn on the ground, on the same centre and with the same rotation. The model follows the drawing.",
+    "van_korpusa": "",
+    "vrsta": "open dimension"
+   }
+  },
+  {
+   "id": "mauzoleji",
+   "vrsta": "otvorena mera",
+   "cvor": "L.MG.M1",
+   "tvrdnja": "RT-009",
+   "naslov": "Mauzoleji na Maguri: visine",
+   "uvod": "Mauzolej 1 stoji na najvišem vrhu Magure, grebena udaljenog oko 1000 m od istočne glavne kapije Romulijane, na zaravni u osi istočne kapije, oko 230 m jugozapadno od tetrapilona. Građevina je kvadratne osnove: kvadratni podijum od krečnjačkih blokova, visok 3,60 m, sa stranicama od približno 9,55 m, sa razorenom grobnicom 0,96 × 0,89 m u središtu. Rekonstrukcija nad podijumom daje oktogonalni objekat sa vratima ka grobnoj komori (cella), čiji su zidovi bili ukrašeni mozaikom od često pozlaćenih kockica, i piramidalni krov; ukupna visina iznosila je približno 11,54 m (39 rimskih stopa). Fragmenti porfira, belog mermera i krečnjaka između mauzoleja i konsekrativnog spomenika 1 pokazuju da je objekat bio bogato ukrašen skulpturama i arhitektonskom plastikom. Srejović je pokojnicu identifikovao kao Romulu; obred u konsekrativnom spomeniku 1 odigrao se u poslednjoj deceniji III veka (RT-011).",
+   "granica": "Konstrukcija iznad podijuma rekonstruisana je samo približno, iz delova plastike nađene u blizini i proporcija uobičajenih za rimsko graditeljstvo. Mauzoleji su razrušeni sredinom V veka, a blokovi su korišćeni za ranovizantijske objekte Romulijane. Identifikacija sa Romulom je tumačenje (Srejović), ne natpis.",
+   "citanja": [
+    {
+     "oznaka": "Mauzolej 1: podijum 3,60 m, ukupno oko 11,54 m",
+     "ko": "R04, rekonstrukcija",
+     "prikaz": "cvor",
+     "dokazi": [
+      {
+       "tvrdnja": "RT-009",
+       "izvor": "R04",
+       "strana": 147,
+       "stampana": 145,
+       "autor": "",
+       "fajl": "tekst/R04/p147.txt",
+       "red": 27,
+       "sidro": "kvadratni podijum, visine 3,60 m i stranica dugih približno 9,55 m",
+       "sha256": "e242bb041d8a4001107ae5b5db6aeddcc38c57bee5635ae5f71b1b95f2ca4b68"
+      },
+      {
+       "tvrdnja": "RT-009",
+       "izvor": "R04",
+       "strana": 148,
+       "stampana": 146,
+       "autor": "",
+       "fajl": "tekst/R04/p148.txt",
+       "red": 7,
+       "sidro": "visina objekta iznosila je približno 11,54 m",
+       "sha256": "84142296ac06d5e432c2e318bdb8277f4c769f34301d5eb9cef9a3187d6a1ac2"
+      }
+     ],
+     "en": {
+      "oznaka": "Mausoleum 1: podium 3.60 m, total about 11.54 m",
+      "ko": "R04, reconstruction"
+     }
+    },
+    {
+     "oznaka": "Mauzolej 2: dvanaestostrani podijum, nadgradnja iz analogija",
+     "ko": "R04, rekonstrukcija",
+     "prikaz": "cvor:L.MG.M2",
+     "dokazi": [
+      {
+       "tvrdnja": "RT-010",
+       "izvor": "R04",
+       "strana": 156,
+       "stampana": 154,
+       "autor": "",
+       "fajl": "tekst/R04/p156.txt",
+       "red": 7,
+       "sidro": "a spolja dvanaestostrana osnova podijuma",
+       "sha256": "50f94813dc21752975666dbdbbb86b47e419289c4c06fa218dbcb55cc0b92665"
+      },
+      {
+       "tvrdnja": "RT-010",
+       "izvor": "R04",
+       "strana": 157,
+       "stampana": 155,
+       "autor": "",
+       "fajl": "tekst/R04/p157.txt",
+       "red": 21,
+       "sidro": "portik oko kružne cele, prečnika 4,86 m",
+       "sha256": "483e5b7af169463108d726b780c617499324c9c353cd013ebe721c8e2ca34467"
+      }
+     ],
+     "en": {
+      "oznaka": "Mausoleum 2: twelve-sided podium, superstructure by analogy",
+      "ko": "R04, reconstruction"
+     }
+    }
+   ],
+   "model": "Nadgradnja oba mauzoleja je rekonstrukcija iz ulomaka i proporcija. U modelu nosi nivo B, a ne A.",
+   "en": {
+    "naslov": "Mausolea on Magura: heights",
+    "uvod": "Mausoleum 1 stands on the highest summit of Magura, a ridge about 1000 m from the main east gate of Romuliana, on a plateau on the axis of the east gate, about 230 m south-west of the tetrapylon. The building is square in plan: a square podium of limestone blocks, 3.60 m high, with sides of about 9.55 m and a destroyed tomb of 0.96 × 0.89 m in the centre. The reconstruction above the podium gives an octagonal building with a door to the burial chamber (cella), whose walls were decorated with mosaic of often gilded tesserae, and a pyramidal roof; the total height was about 11.54 m (39 Roman feet). Fragments of porphyry, white marble and limestone between the mausoleum and consecration monument 1 show that the building was richly decorated with sculpture and architectural ornament. Srejović identified the deceased as Romula; the rite in consecration monument 1 took place in the last decade of the 3rd century (RT-011).",
+    "granica": "The structure above the podium is reconstructed only approximately, from pieces of ornament found nearby and from proportions usual in Roman building. The mausolea were destroyed in the mid-5th century and their blocks reused in early Byzantine buildings of Romuliana. The identification with Romula is an interpretation (Srejović), not an inscription.",
+    "model": "The superstructure of both mausolea is a reconstruction from fragments and proportions. In the model it carries level B, not A.",
+    "van_korpusa": "",
+    "vrsta": "open dimension"
+   }
+  }
+ ],
+ "upozorenja": []
+}

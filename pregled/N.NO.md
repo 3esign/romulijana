@@ -4,7 +4,7 @@
 
 Putanja: Natpisi i nalazi › Novac (numizmatika)
 
-Oblici: `novac`, `novc`, `numizmat`, `coin`, `monnaie`, `follis`, `solid` · ukupno 1173 pominjanja u 24 izvora.
+Oblici: `novac`, `novc`, `numizmat`, `coin`, `monnaie`, `follis`, `solid` · ukupno 1176 pominjanja u 25 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -127,3 +127,7 @@ Oblici: `novac`, `novc`, `numizmat`, `coin`, `monnaie`, `follis`, `solid` · uku
 - PDF strane: 63 (3×), 64 (4×), 65, 66 (4×)
 
 - … još 221+ u bazi
+
+## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
+
+- PDF strane: 20, 339 (2×)

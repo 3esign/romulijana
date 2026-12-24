@@ -14996,6 +14996,90 @@
      "status": "potvrdjena"
     }
    ]
+  },
+  "W80": {
+   "strana": 8,
+   "pokriveno": 8,
+   "potvrdjeno": 7,
+   "segmenti": [
+    {
+     "od": 2,
+     "do": 2,
+     "pomeraj": 0
+    },
+    {
+     "od": 20,
+     "do": 20,
+     "pomeraj": 0
+    },
+    {
+     "od": 121,
+     "do": 122,
+     "pomeraj": 0
+    },
+    {
+     "od": 160,
+     "do": 160,
+     "pomeraj": 0
+    },
+    {
+     "od": 339,
+     "do": 339,
+     "pomeraj": 0
+    },
+    {
+     "od": 342,
+     "do": 342,
+     "pomeraj": 0
+    },
+    {
+     "od": 345,
+     "do": 345,
+     "pomeraj": 0
+    }
+   ],
+   "strane": [
+    {
+     "pdf": 2,
+     "stampana": 2,
+     "status": "izvedena"
+    },
+    {
+     "pdf": 20,
+     "stampana": 20,
+     "status": "potvrdjena"
+    },
+    {
+     "pdf": 121,
+     "stampana": 121,
+     "status": "potvrdjena"
+    },
+    {
+     "pdf": 122,
+     "stampana": 122,
+     "status": "potvrdjena"
+    },
+    {
+     "pdf": 160,
+     "stampana": 160,
+     "status": "potvrdjena"
+    },
+    {
+     "pdf": 339,
+     "stampana": 339,
+     "status": "potvrdjena"
+    },
+    {
+     "pdf": 342,
+     "stampana": 342,
+     "status": "potvrdjena"
+    },
+    {
+     "pdf": 345,
+     "stampana": 345,
+     "status": "potvrdjena"
+    }
+   ]
   }
  }
 }

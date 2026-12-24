@@ -4,7 +4,7 @@
 
 Putanja: Faze i hronologija › Tetrarhija (293–311)
 
-Oblici: `tetrarh`, `tetrarch`, `cezar`, `caesar`, `cesar`, `avgust\b`, `augustus\b` · ukupno 563 pominjanja u 22 izvora.
+Oblici: `tetrarh`, `tetrarch`, `cezar`, `caesar`, `cesar`, `avgust\b`, `augustus\b` · ukupno 565 pominjanja u 23 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -109,3 +109,7 @@ Oblici: `tetrarh`, `tetrarch`, `cezar`, `caesar`, `cesar`, `avgust\b`, `augustus
 ## W79 · Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) (1989)
 
 - PDF strane: 10
+
+## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
+
+- PDF strane: 121 (2×)
