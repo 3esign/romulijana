@@ -226,7 +226,7 @@ function gradiHram() {
     for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) > 0.5 ? HR.tlo(H, v, p.getX(i)) - 0.005 : -d - 0.02);
     g.computeVertexNormals();
     const noc = document.body.classList.contains('noc'); tloMat.color.setHex(noc ? 0x5d6168 : 0xd8d0c0); platMat.color.setHex(noc ? 0x7a8089 : 0xb2a998); stereoMat.color.setHex(noc ? 0xa7adb5 : 0x857b6e);
-    hDodaj(g, 'A', false, { customMat: true, mat: tloMat, bezIzbora: true }); }
+    A.WALK.tla = [hDodaj(g, 'A', false, { customMat: true, mat: tloMat, bezIzbora: true })]; }   // tlo hrama nije za izbor, ali se po njemu hoda
   // A: osnova sa ključnog plana (otisak 0,12 m nad tlom hrama): platforma, stereobat, stepenište sa linijama gazišta, cela, žrtvenik
   let ot = [];
   const otisak = ([x0, y0, x1, y1], od, h) => {   // ploča koja prati nagib tla hrama: dno od, vrh od + h nad tlom
@@ -246,7 +246,7 @@ function gradiHram() {
   // B i C: tela računa (podijum 4,5 m i stepenište iz R04 su B; cela i žrtvenik su C), iste kutije kao u hram-racun.mjs
   const B = [], C = [];
   for (const k of HR.tela(H, v)) (k.ime === 'cela' || k.ime.startsWith('žrtvenik') || k.ime.startsWith('stepen ž') ? C : B).push(hKutija(k.b));
-  hDodaj(mergeGeometries(B), 'B'); hDodaj(mergeGeometries(C), 'C');
+  for (const [t, n] of [[B, 'B'], [C, 'C']]) { const od = hMoji.length; hDodaj(mergeGeometries(t), n); for (const o of hMoji.slice(od)) if (o.isMesh) o.userData.hod = true; }   // na podijum se penje stepeništem, u stanju gde ono stoji
   B.forEach(g => g.dispose()); C.forEach(g => g.dispose());
   A.applySceneState();
   crtajHramSocivo();
@@ -403,7 +403,7 @@ function hodaj() {
   A.selectNode('L.P.PE', false);
   if (!A.WALK.on) A.toggleWalk(true);
   pomeriKadar();
-  A.WALK.feet.set(x, tlo(x, z) + PODY, z); A.WALK.yaw = Math.atan2(-(tx - x), -(tz - z)); A.WALK.pitch = 0.02; A.WALK.eyeHeight = ST.r.oko; A.WALK.speed = 2.2;
+  A.WALK.feet.set(x, tlo(x, z) + PODY, z); A.WALK.yaw = Math.atan2(-(tx - x), -(tz - z)); A.WALK.pitch = 0.02; A.WALK.eyeHeight = ST.r.oko; A.WALK.speed = 2.2; A.WALK.start = { feet: A.WALK.feet.clone(), yaw: A.WALK.yaw };
   A.requestRender();
 }
 
@@ -750,11 +750,25 @@ function korak(i) {
   k.a();
   crtajIzl();
 }
+function stanjeUSetnji(i) {
+  const skup = ST.poglavlje === 'palata' && IMA_PALATU ? [STANJA, postaviStanje] : ST.poglavlje === 'hram' && IMA_HRAM ? [H_STANJA, postaviHStanje] : null;
+  if (skup) { const k = Object.keys(skup[0])[i]; if (k) skup[1](k); return k; }
+  postaviNivoe({ A: true, B: i >= 1, C: i >= 2 }); return ['A', 'A+B', 'A+B+C', 'A+B+C'][i];
+}
+// uputstvo šetnje stoji iznad teksta izlaganja, ne preko njega
+window.__walkDodatak = ' · 1–4 stanje modela';
+// za ove čvorove studio gradi svoju geometriju, pa visine kutija iz atlasa ne važe
+for (const id of [...(IMA_PALATU ? ['L.P.PE', 'L.P.AU', 'L.P.1'] : []), ...(IMA_HRAM ? ['L.H.V'] : [])]) A.WALK.bezVisina.add(id);
+new ResizeObserver(() => document.documentElement.style.setProperty('--walk-dno', (ST.izlaganje && izl.offsetHeight ? izl.offsetHeight + 10 : 0) + 'px')).observe(izl);
 function krajIzlaganja() { ST.izlaganje = false; ST.korak = -1; ST.bezPanela = false; crtajPanel(); document.body.classList.remove('st-izlaganje'); izl.innerHTML = ''; zatvoriStranu(); }
 window.addEventListener('keydown', e => {
   if (e.key === 'Escape' && modal.classList.contains('otvoreno')) { zatvoriStranu(); e.stopPropagation(); return; }
   if (/^(INPUT|SELECT|TEXTAREA)$/.test((e.target && e.target.tagName) || '')) return;
-  if (!ST.izlaganje || A.WALK.on) return;
+  // u šetnji 1–4 menja stanje modela oko tebe: u palati i hramu četiri stanja, drugde nivoi znanja A, A+B, A+B+C
+  if (A.WALK.on && /^Digit[1-4]$/.test(e.code) && !e.ctrlKey && !e.altKey && !e.metaKey) {
+    e.preventDefault(); e.stopPropagation(); stanjeUSetnji(Number(e.code.slice(5)) - 1); return;
+  }
+  if (!ST.izlaganje) return;
   if (e.key === 'PageDown' || e.key === 'n' || e.key === 'N') { e.preventDefault(); e.stopPropagation(); korak(ST.korak + 1); }
   if (e.key === 'PageUp' || e.key === 'b' || e.key === 'B') { e.preventDefault(); e.stopPropagation(); korak(ST.korak - 1); }
 }, true);
@@ -769,7 +783,7 @@ function oAtlasu() { const about = $('#about-modal .about-title'); if (!about) r
   p.textContent = L('Studio (24.12.2026) je sloj nad ovim atlasom: Palata I iz osnove sa crteža, peristil iz popisa visina, Veliki hram iz ključnog plana, čitanja i strana izvora.' + (JAVNO ? (IMA_PALATU ? ' Javna verzija ne nosi tekst strana korpusa; prava na crtež sa koga su osnove ostaju kod nosioca (LICENSE, tačka 5a).' : ' Javna verzija nosi čitanja, otvorena pitanja i izlaganje; privatna podloga i tekst korpusa ostaju lokalno.') : ' Lokalno, bez objave.'), 'The studio (24 Dec 2026) is a layer over this atlas: Palace I from the plan on the drawing, the peristyle from the inventory of heights, the large temple from the key plan, readings and source pages.' + (JAVNO ? (IMA_PALATU ? ' The public version does not carry the text of corpus pages; rights in the drawing the plans were taken from remain with its holder (LICENSE, item 5a).' : ' The public version carries the readings, open questions and the guided tour; the private base plans and the corpus text stay local.') : ' Local, unpublished.') + ' The atlas itself is in Serbian.'); }
 oAtlasu(); if (JEZIK.en) { document.documentElement.lang = 'en'; crtajPanel(); }
 if (h0.get('studio')) { const p = h0.get('studio'); if (p === 'izlaganje') korak(Number(h0.get('korak') || 1) - 1); else if (['palata', 'hram', 'citanja', 'otvoreno'].includes(p)) { if (p === 'hram' && H_STANJA[h0.get('stanje')]) ST.h.stanje = h0.get('stanje'); else if (h0.get('stanje') && STANJA[h0.get('stanje')]) ST.stanje = h0.get('stanje'); poglavlje(p); } }
-window.__studio = { S, ST, M, P, JEZIK, postaviJezik, korak, poglavlje, postaviStanje, prikazi, otvoriStranu, saPraga, hodaj, IMA_PALATU, KORACI, moji,
+window.__studio = { S, ST, M, P, JEZIK, postaviJezik, korak, poglavlje, postaviStanje, prikazi, otvoriStranu, saPraga, hodaj, stanjeUSetnji, IMA_PALATU, KORACI, moji,
   HR, IMA_HRAM, hMoji, gradiHram, postaviHStanje, naStajaliste, korakUStranu, hSvet,
   stanje: () => ({ poglavlje: ST.poglavlje, stanje: ST.stanje, socivo: ST.socivo, prag: ST.prag, korak: ST.korak, dodato: moji.length, racun: ST.racun && ST.racun.vrsta,
     nivoi: { ...A.STATE.levels }, izabran: A.STATE.selectedId, strana: modal.dataset.nadjeno || null, jezik: JEZIK.en ? 'en' : 'sr',

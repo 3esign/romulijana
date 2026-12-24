@@ -804,21 +804,32 @@ body.walking #tour-banner, body.walking #labels-layer, body.walking #schriftfeld
 .walk-cross { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; z-index: 22; pointer-events: none;
   background: linear-gradient(currentColor, currentColor) center/1px 100% no-repeat, linear-gradient(currentColor, currentColor) center/100% 1px no-repeat;
   color: rgba(255,255,255,.85); mix-blend-mode: difference; }
-.walk-prox { position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); z-index: 22; pointer-events: none;
+.walk-dno { position: absolute; left: 50%; bottom: calc(18px + var(--walk-dno, 0px)); transform: translateX(-50%); z-index: 32; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; gap: 6px; width: max-content; max-width: 94vw; }
+.walk-traka { display: flex; gap: 5px; pointer-events: auto; flex-wrap: wrap; justify-content: center; }
+.walk-traka .btn:not(.active):not(.walk-exit) { background: var(--bg-card); }
+.walk-traka .walk-exit { background: var(--accent); color: #fff; border-color: var(--accent); }
+.walk-data { position: absolute; left: 12px; bottom: calc(132px + var(--walk-dno, 0px)); z-index: 23; width: min(340px, 40vw); max-height: 46%; overflow: hidden; pointer-events: none;
+  background: var(--scrim); color: var(--fg); border: 1px solid var(--border-strong); border-top: 3px solid var(--accent); padding: 9px 12px 10px; font-size: 12.5px; line-height: 1.45; }
+.walk-data[hidden] { display: none; }
+.walk-data h3 { margin: 1px 0 4px; font-family: var(--font-serif); font-size: 16px; }
+.walk-data p { margin: 4px 0 0; }
+.walk-data .wd-m { font-family: var(--font-mono, monospace); font-size: 11px; color: var(--fg-muted); }
+.walk-data q { font-style: italic; }
+.walk-prox { pointer-events: none;
   font: 600 12px/1.35 var(--font-sans); padding: 6px 14px; border-radius: 4px;
   background: var(--scrim); color: var(--fg); border: 1.5px solid var(--accent);
   box-shadow: 0 3px 12px rgba(0,0,0,0.18); white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
 .walk-prox:empty { display: none; }
-.walk-hint { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 22; pointer-events: none;
+.walk-hint { pointer-events: none;
   font: 500 11.5px/1.4 system-ui, sans-serif; padding: 6px 12px; border-radius: 6px;
-  background: rgba(20,20,22,.68); color: #f1efe9; backdrop-filter: blur(6px); white-space: nowrap; max-width: 94vw; overflow: hidden; text-overflow: ellipsis; }
-.walk-joy { display: none; position: absolute; left: 22px; bottom: 74px; width: 112px; height: 112px; border-radius: 50%; z-index: 31;
+  background: rgba(20,20,22,.68); color: #f1efe9; backdrop-filter: blur(6px); max-width: 94vw; text-align: center; }
+.walk-joy { display: none; position: absolute; left: 22px; bottom: calc(74px + var(--walk-dno, 0px)); width: 112px; height: 112px; border-radius: 50%; z-index: 31;
   background: rgba(20,20,22,.22); border: 1px solid rgba(255,255,255,.35); touch-action: none; }
 .walk-knob { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%;
   background: rgba(255,255,255,.7); pointer-events: none; }
-.walk-exit { position: absolute; right: 12px; bottom: 60px; z-index: 31; }
-@media (pointer: coarse) { .walk-joy { display: block; } .walk-hint { bottom: 196px; } .walk-prox { bottom: 232px; } }
-@media (pointer: fine) { .walk-exit { display: none; } }
+@media (pointer: coarse) { .walk-joy { display: block; } .walk-dno { bottom: calc(196px + var(--walk-dno, 0px)); }
+  .walk-data { left: 8px; right: 8px; width: auto; bottom: auto; top: 120px; max-height: 34%; } }
 
 /* Interaktivna 2D Radar-Minimapa (unutar #hud-bottom-left, bez preklapanja sa Schriftfeldom) */
 #minimap-wrap {
@@ -1120,7 +1131,7 @@ body.noc .btn-about {
         <button class="btn" data-proj="25D" title="2.5D aksonometrija (paralelna izometrijska projekcija 35.26° / 45°)">2.5D Akson.</button>
         <button class="btn active" data-proj="3D" title="3D perspektivna kamera (orbit + let)">3D</button>
         <button class="btn" id="btn-kapija" title="Pogled kroz Istočnu kapiju ka Maguri: oči na 1,7 m, 20 m unutar kapije, po osi kapije (normala kula 1–2, 4,14° južno od istoka); objektiv 28° (Taster K)">Kapija (K)</button>
-        <button class="btn" id="btn-walk" title="Šetnja u prvom licu (1,65 m): WASD/strelice, miš gleda, Shift trči, E visina (1.65m/6m), C sudari, F ili Esc izlaz">Šetnja (F)</button>
+        <button class="btn" id="btn-walk" title="Šetnja u prvom licu (1,65 m): WASD/strelice, miš gleda, Shift trči, razmak skok, E visina (1.65m/6m), C sudari, Q podaci, T sledeće mesto, R povratak, M pušta miš, Esc ili F izlaz">Šetnja (F)</button>
         <button class="btn" id="btn-theme" title="Promeni svetlosni režim (Dan / Noć)">Noć</button>
         <button class="btn" id="btn-audio" title="Parametarski vetar Magure i mikro-tonovi (0 KB Web Audio)">Zvuk: Isklj</button>
         <button class="btn btn-about" id="btn-about" title="O projektu, kako je izgrađen, šta je Svemir i poreklo podataka (Taster I ili ?)">O atlasu · Svemir</button>
@@ -3792,12 +3803,12 @@ function toggleGeofiz() {
 if (btnGeofiz) btnGeofiz.addEventListener('click', toggleGeofiz);
 
 window.addEventListener('keydown', (e) => {
-  if (e.target && e.target.tagName === 'INPUT') return;
+  if (e.target && e.target.tagName === 'INPUT' && !(WALK.on && e.target.type === 'range')) return;
   if (aboutModal.classList.contains('open')) {
     if (e.key === 'Escape' || e.key === 'i' || e.key === 'I' || e.key === '?') toggleAbout(false);
     return;
   }
-  if (e.key === 'i' || e.key === 'I' || e.key === '?') { toggleAbout(true); return; }
+  if (e.key === 'i' || e.key === 'I' || e.key === '?') { pustiMisa(); toggleAbout(true); return; }
   if (e.key === 'f' || e.key === 'F') { toggleWalk(); return; }
   if (WALK.on) { if (e.key === 'Escape') toggleWalk(false); return; }
   if (e.key === 'k' || e.key === 'K') { pogledKapijaMagura(); return; }
@@ -3815,27 +3826,42 @@ window.addEventListener('keydown', (e) => {
 
 /* ── 12b. ŠETNJA U PRVOM LICU (garantovano iznad tla y >= 0, oči 1,65 m / 6,0 m, Voyager kartica blizine) ── */
 const WALK = { on: false, yaw: 0, pitch: 0.05, feet: new THREE.Vector3(), eyeHeight: 1.65, speed: 5, collide: true, keys: new Set(),
-  touch: window.matchMedia('(pointer: coarse)').matches, joy: { x: 0, y: 0, id: null }, look: { id: null, x: 0, y: 0 }, saved: null };
+  touch: window.matchMedia('(pointer: coarse)').matches, joy: { x: 0, y: 0, id: null }, look: { id: null, x: 0, y: 0 }, saved: null,
+  vy: 0, vazduh: false, pusti: false, start: null, mesto: -1, podaci: false, put: 0, sek: 0, vidjeno: new Set(), podaciKljuc: '', bezVisina: new Set(), tla: [] };
 const EYE = 1.65, STEP = 0.65, RADIUS = 0.4;
+// Skok nije mera tela: 1,7 m je izabrano da se izađe iz ograđenog dvorišta (telo za sudar zidova Palate I je 2,2 m, a prag penjanja 0,65 m)
+const SKOK_M = 1.7, TEZA = 9.81;
+const MESTA = [['L.P.PE', 'Peristil Palate I'], ['L.H.V', 'Veliki hram', 0], ['L.H.M', 'Mali hram'], ['L.TP', 'Tetrapilon'], ['L.MG.M1', 'Mauzolej 1 na Maguri']].filter(m => cvorById.get(m[0]) && cvorById.get(m[0]).topo);
 const walkUi = document.createElement('div');
 walkUi.id = 'walk-ui';
-walkUi.innerHTML = '<div class="walk-cross"></div><div class="walk-prox" id="walk-prox"></div><div class="walk-hint" id="walk-hint"></div>' +
-  '<div class="walk-joy" id="walk-joy"><div class="walk-knob" id="walk-knob"></div></div>' +
-  '<button class="btn walk-exit" id="walk-exit">Izađi iz šetnje</button>';
+walkUi.innerHTML = '<div class="walk-cross"></div><div class="walk-data" id="walk-data" hidden></div>' +
+  '<div class="walk-dno"><div class="walk-prox" id="walk-prox"></div>' +
+  '<div class="walk-traka" role="toolbar" aria-label="Komande šetnje"><button type="button" class="btn" id="walk-skok" title="Razmak">Skok</button>' +
+  '<button type="button" class="btn" id="walk-podaci" aria-pressed="false" title="Q">Podaci</button><button type="button" class="btn" id="walk-mesto" title="T">Sledeće mesto</button>' +
+  '<button type="button" class="btn" id="walk-vrati" title="R">Vrati me</button><button type="button" class="btn walk-exit" id="walk-exit" title="Esc ili F">Izađi iz šetnje</button></div>' +
+  '<div class="walk-hint" id="walk-hint"></div></div>' +
+  '<div class="walk-joy" id="walk-joy"><div class="walk-knob" id="walk-knob"></div></div>';
 document.getElementById('stage').appendChild(walkUi);
 const ray = new THREE.Raycaster();
 const _v = new THREE.Vector3(), _d = new THREE.Vector3();
 
 function walkSolids() {
-  return pickableMeshes.filter(m => m.visible && m.parent && m.parent.visible && m.userData.nodeId && !m.userData.isPlan && m.userData.level === 'A');
+  return pickableMeshes.filter(m => m.visible && m.parent && m.parent.visible && m.userData.nodeId && !m.userData.isPlan && (m.userData.level === 'A' || m.userData.hod)); // hod: telo iz izvora po kome se hoda (stepenište i podijum hrama u studiju)
+}
+/* teren pod nogama: model terena, ili tlo koje studio položi preko njega (WALK.tla, npr. nagib oko Velikog hrama) */
+function terenAt(x, z) {
+  let y = Math.max(0, sampleDemHeight(x, z));
+  const tla = WALK.tla.filter(m => { for (let p = m; p; p = p.parent) if (!p.visible) return false; return true; });
+  if (tla.length) { ray.set(_v.set(x, y + 40, z), _d.set(0, -1, 0)); ray.far = 41; const t = ray.intersectObjects(tla, false)[0]; if (t) y = Math.max(y, t.point.y); }
+  return y;
 }
 function groundAt(x, z, fromY) {
-  const baseY = Math.max(0, sampleDemHeight(x, z));
+  const baseY = terenAt(x, z);
   const startY = Math.max(baseY + STEP, fromY || baseY + STEP);
   ray.set(_v.set(x, startY, z), _d.set(0, -1, 0));
   ray.far = Math.max(0.05, startY - baseY + 0.1);
   const hit = ray.intersectObjects(walkSolids(), false)[0];
-  if (hit && hit.point.y >= baseY && hit.point.y <= baseY + STEP) return hit.point.y;
+  if (hit && hit.point.y >= baseY) return hit.point.y;
   return baseY;
 }
 function blocked(from, dir, dist) {
@@ -3859,8 +3885,8 @@ function walkHint() {
   el.textContent = WALK.touch
     ? `Levo: hod · desno: pogled · tap bira objekat · ${vis} · ${brz}`
     : (document.pointerLockElement
-      ? `WASD/strelice hod · Shift trk · točkić brzina (${brz}) · E visina (${vis}) · C ${sud} · klik bira · Esc pusti miš · F izlaz`
-      : `WASD/strelice hod · prevuci mišem ili klikni za pogled · E visina (${vis}) · C ${sud} · F izlaz`);
+      ? `WASD hod · Shift trk · razmak skok · Q podaci · T mesto · R povratak · E visina (${vis}) · C ${sud} · točkić ${brz} · M pušta miš${window.__walkDodatak || ''} · Esc izlaz`
+      : `Klikni u scenu za pogled mišem · WASD hod · razmak skok · Q podaci · T mesto · R povratak · E visina (${vis}) · C ${sud}${window.__walkDodatak || ''} · Esc izlaz`);
 }
 function updateWalkProximity() {
   const proxEl = document.getElementById('walk-prox');
@@ -3875,6 +3901,7 @@ function updateWalkProximity() {
     const gNode = cvorById.get(gHit.object.userData.nodeId);
     if (gNode) gaze = { cid: gNode.id, node: gNode, dist: Math.round(gHit.distance) };
   }
+  if (gaze) WALK.vidjeno.add(gaze.cid);
   // 2. U blizini: najbliži prostorni objekat
   let best = null, bestScore = Infinity;
   const fwdX = -Math.sin(WALK.yaw), fwdZ = -Math.cos(WALK.yaw);
@@ -3892,6 +3919,7 @@ function updateWalkProximity() {
     const score = edgeDist * (1.35 - 0.5 * dot);
     if (score < bestScore) { bestScore = score; best = { cid, node: entry.node, dist: Math.round(edgeDist) }; }
   }
+  if (WALK.podaci) walkData(gaze || best);
   const absElev = (195 + WALK.feet.y).toFixed(1);
   if (gaze && best && gaze.cid !== best.cid) {
     proxEl.innerHTML = `Gledam: <span class="mono">${gaze.cid}</span> <strong>${gaze.node.naziv.split('—')[0].trim()}</strong> (${gaze.dist} m) · U blizini: <span class="mono">${best.cid}</span> (${best.dist} m) · <span class="mono">${absElev}m n.v.</span>`;
@@ -3905,6 +3933,60 @@ function updateWalkProximity() {
     proxEl.innerHTML = `<span class="mono">FELIX ROMVLIANA · ${absElev}m n.v. · Oči +${WALK.eyeHeight.toFixed(2)}m</span>`;
   }
 }
+/* Podaci u šetnji (Q): šta je pod nišanom, koliko se o tome zna i odakle, i trag samog hoda */
+function walkData(m) {
+  const box = document.getElementById('walk-data');
+  const hod = `${Math.round(WALK.put)} m · ${Math.floor(WALK.sek / 60)}:${String(Math.floor(WALK.sek % 60)).padStart(2, '0')} min · čvorova pod nišanom: ${WALK.vidjeno.size}`;
+  const kljuc = (m ? m.cid + '|' + m.dist : '') + '|' + hod;
+  if (kljuc === WALK.podaciKljuc) return;
+  WALK.podaciKljuc = kljuc;
+  const e = s => String(s == null ? '' : s).replace(/[&<>"]/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]));
+  const br = n => String(n).replace('.', ',');
+  let t = '<p class="wd-m">Usmeri nišan na građevinu.</p>';
+  if (m) {
+    const c = m.node, g = c.geometrija || {}, tv = DATA.tvrdnje.filter(x => (x.cvorovi || []).includes(c.id));
+    const dim = Array.isArray(g.dimenzije_m) ? g.dimenzije_m.map(br).join(' × ') + ' m' : 'bez mere';
+    const v = g.visine_m || {}, vis = WALK.bezVisina.has(c.id) ? '' : ['A', 'B', 'C'].filter(k => v[k] != null).map(k => `${k} ${br(v[k])}`).join(' · ');
+    const nivo = { A: 'nađeno i izmereno', B: 'izvedeno iz izvora', C: 'hipoteza' }[g.sigurnost || (c.topo && c.topo.nivo)] || '';
+    t = `<div class="wd-m">${e(c.id)} · ${m.dist} m od tebe</div><h3>${e(c.naziv.split('—')[0].trim())}</h3>` +
+      `<div class="wd-m">osnova ${dim}${vis ? ` · visine obrisa u modelu ${vis} m` : WALK.bezVisina.has(c.id) ? ' · visina zavisi od stanja modela' : ''}</div>` +
+      `<div class="wd-m">nivo ${e(g.sigurnost || (c.topo && c.topo.nivo) || '—')}${nivo ? ' (' + nivo + ')' : ''} · tvrdnji: ${c.broj_tvrdnji} · izvora: ${c.izvora}</div>`;
+    if (tv.length) { const x = tv[0], d = (x.dokazi || [])[0], k = x.tvrdnja.length > 230 ? x.tvrdnja.slice(0, 230).replace(/\s+\S*$/, '') + '…' : x.tvrdnja;
+      t += `<p><b>${e(x.id)}</b> ${e(k)}</p>` + (d ? `<p class="wd-m">${e(d.izvor)}, str. ${e(d.strana)}${d.sidro ? ': <q>' + e(d.sidro.slice(0, 120)) + '</q>' : ''}</p>` : '');
+    } else t += '<p>Za ovo mesto baza još nema nijednu tvrdnju.</p>';
+  }
+  box.innerHTML = t + `<p class="wd-m">Tvoj hod: ${hod}</p>`;
+}
+function walkPodaci(on) {
+  WALK.podaci = typeof on === 'boolean' ? on : !WALK.podaci; WALK.podaciKljuc = '';
+  document.getElementById('walk-data').hidden = !WALK.podaci;
+  document.getElementById('walk-podaci').setAttribute('aria-pressed', String(WALK.podaci));
+  document.getElementById('walk-podaci').classList.toggle('active', WALK.podaci);
+  updateWalkProximity(); requestRender();
+}
+function walkSkok() { if (WALK.on && !WALK.vazduh) { WALK.vy = Math.sqrt(2 * TEZA * SKOK_M); WALK.vazduh = true; requestRender(); } }
+function walkStani(x, z, yaw) { WALK.feet.set(x, terenAt(x, z), z); if (yaw != null) { WALK.yaw = yaw; WALK.pitch = 0.06; } WALK.vy = 0; WALK.vazduh = false; }
+function walkVrati() { if (!WALK.start) return; WALK.feet.copy(WALK.start.feet); WALK.yaw = WALK.start.yaw; WALK.pitch = 0.06; WALK.vy = 0; WALK.vazduh = false; requestRender(); }
+/* Mesto: staje se ispred građevine, okrenuto ka njoj, na prvu tačku gde telo nije u zidu ni pred njim */
+function walkMesto() {
+  if (!MESTA.length) return;
+  WALK.mesto = (WALK.mesto + 1) % MESTA.length;
+  const [id, , ugao = Math.PI] = MESTA[WALK.mesto], t = cvorById.get(id).topo, r = Math.max(t.w || 10, t.d || 10) * 0.5 + 6;
+  let naj = null;
+  for (let i = 0; i < 16; i++) {
+    const a = ugao + Math.ceil(i / 2) * Math.PI / 8 * (i % 2 ? 1 : -1), x = t.x + Math.cos(a) * r, z = t.z + Math.sin(a) * r, y = terenAt(x, z);
+    const yaw = Math.atan2(-(t.x - x), -(t.z - z));
+    ray.set(_v.set(x, y + 30, z), _d.set(0, -1, 0)); ray.far = 30 - 0.3;
+    if (ray.intersectObjects(walkSolids(), false).length) continue;               // nešto stoji na toj tački
+    ray.set(_v.set(x, y + 1.2, z), _d.set(-Math.sin(yaw), 0, -Math.cos(yaw))); ray.far = 60;
+    const p = ray.intersectObjects(walkSolids(), false)[0], slobodno = p ? p.distance : 60;
+    if (!naj || slobodno > naj.slobodno) naj = { x, z, yaw, slobodno };
+    if (slobodno > 2.5) break;
+  }
+  if (naj) walkStani(naj.x, naj.z, naj.yaw); else walkStani(t.x + r, t.z, Math.PI / 2);
+  selectNode(id, false); walkHint(); requestRender();
+}
+function pustiMisa() { if (document.pointerLockElement) { WALK.pusti = true; document.exitPointerLock(); } }
 /* Okruženje šetnje: blago nebo (kupola) i tanka metarska mreža tla; vidljivi samo u šetnji */
 const skyMat = new THREE.ShaderMaterial({
   side: THREE.BackSide, depthWrite: false, fog: false,
@@ -3939,7 +4021,9 @@ function toggleWalk(force) {
   skyDome.visible = on; walkGrid.visible = on && !/Mobi|Android|iPhone/i.test(navigator.userAgent);
   // U šetnji: odozgo-slojevi (planovi, geofizika, DEM žica) se skidaju — gledani iskosa trepere i prave moire
   applySceneState();
+  if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); // klizač ili dugme u fokusu gutali su tastere
   if (on) {
+    WALK.vy = 0; WALK.vazduh = false; WALK.pusti = false; WALK.mesto = -1; WALK.put = 0; WALK.sek = 0; WALK.vidjeno.clear();
     WALK.saved = { pos: camCurrent.pos.clone(), target: camCurrent.target.clone() };
     WALK.eyeHeight = EYE;
     // Odredi ciljnu tačku na tlu prema trenutnom pogledu ili izabranom čvoru
@@ -3975,8 +4059,9 @@ function toggleWalk(force) {
       if (!ray.intersectObjects(walkSolids(), false).length) break;
       sx += dirX * 3.5; sz += dirZ * 3.5;
     }
-    const baseY = Math.max(0, sampleDemHeight(sx, sz));
+    const baseY = terenAt(sx, sz);
     WALK.feet.set(sx, baseY, sz);
+    WALK.start = { feet: WALK.feet.clone(), yaw: WALK.yaw };
     camera.position.set(sx, baseY + WALK.eyeHeight, sz);
     camera.rotation.set(WALK.pitch, WALK.yaw, 0, 'YXZ');
     skyDome.position.copy(camera.position);
@@ -4022,12 +4107,18 @@ function walkStep(dt) {
       const d = Math.hypot(dx, dz);
       if (d < 1e-6) return false;
       if (blocked(WALK.feet, _d.set(dx / d, 0, dz / d), d)) return false;
-      WALK.feet.x += dx; WALK.feet.z += dz; return true;
+      WALK.feet.x += dx; WALK.feet.z += dz; WALK.put += d; return true;
     };
     if (!tryMove(mx, mz)) { tryMove(mx, 0); tryMove(0, mz); }
   }
   const g = Math.max(0, groundAt(WALK.feet.x, WALK.feet.z, WALK.feet.y + STEP));
-  WALK.feet.y = Math.max(0, WALK.feet.y + (g - WALK.feet.y) * Math.min(1, dt * 12));
+  WALK.sek += dt;
+  if (WALK.vazduh || WALK.feet.y - g > STEP) {   // skok, ili ivica viša od koraka: pada se, ne klizi
+    WALK.vazduh = true;
+    WALK.vy -= TEZA * dt;
+    WALK.feet.y += WALK.vy * dt;
+    if (WALK.vy <= 0 && WALK.feet.y <= g) { WALK.feet.y = g; WALK.vy = 0; WALK.vazduh = false; }
+  } else WALK.feet.y = Math.max(0, WALK.feet.y + (g - WALK.feet.y) * Math.min(1, dt * 12));
   camera.position.set(WALK.feet.x, WALK.feet.y + WALK.eyeHeight, WALK.feet.z);
   skyDome.position.copy(camera.position);
   camera.rotation.set(WALK.pitch, WALK.yaw, 0, 'YXZ');
@@ -4040,8 +4131,15 @@ function walkLook(dx, dy, sens) {
 document.getElementById('btn-walk').addEventListener('click', () => toggleWalk());
 document.getElementById('btn-kapija').addEventListener('click', () => { if (WALK.on) toggleWalk(); pogledKapijaMagura(); });
 document.getElementById('walk-exit').addEventListener('click', () => toggleWalk(false));
+for (const [id, f] of [['walk-skok', walkSkok], ['walk-podaci', () => walkPodaci()], ['walk-mesto', walkMesto], ['walk-vrati', walkVrati]])
+  document.getElementById(id).addEventListener('click', (e) => { f(); e.currentTarget.blur(); });
 window.addEventListener('keydown', (e) => {
-  if (!WALK.on || (e.target && e.target.tagName === 'INPUT')) return;
+  if (!WALK.on || e.ctrlKey || e.metaKey || e.altKey || (e.target && e.target.tagName === 'INPUT' && e.target.type !== 'range')) return;
+  if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) walkSkok(); return; }
+  if (e.code === 'KeyQ') { if (!e.repeat) walkPodaci(); return; }
+  if (e.code === 'KeyR') { walkVrati(); return; }
+  if (e.code === 'KeyT') { if (!e.repeat) walkMesto(); return; }
+  if (e.code === 'KeyM') { pustiMisa(); return; }
   if (e.code === 'KeyC') { WALK.collide = !WALK.collide; walkHint(); return; }
   if (e.code === 'KeyE') {
     WALK.eyeHeight = WALK.eyeHeight > 2.0 ? EYE : 6.0;
@@ -4051,12 +4149,17 @@ window.addEventListener('keydown', (e) => {
     return;
   }
   WALK.keys.add(e.code);
-  if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
+  if (e.code.startsWith('Arrow')) e.preventDefault();
 });
 window.addEventListener('keyup', (e) => WALK.keys.delete(e.code));
 window.addEventListener('blur', () => WALK.keys.clear());
 canvas.addEventListener('click', () => { if (WALK.on && !WALK.touch && !document.pointerLockElement) lockPointer(); });
-document.addEventListener('pointerlockchange', walkHint);
+/* Pregledač na Esc sam pusti miša i ne javi taster, pa je ranije trebalo dva puta. Sada Esc izlazi odmah; M pušta miša, a prelazak u drugi prozor ne prekida šetnju. */
+document.addEventListener('pointerlockchange', () => {
+  if (!document.pointerLockElement && WALK.on && !WALK.pusti && document.hasFocus()) { toggleWalk(false); return; }
+  if (document.pointerLockElement) WALK.pusti = false;
+  walkHint();
+});
 document.addEventListener('mousemove', (e) => {
   if (WALK.on && document.pointerLockElement === canvas) walkLook(e.movementX, e.movementY, 0.0022);
 });

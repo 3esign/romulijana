@@ -2,9 +2,9 @@
  "schema": "romulijana-studio/v1",
  "javno": true,
  "podloga": "./podloga/",
- "generisano": "2026-12-24T18:59:35.640Z",
+ "generisano": "2026-12-24T20:22:28.126Z",
  "generator": "studio-blizanac/alati/gradi.cjs",
- "atlas_index_sha256": "dc6998daf91477224fe7cd3bbd0d979b2bf3d9f02fabd731c1682ec2bb87fa2c",
+ "atlas_index_sha256": "75f6c428d070a3c1a6f2ad17afc0109777efa00a891a30684751d3d838df7225",
  "brojevi": {
   "tvrdnji": 90,
   "dokaza": 344,

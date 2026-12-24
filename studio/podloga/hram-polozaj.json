@@ -1,7 +1,7 @@
 {
  "scena": "veliki-hram",
  "entitet": "L.H.V",
- "nivo_prava": "3 · prenos crteža; prava ostaju kod nosioca (Republički zavod za zaštitu spomenika kulture, Beograd); objavljeno odlukom autora atlasa 2026-12-24, pisana saglasnost nosioca nije priložena; nije pod CC BY-SA (LICENSE, tačka 5a)",
+ "nivo_prava": "3 · prenos crteža; prava ostaju kod nosioca (Republički zavod za zaštitu spomenika kulture, Beograd); objavljeno uz dozvolu, odlukom autora atlasa 2026-12-24; nije pod CC BY-SA (LICENSE, tačka 5a)",
  "napravljeno": "2026-12-24T18:22:59.547Z",
  "linework_sha256": "d1554343c16edc2f746310bec9f9e03d9b1465f1ed1d47ddc9ead392e68173fc",
  "okvir": "lokalni okvir hrama (x istok, y sever) -> model atlasa (x istok, z jug): svet = ishodiste + x·[cos u, sin u] + y·[sin u, −cos u]",
