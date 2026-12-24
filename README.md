@@ -57,10 +57,12 @@ Atlas je izgrađen u sistemu **Svemir** — istraživačkoj i inženjerskoj arhi
 
 - **Čitanja (7).** Mesta gde se izvori ne slažu ili je model ispravljen: 20 ili 12 kula mlađeg utvrđenja, tri čitanja potresa, mlađa bazilika u VI ili XI veku, mali hram, peristil, širina građevine F, visine mauzoleja. Svako čitanje nosi svoj dokaz sa stranom i svoj prikaz u sceni. Studio ne bira pobednika.
 - **Otvoreno (15).** Pitanja koja korpus ne zatvara.
-- **Izlaganje.** Vođeni prolaz kroz lokalitet i čitanja, tasteri `PageDown` / `PageUp`.
+- **Palata I, peristil F**, u četiri stanja: Građa (samo ono što je izmereno), Proračun (stubovi i grede do 3,58 m), Hipoteza (zidovi, krov, viši par stubova) i Doživljaj (pogled sa praga, šetnja u visini oka).
+- **Veliki hram** u istoj sceni: Građa, Izvor, Hipoteza i ogled „korak u stranu“ (27 varijanti vidljivosti žrtvenika).
+- **Izlaganje.** Vođeni prolaz kroz lokalitet, Palatu I, hram i čitanja, tasteri `PageDown` / `PageUp`.
 - **Srpski i engleski.** Sloj studija ima oba jezika; navodi ostaju na jeziku izvora.
 
-Šta javna verzija **ne nosi**: zidove Palate I i osnovu Velikog hrama iz premera crteža (stanja Građa, Proračun, Hipoteza, Doživljaj; pogled sa praga; ogled „korak u stranu“) i tekst strana korpusa. Ta građa je u lokalnoj verziji studija i izlazi javno tek uz pisanu saglasnost nosilaca prava. Do tada Palata I i Veliki hram stoje kao mase atlasa po objavljenim planovima (±5 m), a dokaz se čita kao kratak navod sa stranom i SHA-256.
+Osnove Palate I i Velikog hrama precrtane su sa crteža Republičkog zavoda za zaštitu spomenika kulture (isti planovi objavljeni kao R04 Plan XXXIV i Plan V). Prava na crtež ostaju kod nosioca i taj sloj nije pod CC BY-SA ([`LICENSE`](LICENSE), tačka 5a). Šta javna verzija **ne nosi**: tekst strana korpusa; dokaz se čita kao kratak navod sa stranom i SHA-256.
 
 ## Šta je ovde
 

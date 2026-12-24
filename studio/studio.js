@@ -41,18 +41,19 @@ const TEORIJA_EN = {
   T17: ['architecture as the shaping of space', 'Only the portico has a height from the source (3.4–3.6 m). Walls and roof are handles.'],
   T18: ['isovist', 'Geometric visibility is not perception. Occlusion depends on the shaft diameter at eye level, which here is a symbol from the drawing.'] };
 const S = await json('./podaci/studio.json');
-const JAVNO = !!S.javno;   // javna verzija (GitHub Pages): bez privatne podloge i bez teksta korpusa
-const priv = u => JAVNO ? Promise.resolve(null) : json(u).catch(() => null);
+const JAVNO = !!S.javno;   // javna verzija (GitHub Pages): bez teksta korpusa; podloge samo ako ih paket nosi (S.podloga, baza/prava-podloga.json)
+const PODLOGA = JAVNO ? (S.podloga || null) : '../drugi-prolaz/privatno/';
+const priv = f => PODLOGA ? json(PODLOGA + f).catch(() => null) : Promise.resolve(null);
 const [P, V, TEORIJA] = await Promise.all([
-  priv('../drugi-prolaz/privatno/palata-i.json'),      // privatna podloga: može da nedostaje u paketu
+  priv('palata-i.json'),      // privatna podloga: može da nedostaje u paketu
   json('./model/visine.json').catch(() => null),
   json('./model/teorija.json').catch(() => ({}))
 ]);
 const IMA_PALATU = !!(P && V);
 const [HP, HF, HPOL] = await Promise.all([   // privatne podloge hrama (osnova, polje 27 varijanti, položaj u svetu)
-  priv('../drugi-prolaz/privatno/hram.json'),
-  priv('../drugi-prolaz/privatno/hram-polje.json'),
-  priv('../drugi-prolaz/privatno/hram-polozaj.json')
+  priv('hram.json'),
+  priv('hram-polje.json'),
+  priv('hram-polozaj.json')
 ]);
 const IMA_HRAM = !!(HP && HF && HPOL);
 
@@ -528,9 +529,9 @@ function panelPalata() {
     ${izbor(L('nagib krova trema', 'portico roof pitch'), 'krov', M.RUCICE.krov, '°', L('bez izvora', 'no source'))}
     ${izbor(L('zid među stubovima', 'wall between the columns'), 'pluteus', M.RUCICE.pluteus, 'm', L('scenario; za F nema dokaza', 'scenario; no evidence for F'))}
     ${izbor(L('visina oka', 'eye height'), 'oko', M.RUCICE.oko, 'm', L('posmatrač', 'observer'))}
-    <p class="st-granica">${L('Osnova je sa crteža Zavoda (privatna podloga, položaj prema modelu ±5 m). Visine su iz R04 i R06, svaka sa stranom; gde ih nema, stoji ručica.', 'The plan comes from the Institute drawing (private base, position relative to the model ±5 m). Heights come from R04 and R06, each with its page; where there are none, a handle stands in.')}</p>
+    <p class="st-granica">${L(`Osnova je sa crteža Zavoda (${JAVNO ? 'isti plan objavljen kao R04 Plan XXXIV; prava na crtež ostaju kod nosioca' : 'privatna podloga'}, položaj prema modelu ±5 m). Visine su iz R04 i R06, svaka sa stranom; gde ih nema, stoji ručica.`, `The plan comes from the Institute drawing (${JAVNO ? 'the same plan published as R04 Plan XXXIV; rights in the drawing remain with its holder' : 'private base'}, position relative to the model ±5 m). Heights come from R04 and R06, each with its page; where there are none, a handle stands in.`)}</p>
     ${prevodNapomena()}
-    <div class="st-akcije"><a class="btn" href="../drugi-prolaz/stanja.html" target="_blank" rel="noopener">${L('Ogled peristila ↗', 'Peristyle study ↗')}</a></div>`;
+    ${JAVNO ? '' : `<div class="st-akcije"><a class="btn" href="../drugi-prolaz/stanja.html" target="_blank" rel="noopener">${L('Ogled peristila ↗', 'Peristyle study ↗')}</a></div>`}`;
   return h;
 }
 function panelHram() {
@@ -578,10 +579,10 @@ function panelHram() {
   }
   h += `<div class="st-h">${L('Izvor', 'Source')}</div>${(S.hram && S.hram.dokazi || []).map(dokazHtml).join('')}
     <p class="st-granica">${JEZIK.en
-      ? `The plan comes from the Institute key plan (private base); its position in the world comes from fitting the plan to 18 towers of the wall (deviation ${br(HPOL.prevod.rms_m)} m), within the atlas uncertainty of ±5 m. The temple stands on its own ground, because the fall to the east is a variant. The atlas walk does not climb the podium; “Stand at the standpoint” gives the view from it.`
-      : `Osnova je sa ključnog plana Zavoda (privatna podloga); položaj u svetu je prevođenjem plana preko 18 kula bedema (odstupanje ${br(HPOL.prevod.rms_m)} m), u neizvesnosti atlasa ±5 m. Hram stoji na sopstvenom tlu, jer je pad ka istoku varijanta. Šetnja atlasa ne penje se na podijum; pogled sa podijuma daje „Stani na stajalište“.`}</p>
+      ? `The plan comes from the Institute key plan (${JAVNO ? 'published as R04 Plan V; rights in the drawing remain with its holder' : 'private base'}); its position in the world comes from fitting the plan to 18 towers of the wall (deviation ${br(HPOL.prevod.rms_m)} m), within the atlas uncertainty of ±5 m. The temple stands on its own ground, because the fall to the east is a variant. The atlas walk does not climb the podium; “Stand at the standpoint” gives the view from it.`
+      : `Osnova je sa ključnog plana Zavoda (${JAVNO ? 'objavljen kao R04 Plan V; prava na crtež ostaju kod nosioca' : 'privatna podloga'}); položaj u svetu je prevođenjem plana preko 18 kula bedema (odstupanje ${br(HPOL.prevod.rms_m)} m), u neizvesnosti atlasa ±5 m. Hram stoji na sopstvenom tlu, jer je pad ka istoku varijanta. Šetnja atlasa ne penje se na podijum; pogled sa podijuma daje „Stani na stajalište“.`}</p>
     ${prevodNapomena()}
-    <div class="st-akcije"><a class="btn" href="../drugi-prolaz/hram.html" target="_blank" rel="noopener">${L('Ceo ogled hrama ↗', 'Full temple study ↗')}</a></div>`;
+    ${JAVNO ? '' : `<div class="st-akcije"><a class="btn" href="../drugi-prolaz/hram.html" target="_blank" rel="noopener">${L('Ceo ogled hrama ↗', 'Full temple study ↗')}</a></div>`}`;
   return h;
 }
 function panelCitanja() {
@@ -765,7 +766,7 @@ gradiHram();
 crtajPanel();
 // O atlasu: brojevi iz baze ostaju atlasovi; studio dodaje jedan red porekla
 function oAtlasu() { const about = $('#about-modal .about-title'); if (!about) return; let p = $('#about-modal .st-about'); if (!p) { p = el('p', { class: 'st-about' }); about.insertAdjacentElement('afterend', p); }
-  p.textContent = L('Studio (24.12.2026) je sloj nad ovim atlasom: Palata I iz osnove sa crteža, peristil iz popisa visina, Veliki hram iz ključnog plana, čitanja i strana izvora.' + (JAVNO ? ' Javna verzija nosi čitanja, otvorena pitanja i izlaganje; privatna podloga i tekst korpusa ostaju lokalno.' : ' Lokalno, bez objave.'), 'The studio (24 Dec 2026) is a layer over this atlas: Palace I from the plan on the drawing, the peristyle from the inventory of heights, the large temple from the key plan, readings and source pages.' + (JAVNO ? ' The public version carries the readings, open questions and the guided tour; the private base plans and the corpus text stay local.' : ' Local, unpublished.') + ' The atlas itself is in Serbian.'); }
+  p.textContent = L('Studio (24.12.2026) je sloj nad ovim atlasom: Palata I iz osnove sa crteža, peristil iz popisa visina, Veliki hram iz ključnog plana, čitanja i strana izvora.' + (JAVNO ? (IMA_PALATU ? ' Javna verzija ne nosi tekst strana korpusa; prava na crtež sa koga su osnove ostaju kod nosioca (LICENSE, tačka 5a).' : ' Javna verzija nosi čitanja, otvorena pitanja i izlaganje; privatna podloga i tekst korpusa ostaju lokalno.') : ' Lokalno, bez objave.'), 'The studio (24 Dec 2026) is a layer over this atlas: Palace I from the plan on the drawing, the peristyle from the inventory of heights, the large temple from the key plan, readings and source pages.' + (JAVNO ? (IMA_PALATU ? ' The public version does not carry the text of corpus pages; rights in the drawing the plans were taken from remain with its holder (LICENSE, item 5a).' : ' The public version carries the readings, open questions and the guided tour; the private base plans and the corpus text stay local.') : ' Local, unpublished.') + ' The atlas itself is in Serbian.'); }
 oAtlasu(); if (JEZIK.en) { document.documentElement.lang = 'en'; crtajPanel(); }
 if (h0.get('studio')) { const p = h0.get('studio'); if (p === 'izlaganje') korak(Number(h0.get('korak') || 1) - 1); else if (['palata', 'hram', 'citanja', 'otvoreno'].includes(p)) { if (p === 'hram' && H_STANJA[h0.get('stanje')]) ST.h.stanje = h0.get('stanje'); else if (h0.get('stanje') && STANJA[h0.get('stanje')]) ST.stanje = h0.get('stanje'); poglavlje(p); } }
 window.__studio = { S, ST, M, P, JEZIK, postaviJezik, korak, poglavlje, postaviStanje, prikazi, otvoriStranu, saPraga, hodaj, IMA_PALATU, KORACI, moji,

@@ -1,0 +1,93 @@
+{
+ "scena": "veliki-hram",
+ "entitet": "L.H.V",
+ "okvir": "lokalni: x istok, y sever; ishodište istočna ivica stereobata u osi stepeništa; plan zaokrenut −0,64°",
+ "izvor": "crtež Republičkog zavoda za zaštitu spomenika kulture, ključni plan (objavljen kao R04 Plan V, PDF str. 55, i W20 str. 55); precrtano, 1 jedinica = 1 m",
+ "nivo_prava": "3 · prenos crteža; prava ostaju kod nosioca (Republički zavod za zaštitu spomenika kulture, Beograd); objavljeno odlukom autora atlasa 2026-12-24, pisana saglasnost nosioca nije priložena; nije pod CC BY-SA (LICENSE, tačka 5a)",
+ "linework_sha256": "d1554343c16edc2f746310bec9f9e03d9b1465f1ed1d47ddc9ead392e68173fc",
+ "ugao_plana_deg": 0.637,
+ "stereobat": [
+  -31.345,
+  -10.411,
+  0.127,
+  11.039
+ ],
+ "stepenice": [
+  -6.397,
+  -7.1,
+  0.603,
+  7.25
+ ],
+ "gazista_x": [
+  -6.4,
+  -5.9,
+  -5.4,
+  -4.9,
+  -4.4,
+  -3.9,
+  -3.4,
+  -2.9,
+  -2.4,
+  -1.9,
+  -1.4,
+  -0.9,
+  -0.4,
+  0.1,
+  0.6
+ ],
+ "cela": [
+  -30.95,
+  -7.017,
+  -12.006,
+  8.353
+ ],
+ "platforma_temelja": [
+  -32.745,
+  -12.111,
+  0.127,
+  11.889
+ ],
+ "zrtvenik": {
+  "glavni": [
+   9.737,
+   -2.157,
+   14.388,
+   2.556
+  ],
+  "jezgro": [
+   11.008,
+   -0.857,
+   13.142,
+   1.206
+  ],
+  "istok1": [
+   14.388,
+   -1.739,
+   17.469,
+   2.113
+  ],
+  "istok2": [
+   14.388,
+   -0.857,
+   18.351,
+   1.206
+  ]
+ },
+ "mere_izvora": {
+  "visina_stereobata_m": {
+   "v": 4.5,
+   "izvor": "R04 p082 (št. 80): „Stereobat visine 4,5 m, obrazovao je širok podijum uz bočne strane hrama.“"
+  },
+  "zrtvenik_ispred_ulaza_m": {
+   "v": 9,
+   "izvor": "R04 p082: „masivnim žrtvenikom na 9 m ispred ulaza“"
+  },
+  "temelj": {
+   "v": [
+    32.4,
+    23.8
+   ],
+   "izvor": "R04 p082: „u blagom nagibu prema istoku i ima veličinu 32,4 × 23,8 m“"
+  }
+ }
+}

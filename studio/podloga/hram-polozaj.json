@@ -1,0 +1,128 @@
+{
+ "scena": "veliki-hram",
+ "entitet": "L.H.V",
+ "nivo_prava": "3 · prenos crteža; prava ostaju kod nosioca (Republički zavod za zaštitu spomenika kulture, Beograd); objavljeno odlukom autora atlasa 2026-12-24, pisana saglasnost nosioca nije priložena; nije pod CC BY-SA (LICENSE, tačka 5a)",
+ "napravljeno": "2026-12-24T18:22:59.547Z",
+ "linework_sha256": "d1554343c16edc2f746310bec9f9e03d9b1465f1ed1d47ddc9ead392e68173fc",
+ "okvir": "lokalni okvir hrama (x istok, y sever) -> model atlasa (x istok, z jug): svet = ishodiste + x·[cos u, sin u] + y·[sin u, −cos u]",
+ "ishodiste_xz": [
+  27.857,
+  29.247
+ ],
+ "ugao_rad": -0.06577,
+ "ugao_deg": -3.768,
+ "prevod": {
+  "metod": "kruto (Kabsch), razmera 1, kule mlađeg bedema",
+  "parova": 18,
+  "rms_m": 0.091,
+  "zaokret_deg": -3.131,
+  "parovi": [
+   {
+    "kula": "kula 15",
+    "strana": 16,
+    "odstupanje_m": 0.02
+   },
+   {
+    "kula": "kula 5",
+    "strana": 16,
+    "odstupanje_m": 0.01
+   },
+   {
+    "kula": "kula 13",
+    "strana": 10,
+    "odstupanje_m": 0.06
+   },
+   {
+    "kula": "kula 7",
+    "strana": 10,
+    "odstupanje_m": 0.06
+   },
+   {
+    "kula": "kula 11",
+    "strana": 12,
+    "odstupanje_m": 0.06
+   },
+   {
+    "kula": "kula 9",
+    "strana": 12,
+    "odstupanje_m": 0.07
+   },
+   {
+    "kula": "kula 16",
+    "strana": 16,
+    "odstupanje_m": 0.06
+   },
+   {
+    "kula": "kula 8",
+    "strana": 10,
+    "odstupanje_m": 0.06
+   },
+   {
+    "kula": "kula 17",
+    "strana": 10,
+    "odstupanje_m": 0.06
+   },
+   {
+    "kula": "kula 18",
+    "strana": 10,
+    "odstupanje_m": 0.05
+   },
+   {
+    "kula": "kula 20",
+    "strana": 12,
+    "odstupanje_m": 0.21
+   },
+   {
+    "kula": "kula 19",
+    "strana": 12,
+    "odstupanje_m": 0.2
+   },
+   {
+    "kula": "kula 3",
+    "strana": 10,
+    "odstupanje_m": 0.08
+   },
+   {
+    "kula": "kula 4",
+    "strana": 10,
+    "odstupanje_m": 0.12
+   },
+   {
+    "kula": "kula 6",
+    "strana": 16,
+    "odstupanje_m": 0.01
+   },
+   {
+    "kula": "kula 14",
+    "strana": 10,
+    "odstupanje_m": 0.06
+   },
+   {
+    "kula": "kula 12",
+    "strana": 12,
+    "odstupanje_m": 0.08
+   },
+   {
+    "kula": "kula 10",
+    "strana": 12,
+    "odstupanje_m": 0.06
+   }
+  ]
+ },
+ "kontrola": {
+  "centar_platforme_xz": [
+   11.59,
+   30.43
+  ],
+  "kontrolna_tacka_atlasa_xz": [
+   11.8,
+   30.4
+  ],
+  "odstupanje_m": 0.21,
+  "cvor_atlasa_xz": [
+   10,
+   32
+  ]
+ },
+ "neizvesnost": "položaj kao u atlasu (±5 m prema terenu); unutrašnja tačnost prevođenja je rms kula"
+}

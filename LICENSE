@@ -52,15 +52,39 @@ svog porekla. This repository is licensed by layer, as follows.
    Nesigurnost položaja je ±5 m. To su činjenične mere uz navod izvora,
    a ne autorsko delo autora atlasa, pa ih tačka 2 ne obuhvata. Planovi
    ostaju delo svojih nosilaca prava; u repozitorijumu nema ni samih
-   planova, ni njihovih slika, ni precrtanih linija.
+   planova ni njihovih slika. Precrtane linije su samo u sloju iz
+   tačke 5a.
    Positions, rotations, rectangular outlines, the wall axis and tower
    centres marked MERA-PLAN were measured on the site plan of the Republic
    Institute for the Protection of Cultural Monuments, published as Plan V
    in R04 and in UNESCO nomination 1253 (W20), and on the detailed plans
    in R04. Positional uncertainty is ±5 m. They are factual measurements
    with attribution, not a work of the atlas authors, and are not covered
-   by item 2. The plans themselves, their images and traced linework are
-   not in this repository.
+   by item 2. The plans themselves and their images are not in this
+   repository. Traced linework is present only in the layer of item 5a.
+
+5a. Osnove precrtane sa crteža / Plans traced from the drawing
+   studio/podloga/palata-i.json (osnova zidova, vrata i stubova Palate I),
+   studio/podloga/hram.json i hram-polozaj.json (osnova i položaj Velikog
+   hrama) precrtani su sa crteža Republičkog zavoda za zaštitu spomenika
+   kulture. Isti planovi su objavljeni kao R04 Plan XXXIV (PDF str. 91) i
+   R04 Plan V (PDF str. 55; W20 str. 55). hram-polje.json je račun autora
+   atlasa nad tom osnovom.
+   Prava na crtež ostaju kod nosioca. Ovaj sloj NIJE pod licencom iz
+   tačke 2 i ne sme se dalje koristiti bez dozvole nosioca prava.
+   Objavljen je odlukom autora atlasa 24.12.2026; pisana saglasnost
+   nosioca nije priložena. Na zahtev nosioca sloj se uklanja.
+   studio/podloga/palata-i.json (walls, doors and columns of Palace I),
+   studio/podloga/hram.json and hram-polozaj.json (plan and position of
+   the large temple) are traced from a drawing of the Republic Institute
+   for the Protection of Cultural Monuments. The same plans are published
+   as R04 Plan XXXIV and R04 Plan V (also W20 p. 55). hram-polje.json is
+   a computation by the atlas authors over that plan.
+   Rights in the drawing remain with its holder. This layer is NOT under
+   the licence of item 2 and may not be reused without the permission of
+   the rights holder. It was published by decision of the atlas authors
+   on 24 Dec 2026; no written consent of the holder is on file. The layer
+   will be removed at the holder's request.
 
 ----------------------------------------------------------------------
 
