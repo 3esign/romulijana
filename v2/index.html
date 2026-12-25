@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Felix Romuliana · Hod (v2)</title>
-<style>#ulaz .javno { margin: 10px 0 0; font-size: 12px; line-height: 1.45; color: var(--tih); } #ulaz .javno a { color: inherit; font-weight: 600; }</style>
+<style>#ulaz .javno { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid #bdb7a8; font-size: 12px; line-height: 1.5; color: #3a382f; } #ulaz .javno b { display: inline-block; margin: 4px 8px 0 0; font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--tih); } #ulaz .javno a { color: inherit; font-weight: 600; } #ulaz .autori { margin: -6px 0 16px; font-size: 12.5px; line-height: 1.45; color: #3a382f; } #ulaz .autori a { color: inherit; font-weight: 600; white-space: nowrap; }</style>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="hod.css">
 <link rel="icon" href="data:,">
@@ -24,6 +24,7 @@
     <small>Romulijana · Hod</small>
     <h1></h1>
     <p class="uvod"></p>
+    <p class="autori" id="autori"></p>
     <div class="uloge"></div>
     <button id="kreni" type="button"></button>
     <p class="ucitava" id="ucitava" role="status"></p>
@@ -35,7 +36,7 @@
   </div>
 </div>
 <script type="module" src="ulaz.js"></script>
-<script>document.getElementById('javno').innerHTML = new URLSearchParams(location.search).get('j') === 'en' ? "Version 2, work in progress (2026-12-25). The bodies are derived from drawings of the Republic Institute for the Protection of Cultural Monuments (plans published as R04 Plan V, VI and XXXIV); rights in the drawings remain with their holder, published with permission. Poturak · Končarević · Popović. <a href=\"../studio/?jezik=en\">Studio (v1)</a> · <a href=\"../atlas/\">Atlas</a>" : "Verzija 2, radna (25.12.2026.). Tela su izvedena iz crteža Republičkog zavoda za zaštitu spomenika kulture (planovi objavljeni kao R04 Plan V, VI i XXXIV); prava na crtež ostaju kod nosioca, objavljeno uz dozvolu. Poturak · Končarević · Popović. <a href=\"../studio/\">Studio (v1)</a> · <a href=\"../atlas/\">Atlas</a>";</script>
+<script>(function () { var e = new URLSearchParams(location.search).get('j') === 'en'; document.getElementById('javno').innerHTML = e ? "<b>Authors</b> Assist. Prof. Semir Poturak, PhD · Assist. Prof. Bojan Končarević, PhD — Union – Nikola Tesla University, Faculty of Construction Management, Belgrade; Bojan Popović, PhD, Research Associate — Institute of Archaeology, Belgrade.<br><b>Data</b> The theses and page-cited quotations come from the corpus of monographs and proceedings R01–R08 (1978–2017); part of that material was provided by the Institute of Archaeology, Belgrade, and copyright in the source publications, drawings and photographs belongs to their authors and publishers. The bodies are derived from drawings of the Republic Institute for the Protection of Cultural Monuments (plans published as R04 Plan V, VI and XXXIV); rights in the drawings remain with their holder, published with permission. Heights without a source are marked as the authors' conjecture.<br><b>Made with</b> Built in Svemir, a system developed by Semir Poturak, 2026. Version 2, work in progress (2026-12-25). <a href=\"https://github.com/3esign/romulijana/blob/main/LICENSE\">Licence and rights by layer</a> · <a href=\"../studio/?jezik=en\">Studio (v1)</a> · <a href=\"../atlas/\">Atlas</a>" : "<b>Autori</b> doc. dr Semir Poturak · doc. dr Bojan Končarević — Univerzitet „Union – Nikola Tesla“, Fakultet za graditeljski menadžment, Beograd; dr Bojan Popović, naučni saradnik — Arheološki institut, Beograd.<br><b>Podaci</b> Teze i navodi sa stranom su iz korpusa monografija i zbornika R01–R08 (1978–2017); deo te građe dobijen je od Arheološkog instituta u Beogradu, a autorska prava na izvorne publikacije, crteže i fotografije pripadaju njihovim autorima i izdavačima. Tela su izvedena iz crteža Republičkog zavoda za zaštitu spomenika kulture (planovi objavljeni kao R04 Plan V, VI i XXXIV); prava na crtež ostaju kod nosioca, objavljeno uz dozvolu. Visine bez izvora su označena pretpostavka autora.<br><b>Izrada</b> Izgrađeno u sistemu Svemir, koji razvija Semir Poturak, 2026. Verzija 2, radna (25.12.2026.). <a href=\"https://github.com/3esign/romulijana/blob/main/LICENSE\">Licenca i prava po sloju</a> · <a href=\"../studio/\">Studio (v1)</a> · <a href=\"../atlas/\">Atlas</a>"; document.getElementById('autori').innerHTML = e ? "Assist. Prof. Semir Poturak, PhD · Assist. Prof. Bojan Končarević, PhD · Bojan Popović, PhD · <a href=\"#javno\" onclick=\"document.getElementById('javno').scrollIntoView({block:'start'});return false\">authors and data sources ↓</a>" : "doc. dr Semir Poturak · doc. dr Bojan Končarević · dr Bojan Popović · <a href=\"#javno\" onclick=\"document.getElementById('javno').scrollIntoView({block:'start'});return false\">autori i poreklo podataka ↓</a>"; })();</script>
 <script type="module" src="hod.js"></script>
 </body>
 </html>
