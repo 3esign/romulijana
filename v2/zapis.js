@@ -12,8 +12,10 @@ export const CVOROVI = ['L.U.2', 'L.U.K', 'L.U.IK', 'L.U.ZK', 'L.U.1', 'L.H.V', 
 // merilo: za svaki čvor tačke po površini njegovih tela; meri(ex, ey, ez, uKadru) → [{ vid, mog, kadar }] redom po CVOROVI
 export function merilo(S, tela, meta, uzorci, poCvoru = 160) {
   const M = CVOROVI.map(cv => {
-    const koja = meta.map((a, i) => a.cvor === cv ? i : -1).filter(i => i >= 0), svoje = new Uint8Array(tela.length); for (const i of koja) svoje[i] = 1;
-    return { cvor: cv, UZ: koja.length ? uzorci(tela, koja, poCvoru) : [], svoje };
+    // tela 3D snimka (a.sken) dobijaju svoje tačke: tačke modela ostaju iste kao bez snimka, pa su zapisi uporedivi
+    const koja = meta.map((a, i) => a.cvor === cv && !a.sken ? i : -1).filter(i => i >= 0), snimak = meta.map((a, i) => a.cvor === cv && a.sken && a.cilj ? i : -1).filter(i => i >= 0);
+    const svoje = new Uint8Array(tela.length); for (const i of koja) svoje[i] = 1; for (const i of snimak) svoje[i] = 1;
+    return { cvor: cv, UZ: (koja.length ? uzorci(tela, koja, poCvoru) : []).concat(snimak.length ? uzorci(tela, snimak, poCvoru) : []), svoje };
   });
   const meri = (ex, ey, ez, uKadru) => M.map(m => {
     let vid = 0, mog = 0, kadar = 0;

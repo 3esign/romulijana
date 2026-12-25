@@ -115,6 +115,34 @@ svog porekla. This repository is licensed by layer, as follows.
    v2/podaci/rezimi.json fall under items 2 and 4. Fonts in v2/fonts/ are
    under OFL-1.1 (licence text alongside the files).
 
+5c. 3D snimak Velikog hrama / 3D scan of the large temple
+   v2/podaci/hram-sken.glb, hram-sken-sudar.glb i hram-sken.json: mreža
+   današnjeg stanja Velikog hrama, izvedena iz 3D snimka (fotogrametrija,
+   10 miliona trouglova) koji je snimio dr Bojan Popović, Arheološki
+   institut, Beograd, decembra 2026. Javna mreža je proređena (ćelija
+   7 cm za sliku, 35 cm za račun) i bez boje; izvorna mreža nije u
+   repozitorijumu. Položaj u osnovi i visinska veza su postavka autora
+   atlasa (v2/podaci/hram-sken.json, „postavljanje“). Iz istog snimka su
+   i očuvane visine zidova cele u telima iz tačke 5b.
+   Prava na snimak ostaju kod autora snimka. Ovaj sloj NIJE pod licencom
+   iz tačke 2 i ne sme se dalje koristiti bez dozvole autora snimka.
+   Objavljen je uz dozvolu, odlukom autora atlasa 25.12.2026.
+   Na zahtev autora snimka sloj se uklanja.
+   v2/podaci/hram-sken.glb, hram-sken-sudar.glb and hram-sken.json: a
+   mesh of the present state of the large temple, derived from a 3D scan
+   (photogrammetry, 10 million triangles) recorded by Dr Bojan Popović,
+   Institute of Archaeology, Belgrade, in December 2026. The public mesh
+   is decimated (7 cm cells for display, 35 cm for computation) and has
+   no colour; the source mesh is not in this repository. Its placement
+   in plan and its height datum are set by the atlas authors
+   (v2/podaci/hram-sken.json, "postavljanje"). The preserved wall heights
+   of the cella in the bodies of item 5b come from the same scan.
+   Rights in the scan remain with its author. This layer is NOT under
+   the licence of item 2 and may not be reused without the permission of
+   the author of the scan. It was published with permission, by decision
+   of the atlas authors, on 25 Dec 2026. The layer will be removed at
+   the request of the author of the scan.
+
 ----------------------------------------------------------------------
 
 MIT License

@@ -5,7 +5,7 @@
  "nivo_prava": "3 · izvedeno iz crteža; prava ostaju kod nosioca (Republički zavod za zaštitu spomenika kulture, Beograd); objavljeno uz dozvolu, odlukom autora atlasa 2026-12-25; nije pod CC BY-SA (LICENSE, tačka 5b)",
  "okvir": "glTF: x istok, y gore, z jug; metri",
  "ulazi_sha256": {
-  "hod/tela/tela-ugovor.json": "57b1a091b1b0a03f210dfbfc72e3e45ec9bf1ac322c2c682a12712745bfeceb7",
+  "hod/tela/tela-ugovor.json": "c77625a72940bedbc646a7ca1e435c999a210e64e2cc2590f0bb1710e25fc8e4",
   "ključni plan Zavoda, linije (objavljen kao R04 Plan V, PDF str. 55)": "63fab0c4d102440e43c39ceea0d99797e92ff85d7fedd4f4990ce6c22e188713",
   "mlađi bedem sa ključnog plana Zavoda (R04 Plan V)": "534e3dd4ad751ac0c28730c5a7d77738c60b97bf24271624c1e61f0cd4fbe0ad",
   "stariji bedem sa plana Zavoda (R04 Plan VI, PDF str. 58)": "411122ae6078eecf0e05d98ea6eef8219424b8423984e97b7e0f68bc310fb270",
@@ -17,12 +17,12 @@
  },
  "glb": {
   "fajl": "tela.glb",
-  "bajtova": 3027208,
-  "sha256": "055c05eaa58a049644e69ce43097050ea658bcefd0f898b2631fc40daabb397d",
-  "radni_sha256": "50d3d4e24cb86ad8ca10e3f5b50a02109aedcc1ccbd82ac79140cfcd53461b99"
+  "bajtova": 3043528,
+  "sha256": "5950ac6d5ff95a130869b2dbb9adb74a0ed0c5c64b7c7e0fb537ec53e614ff6e",
+  "radni_sha256": "521324ab7fa40bfcfe7c4da0277aa9cc945c3f9fed3e8a76650e85f7f98f3b7c"
  },
- "trouglova": 63481,
- "objekata": 65,
+ "trouglova": 63649,
+ "objekata": 71,
  "kapije": {
   "istok": {
    "srediste_xz": [
@@ -635,8 +635,8 @@
   "izvor": "Copernicus DEM GLO-30 uzorkovan na 100 m (atlas/atlas-podaci.json → dem_glo30); oblik okoline, ne visina za hod"
  },
  "vreme_s": {
-  "geometrija": 3.16,
-  "izvoz": 0.67
+  "geometrija": 5.08,
+  "izvoz": 0.7
  },
  "dnevnik": [
   "mlađi: trouglova 7482 punih 3739 površina 7836.8 m²; niša sa tetivom <2 m: 4",
@@ -651,6 +651,7 @@
   "kapija zapad parapetnih ploča 6",
   "kapija zapad trouglova zida 77 vrata 14 niša 8 otvori prve galerije na [0.0, 5.08, -4.97]",
   "stariji: punih 622 površina 1890.0 m²; kurtina 35 kule 495 stupci 92",
+  "cela: ante od x -14.11 istočni zid -15.01 -14.11 po snimku",
   "hram: podijum 4.4 streha 11.6 vrh zida 12.8 sleme 16.81",
   "palata: ivica maske 22366 petlji 26 temena 22366 → 1169 ; površina zida maska 401.8 m², plan 401.7 m², trouglova 1175",
   "peristil: dvorište 15.75 × 7.53 m; tremovi J/S/Z/I 3.87 3.62 4.05 3.62",
@@ -663,16 +664,16 @@
    "nivo": "H",
    "gradja": "gips",
    "izvor": "RH-007 (W79, predlog): unutrašnji prostor cele upisan u kvadrat, teme svoda na visini jednakoj širini cele; širina = 15,37 − 2,1 − 1,84 = 11,43 m",
-   "od": 7,
+   "od": 5.1000000000000005,
    "do": 12.799999999999999,
    "ime": "L.H.V|cela anta jug|H|gips",
    "trouglova": 12,
    "obuhvat": [
-    16.22,
-    35.06,
-    7,
-    18.43,
-    37.04,
+    14.12,
+    35.2,
+    5.1,
+    16.34,
+    37.18,
     12.8
    ]
   },
@@ -682,18 +683,18 @@
    "nivo": "N",
    "gradja": "beli_krecnjak",
    "linija": "izmereno_na_mestu",
-   "izvor": "RH-003: severni 2,1 m (sačuvan prosečno do 1 m), južni 1,84 m (do 2,60 m), istočni 90 cm; zapadni nije sačuvan (aditon poznat po 10 cm opeke)",
+   "izvor": "3D snimak današnjeg stanja (dr Bojan Popović, Arheološki institut; snimljeno decembra 2026): medijana vrha zida po odsečku, v2/podaci/hram-sken.json → mere.profili. Visina je vezana pretpostavkom da je očuvana površina pronaosa nivo podijuma. Tekst iz 1988/89 (RH-003): severni sačuvan prosečno do 1 m, južni do 2,60 m.",
    "od": 4.4,
-   "do": 7,
+   "do": 5.1,
    "ime": "L.H.V|cela anta jug|N|beli_krecnjak",
    "trouglova": 12,
    "obuhvat": [
-    16.22,
-    35.06,
+    14.12,
+    35.2,
     4.4,
-    18.43,
-    37.04,
-    7
+    16.34,
+    37.18,
+    5.1
    ]
   },
   {
@@ -702,16 +703,16 @@
    "nivo": "H",
    "gradja": "gips",
    "izvor": "RH-007 (W79, predlog): unutrašnji prostor cele upisan u kvadrat, teme svoda na visini jednakoj širini cele; širina = 15,37 − 2,1 − 1,84 = 11,43 m",
-   "od": 5.4,
+   "od": 5.5,
    "do": 12.799999999999999,
    "ime": "L.H.V|cela anta sever|H|gips",
    "trouglova": 12,
    "obuhvat": [
-    15.33,
-    21.56,
-    5.4,
-    17.56,
-    23.8,
+    13.23,
+    21.7,
+    5.5,
+    15.47,
+    23.93,
     12.8
    ]
   },
@@ -721,18 +722,18 @@
    "nivo": "N",
    "gradja": "beli_krecnjak",
    "linija": "izmereno_na_mestu",
-   "izvor": "RH-003: severni 2,1 m (sačuvan prosečno do 1 m), južni 1,84 m (do 2,60 m), istočni 90 cm; zapadni nije sačuvan (aditon poznat po 10 cm opeke)",
+   "izvor": "3D snimak današnjeg stanja (dr Bojan Popović, Arheološki institut; snimljeno decembra 2026): medijana vrha zida po odsečku, v2/podaci/hram-sken.json → mere.profili. Visina je vezana pretpostavkom da je očuvana površina pronaosa nivo podijuma. Tekst iz 1988/89 (RH-003): severni sačuvan prosečno do 1 m, južni do 2,60 m.",
    "od": 4.4,
-   "do": 5.4,
+   "do": 5.5,
    "ime": "L.H.V|cela anta sever|N|beli_krecnjak",
    "trouglova": 12,
    "obuhvat": [
-    15.33,
-    21.56,
+    13.23,
+    21.7,
     4.4,
-    17.56,
-    23.8,
-    5.4
+    15.47,
+    23.93,
+    5.5
    ]
   },
   {
@@ -741,16 +742,16 @@
    "nivo": "H",
    "gradja": "gips",
    "izvor": "RH-007 (W79, predlog): unutrašnji prostor cele upisan u kvadrat, teme svoda na visini jednakoj širini cele; širina = 15,37 − 2,1 − 1,84 = 11,43 m",
-   "od": 5.4,
+   "od": 4.8500000000000005,
    "do": 12.799999999999999,
    "ime": "L.H.V|cela istok|H|gips",
    "trouglova": 36,
    "obuhvat": [
-    14.57,
-    23.8,
-    5.4,
-    16.22,
-    35.26,
+    12.47,
+    23.93,
+    4.85,
+    14.12,
+    35.4,
     12.8
    ]
   },
@@ -760,96 +761,216 @@
    "nivo": "N",
    "gradja": "opus_mixtum_hram",
    "linija": "izmereno_na_mestu",
-   "izvor": "RH-003: severni 2,1 m (sačuvan prosečno do 1 m), južni 1,84 m (do 2,60 m), istočni 90 cm; zapadni nije sačuvan (aditon poznat po 10 cm opeke)",
+   "izvor": "3D snimak današnjeg stanja (dr Bojan Popović, Arheološki institut; snimljeno decembra 2026): medijana vrha zida po odsečku, v2/podaci/hram-sken.json → mere.profili. Visina je vezana pretpostavkom da je očuvana površina pronaosa nivo podijuma. Tekst iz 1988/89 (RH-003): severni sačuvan prosečno do 1 m, južni do 2,60 m.",
    "od": 4.4,
-   "do": 5.4,
+   "do": 4.85,
    "ime": "L.H.V|cela istok|N|opus_mixtum_hram",
    "trouglova": 24,
    "obuhvat": [
-    14.57,
-    23.8,
+    12.47,
+    23.93,
     4.4,
-    16.22,
-    35.26,
-    5.4
+    14.12,
+    35.4,
+    4.85
    ]
   },
   {
    "cvor": "L.H.V",
-   "deo": "cela jug",
-   "nivo": "H",
-   "gradja": "gips",
-   "izvor": "RH-007 (W79, predlog): unutrašnji prostor cele upisan u kvadrat, teme svoda na visini jednakoj širini cele; širina = 15,37 − 2,1 − 1,84 = 11,43 m",
-   "od": 7,
-   "do": 12.799999999999999,
-   "ime": "L.H.V|cela jug|H|gips",
-   "trouglova": 12,
-   "obuhvat": [
-    -2.69,
-    35.2,
-    7,
-    16.34,
-    38.28,
-    12.8
-   ]
-  },
-  {
-   "cvor": "L.H.V",
-   "deo": "cela jug",
+   "deo": "cela jug (x −14,8…−14,1 m)",
    "nivo": "N",
    "gradja": "opus_mixtum_hram",
    "linija": "izmereno_na_mestu",
-   "izvor": "RH-003: severni 2,1 m (sačuvan prosečno do 1 m), južni 1,84 m (do 2,60 m), istočni 90 cm; zapadni nije sačuvan (aditon poznat po 10 cm opeke)",
+   "izvor": "3D snimak današnjeg stanja (dr Bojan Popović, Arheološki institut; snimljeno decembra 2026): medijana vrha zida po odsečku, v2/podaci/hram-sken.json → mere.profili. Visina je vezana pretpostavkom da je očuvana površina pronaosa nivo podijuma. Tekst iz 1988/89 (RH-003): severni sačuvan prosečno do 1 m, južni do 2,60 m.",
    "od": 4.4,
-   "do": 7,
-   "ime": "L.H.V|cela jug|N|opus_mixtum_hram",
+   "do": 6.4,
+   "ime": "L.H.V|cela jug (x −14,8…−14,1 m)|N|opus_mixtum_hram",
    "trouglova": 12,
    "obuhvat": [
-    -2.69,
-    35.2,
+    13.43,
+    35.34,
     4.4,
-    16.34,
-    38.28,
+    14.24,
+    37.22,
+    6.4
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "cela jug (x −21,7…−14,8 m)",
+   "nivo": "N",
+   "gradja": "opus_mixtum_hram",
+   "linija": "izmereno_na_mestu",
+   "izvor": "3D snimak današnjeg stanja (dr Bojan Popović, Arheološki institut; snimljeno decembra 2026): medijana vrha zida po odsečku, v2/podaci/hram-sken.json → mere.profili. Visina je vezana pretpostavkom da je očuvana površina pronaosa nivo podijuma. Tekst iz 1988/89 (RH-003): severni sačuvan prosečno do 1 m, južni do 2,60 m.",
+   "od": 4.4,
+   "do": 7,
+   "ime": "L.H.V|cela jug (x −21,7…−14,8 m)|N|opus_mixtum_hram",
+   "trouglova": 12,
+   "obuhvat": [
+    6.54,
+    35.39,
+    4.4,
+    13.55,
+    37.68,
     7
    ]
   },
   {
    "cvor": "L.H.V",
-   "deo": "cela sever",
+   "deo": "cela jug (x −28,6…−21,7 m)",
+   "nivo": "N",
+   "gradja": "opus_mixtum_hram",
+   "linija": "izmereno_na_mestu",
+   "izvor": "3D snimak današnjeg stanja (dr Bojan Popović, Arheološki institut; snimljeno decembra 2026): medijana vrha zida po odsečku, v2/podaci/hram-sken.json → mere.profili. Visina je vezana pretpostavkom da je očuvana površina pronaosa nivo podijuma. Tekst iz 1988/89 (RH-003): severni sačuvan prosečno do 1 m, južni do 2,60 m.",
+   "od": 4.4,
+   "do": 5.75,
+   "ime": "L.H.V|cela jug (x −28,6…−21,7 m)|N|opus_mixtum_hram",
+   "trouglova": 12,
+   "obuhvat": [
+    -0.34,
+    35.84,
+    4.4,
+    6.67,
+    38.13,
+    5.75
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "cela jug (x −29,9…−28,6 m)",
+   "nivo": "N",
+   "gradja": "opus_mixtum_hram",
+   "linija": "izmereno_na_mestu",
+   "izvor": "3D snimak današnjeg stanja (dr Bojan Popović, Arheološki institut; snimljeno decembra 2026): medijana vrha zida po odsečku, v2/podaci/hram-sken.json → mere.profili. Visina je vezana pretpostavkom da je očuvana površina pronaosa nivo podijuma. Tekst iz 1988/89 (RH-003): severni sačuvan prosečno do 1 m, južni do 2,60 m.",
+   "od": 4.4,
+   "do": 4.7,
+   "ime": "L.H.V|cela jug (x −29,9…−28,6 m)|N|opus_mixtum_hram",
+   "trouglova": 12,
+   "obuhvat": [
+    -1.64,
+    36.29,
+    4.4,
+    -0.22,
+    38.21,
+    4.7
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "cela jug",
    "nivo": "H",
    "gradja": "gips",
    "izvor": "RH-007 (W79, predlog): unutrašnji prostor cele upisan u kvadrat, teme svoda na visini jednakoj širini cele; širina = 15,37 − 2,1 − 1,84 = 11,43 m",
-   "od": 5.4,
+   "od": 4.4,
    "do": 12.799999999999999,
-   "ime": "L.H.V|cela sever|H|gips",
-   "trouglova": 12,
+   "ime": "L.H.V|cela jug|H|gips",
+   "trouglova": 60,
    "obuhvat": [
-    -3.58,
-    21.7,
-    5.4,
-    15.47,
-    25.04,
+    -2.69,
+    35.34,
+    4.4,
+    14.24,
+    38.28,
     12.8
    ]
   },
   {
    "cvor": "L.H.V",
-   "deo": "cela sever",
+   "deo": "cela sever (x −16,1…−14,1 m)",
    "nivo": "N",
    "gradja": "opus_mixtum_hram",
    "linija": "izmereno_na_mestu",
-   "izvor": "RH-003: severni 2,1 m (sačuvan prosečno do 1 m), južni 1,84 m (do 2,60 m), istočni 90 cm; zapadni nije sačuvan (aditon poznat po 10 cm opeke)",
+   "izvor": "3D snimak današnjeg stanja (dr Bojan Popović, Arheološki institut; snimljeno decembra 2026): medijana vrha zida po odsečku, v2/podaci/hram-sken.json → mere.profili. Visina je vezana pretpostavkom da je očuvana površina pronaosa nivo podijuma. Tekst iz 1988/89 (RH-003): severni sačuvan prosečno do 1 m, južni do 2,60 m.",
    "od": 4.4,
-   "do": 5.4,
-   "ime": "L.H.V|cela sever|N|opus_mixtum_hram",
+   "do": 4.95,
+   "ime": "L.H.V|cela sever (x −16,1…−14,1 m)|N|opus_mixtum_hram",
    "trouglova": 12,
    "obuhvat": [
-    -3.58,
-    21.7,
+    11.24,
+    21.84,
     4.4,
-    15.47,
+    13.37,
+    24.07,
+    4.95
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "cela sever (x −22,2…−16,1 m)",
+   "nivo": "N",
+   "gradja": "opus_mixtum_hram",
+   "linija": "izmereno_na_mestu",
+   "izvor": "3D snimak današnjeg stanja (dr Bojan Popović, Arheološki institut; snimljeno decembra 2026): medijana vrha zida po odsečku, v2/podaci/hram-sken.json → mere.profili. Visina je vezana pretpostavkom da je očuvana površina pronaosa nivo podijuma. Tekst iz 1988/89 (RH-003): severni sačuvan prosečno do 1 m, južni do 2,60 m.",
+   "od": 4.4,
+   "do": 6.05,
+   "ime": "L.H.V|cela sever (x −22,2…−16,1 m)|N|opus_mixtum_hram",
+   "trouglova": 12,
+   "obuhvat": [
+    5.16,
+    21.97,
+    4.4,
+    11.38,
+    24.47,
+    6.05
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "cela sever (x −28,0…−22,2 m)",
+   "nivo": "N",
+   "gradja": "opus_mixtum_hram",
+   "linija": "izmereno_na_mestu",
+   "izvor": "3D snimak današnjeg stanja (dr Bojan Popović, Arheološki institut; snimljeno decembra 2026): medijana vrha zida po odsečku, v2/podaci/hram-sken.json → mere.profili. Visina je vezana pretpostavkom da je očuvana površina pronaosa nivo podijuma. Tekst iz 1988/89 (RH-003): severni sačuvan prosečno do 1 m, južni do 2,60 m.",
+   "od": 4.4,
+   "do": 6.4,
+   "ime": "L.H.V|cela sever (x −28,0…−22,2 m)|N|opus_mixtum_hram",
+   "trouglova": 12,
+   "obuhvat": [
+    -0.63,
+    22.37,
+    4.4,
+    5.29,
+    24.85,
+    6.4
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "cela sever (x −29,9…−28,0 m)",
+   "nivo": "N",
+   "gradja": "opus_mixtum_hram",
+   "linija": "izmereno_na_mestu",
+   "izvor": "3D snimak današnjeg stanja (dr Bojan Popović, Arheološki institut; snimljeno decembra 2026): medijana vrha zida po odsečku, v2/podaci/hram-sken.json → mere.profili. Visina je vezana pretpostavkom da je očuvana površina pronaosa nivo podijuma. Tekst iz 1988/89 (RH-003): severni sačuvan prosečno do 1 m, južni do 2,60 m.",
+   "od": 4.4,
+   "do": 5.25,
+   "ime": "L.H.V|cela sever (x −29,9…−28,0 m)|N|opus_mixtum_hram",
+   "trouglova": 12,
+   "obuhvat": [
+    -2.53,
+    22.75,
+    4.4,
+    -0.49,
+    24.97,
+    5.25
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "cela sever",
+   "nivo": "H",
+   "gradja": "gips",
+   "izvor": "RH-007 (W79, predlog): unutrašnji prostor cele upisan u kvadrat, teme svoda na visini jednakoj širini cele; širina = 15,37 − 2,1 − 1,84 = 11,43 m",
+   "od": 4.4,
+   "do": 12.799999999999999,
+   "ime": "L.H.V|cela sever|H|gips",
+   "trouglova": 60,
+   "obuhvat": [
+    -3.58,
+    21.84,
+    4.4,
+    13.37,
     25.04,
-    5.4
+    12.8
    ]
   },
   {
@@ -922,11 +1043,11 @@
    "ime": "L.H.V|jezgro stereobata|N|trpanac",
    "trouglova": 12,
    "obuhvat": [
-    0.92,
-    19.9,
+    -2.44,
+    20.26,
     0,
-    23.6,
-    40.02,
+    20.39,
+    39.4,
     3.2
    ]
   },
@@ -1932,6 +2053,19 @@
    ]
   }
  ],
+ "sken": {
+  "opis": "hram-sken.json",
+  "sudar": "hram-sken-sudar.glb",
+  "fina": "hram-sken.glb",
+  "cvor": "L.H.V",
+  "snimak": "dr Bojan Popović, Arheološki institut, Beograd",
+  "prava": "3 · 3D snimak: dr Bojan Popović, Arheološki institut, Beograd, decembar 2026; prava na snimak ostaju kod autora snimka; objavljeno uz dozvolu, odlukom autora atlasa 2026-12-25; nije pod CC BY-SA (LICENSE, tačka 5c)",
+  "sudar_sha256": "cf1148ba24ce3ed7370456ff10d2297c1558da373ce53322a5d904ffb0a65914",
+  "fina_sha256": "fcb1912a7407f4bbbd54b772f2068c7688106e8d6dc5c7b0ae223522cccf376b",
+  "snimljeno": "decembar 2026",
+  "radni_sudar_sha256": "a786e13a2167e265888bf68193a5e0e278c1e4dd4526afb8987f42bf7edb43b1",
+  "radni_fina_sha256": "24f0966cbd4069d06047a028b34d69b3c28964cc90318084979c7780e4423c28"
+ },
  "javno": true,
  "napomena_javno": "Javna kopija. Putanje oblika hod/…, blizanac-2/… i baza/… su radni fajlovi autora; u ovom repozitorijumu su samo oni pod v2/, studio/, atlas/ i baza/. Otisci u ulazi_sha256 su otisci radnih fajlova."
 }

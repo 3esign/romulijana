@@ -5,8 +5,10 @@ export const STANJA_STARIJEG = ['stoji', 'kule', 'srusen'];
 
 // da li je telo u prizoru za datu materijalizaciju (1–6) i stanje starijeg bedema; jedino pravilo za sliku, sudar i račun
 export function uPrizoru(a, m, stariji) {
+  // 3D snimak današnjeg stanja postoji samo u Nađenom; tela modela koja on zamenjuje (sken_menja, upisuje prizor.js kad snimak stigne) tada izlaze
+  if (a.sken) return m === 2;
   // Nađeno pokazuje današnje ostatke: poluga starijeg bedema (da li je stajao) tu ne menja ništa
-  if (m === 2) return a.nivo === 'N' || a.nivo === 'P' || (a.cvor === 'L.H.V' && a.deo === 'stereobat');
+  if (m === 2) return !a.sken_menja && (a.nivo === 'N' || a.nivo === 'P' || (a.cvor === 'L.H.V' && a.deo === 'stereobat'));
   if (a.cvor === 'L.U.1') { if (stariji === 'srusen') return false; if (stariji === 'kule') return a.deo === 'stariji kule'; }
   return true;
 }

@@ -26,7 +26,7 @@ const NIVO_IME = { N: ['nađeno', 'found'], I: ['izvedeno iz mere u izvoru', 'de
 const GRADJA_IME = { gips: ['bez građe', 'no material'], opus_mixtum: ['opus mixtum', 'opus mixtum'], opus_listatum: ['opus listatum nad soklom od tufopeščara', 'opus listatum over a tuff-sandstone plinth'],
   pescar_kvaderi: ['kvaderi peščara', 'sandstone ashlar'], opus_mixtum_hram: ['tri reda kamena, tri reda opeke', 'three courses of stone, three of brick'], beli_krecnjak: ['beli krečnjak', 'white limestone'],
   beli_mermer: ['beli mermer', 'white marble'], zelena_breca: ['zelena breča', 'green breccia'], mermerne_tegule: ['mermerne tegule', 'marble tegulae'], lomljeni_kamen: ['lomljeni kamen u malteru', 'rubble in mortar'],
-  trpanac: ['trpanac', 'rubble core'], otisak: ['otisak', 'footprint'], zid_neopisan: ['slog i vrsta kamena nisu u bazi', 'bond and stone not in the database'] };
+  trpanac: ['trpanac', 'rubble core'], otisak: ['otisak', 'footprint'], sken_kamen: ['3D snimak, bez boje', '3D scan, no colour'], tlo: ['tlo', 'ground'], zid_neopisan: ['slog i vrsta kamena nisu u bazi', 'bond and stone not in the database'] };
 const LINIJA_IME = { izmereno_na_mestu: ['očuvana visina izmerena na tom mestu', 'surviving height measured at that spot'], uopsteno: ['očuvana visina uopštena za ceo zid', 'surviving height generalised for the whole wall'],
   donja_granica: ['očuvana visina je donja granica', 'surviving height is a lower bound'], analogija: ['očuvana visina po analogiji sa zapadnom kapijom', 'surviving height by analogy with the west gate'],
   procena: ['očuvana visina je procena modela', 'surviving height is a model estimate'] };
@@ -54,14 +54,19 @@ async function pokreni() {
   // ciljevi pogleda: tačke po površini tela cilja; aktivan cilj zadaje uloga (ili mesto, u slobodnom hodu)
   const CILJ = {};
   for (const [id, c] of Object.entries(CILJEVI)) {
-    const koja = tela.map((x, i) => c.je(x.meta) ? i : -1).filter(i => i >= 0), sv = new Uint8Array(tela.length); for (const i of koja) sv[i] = 1;
+    const koja = tela.map((x, i) => !x.meta.sken && c.je(x.meta) ? i : -1).filter(i => i >= 0), sv = new Uint8Array(tela.length); for (const i of koja) sv[i] = 1;
     const UZc = koja.length ? uzorci(soup, koja, 900) : []; let sx = 0, sz = 0; for (const u of UZc) { sx += u.x; sz += u.z; }
-    CILJ[id] = { ...c, id, racun: racunVida(S, UZc, sv), tacaka: UZc.length, sred: UZc.length ? { x: sx / UZc.length, z: sz / UZc.length } : null };
+    // 3D snimak je cilj samo u Nađenom i ima svoje tačke: tačke modela i brojevi ostalih stanja ostaju isti kao bez snimka
+    const snimak = tela.map((x, i) => x.meta.sken && x.meta.cilj === id ? i : -1).filter(i => i >= 0); for (const i of snimak) sv[i] = 1;
+    const UZs = snimak.length ? uzorci(soup, snimak, 600) : [];
+    CILJ[id] = { ...c, id, racun: racunVida(S, UZc.concat(UZs), sv), tacaka: UZc.length, tacaka_snimka: UZs.length, sred: UZc.length ? { x: sx / UZc.length, z: sz / UZc.length } : null };
   }
   let ciljId = 'hram', oko = OKO, korakHoda = HOD, uloga = ULOGE[0], stanica = null;
   const udeoHrama = (x, y, z) => CILJ[ciljId].racun(x, y, z);
   const meriCvorove = merilo(S, soup, tela.map(x => x.meta), uzorci);
   R.uzoraka = CILJ.hram.tacaka; R.trouglova_sudara = S.trouglova; R.celija = S.celija; R.dodir_ms = P.dodirMs;
+  if (P.sken) { R.sken = { tacaka: CILJ.hram.tacaka_snimka, zamenjuje_tela: tela.filter(x => x.meta.sken_menja).length, fina_stigla: false };
+    P.izmena = () => { R.sken.fina_stigla = true; R.sken.fina_ms = P.sken.ms; treba = true; }; }
   let zona = null, prolaz = null, vid = { udeo: null, vid: 0, mog: 0 }, vidMesto = null;
   function stanje(noviM, noviStariji) {
     const bioM = m, bioS = stariji; m = noviM; stariji = noviStariji;
@@ -86,7 +91,7 @@ async function pokreni() {
   };
   function noviZapis() {
     tHoda = 0; upitTelo = -1;
-    zap = zapisnik({ meri: meriCvorove, zaglavlje: { verzija_scene_sha256: T.glb.sha256, ugovor_tela_sha256: T.ulazi_sha256['hod/tela/tela-ugovor.json'], rezim: uloga.rezim, uloga: uloga.id === 'slobodan' ? null : uloga.id, staza: null,
+    zap = zapisnik({ meri: meriCvorove, zaglavlje: { verzija_scene_sha256: T.glb.sha256, snimak_sha256: P.sken ? P.sken.opis.izlazi['hram-sken-sudar.glb'].sha256 : null, ugovor_tela_sha256: T.ulazi_sha256['hod/tela/tela-ugovor.json'], rezim: uloga.rezim, uloga: uloga.id === 'slobodan' ? null : uloga.id, staza: null,
       poluge: { stariji, oko_m: oko, korak_m_s: korakHoda }, sunce: { dan_u_godini: 122, datum: '1. maj 305 (julijanski)', sat: SAT }, materijalizacija: 'M' + m, kompozicija: null,
       vreme_na_koje_se_odnosi: 'mlađe utvrđenje u punoj visini; godina nije zadata', vreme_zapisa: new Date().toISOString(), okvir: 'savremen', ko: 'čovek', platno: [innerWidth, innerHeight], dodir: MOB, jezik: EN ? 'en' : 'sr' } });
   }
@@ -135,7 +140,7 @@ async function pokreni() {
   let opisDo = 0;
   function pokaziOpis() {
     const x = MAT[m - 1];
-    opis.innerHTML = `<b>${t(x.ime, x.en)}</b><span>${t(x.red, x.red_en)}</span>` + (m === 2 ? '' : `<i>${t('stariji bedem', 'older rampart')}: ${t(STANJA[stariji].sr, STANJA[stariji].en)}</i>`);
+    opis.innerHTML = `<b>${t(x.ime, x.en)}</b><span>${t(x.red, x.red_en)}</span>` + (m === 2 && P.sken ? `<span>${t(x.sken, x.sken_en)}</span>` : '') + (m === 2 ? '' : `<i>${t('stariji bedem', 'older rampart')}: ${t(STANJA[stariji].sr, STANJA[stariji].en)}</i>`);
     opis.classList.remove('tiho'); opisDo = performance.now() + 7000;
   }
   function mesto() {
@@ -341,7 +346,9 @@ async function pokreni() {
     U.spremno();
     R.ucitavanje = { list_ms: Math.round(U.t0), ...U.faze, slaganje_ms: Math.round(tSlozen - tPrizor), ...priprema, prvi_kadar_ms: prviKadar, programa: P.renderer.info.programs.length, kreni_pre_spremnog: U.kreni };
     if (U.kreni && !Q.get('snimak')) pocni();
-    setTimeout(() => { R.kadrova = kadrova; R.ms_po_kadru = kadrova ? +(zbirMs / kadrova).toFixed(2) : null; R.stanje = window.__HOD.stanje(); document.title = 'GOTOVO'; }, Q.get('teza') ? 2600 : 600); });
+    // snimak za dokaz čeka finu mrežu 3D snimka, inače bi kadar ostao na gruboj
+    const finaSkena = P.sken && m === 2 && Q.get('snimak') ? Promise.race([P.sken.trazi(), new Promise(r => setTimeout(r, 40000))]).then(() => new Promise(r => setTimeout(r, 500))) : Promise.resolve();
+    finaSkena.then(() => setTimeout(() => { R.kadrova = kadrova; R.ms_po_kadru = kadrova ? +(zbirMs / kadrova).toFixed(2) : null; R.stanje = window.__HOD.stanje(); document.title = 'GOTOVO'; }, Q.get('teza') ? 2600 : 600)); });
 }
 
 pokreni().catch(e => { R.greske.push(String(e && e.stack || e)); U.faza('greska'); document.title = 'GRESKA: ' + (e && e.message || e); });

@@ -1,0 +1,985 @@
+{
+ "javno": true,
+ "napomena_javno": "Javna kopija. Putanje oblika hod/…, blizanac-2/… i baza/… su radni fajlovi autora; u ovom repozitorijumu su samo oni pod v2/, studio/, atlas/ i baza/. Otisci u ulazi_sha256 su otisci radnih fajlova.",
+ "schema": "romulijana/hod-sken/v1",
+ "generator": "hod/tela/sken.py",
+ "cvor": "L.H.V",
+ "poreklo": {
+  "snimak": "dr Bojan Popović, Arheološki institut, Beograd",
+  "poslato": "autorima atlasa, 25.12.2026",
+  "postupak": "fotogrametrija (Agisoft Metashape, dokument 1.2.0); 1.518 položaja kamere u fajlu",
+  "datum_snimanja": "decembar 2026",
+  "koordinatni_sistem": null,
+  "izvor": "HRAM.3ds (izvorna mreža snimka, nije u ovom repozitorijumu)",
+  "izvor_sha256": "89f1da5d190da92bedf065078f3095e6686e6f5ec42a052ac62ac9f3638fdc52",
+  "izvor_trouglova": 10000000,
+  "sta_pokazuje": "današnje stanje posle konzervacije, ne stanje iskopa; mreža bez boje i tekstura",
+  "datum_snimanja_izvor": "po izjavi autora atlasa; fajlovi snimka ne nose datum, tačan dan nije zapisan",
+  "potpis": {
+   "sr": "snimio dr Bojan Popović, Arheološki institut, decembra 2026",
+   "en": "recorded by Dr Bojan Popović, Institute of Archaeology, December 2026"
+  }
+ },
+ "slika": {
+  "boja_temena": "zaklon neba izračunat iz visinskog polja snimka (12 pravaca, 8 cm – 3,4 m): senčenje oblika, ne fotografija i ne mera",
+  "gradja": "jedan ton nađenog zida bez sloga (zid_neopisan); slog se ne crta jer ga mreža bez boje ne dokazuje"
+ },
+ "prava": {
+  "nivo": "3 · 3D snimak: dr Bojan Popović, Arheološki institut, Beograd, decembar 2026; prava na snimak ostaju kod autora snimka; objavljeno uz dozvolu, odlukom autora atlasa 2026-12-25; nije pod CC BY-SA (LICENSE, tačka 5c)",
+  "objava": true,
+  "odluka": "Semir Poturak, 2026-12-25",
+  "pravilo": "LICENSE, tačka 5c; na zahtev autora snimka sloj se uklanja"
+ },
+ "postavljanje": {
+  "osnova": {
+   "zaokret_deg": 3.1,
+   "pomak_m": [
+    18.14,
+    8.62
+   ],
+   "metod": "ručno: zaokret koji izoštrava lica zidova cele, pomak koji ivice crteža stavlja na ivice snimka; razmera 1",
+   "ugao_hrama_u_atlasu_deg": -3.768,
+   "napomena": "razlika zaokreta snimka (3,1°) i atlasa (3,77°) nije objašnjena bez koordinatnog sistema"
+  },
+  "visina": {
+   "dz_m": 0.967,
+   "rov_z_snimka": 232.15,
+   "pretpostavka": "očuvana površina pronaosa je nivo podijuma iz ugovora tela",
+   "podijum_ugovor_m": 4.4,
+   "pronaos_nad_dnom_iskopa_m": 3.43,
+   "pod_cele_nad_dnom_iskopa_m": 3.69,
+   "provera": {
+    "tlo_pred_stepenistem_u_svetu_m": -0.05,
+    "podijum_nad_tim_tlom_m": 4.45,
+    "W79_m": 4.4,
+    "R04_m": 4.5,
+    "juzni_zid_nad_podijumom_m": 2.75,
+    "W79_juzni_do_m": 2.6
+   }
+  },
+  "isecak_lokalno": [
+   -37,
+   -21,
+   9.3,
+   17
+  ],
+  "rub": {
+   "pojas_m": 4,
+   "spusta_na_m": -0.15,
+   "sta": "u pojasu uz ivicu isečka tlo snimka se spušta pod ravan datum prizora; to je prelaz slike, ne mera"
+  }
+ },
+ "mere": {
+  "okvir": "lokalni okvir hrama (x istok, y sever); visine u svetu Hoda (0 = datum, podijum 4.4 m)",
+  "pod_cele_m": 4.66,
+  "pronaos_m": 4.4,
+  "dno_iskopa_uz_hram_m": 0.97,
+  "jezgro_lokalno": [
+   -29.73,
+   -8.22,
+   -8.02,
+   9.53
+  ],
+  "profili_kolone": [
+   "početak odsečka (m)",
+   "medijana vrha (m)",
+   "p90 vrha (m)"
+  ],
+  "profili": {
+   "sever": [
+    [
+     -30.95,
+     1.07,
+     1.09
+    ],
+    [
+     -30.45,
+     1.1,
+     1.13
+    ],
+    [
+     -29.95,
+     4.74,
+     5.11
+    ],
+    [
+     -29.45,
+     5.15,
+     5.31
+    ],
+    [
+     -28.95,
+     5.37,
+     5.77
+    ],
+    [
+     -28.45,
+     5.81,
+     6.11
+    ],
+    [
+     -27.95,
+     6.08,
+     6.32
+    ],
+    [
+     -27.45,
+     6.34,
+     6.37
+    ],
+    [
+     -26.95,
+     6.4,
+     6.42
+    ],
+    [
+     -26.45,
+     6.42,
+     6.43
+    ],
+    [
+     -25.95,
+     6.44,
+     6.45
+    ],
+    [
+     -25.45,
+     6.43,
+     6.45
+    ],
+    [
+     -24.95,
+     6.43,
+     6.45
+    ],
+    [
+     -24.45,
+     6.42,
+     6.44
+    ],
+    [
+     -23.95,
+     6.41,
+     6.43
+    ],
+    [
+     -23.45,
+     6.4,
+     6.42
+    ],
+    [
+     -22.95,
+     6.4,
+     6.42
+    ],
+    [
+     -22.45,
+     6.31,
+     6.37
+    ],
+    [
+     -21.95,
+     6.12,
+     6.25
+    ],
+    [
+     -21.45,
+     6.06,
+     6.08
+    ],
+    [
+     -20.95,
+     6.05,
+     6.07
+    ],
+    [
+     -20.45,
+     6.05,
+     6.08
+    ],
+    [
+     -19.95,
+     6.06,
+     6.08
+    ],
+    [
+     -19.45,
+     6.08,
+     6.1
+    ],
+    [
+     -18.95,
+     6.08,
+     6.1
+    ],
+    [
+     -18.45,
+     6.05,
+     6.07
+    ],
+    [
+     -17.95,
+     6.02,
+     6.05
+    ],
+    [
+     -17.45,
+     6,
+     6.02
+    ],
+    [
+     -16.95,
+     5.97,
+     5.99
+    ],
+    [
+     -16.45,
+     5.9,
+     5.98
+    ],
+    [
+     -15.95,
+     5.56,
+     5.88
+    ],
+    [
+     -15.45,
+     4.93,
+     5.03
+    ],
+    [
+     -14.95,
+     4.93,
+     5.03
+    ],
+    [
+     -14.45,
+     5.6,
+     5.77
+    ],
+    [
+     -13.95,
+     5.81,
+     5.85
+    ],
+    [
+     -13.45,
+     5.68,
+     5.77
+    ],
+    [
+     -12.95,
+     5.38,
+     5.54
+    ],
+    [
+     -12.45,
+     4.65,
+     5.23
+    ]
+   ],
+   "jug": [
+    [
+     -30.95,
+     1.11,
+     1.13
+    ],
+    [
+     -30.45,
+     1.16,
+     1.21
+    ],
+    [
+     -29.95,
+     4.33,
+     4.77
+    ],
+    [
+     -29.45,
+     4.69,
+     4.94
+    ],
+    [
+     -28.95,
+     5.05,
+     5.43
+    ],
+    [
+     -28.45,
+     5.68,
+     5.76
+    ],
+    [
+     -27.95,
+     5.77,
+     5.78
+    ],
+    [
+     -27.45,
+     5.76,
+     5.77
+    ],
+    [
+     -26.95,
+     5.75,
+     5.78
+    ],
+    [
+     -26.45,
+     5.75,
+     5.76
+    ],
+    [
+     -25.95,
+     5.76,
+     5.77
+    ],
+    [
+     -25.45,
+     5.75,
+     5.76
+    ],
+    [
+     -24.95,
+     5.75,
+     5.76
+    ],
+    [
+     -24.45,
+     5.75,
+     5.76
+    ],
+    [
+     -23.95,
+     5.74,
+     5.75
+    ],
+    [
+     -23.45,
+     5.73,
+     5.74
+    ],
+    [
+     -22.95,
+     5.73,
+     5.74
+    ],
+    [
+     -22.45,
+     5.71,
+     5.72
+    ],
+    [
+     -21.95,
+     5.72,
+     5.83
+    ],
+    [
+     -21.45,
+     6.13,
+     6.39
+    ],
+    [
+     -20.95,
+     6.68,
+     6.89
+    ],
+    [
+     -20.45,
+     6.96,
+     6.98
+    ],
+    [
+     -19.95,
+     6.98,
+     7
+    ],
+    [
+     -19.45,
+     6.99,
+     7
+    ],
+    [
+     -18.95,
+     7.01,
+     7.04
+    ],
+    [
+     -18.45,
+     7.07,
+     7.13
+    ],
+    [
+     -17.95,
+     7.13,
+     7.15
+    ],
+    [
+     -17.45,
+     7.14,
+     7.17
+    ],
+    [
+     -16.95,
+     7.15,
+     7.18
+    ],
+    [
+     -16.45,
+     7.15,
+     7.17
+    ],
+    [
+     -15.95,
+     7.11,
+     7.14
+    ],
+    [
+     -15.45,
+     6.96,
+     7.03
+    ],
+    [
+     -14.95,
+     6.79,
+     6.89
+    ],
+    [
+     -14.45,
+     6.28,
+     6.56
+    ],
+    [
+     -13.95,
+     5.82,
+     5.99
+    ],
+    [
+     -13.45,
+     5.45,
+     5.63
+    ],
+    [
+     -12.95,
+     4.77,
+     5.08
+    ],
+    [
+     -12.45,
+     4.36,
+     4.75
+    ]
+   ],
+   "prag_i_istocni_zid": [
+    [
+     -7.02,
+     6.2,
+     6.82
+    ],
+    [
+     -6.52,
+     6.3,
+     6.87
+    ],
+    [
+     -6.02,
+     6.14,
+     6.69
+    ],
+    [
+     -5.52,
+     5.61,
+     6.53
+    ],
+    [
+     -5.02,
+     5.12,
+     5.4
+    ],
+    [
+     -4.52,
+     4.83,
+     4.94
+    ],
+    [
+     -4.02,
+     4.82,
+     4.83
+    ],
+    [
+     -3.52,
+     4.81,
+     4.83
+    ],
+    [
+     -3.02,
+     4.82,
+     4.83
+    ],
+    [
+     -2.52,
+     4.81,
+     4.84
+    ],
+    [
+     -2.02,
+     4.82,
+     4.83
+    ],
+    [
+     -1.52,
+     4.83,
+     4.84
+    ],
+    [
+     -1.02,
+     4.84,
+     4.86
+    ],
+    [
+     -0.52,
+     4.84,
+     4.86
+    ],
+    [
+     -0.02,
+     4.85,
+     4.86
+    ],
+    [
+     0.48,
+     4.84,
+     4.92
+    ],
+    [
+     0.98,
+     4.84,
+     4.85
+    ],
+    [
+     1.48,
+     4.84,
+     4.86
+    ],
+    [
+     1.98,
+     4.84,
+     4.86
+    ],
+    [
+     2.48,
+     4.84,
+     4.85
+    ],
+    [
+     2.98,
+     4.84,
+     4.85
+    ],
+    [
+     3.48,
+     4.84,
+     4.86
+    ],
+    [
+     3.98,
+     4.92,
+     5.23
+    ],
+    [
+     4.48,
+     5.25,
+     5.45
+    ],
+    [
+     4.98,
+     5.44,
+     5.48
+    ],
+    [
+     5.48,
+     5.46,
+     5.56
+    ],
+    [
+     5.98,
+     5.51,
+     5.65
+    ],
+    [
+     6.48,
+     5.58,
+     5.81
+    ],
+    [
+     6.98,
+     5.6,
+     5.83
+    ],
+    [
+     7.48,
+     5.63,
+     5.91
+    ],
+    [
+     7.98,
+     5.68,
+     5.91
+    ]
+   ],
+   "osa": [
+    [
+     -32,
+     1,
+     1.05
+    ],
+    [
+     -31,
+     1.02,
+     1.05
+    ],
+    [
+     -30,
+     4.09,
+     4.76
+    ],
+    [
+     -29,
+     4.76,
+     4.91
+    ],
+    [
+     -28,
+     4.7,
+     4.72
+    ],
+    [
+     -27,
+     4.69,
+     4.71
+    ],
+    [
+     -26,
+     4.68,
+     4.69
+    ],
+    [
+     -25,
+     4.67,
+     4.68
+    ],
+    [
+     -24,
+     4.66,
+     4.67
+    ],
+    [
+     -23,
+     4.65,
+     4.66
+    ],
+    [
+     -22,
+     4.63,
+     4.65
+    ],
+    [
+     -21,
+     4.63,
+     4.65
+    ],
+    [
+     -20,
+     4.62,
+     4.64
+    ],
+    [
+     -19,
+     4.61,
+     4.63
+    ],
+    [
+     -18,
+     4.6,
+     4.61
+    ],
+    [
+     -17,
+     4.59,
+     4.6
+    ],
+    [
+     -16,
+     4.6,
+     4.68
+    ],
+    [
+     -15,
+     4.82,
+     4.86
+    ],
+    [
+     -14,
+     4.84,
+     4.85
+    ],
+    [
+     -13,
+     4.42,
+     4.47
+    ],
+    [
+     -12,
+     4.41,
+     4.42
+    ],
+    [
+     -11,
+     4.41,
+     4.43
+    ],
+    [
+     -10,
+     4.26,
+     4.37
+    ],
+    [
+     -9,
+     3.66,
+     4.03
+    ],
+    [
+     -8,
+     1.11,
+     1.63
+    ],
+    [
+     -7,
+     1,
+     1.07
+    ],
+    [
+     -6,
+     0.94,
+     0.95
+    ],
+    [
+     -5,
+     0.95,
+     1.16
+    ],
+    [
+     -4,
+     1.08,
+     1.88
+    ],
+    [
+     -3,
+     1.8,
+     1.87
+    ],
+    [
+     -2,
+     1.41,
+     1.6
+    ],
+    [
+     -1,
+     0.87,
+     1.08
+    ],
+    [
+     0,
+     0.28,
+     0.49
+    ],
+    [
+     1,
+     -0.03,
+     0.02
+    ],
+    [
+     2,
+     -0.04,
+     -0.01
+    ],
+    [
+     3,
+     -0.08,
+     -0.05
+    ],
+    [
+     4,
+     -0.12,
+     -0.09
+    ],
+    [
+     5,
+     -0.2,
+     -0.15
+    ]
+   ]
+  },
+  "odsecci_ugovora_kolone": [
+   "x0",
+   "x1",
+   "u ugovoru (m nad podijumom)",
+   "medijana vrha u svetu (m)"
+  ],
+  "odsecci_ugovora": {
+   "sever": [
+    [
+     -30.95,
+     -29.9,
+     0,
+     1.09
+    ],
+    [
+     -29.9,
+     -28,
+     0.85,
+     5.2
+    ],
+    [
+     -28,
+     -22.2,
+     2,
+     6.41
+    ],
+    [
+     -22.2,
+     -16.1,
+     1.65,
+     6.05
+    ],
+    [
+     -16.1,
+     -14.106,
+     0.55,
+     4.98
+    ]
+   ],
+   "jug": [
+    [
+     -30.95,
+     -29.9,
+     0,
+     1.14
+    ],
+    [
+     -29.9,
+     -28.6,
+     0.3,
+     4.68
+    ],
+    [
+     -28.6,
+     -21.7,
+     1.35,
+     5.75
+    ],
+    [
+     -21.7,
+     -14.8,
+     2.6,
+     7.01
+    ],
+    [
+     -14.8,
+     -14.106,
+     2,
+     6.5
+    ]
+   ]
+  }
+ },
+ "izlazi": {
+  "hram-sken.glb": {
+   "bajtova": 11864604,
+   "sha256": "fcb1912a7407f4bbbd54b772f2068c7688106e8d6dc5c7b0ae223522cccf376b",
+   "celija_kamen_m": 0.07,
+   "celija_tlo_m": 0.22,
+   "temena": 411180,
+   "delovi": {
+    "sken|ruševina": {
+     "trouglova": 796746,
+     "komada": 8
+    },
+    "sken|tlo": {
+     "trouglova": 50251,
+     "komada": 1
+    }
+   },
+   "obuhvat": [
+    -10.12,
+    -0.31,
+    11.77,
+    38.49,
+    7.19,
+    52.6
+   ],
+   "rusevina_y": [
+    -0.25,
+    7.19
+   ],
+   "radni_sha256": "24f0966cbd4069d06047a028b34d69b3c28964cc90318084979c7780e4423c28"
+  },
+  "hram-sken-sudar.glb": {
+   "bajtova": 793608,
+   "sha256": "cf1148ba24ce3ed7370456ff10d2297c1558da373ce53322a5d904ffb0a65914",
+   "celija_kamen_m": 0.35,
+   "celija_tlo_m": 0.35,
+   "temena": 25700,
+   "delovi": {
+    "sken|ruševina": {
+     "trouglova": 34781,
+     "komada": 1
+    },
+    "sken|tlo": {
+     "trouglova": 20745,
+     "komada": 1
+    }
+   },
+   "obuhvat": [
+    -10.14,
+    -0.3,
+    11.77,
+    38.46,
+    7.17,
+    52.54
+   ],
+   "rusevina_y": [
+    -0.24,
+    7.17
+   ],
+   "radni_sha256": "a786e13a2167e265888bf68193a5e0e278c1e4dd4526afb8987f42bf7edb43b1"
+  }
+ },
+ "tela": [
+  {
+   "ime": "sken|ruševina",
+   "cvor": "L.H.V",
+   "deo": "današnje stanje (3D snimak)",
+   "nivo": "N",
+   "gradja": "sken_kamen",
+   "sken": true,
+   "cilj": "hram",
+   "od": 0.97,
+   "do": 7.17,
+   "izvor": "3D snimak današnjeg stanja: dr Bojan Popović, Arheološki institut, Beograd (fotogrametrija; snimljeno decembra 2026). Mreža je bez boje: površina je račun građe, ne fotografija. Položaj u osnovi po crtežu, visina vezana za nivo podijuma; snimak nema koordinatni sistem."
+  },
+  {
+   "ime": "sken|tlo",
+   "cvor": "L.H.V",
+   "deo": "današnje tlo oko hrama (3D snimak)",
+   "nivo": "N",
+   "gradja": "tlo",
+   "sken": true,
+   "od": 0,
+   "do": 0,
+   "izvor": "3D snimak današnjeg stanja: dr Bojan Popović, Arheološki institut, Beograd. Tlo iskopa oko hrama; uz ivicu snimka spušteno je na ravan datum prizora."
+  }
+ ],
+ "menja_u_nadjenom": "sva tela čvora L.H.V osim otiska žrtvenika (žrtvenik je van snimka)",
+ "vreme_s": 28.3
+}

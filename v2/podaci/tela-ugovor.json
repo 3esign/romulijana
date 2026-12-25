@@ -284,7 +284,14 @@
    "do": 3.2,
    "linija": "izmereno_na_mestu",
    "izvor": "RH-001: jezgro stereobata od trpanca 21,5 × 18,75 m, sačuvano do 3,2 m",
-   "polozaj": "u osi stereobata; pomak nije u izvoru"
+   "polozaj": "po 3D snimku (v2/podaci/hram-sken.json → mere.jezgro_lokalno): 21,7 × 17,75 m; u tekstu 21,5 × 18,75 m (RH-001)",
+   "polozaj_m": [
+    -29.73,
+    -8.22,
+    -8.02,
+    9.53
+   ],
+   "napomena": "visina 3,2 m je iz teksta; snimak daje 3,4–3,7 m nad današnjim dnom iskopa. Vrh jezgra u snimku je nivo pronaosa, a ovde je to nivo podijuma (4,4 m)"
   },
   "stereobat": {
    "nivo": "I",
@@ -321,10 +328,72 @@
     "istok": 1,
     "zapad": 0.1
    },
+   "ocuvano_m_napomena": "zatečeno po tekstu iz 1988/89 (RH-003); telo ide po ocuvano_po_snimku, osim zapadnog zida",
+   "ocuvano_po_snimku": {
+    "sever": [
+     [
+      -30.95,
+      -29.9,
+      0
+     ],
+     [
+      -29.9,
+      -28,
+      0.85
+     ],
+     [
+      -28,
+      -22.2,
+      2
+     ],
+     [
+      -22.2,
+      -16.1,
+      1.65
+     ],
+     [
+      -16.1,
+      -14.106,
+      0.55
+     ]
+    ],
+    "jug": [
+     [
+      -30.95,
+      -29.9,
+      0
+     ],
+     [
+      -29.9,
+      -28.6,
+      0.3
+     ],
+     [
+      -28.6,
+      -21.7,
+      1.35
+     ],
+     [
+      -21.7,
+      -14.8,
+      2.6
+     ],
+     [
+      -14.8,
+      -14.106,
+      2
+     ]
+    ],
+    "anta sever": 1.1,
+    "anta jug": 0.7,
+    "istok": 0.45
+   },
+   "ocuvano_po_snimku_kolone": "odsečak duž zida u okviru hrama: x od, x do (m), očuvana visina nad podijumom (m), zaokruženo na 5 cm",
+   "ocuvano_izvor": "3D snimak današnjeg stanja (dr Bojan Popović, Arheološki institut; snimljeno decembra 2026): medijana vrha zida po odsečku, v2/podaci/hram-sken.json → mere.profili. Visina je vezana pretpostavkom da je očuvana površina pronaosa nivo podijuma. Tekst iz 1988/89 (RH-003): severni sačuvan prosečno do 1 m, južni do 2,60 m.",
+   "ocuvano_granica": "snimak pokazuje stanje posle konzervacije, ne stanje iskopa; severni zid je danas 1,65–2,0 m prema „prosečno do 1 m“ u tekstu, južni do 2,6–2,75 m prema 2,60 m. Zapadni zid ostaje po tekstu: na liniji crteža danas nema ni jezgra podijuma.",
    "izvor": "RH-003: severni 2,1 m (sačuvan prosečno do 1 m), južni 1,84 m (do 2,60 m), istočni 90 cm; zapadni nije sačuvan (aditon poznat po 10 cm opeke)",
    "bez_izvora": [
-    "zidovi_m.zapad",
-    "ocuvano_m.istok"
+    "zidovi_m.zapad"
    ],
    "visina_m": 11.43,
    "visina_nivo": "H",
@@ -332,6 +401,8 @@
    "ante_m": 2.1,
    "ante_gradja": "beli_krecnjak",
    "ante_izvor": "RH-003: zidovi se produžavaju 2,1 m izvan cele i obrazuju ante od blokova belog krečnjaka sa školjkama",
+   "ante_polozaj": "poslednjih 2,1 m bočnih zidova, unutar pravougaonika cele iz premera (18,94 m); istočni zid sa portalom stoji zapadno od njih",
+   "ante_polozaj_izvor": "RH-006: raspon bočnog trema 18,70 m računa se „sa antom“, a pravougaonik cele u premeru je dug 18,94 m; 3D snimak: bočni zidovi se završavaju na x = −12,5 i −12,9 m (crtež −12,0), prag je na x = −15,2…−13,2 m. Do 25.12.2026. ante su bile građene ispred pravougaonika, 2,1 m predaleko na istok.",
    "portal": {
     "sirina_m": 3.6,
     "visina_m": 7.2,

@@ -44,7 +44,7 @@ vec2 hodLom(vec2 q, float px, float kr){
 }
 // polje dodira (hod/dodir.js): razlivena zauzetost osnove. Na licu pravog zida je 0,5; više znači ugao ili uzak prolaz. 1 = otvoreno nebo.
 float hodDodir(){
-  if (uDodirJ <= 0.0) return 1.0;
+  if (uDodirJ <= 0.0 || uDodirPod > 2.5) return 1.0;      // 3 = telo 3D snimka: nosi svoj zaklon neba u boji temena
   vec3 n = normalize(vWn);
   if (uGradja == 12 || (n.y > 0.6 && uDodirPod > 0.5)) {      // tlo i pod: podnožje mase (široko) i sam dodir (usko)
     vec4 f = texture2D(uDodir, (vWp.xz - uDodirOkvir.xy) * uDodirOkvir.z);
@@ -190,7 +190,7 @@ const RELJEF = /* glsl */`
 export const DODIR_U = { uDodir: { value: null }, uDodirOkvir: { value: new THREE.Vector4(0, 0, 1, 0) }, uDodirJ: { value: 0 } };
 
 export function hodMaterijal(u) {
-  const m = new THREE.MeshStandardMaterial({ roughness: 0.96, metalness: 0, side: THREE.FrontSide });
+  const m = new THREE.MeshStandardMaterial({ roughness: 0.96, metalness: 0, side: THREE.FrontSide, vertexColors: !!u.bojeTemena });
   m.userData.u = {
     uM: { value: 1 }, uGradja: { value: u.gradja | 0 }, uNivo: { value: u.nivo | 0 }, uLinTip: { value: u.linTip | 0 },
     uLinY: { value: u.linY == null ? -1 : u.linY }, uSoklDo: { value: u.soklDo || 0 }, uRed: { value: u.red || 0.2315 },
@@ -205,12 +205,12 @@ export function hodMaterijal(u) {
       .replace('#include <begin_vertex>', '#include <begin_vertex>\n vWp = (modelMatrix * vec4(transformed, 1.0)).xyz; vWn = normalize(mat3(modelMatrix) * objectNormal);');
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', PARS + '\n#include <common>')
-      .replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb = hodBoja();')
+      .replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb = hodBoja();\n#ifdef USE_COLOR\n diffuseColor.rgb *= vColor.rgb;\n#endif')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + RELJEF)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += pow(vec3(227.0, 66.0, 52.0) / 255.0, vec3(2.2)) * hodLin * 0.55;')
-      .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n { float hd = hodDodir(); reflectedLight.indirectDiffuse *= hd; reflectedLight.directDiffuse *= mix(1.0, hd, 0.62); }');
+      .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n { float hd = hodDodir(); reflectedLight.indirectDiffuse *= hd; reflectedLight.directDiffuse *= mix(1.0, hd, 0.62); }\n#ifdef USE_COLOR\n reflectedLight.indirectDiffuse *= 1.6;\n#endif');      // boja temena = telo 3D snimka: strana od sunca prima svetlo odbijeno od osunčanog tla, inače je podsek crna rupa
   };
-  m.customProgramCacheKey = () => 'hod-gradja-10';
+  m.customProgramCacheKey = () => 'hod-gradja-12';
   return m;
 }
 

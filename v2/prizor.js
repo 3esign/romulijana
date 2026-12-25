@@ -19,7 +19,9 @@ export const MAT = [
   { id: 1, ime: 'Kamen', en: 'Stone', red: 'Sve stoji, a vidi se šta je šta: slog je nađeno, glatko je dopuna iz mere u izvoru, belo sa šrafurom je pretpostavka, cinober je visina do koje je zid nađen.',
     red_en: 'Everything stands, and you can tell what is what: coursed masonry is what was found, smooth is completion from a measure in a source, white with hatching is conjecture, the vermilion line is the height to which the wall survives.' },
   { id: 2, ime: 'Nađeno', en: 'Found', red: 'Samo ono što je očuvano na terenu, do visine koju daje izvor. Bleda masa je nosač bez nalaza. Što nije nađeno, ne nosi te.',
-    red_en: 'Only what survives on site, up to the height a source gives. The pale mass is a carrier without a find. What was not found does not carry you.' },
+    red_en: 'Only what survives on site, up to the height a source gives. The pale mass is a carrier without a find. What was not found does not carry you.',
+    sken: 'Veliki hram je ovde 3D snimak današnjeg stanja: snimio dr Bojan Popović, Arheološki institut, decembra 2026. Mreža je bez boje, pa je površina račun, ne fotografija.',
+    sken_en: 'The Large Temple is shown here as a 3D scan of its present state, recorded by Dr Bojan Popović, Institute of Archaeology, December 2026. The mesh has no colour, so the surface is computed, not photographed.' },
   { id: 3, ime: 'Gips', en: 'Plaster', red: 'Ista tela bez građe: masa i sunce.', red_en: 'The same bodies without material: mass and sun.' },
   { id: 4, ime: 'Crtež', en: 'Drawing', red: 'Tuš na papiru. Šrafura je strana okrenuta od sunca, ukrštena šrafura je senka.', red_en: 'Ink on paper. Hatching is the side turned from the sun, cross-hatching is cast shadow.' },
   { id: 5, ime: 'Znanje', en: 'Knowledge', red: 'Tamno je nađeno, srednje izvedeno, svetlo pretpostavka. Pruge: visina nije izmerena na tom mestu.',
@@ -46,6 +48,9 @@ export function sunce(dan, sat, sirinaDeg) {
 
 // adrese tela (javna kopija ih prepisuje: hod/alati/javno.cjs)
 const OPIS_TELA = './podaci/tela.json', GLB_TELA = './podaci/tela.glb';
+// 3D snimak današnjeg stanja (tela.json → sken): javna kopija ga nosi samo uz odluku hod_sken (hod/alati/javno.cjs prepisuje adresu); bez ključa sken ništa se ne traži
+const KOREN_SKENA = './podaci/';
+const GRADJA_SKENA = { sken_kamen: GRADJA.zid_neopisan, tlo: GRADJA.tlo };
 // pusti stranu da nacrta stanje i primi taster; poruka umesto tajmera, jer se tajmeri u nizu i u pozadinskom listu usporavaju
 const dah = () => new Promise(r => { const k = new MessageChannel(); k.port1.onmessage = () => { k.port1.close(); r(); }; k.port2.postMessage(0); });
 
@@ -114,6 +119,8 @@ export async function prizor({ sat = 9.5, mob = false, sredina = [40, -10], pola
   const stizu = new GLTFLoader().loadAsync(GLB_TELA, e => { const sve = (T && T.glb && T.glb.bajtova) || 0; if (sve) napredak('tela', Math.min(1, e.loaded / sve)); });
   stizu.catch(() => {});      // greška se javlja na await ispod, ne kao neuhvaćeno obećanje
   T = await (await fetch(OPIS_TELA)).json();
+  // snimak: opis i gruba mreža (sudar, račun, prvi prikaz) stižu uporedo sa telima; fina mreža se traži tek kad se uđe u Nađeno
+  const skenStize = T.sken ? Promise.all([fetch(KOREN_SKENA + T.sken.opis).then(r => r.json()), new GLTFLoader().loadAsync(KOREN_SKENA + T.sken.sudar)]).catch(e => { console.warn('snimak nije stigao: ' + e.message); return null; }) : null;
   // tlo van bedema prati reljef okoline (DEM 100 m); unutra i 30 m oko bedema ostaje ravan datum
   const visinaTla = teren(T.teren);
   { const p = tlo.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, visinaTla(p.getX(i), p.getZ(i))); p.needsUpdate = true; tlo.geometry.computeVertexNormals(); }
@@ -135,11 +142,40 @@ export async function prizor({ sat = 9.5, mob = false, sredina = [40, -10], pola
   scene.add(gltf.scene);
 
   // trouglovi tela u koordinatama sveta: isti niz čitaju sudar, račun vidljivosti i polje dodira
-  const soup = tela.map(({ mesh }) => {
-    const g = mesh.geometry, p = g.attributes.position, ix = g.index, n = ix ? ix.count : p.count, out = new Float32Array(n * 3), v = new THREE.Vector3();
-    for (let i = 0; i < n; i++) { v.fromBufferAttribute(p, ix ? ix.getX(i) : i).applyMatrix4(mesh.matrixWorld); out[i * 3] = v.x; out[i * 3 + 1] = v.y; out[i * 3 + 2] = v.z; }
-    return { pos: out, od: mesh.userData.od || 0, do: mesh.userData.do };
-  });
+  const trouglovi = mreze => { let n = 0; for (const o of mreze) n += (o.geometry.index || o.geometry.attributes.position).count;
+    const out = new Float32Array(n * 3), v = new THREE.Vector3(); let k = 0;
+    for (const o of mreze) { const p = o.geometry.attributes.position, ix = o.geometry.index, m = ix ? ix.count : p.count;
+      for (let i = 0; i < m; i++, k += 3) { v.fromBufferAttribute(p, ix ? ix.getX(i) : i).applyMatrix4(o.matrixWorld); out[k] = v.x; out[k + 1] = v.y; out[k + 2] = v.z; } }
+    return out; };
+  const soup = tela.map(({ mesh }) => ({ pos: trouglovi([mesh]), od: mesh.userData.od || 0, do: mesh.userData.do }));
+
+  // 3D snimak današnjeg stanja: svako telo snimka je grupa mreža sa jednom građom. Gruba mreža ulazi u isti niz trouglova
+  // kao tela modela (sudar, račun vidljivosti, polje dodira), a fina je zameni samo na slici.
+  const api = { izmena: null }; let sken = null;
+  const SO = skenStize && await skenStize;
+  if (SO) {
+    const [opis, gruba] = SO; gruba.scene.updateMatrixWorld(true);
+    const delovi = opis.tela.map((a, i) => {
+      const mat = hodMaterijal({ gradja: GRADJA_SKENA[a.gradja] ?? GRADJA.zid_neopisan, nivo: NIVO.N, zn: ZN.N, dodirPod: 3, bojeTemena: true });
+      const grupa = new THREE.Group(); grupa.material = mat; grupa.visible = false; scene.add(grupa);
+      const primi = cvor => { const ms = []; cvor.traverse(o => { if (o.isMesh) ms.push(o); }); for (const o of ms) { o.material = mat; o.castShadow = true; o.receiveShadow = true; } grupa.add(cvor); return ms; };
+      const ms = primi(gruba.scene.children[0]);      // add() vadi čvor iz scene snimka, pa je sledeći opet prvi
+      tela.push({ mesh: grupa, meta: a, ivice: null }); soup.push({ pos: trouglovi(ms), od: 0, do: 0 });      // od = do: snimak ne ulazi u polje dodira (nije prizma nad osnovom)
+      return { grupa, primi };
+    });
+    // šta snimak zamenjuje u Nađenom: sva tela hrama iz modela osim otiska žrtvenika (žrtvenik je van snimka)
+    for (const t of tela) if (!t.meta.sken && t.meta.cvor === opis.cvor && t.meta.deo !== 'žrtvenik otisak') t.meta.sken_menja = true;
+    let fina = null;
+    sken = { opis, stigla: false, ms: null,
+      trazi() {
+        if (!fina) { const t0 = performance.now();
+          fina = new GLTFLoader().loadAsync(KOREN_SKENA + T.sken.fina).then(g => {
+            g.scene.updateMatrixWorld(true);
+            delovi.forEach(d => { const stari = d.grupa.children.slice(); d.primi(g.scene.children[0]); for (const s of stari) { d.grupa.remove(s); s.traverse(o => { if (o.isMesh) o.geometry.dispose(); }); } });
+            sken.stigla = true; sken.ms = Math.round(performance.now() - t0); renderer.shadowMap.needsUpdate = true; if (api.izmena) api.izmena();
+          }).catch(e => { console.warn('fina mreža snimka nije stigla: ' + e.message); }); }
+        return fina; } };
+  }
   // polje dodira: jedno po skupu tela u prizoru (najviše četiri: Nađeno i tri stanja starijeg bedema), računa se kad zatreba
   const polja = new Map(); let okvirPolja = null; const dodirMs = {};
   const N_POLJA = mob ? 1024 : 2048;
@@ -204,6 +240,7 @@ export async function prizor({ sat = 9.5, mob = false, sredina = [40, -10], pola
     renderer.toneMappingExposure = m === 3 ? 0.80 : 1.0;
     srafPass.enabled = crtez; izlazPass.enabled = !crtez;
     if (novo) renderer.shadowMap.needsUpdate = true;
+    if (m === 2 && sken) sken.trazi();
     if (DODIR_NA) { dodir(kljucTela); DODIR_U.uDodirJ.value = m === 5 ? 0.5 : 1; } else DODIR_U.uDodirJ.value = 0;
     return novo;
   }
@@ -244,5 +281,5 @@ export async function prizor({ sat = 9.5, mob = false, sredina = [40, -10], pola
   const u = T.hram.ugao_rad, o = T.hram.ishodiste_xz;
   const hl = (lx, ly, y = 0) => new THREE.Vector3(o[0] + lx * Math.cos(u) + ly * Math.sin(u), y, o[1] + lx * Math.sin(u) - ly * Math.cos(u));
   velicina(innerWidth, innerHeight); tPrevodjenja = performance.now(); prvoPrevodjenje = prevedi(M0 === 6);
-  return { renderer, scene, camera, tela, soup, T, SU, DPR, velicina, primeni, pripremi, crtaj, letva, hl, dodirMs, visinaTla };
+  return Object.assign(api, { renderer, scene, camera, tela, soup, T, SU, DPR, velicina, primeni, pripremi, crtaj, letva, hl, dodirMs, visinaTla, sken });
 }
