@@ -1,0 +1,15 @@
+/* Instrument Serif i Plus Jakarta Sans, OFL-1.1 (tekst licence uz fajlove) */
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('./InstrumentSerif-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('./PlusJakartaSans-Variable.ttf') format('truetype');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: block;
+}

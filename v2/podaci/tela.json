@@ -1,0 +1,1937 @@
+{
+ "schema": "romulijana/hod-tela/v1",
+ "generator": "hod/tela/gradi.py",
+ "blender": "5.2.2 LTS",
+ "nivo_prava": "3 · izvedeno iz crteža; prava ostaju kod nosioca (Republički zavod za zaštitu spomenika kulture, Beograd); objavljeno uz dozvolu, odlukom autora atlasa 2026-12-25; nije pod CC BY-SA (LICENSE, tačka 5b)",
+ "okvir": "glTF: x istok, y gore, z jug; metri",
+ "ulazi_sha256": {
+  "hod/tela/tela-ugovor.json": "57b1a091b1b0a03f210dfbfc72e3e45ec9bf1ac322c2c682a12712745bfeceb7",
+  "ključni plan Zavoda, linije (objavljen kao R04 Plan V, PDF str. 55)": "63fab0c4d102440e43c39ceea0d99797e92ff85d7fedd4f4990ce6c22e188713",
+  "mlađi bedem sa ključnog plana Zavoda (R04 Plan V)": "534e3dd4ad751ac0c28730c5a7d77738c60b97bf24271624c1e61f0cd4fbe0ad",
+  "stariji bedem sa plana Zavoda (R04 Plan VI, PDF str. 58)": "411122ae6078eecf0e05d98ea6eef8219424b8423984e97b7e0f68bc310fb270",
+  "studio/podloga/hram.json": "d565bed9a961c8b2c93862359a3eba046f0c81cb78ac559de904da8b3fb7ddb2",
+  "studio/podloga/hram-polozaj.json": "be081ebfd384a24c5a81dddb79944ae9acaa9e25a919e39b595d7f609610095e",
+  "studio/podloga/palata-i.json": "248756375c631e307daeaf1b03d21fd43bbac336ab2dbfae2a8656154b8f44e7",
+  "studio/podaci/studio.json": "05aa56e9b173d42b3ac6a6ab07fb1dc21f87a1913e525214d9b4713e77980953",
+  "atlas/atlas-podaci.json": "965e23fe465ccf4800fcbdee9a3122cd625987695b85a5194e19dcd1afea31da"
+ },
+ "glb": {
+  "fajl": "tela.glb",
+  "bajtova": 3027208,
+  "sha256": "055c05eaa58a049644e69ce43097050ea658bcefd0f898b2631fc40daabb397d",
+  "radni_sha256": "50d3d4e24cb86ad8ca10e3f5b50a02109aedcc1ccbd82ac79140cfcd53461b99"
+ },
+ "trouglova": 63481,
+ "objekata": 65,
+ "kapije": {
+  "istok": {
+   "srediste_xz": [
+    110.74,
+    -4.92
+   ],
+   "osa_ka_unutra_xz": [
+    -0.9974,
+    -0.0722
+   ],
+   "povrsina_oblasti_vrata_m2": 12.83,
+   "sirine_oblasti_m": [
+    0,
+    5.44
+   ]
+  },
+  "zapad": {
+   "srediste_xz": [
+    -111.31,
+    3.66
+   ],
+   "osa_ka_unutra_xz": [
+    0.9918,
+    0.1279
+   ],
+   "povrsina_oblasti_vrata_m2": 14.09,
+   "sirine_oblasti_m": [
+    4.6,
+    5.54
+   ]
+  }
+ },
+ "hram": {
+  "ishodiste_xz": [
+   27.857,
+   29.247
+  ],
+  "ugao_rad": -0.06577,
+  "podijum_m": 4.4,
+  "streha_m": 11.6,
+  "sleme_m": 16.81
+ },
+ "palata": {
+  "fontana_xz": [
+   -27.25,
+   -53.7
+  ],
+  "ugao_rad": -0.03446910099950811,
+  "poreklo": "fontana i ugao ivice peristila F iz L.P.1.delovi (premer 21.12.2026, položaj ±5 m prema modelu, rms prenosa 0,39 m)",
+  "okvir": {
+   "kx0": -5.1,
+   "kx1": 10.649,
+   "ky0": -3.735,
+   "ky1": 3.8,
+   "zx0": -9.15,
+   "zx1": 14.274,
+   "zy0": -7.61,
+   "zy1": 7.425
+  },
+  "obuhvat_lokalno": [
+   -38,
+   -40,
+   24,
+   36
+  ],
+  "vrata": {
+   "D/F zapad": {
+    "seg": [
+     [
+      -7.708,
+      -8.279
+     ],
+     [
+      -6.108,
+      -8.261
+     ]
+    ],
+    "sirina": 1.75,
+    "izvor": "premer 21.12 (MERE.csv)"
+   },
+   "D/F istok": {
+    "seg": [
+     [
+      6.822,
+      -8.118
+     ],
+     [
+      7.922,
+      -8.106
+     ]
+    ],
+    "sirina": 1.22,
+    "izvor": "premer 21.12 (MERE.csv)"
+   },
+   "16/F": {
+    "seg": [
+     [
+      14.82,
+      -5.212
+     ],
+     [
+      14.815,
+      -4.112
+     ]
+    ],
+    "sirina": 1.2,
+    "izvor": "premer 21.12 (MERE.csv)"
+   },
+   "F/G prag": {
+    "seg": [
+     [
+      -1.772,
+      7.96
+     ],
+     [
+      1.528,
+      7.96
+     ]
+    ],
+    "sirina": 3.32,
+    "izvor": "premer 21.12 (MERE.csv)"
+   },
+   "F zapad": {
+    "seg": [
+     [
+      -9.723,
+      5.5
+     ],
+     [
+      -9.735,
+      6.8
+     ]
+    ],
+    "sirina": 1.42,
+    "izvor": "premer 21.12 (MERE.csv)"
+   },
+   "D/E": {
+    "seg": [
+     [
+      8.718,
+      -20.516
+     ],
+     [
+      11.218,
+      -20.515
+     ]
+    ],
+    "sirina": 2.63,
+    "izvor": "premer 21.12 (MERE.csv)"
+   },
+   "C/D": {
+    "seg": [
+     [
+      -24.037,
+      -16.814
+     ],
+     [
+      -24.037,
+      -12.464
+     ]
+    ],
+    "sirina": 4.38,
+    "izvor": "premer 21.12 (MERE.csv)"
+   },
+   "glavni ulaz": {
+    "seg": [
+     [
+      20.12,
+      -36.625
+     ],
+     [
+      20.12,
+      -32.475
+     ]
+    ],
+    "sirina": 4.1,
+    "izvor": "mreza (sredina zida)"
+   },
+   "A/16": {
+    "seg": [
+     [
+      16.55,
+      -30.35
+     ],
+     [
+      18.4,
+      -30.35
+     ]
+    ],
+    "sirina": 1.85,
+    "izvor": "mreza (sredina zida)"
+   },
+   "A/C": {
+    "seg": [
+     [
+      -24,
+      -37.425
+     ],
+     [
+      -24,
+      -33.325
+     ]
+    ],
+    "sirina": 4.1,
+    "izvor": "mreza (sredina zida)"
+   },
+   "C sporedni ulaz": {
+    "seg": [
+     [
+      -32.3,
+      -22.9
+     ],
+     [
+      -32.3,
+      -21.35
+     ]
+    ],
+    "sirina": 1.55,
+    "izvor": "mreza (sredina zida)"
+   },
+   "2/A": {
+    "seg": [
+     [
+      3.075,
+      -30.6
+     ],
+     [
+      4.925,
+      -30.6
+     ]
+    ],
+    "sirina": 1.8,
+    "izvor": "R04 Plan XXXIV/XXXV (dodat otvor; crtez ga nema)"
+   }
+  },
+  "prag_G": {
+   "seg": [
+    [
+     -1.772,
+     7.96
+    ],
+    [
+     1.528,
+     7.96
+    ]
+   ],
+   "lice_ka_F_y": 6.935,
+   "lice_ka_G_y": 8.41
+  },
+  "stubovi": {
+   "S1": [
+    -5.014,
+    3.82,
+    0.242
+   ],
+   "S2": [
+    -2.303,
+    3.832,
+    0.296
+   ],
+   "S3": [
+    2.297,
+    3.813,
+    0.296
+   ],
+   "S4": [
+    6.821,
+    3.784,
+    0.242
+   ],
+   "S5": [
+    10.658,
+    3.751,
+    0.242
+   ],
+   "J1": [
+    -5.196,
+    -3.694,
+    0.242
+   ],
+   "J2": [
+    -1.222,
+    -3.721,
+    0.242
+   ],
+   "J3": [
+    2.664,
+    -3.737,
+    0.242
+   ],
+   "J4": [
+    6.747,
+    -3.754,
+    0.242
+   ],
+   "J5": [
+    10.642,
+    -3.767,
+    0.242
+   ],
+   "Z": [
+    -5.091,
+    0.066,
+    0.242
+   ],
+   "I": [
+    10.647,
+    -0.045,
+    0.242
+   ]
+  },
+  "jaci_par": [
+   "S2",
+   "S3"
+  ],
+  "sobe": {
+   "2": [
+    -6,
+    -24.5
+   ],
+   "8": [
+    13.3,
+    17
+   ],
+   "16": [
+    17.6,
+    -14
+   ],
+   "A": [
+    -6,
+    -33.5
+   ],
+   "C": [
+    -30,
+    -20
+   ],
+   "D": [
+    -6,
+    -14
+   ],
+   "E": [
+    9.8,
+    -23.6
+   ],
+   "F": [
+    2.6,
+    -5.6
+   ],
+   "G": [
+    0,
+    17
+   ]
+  },
+  "visine": {
+   "nizi_stub_vrh": 3.385,
+   "visi_stub_vrh": 4.8,
+   "greda_vrh": 3.58,
+   "zid": 6
+  }
+ },
+ "teren": {
+  "cols": 19,
+  "rows": 11,
+  "xs_m": [
+   -600,
+   -500,
+   -400,
+   -300,
+   -200,
+   -100,
+   0,
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000,
+   1100,
+   1200
+  ],
+  "zs_m": [
+   -500,
+   -400,
+   -300,
+   -200,
+   -100,
+   0,
+   100,
+   200,
+   300,
+   400,
+   500
+  ],
+  "elev_m": [
+   231,
+   220,
+   216,
+   209,
+   206,
+   198,
+   194,
+   187,
+   182,
+   176,
+   185,
+   198,
+   204,
+   207,
+   202,
+   187,
+   174,
+   142,
+   141,
+   229,
+   219,
+   214,
+   208,
+   204,
+   199,
+   196,
+   188,
+   184,
+   177,
+   185,
+   198,
+   202,
+   202,
+   198,
+   186,
+   188,
+   173,
+   159,
+   227,
+   216,
+   212,
+   206,
+   203,
+   198,
+   195,
+   188,
+   184,
+   177,
+   184,
+   197,
+   199,
+   198,
+   195,
+   194,
+   199,
+   216,
+   220,
+   223,
+   215,
+   212,
+   204,
+   199,
+   197,
+   195,
+   189,
+   186,
+   179,
+   185,
+   194,
+   196,
+   197,
+   196,
+   201,
+   206,
+   222,
+   231,
+   223,
+   214,
+   210,
+   201,
+   198,
+   194,
+   192,
+   189,
+   185,
+   180,
+   185,
+   190,
+   192,
+   198,
+   200,
+   206,
+   212,
+   229,
+   240,
+   218,
+   210,
+   205,
+   198,
+   196,
+   194,
+   195,
+   189,
+   187,
+   186,
+   187,
+   193,
+   196,
+   201,
+   205,
+   212,
+   218,
+   237,
+   248,
+   215,
+   211,
+   208,
+   205,
+   201,
+   196,
+   195,
+   188,
+   185,
+   191,
+   195,
+   202,
+   205,
+   213,
+   216,
+   227,
+   233,
+   247,
+   251,
+   217,
+   210,
+   207,
+   201,
+   199,
+   193,
+   191,
+   187,
+   189,
+   194,
+   197,
+   205,
+   211,
+   221,
+   228,
+   236,
+   240,
+   247,
+   248,
+   215,
+   208,
+   205,
+   200,
+   198,
+   193,
+   191,
+   187,
+   188,
+   199,
+   202,
+   209,
+   213,
+   225,
+   232,
+   243,
+   247,
+   252,
+   251,
+   216,
+   209,
+   208,
+   204,
+   199,
+   193,
+   190,
+   190,
+   192,
+   203,
+   207,
+   214,
+   216,
+   225,
+   231,
+   245,
+   249,
+   256,
+   255,
+   218,
+   210,
+   208,
+   204,
+   199,
+   192,
+   190,
+   191,
+   193,
+   203,
+   210,
+   221,
+   224,
+   230,
+   235,
+   244,
+   249,
+   256,
+   258
+  ],
+  "baza_m": 195,
+  "izvor": "Copernicus DEM GLO-30 uzorkovan na 100 m (atlas/atlas-podaci.json → dem_glo30); oblik okoline, ne visina za hod"
+ },
+ "vreme_s": {
+  "geometrija": 3.16,
+  "izvoz": 0.67
+ },
+ "dnevnik": [
+  "mlađi: trouglova 7482 punih 3739 površina 7836.8 m²; niša sa tetivom <2 m: 4",
+  "kapija istok oblast vrata 246 površina 12.8 m²; širine oblasti po dubini [0.0] … [5.44] središte [110.74, 4.92]",
+  "kapija zapad oblast vrata 50 površina 14.1 m²; širine oblasti po dubini [4.6] … [5.54] središte [-111.31, -3.66]",
+  "ostataka kurtine premešteno: 44",
+  "parapet šetne staze: dužina 646.4 m",
+  "stubaca portika (celina < 15 m²): 90",
+  "kula 20 otvora arkade 343",
+  "kapija istok parapetnih ploča 6",
+  "kapija istok trouglova zida 38 vrata 14 niša 8 otvori prve galerije na [0.0, -5.03, 4.84]",
+  "kapija zapad parapetnih ploča 6",
+  "kapija zapad trouglova zida 77 vrata 14 niša 8 otvori prve galerije na [0.0, 5.08, -4.97]",
+  "stariji: punih 622 površina 1890.0 m²; kurtina 35 kule 495 stupci 92",
+  "hram: podijum 4.4 streha 11.6 vrh zida 12.8 sleme 16.81",
+  "palata: ivica maske 22366 petlji 26 temena 22366 → 1169 ; površina zida maska 401.8 m², plan 401.7 m², trouglova 1175",
+  "peristil: dvorište 15.75 × 7.53 m; tremovi J/S/Z/I 3.87 3.62 4.05 3.62",
+  "prag F/G: širina 3.3 debljina zida 1.48 ; niži stub vrh 3.385 viši 4.8 greda 3.58"
+ ],
+ "tela": [
+  {
+   "cvor": "L.H.V",
+   "deo": "cela anta jug",
+   "nivo": "H",
+   "gradja": "gips",
+   "izvor": "RH-007 (W79, predlog): unutrašnji prostor cele upisan u kvadrat, teme svoda na visini jednakoj širini cele; širina = 15,37 − 2,1 − 1,84 = 11,43 m",
+   "od": 7,
+   "do": 12.799999999999999,
+   "ime": "L.H.V|cela anta jug|H|gips",
+   "trouglova": 12,
+   "obuhvat": [
+    16.22,
+    35.06,
+    7,
+    18.43,
+    37.04,
+    12.8
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "cela anta jug",
+   "nivo": "N",
+   "gradja": "beli_krecnjak",
+   "linija": "izmereno_na_mestu",
+   "izvor": "RH-003: severni 2,1 m (sačuvan prosečno do 1 m), južni 1,84 m (do 2,60 m), istočni 90 cm; zapadni nije sačuvan (aditon poznat po 10 cm opeke)",
+   "od": 4.4,
+   "do": 7,
+   "ime": "L.H.V|cela anta jug|N|beli_krecnjak",
+   "trouglova": 12,
+   "obuhvat": [
+    16.22,
+    35.06,
+    4.4,
+    18.43,
+    37.04,
+    7
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "cela anta sever",
+   "nivo": "H",
+   "gradja": "gips",
+   "izvor": "RH-007 (W79, predlog): unutrašnji prostor cele upisan u kvadrat, teme svoda na visini jednakoj širini cele; širina = 15,37 − 2,1 − 1,84 = 11,43 m",
+   "od": 5.4,
+   "do": 12.799999999999999,
+   "ime": "L.H.V|cela anta sever|H|gips",
+   "trouglova": 12,
+   "obuhvat": [
+    15.33,
+    21.56,
+    5.4,
+    17.56,
+    23.8,
+    12.8
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "cela anta sever",
+   "nivo": "N",
+   "gradja": "beli_krecnjak",
+   "linija": "izmereno_na_mestu",
+   "izvor": "RH-003: severni 2,1 m (sačuvan prosečno do 1 m), južni 1,84 m (do 2,60 m), istočni 90 cm; zapadni nije sačuvan (aditon poznat po 10 cm opeke)",
+   "od": 4.4,
+   "do": 5.4,
+   "ime": "L.H.V|cela anta sever|N|beli_krecnjak",
+   "trouglova": 12,
+   "obuhvat": [
+    15.33,
+    21.56,
+    4.4,
+    17.56,
+    23.8,
+    5.4
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "cela istok",
+   "nivo": "H",
+   "gradja": "gips",
+   "izvor": "RH-007 (W79, predlog): unutrašnji prostor cele upisan u kvadrat, teme svoda na visini jednakoj širini cele; širina = 15,37 − 2,1 − 1,84 = 11,43 m",
+   "od": 5.4,
+   "do": 12.799999999999999,
+   "ime": "L.H.V|cela istok|H|gips",
+   "trouglova": 36,
+   "obuhvat": [
+    14.57,
+    23.8,
+    5.4,
+    16.22,
+    35.26,
+    12.8
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "cela istok",
+   "nivo": "N",
+   "gradja": "opus_mixtum_hram",
+   "linija": "izmereno_na_mestu",
+   "izvor": "RH-003: severni 2,1 m (sačuvan prosečno do 1 m), južni 1,84 m (do 2,60 m), istočni 90 cm; zapadni nije sačuvan (aditon poznat po 10 cm opeke)",
+   "od": 4.4,
+   "do": 5.4,
+   "ime": "L.H.V|cela istok|N|opus_mixtum_hram",
+   "trouglova": 24,
+   "obuhvat": [
+    14.57,
+    23.8,
+    4.4,
+    16.22,
+    35.26,
+    5.4
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "cela jug",
+   "nivo": "H",
+   "gradja": "gips",
+   "izvor": "RH-007 (W79, predlog): unutrašnji prostor cele upisan u kvadrat, teme svoda na visini jednakoj širini cele; širina = 15,37 − 2,1 − 1,84 = 11,43 m",
+   "od": 7,
+   "do": 12.799999999999999,
+   "ime": "L.H.V|cela jug|H|gips",
+   "trouglova": 12,
+   "obuhvat": [
+    -2.69,
+    35.2,
+    7,
+    16.34,
+    38.28,
+    12.8
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "cela jug",
+   "nivo": "N",
+   "gradja": "opus_mixtum_hram",
+   "linija": "izmereno_na_mestu",
+   "izvor": "RH-003: severni 2,1 m (sačuvan prosečno do 1 m), južni 1,84 m (do 2,60 m), istočni 90 cm; zapadni nije sačuvan (aditon poznat po 10 cm opeke)",
+   "od": 4.4,
+   "do": 7,
+   "ime": "L.H.V|cela jug|N|opus_mixtum_hram",
+   "trouglova": 12,
+   "obuhvat": [
+    -2.69,
+    35.2,
+    4.4,
+    16.34,
+    38.28,
+    7
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "cela sever",
+   "nivo": "H",
+   "gradja": "gips",
+   "izvor": "RH-007 (W79, predlog): unutrašnji prostor cele upisan u kvadrat, teme svoda na visini jednakoj širini cele; širina = 15,37 − 2,1 − 1,84 = 11,43 m",
+   "od": 5.4,
+   "do": 12.799999999999999,
+   "ime": "L.H.V|cela sever|H|gips",
+   "trouglova": 12,
+   "obuhvat": [
+    -3.58,
+    21.7,
+    5.4,
+    15.47,
+    25.04,
+    12.8
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "cela sever",
+   "nivo": "N",
+   "gradja": "opus_mixtum_hram",
+   "linija": "izmereno_na_mestu",
+   "izvor": "RH-003: severni 2,1 m (sačuvan prosečno do 1 m), južni 1,84 m (do 2,60 m), istočni 90 cm; zapadni nije sačuvan (aditon poznat po 10 cm opeke)",
+   "od": 4.4,
+   "do": 5.4,
+   "ime": "L.H.V|cela sever|N|opus_mixtum_hram",
+   "trouglova": 12,
+   "obuhvat": [
+    -3.58,
+    21.7,
+    4.4,
+    15.47,
+    25.04,
+    5.4
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "cela zapad",
+   "nivo": "H",
+   "gradja": "gips",
+   "izvor": "RH-007 (W79, predlog): unutrašnji prostor cele upisan u kvadrat, teme svoda na visini jednakoj širini cele; širina = 15,37 − 2,1 − 1,84 = 11,43 m",
+   "od": 4.5,
+   "do": 12.799999999999999,
+   "ime": "L.H.V|cela zapad|H|gips",
+   "trouglova": 12,
+   "obuhvat": [
+    -3.44,
+    24.98,
+    4.5,
+    -1.79,
+    36.45,
+    12.8
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "cela zapad",
+   "nivo": "N",
+   "gradja": "opus_mixtum_hram",
+   "linija": "izmereno_na_mestu",
+   "izvor": "RH-003: severni 2,1 m (sačuvan prosečno do 1 m), južni 1,84 m (do 2,60 m), istočni 90 cm; zapadni nije sačuvan (aditon poznat po 10 cm opeke)",
+   "od": 4.4,
+   "do": 4.5,
+   "ime": "L.H.V|cela zapad|N|opus_mixtum_hram",
+   "trouglova": 12,
+   "obuhvat": [
+    -3.44,
+    24.98,
+    4.4,
+    -1.79,
+    36.45,
+    4.5
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "greda",
+   "nivo": "H",
+   "gradja": "gips",
+   "izvor": "RH-005 (predlog, varijanta 3): ceo hram pod jednim krovom; RH-004: mermerne ploče u obliku tegula (verovatno krovni pokrivač); nagib i greda nemaju izvor",
+   "od": 11.6,
+   "do": 12.799999999999999,
+   "ime": "L.H.V|greda|H|gips",
+   "trouglova": 48,
+   "obuhvat": [
+    -4.04,
+    18.79,
+    11.6,
+    21.65,
+    41.59,
+    12.8
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "jezgro stereobata",
+   "nivo": "N",
+   "gradja": "trpanac",
+   "linija": "izmereno_na_mestu",
+   "izvor": "RH-001: jezgro stereobata od trpanca 21,5 × 18,75 m, sačuvano do 3,2 m",
+   "od": 0,
+   "do": 3.2,
+   "ime": "L.H.V|jezgro stereobata|N|trpanac",
+   "trouglova": 12,
+   "obuhvat": [
+    0.92,
+    19.9,
+    0,
+    23.6,
+    40.02,
+    3.2
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "krov",
+   "nivo": "H",
+   "gradja": "mermerne_tegule",
+   "izvor": "RH-005 (predlog, varijanta 3): ceo hram pod jednim krovom; RH-004: mermerne ploče u obliku tegula (verovatno krovni pokrivač); nagib i greda nemaju izvor",
+   "od": 12.799999999999999,
+   "do": 16.81,
+   "ime": "L.H.V|krov|H|mermerne_tegule",
+   "trouglova": 8,
+   "obuhvat": [
+    -4.37,
+    18.37,
+    12.8,
+    21.98,
+    42.01,
+    16.81
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "luci nad bočnim tremom",
+   "nivo": "H",
+   "gradja": "gips",
+   "izvor": "RH-005: stubovi spojeni lukovima na jonskim kapitelima sa impostima (imposti nisu nađeni); lukovi nisu građeni, samo masa",
+   "od": 8.469999999999999,
+   "do": 11.6,
+   "ime": "L.H.V|luci nad bočnim tremom|H|gips",
+   "trouglova": 24,
+   "obuhvat": [
+    -3.73,
+    19.34,
+    8.47,
+    16.3,
+    41.37,
+    11.6
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "stepenište",
+   "nivo": "I",
+   "gradja": "pescar_kvaderi",
+   "izvor": "premer (hram.json gazista_x); RH-001: podloga stepeništa široka 13 m",
+   "od": 0,
+   "do": 4.4,
+   "ime": "L.H.V|stepenište|I|pescar_kvaderi",
+   "trouglova": 168,
+   "obuhvat": [
+    20.99,
+    21.97,
+    0,
+    28.92,
+    36.75,
+    4.11
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "stereobat",
+   "nivo": "I",
+   "gradja": "pescar_kvaderi",
+   "izvor": "W79 str. 138 (OB-K010B): 19 redova × 23,15 cm = 4,40 m; R04 p082: 4,5 m; osnova po premeru (31,47 × 21,45 m), tekst 30,20 × 21,76 m (RH-001)",
+   "od": 0,
+   "do": 4.4,
+   "red": 0.2315,
+   "ime": "L.H.V|stereobat|I|pescar_kvaderi",
+   "trouglova": 36,
+   "obuhvat": [
+    -4.15,
+    18.22,
+    0,
+    28.67,
+    41.7,
+    4.4
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "stubovi bočnih tremova",
+   "nivo": "I",
+   "gradja": "beli_mermer",
+   "izvor": "RH-004: jedan potpuno očuvan mermerni stub Ø 47 cm × 3,87 m; RH-006 (predlog): devet stubova po strani, osni razmak 1,87 m",
+   "od": 4.4,
+   "do": 8.27,
+   "ime": "L.H.V|stubovi bočnih tremova|I|beli_mermer",
+   "trouglova": 828,
+   "obuhvat": [
+    -2.2,
+    19.41,
+    4.4,
+    14.76,
+    41.3,
+    8.47
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "stubovi pročelja",
+   "nivo": "H",
+   "gradja": "zelena_breca",
+   "izvor": "RH-004: zeleni stubovi Ø 65 cm (pripadnost hramu je zaključak); RH-012: četiri stuba, rastojanje krajnjih oko 10,9 m, srednje polje 4,2–4,5 m (naše merenje na reprodukciji); visina nema izvor (pravilo 10 prečnika)",
+   "od": 4.4,
+   "do": 11.6,
+   "ime": "L.H.V|stubovi pročelja|H|zelena_breca",
+   "trouglova": 232,
+   "obuhvat": [
+    19.62,
+    23.5,
+    4.4,
+    21.29,
+    35.34,
+    11.6
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "stupci pročelja",
+   "nivo": "H",
+   "gradja": "gips",
+   "izvor": "RH-005: zidani stupci naspram anti i na uglovima; mere nisu u izvoru",
+   "od": 4.4,
+   "do": 11.6,
+   "ime": "L.H.V|stupci pročelja|H|gips",
+   "trouglova": 24,
+   "obuhvat": [
+    19.26,
+    18.79,
+    4.4,
+    21.65,
+    40.05,
+    11.6
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "temelj",
+   "nivo": "N",
+   "gradja": "lomljeni_kamen",
+   "izvor": "RH-001 (W79 str. 136): platforma od lomljenog kamena 32,4 × 23,8 m; osnova po premeru",
+   "od": 0,
+   "do": 0.15,
+   "ime": "L.H.V|temelj|N|lomljeni_kamen",
+   "trouglova": 12,
+   "obuhvat": [
+    -5.6,
+    17.38,
+    0,
+    28.78,
+    43.48,
+    0.15
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "žrtvenik otisak",
+   "nivo": "N",
+   "gradja": "lomljeni_kamen",
+   "izvor": "osnova po premeru; R04 p082: „masivnim žrtvenikom na 9 m ispred ulaza“; visina nema meru (raspon pretpostavke iz hram-racun.mjs)",
+   "od": 0,
+   "do": 0.3,
+   "ime": "L.H.V|žrtvenik otisak|N|lomljeni_kamen",
+   "trouglova": 36,
+   "obuhvat": [
+    37.4,
+    25.75,
+    0,
+    46.22,
+    30.76,
+    0.3
+   ]
+  },
+  {
+   "cvor": "L.H.V",
+   "deo": "žrtvenik",
+   "nivo": "H",
+   "gradja": "gips",
+   "izvor": "osnova po premeru; R04 p082: „masivnim žrtvenikom na 9 m ispred ulaza“; visina nema meru (raspon pretpostavke iz hram-racun.mjs)",
+   "od": 0.3,
+   "do": 1.5,
+   "ime": "L.H.V|žrtvenik|H|gips",
+   "trouglova": 24,
+   "obuhvat": [
+    37.4,
+    25.75,
+    0.3,
+    45.4,
+    30.76,
+    1.5
+   ]
+  },
+  {
+   "cvor": "L.P.1",
+   "deo": "zidovi",
+   "nivo": "H",
+   "gradja": "gips",
+   "linija": "",
+   "izvor": "bez izvora: visina zidova F, G i ostalih prostorija nije u korpusu; 6 m je srednja ručica studija (4,5 / 6 / 8 m, studio/model/stanja-model.mjs)",
+   "od": 0.5,
+   "do": 6,
+   "ime": "L.P.1|zidovi|H|gips",
+   "trouglova": 2438,
+   "obuhvat": [
+    -63.35,
+    -82.86,
+    0.5,
+    -3.53,
+    -12.59,
+    6
+   ]
+  },
+  {
+   "cvor": "L.P.1",
+   "deo": "zidovi",
+   "nivo": "N",
+   "gradja": "zid_neopisan",
+   "linija": "analogija",
+   "izvor": "R06 p131:26–27 (visine.json V1): sačuvana visina zidova dvorane A je 0,5–1,5 m; za peristil F i ostale prostorije nije objavljena. Uzeta je donja vrednost.",
+   "od": 0,
+   "do": 0.5,
+   "ime": "L.P.1|zidovi|N|zid_neopisan",
+   "trouglova": 2438,
+   "obuhvat": [
+    -63.35,
+    -82.86,
+    0,
+    -3.53,
+    -12.59,
+    0.5
+   ]
+  },
+  {
+   "cvor": "L.P.AU",
+   "deo": "prag F/G",
+   "nivo": "N",
+   "gradja": "beli_mermer",
+   "linija": "izmereno_na_mestu",
+   "izvor": "širina 3,32 m: premer 21.12.2026 (MERE.csv); otvor u masci 3,30 m; visina praga nije u izvoru (traka 3,5 cm kao u drugom prolazu)",
+   "od": 0,
+   "do": 0.035,
+   "ime": "L.P.AU|prag F/G|N|beli_mermer",
+   "trouglova": 12,
+   "obuhvat": [
+    -29.31,
+    -62.16,
+    0,
+    -25.96,
+    -60.57,
+    0.04
+   ]
+  },
+  {
+   "cvor": "L.P.AU",
+   "deo": "zidovi",
+   "nivo": "H",
+   "gradja": "gips",
+   "linija": "",
+   "izvor": "bez izvora: visina zidova F, G i ostalih prostorija nije u korpusu; 6 m je srednja ručica studija (4,5 / 6 / 8 m, studio/model/stanja-model.mjs)",
+   "od": 0.5,
+   "do": 6,
+   "ime": "L.P.AU|zidovi|H|gips",
+   "trouglova": 868,
+   "obuhvat": [
+    -35.15,
+    -86.74,
+    0.5,
+    -15.85,
+    -61.56,
+    6
+   ]
+  },
+  {
+   "cvor": "L.P.AU",
+   "deo": "zidovi",
+   "nivo": "N",
+   "gradja": "zid_neopisan",
+   "linija": "analogija",
+   "izvor": "R06 p131:26–27 (visine.json V1): sačuvana visina zidova dvorane A je 0,5–1,5 m; za peristil F i ostale prostorije nije objavljena. Uzeta je donja vrednost.",
+   "od": 0,
+   "do": 0.5,
+   "ime": "L.P.AU|zidovi|N|zid_neopisan",
+   "trouglova": 868,
+   "obuhvat": [
+    -35.15,
+    -86.74,
+    0,
+    -15.85,
+    -61.56,
+    0.5
+   ]
+  },
+  {
+   "cvor": "L.P.PE",
+   "deo": "baze stubova",
+   "nivo": "I",
+   "gradja": "zid_neopisan",
+   "izvor": "R06 p137:6 i p137:8 (V13a, V13b): mera sa ulomka; položaj na stubu je proračun autora",
+   "od": 0.125,
+   "do": 0.52,
+   "ime": "L.P.PE|baze stubova|I|zid_neopisan",
+   "trouglova": 552,
+   "obuhvat": [
+    -32.66,
+    -58.09,
+    0.12,
+    -16.21,
+    -49.56,
+    0.52
+   ]
+  },
+  {
+   "cvor": "L.P.PE",
+   "deo": "greda nad višim parom",
+   "nivo": "H",
+   "gradja": "gips",
+   "izvor": "bez izvora; gradi se kao pretpostavka od vrha višeg kapitela, iste debljine",
+   "od": 4.8,
+   "do": 4.995,
+   "ime": "L.P.PE|greda nad višim parom|H|gips",
+   "trouglova": 12,
+   "obuhvat": [
+    -29.69,
+    -57.9,
+    4.8,
+    -25.08,
+    -57.15,
+    4.99
+   ]
+  },
+  {
+   "cvor": "L.P.PE",
+   "deo": "grede trema",
+   "nivo": "I",
+   "gradja": "zid_neopisan",
+   "izvor": "R04 p094:9 (V18): niži stubovi „zajedno sa plintom, kapitelom i gornjom gredom, bili visoki 3,58 m, koliko iznosi i dubina tremova“",
+   "od": 3.385,
+   "do": 3.58,
+   "ime": "L.P.PE|grede trema|I|zid_neopisan",
+   "trouglova": 132,
+   "obuhvat": [
+    -32.67,
+    -58.07,
+    3.38,
+    -16.24,
+    -49.57,
+    3.58
+   ]
+  },
+  {
+   "cvor": "L.P.PE",
+   "deo": "kameni sud otisak",
+   "nivo": "N",
+   "gradja": "zid_neopisan",
+   "linija": "izmereno_na_mestu",
+   "izvor": "položaj iz crteža; prečnik 1,74 m po R06 št. 106; visina nije data",
+   "od": 0,
+   "do": 0.05,
+   "ime": "L.P.PE|kameni sud otisak|N|zid_neopisan",
+   "trouglova": 70,
+   "obuhvat": [
+    -28.12,
+    -54.57,
+    0,
+    -26.38,
+    -52.83,
+    0.05
+   ]
+  },
+  {
+   "cvor": "L.P.PE",
+   "deo": "kameni sud",
+   "nivo": "H",
+   "gradja": "gips",
+   "izvor": "položaj iz crteža; prečnik 1,74 m po R06 št. 106; visina nije data",
+   "od": 0.05,
+   "do": 0.6,
+   "ime": "L.P.PE|kameni sud|H|gips",
+   "trouglova": 70,
+   "obuhvat": [
+    -28.12,
+    -54.57,
+    0.05,
+    -26.38,
+    -52.83,
+    0.6
+   ]
+  },
+  {
+   "cvor": "L.P.PE",
+   "deo": "kapiteli višeg para",
+   "nivo": "H",
+   "gradja": "gips",
+   "izvor": "korintski kapitel višeg para: visina nije u izvoru; 0,45 m je ručica studija (0,35 / 0,45 / 0,6)",
+   "od": 4.35,
+   "do": 4.8,
+   "ime": "L.P.PE|kapiteli višeg para|H|gips",
+   "trouglova": 24,
+   "obuhvat": [
+    -30.04,
+    -57.94,
+    4.35,
+    -24.73,
+    -57.1,
+    4.8
+   ]
+  },
+  {
+   "cvor": "L.P.PE",
+   "deo": "kapiteli",
+   "nivo": "I",
+   "gradja": "zid_neopisan",
+   "izvor": "R06 p137:40 (V14): jonski kapitel inv. 152, 17,5 cm",
+   "od": 3.21,
+   "do": 3.385,
+   "ime": "L.P.PE|kapiteli|I|zid_neopisan",
+   "trouglova": 120,
+   "obuhvat": [
+    -32.68,
+    -58.1,
+    3.21,
+    -16.2,
+    -49.54,
+    3.38
+   ]
+  },
+  {
+   "cvor": "L.P.PE",
+   "deo": "krov trema",
+   "nivo": "H",
+   "gradja": "gips",
+   "izvor": "bez izvora: krov trema i njegov nagib nisu u korpusu; 12° je srednja ručica studija (0 / 12 / 20)",
+   "od": 3.58,
+   "do": 4.44,
+   "ime": "L.P.PE|krov trema|H|gips",
+   "trouglova": 48,
+   "obuhvat": [
+    -36.65,
+    -61.61,
+    3.46,
+    -12.72,
+    -45.78,
+    4.44
+   ]
+  },
+  {
+   "cvor": "L.P.PE",
+   "deo": "plinte",
+   "nivo": "N",
+   "gradja": "zid_neopisan",
+   "linija": "izmereno_na_mestu",
+   "izvor": "R06 p136:25 i R04 p094:28 (V11): plinte 10–15 cm iznad stilobata, uzeta sredina; R06 p136:31 (V12): plinte II i III pred G visoke 33,5 cm, gornja ravan 75 × 75 cm",
+   "od": 0,
+   "do": 0.335,
+   "ime": "L.P.PE|plinte|N|zid_neopisan",
+   "trouglova": 144,
+   "obuhvat": [
+    -32.71,
+    -58.13,
+    0,
+    -16.17,
+    -49.52,
+    0.34
+   ]
+  },
+  {
+   "cvor": "L.P.PE",
+   "deo": "pod dvorišta",
+   "nivo": "I",
+   "gradja": "beli_mermer",
+   "izvor": "RT-005 (R04 p094:19): središte „pokriveno velikim pravougaonim mermernim pločama“; obuhvat je pravougaonik kolonade, raspored ploča nije građen",
+   "od": 0,
+   "do": 0.03,
+   "ime": "L.P.PE|pod dvorišta|I|beli_mermer",
+   "trouglova": 12,
+   "obuhvat": [
+    -32.48,
+    -57.86,
+    0,
+    -16.48,
+    -49.79,
+    0.03
+   ]
+  },
+  {
+   "cvor": "L.P.PE",
+   "deo": "stabla stubova",
+   "nivo": "I",
+   "gradja": "zid_neopisan",
+   "izvor": "R06 p139:12–13 (V16): manje stablo 2,93 m, 15 modula; R06 p139:27–28 (V17): veće stablo severnog trema 3,83 m. Proračun autora, ne ceo nađen stub. Poluprečnik je simbol sa crteža (0,242 i 0,296 m); prečnik stabla u visini oka nije u izvoru.",
+   "od": 0.28,
+   "do": 4.35,
+   "ime": "L.P.PE|stabla stubova|I|zid_neopisan",
+   "trouglova": 696,
+   "obuhvat": [
+    -32.63,
+    -58.06,
+    0.28,
+    -16.24,
+    -49.59,
+    4.35
+   ]
+  },
+  {
+   "cvor": "L.P.PE",
+   "deo": "zidovi",
+   "nivo": "H",
+   "gradja": "gips",
+   "linija": "",
+   "izvor": "bez izvora: visina zidova F, G i ostalih prostorija nije u korpusu; 6 m je srednja ručica studija (4,5 / 6 / 8 m, studio/model/stanja-model.mjs)",
+   "od": 0.5,
+   "do": 6,
+   "ime": "L.P.PE|zidovi|H|gips",
+   "trouglova": 259,
+   "obuhvat": [
+    -40.02,
+    -62.98,
+    0.5,
+    -11.29,
+    -44.59,
+    6
+   ]
+  },
+  {
+   "cvor": "L.P.PE",
+   "deo": "zidovi",
+   "nivo": "N",
+   "gradja": "zid_neopisan",
+   "linija": "analogija",
+   "izvor": "R06 p131:26–27 (visine.json V1): sačuvana visina zidova dvorane A je 0,5–1,5 m; za peristil F i ostale prostorije nije objavljena. Uzeta je donja vrednost.",
+   "od": 0,
+   "do": 0.5,
+   "ime": "L.P.PE|zidovi|N|zid_neopisan",
+   "trouglova": 259,
+   "obuhvat": [
+    -40.02,
+    -62.98,
+    0,
+    -11.29,
+    -44.59,
+    0.5
+   ]
+  },
+  {
+   "cvor": "L.U.1",
+   "deo": "stariji kule",
+   "nivo": "H",
+   "gradja": "gips",
+   "linija": "",
+   "izvor": "baza/geometrija.json L.U.1 visine_m.A + B = 8,0 m (L5 procena modela); nema mere u korpusu",
+   "od": 2.2,
+   "do": 8,
+   "ime": "L.U.1|stariji kule|H|gips",
+   "trouglova": 1533,
+   "obuhvat": [
+    -120.36,
+    -122.66,
+    2.2,
+    125.32,
+    95.79,
+    8
+   ]
+  },
+  {
+   "cvor": "L.U.1",
+   "deo": "stariji kule",
+   "nivo": "N",
+   "gradja": "lomljeni_kamen",
+   "linija": "procena",
+   "izvor": "baza/geometrija.json L.U.1 visine_m.A (L5 procena modela); mere očuvane visine nema u kuriranim opažanjima",
+   "od": 0,
+   "do": 2.2,
+   "ime": "L.U.1|stariji kule|N|lomljeni_kamen",
+   "trouglova": 1533,
+   "obuhvat": [
+    -120.36,
+    -122.66,
+    0,
+    125.32,
+    95.79,
+    2.2
+   ]
+  },
+  {
+   "cvor": "L.U.1",
+   "deo": "stariji kurtina",
+   "nivo": "H",
+   "gradja": "gips",
+   "linija": "",
+   "izvor": "baza/geometrija.json L.U.1 visine_m.A + B = 8,0 m (L5 procena modela); nema mere u korpusu",
+   "od": 2.2,
+   "do": 8,
+   "ime": "L.U.1|stariji kurtina|H|gips",
+   "trouglova": 161,
+   "obuhvat": [
+    -111.7,
+    -96.59,
+    2.2,
+    118,
+    91.09,
+    8
+   ]
+  },
+  {
+   "cvor": "L.U.1",
+   "deo": "stariji kurtina",
+   "nivo": "N",
+   "gradja": "lomljeni_kamen",
+   "linija": "procena",
+   "izvor": "baza/geometrija.json L.U.1 visine_m.A (L5 procena modela); mere očuvane visine nema u kuriranim opažanjima",
+   "od": 0,
+   "do": 2.2,
+   "ime": "L.U.1|stariji kurtina|N|lomljeni_kamen",
+   "trouglova": 161,
+   "obuhvat": [
+    -111.7,
+    -96.59,
+    0,
+    118,
+    91.09,
+    2.2
+   ]
+  },
+  {
+   "cvor": "L.U.1",
+   "deo": "stariji stupci",
+   "nivo": "P",
+   "gradja": "otisak",
+   "izvor": "linije premera; R04 p076: stupci starijeg portika bili su porušeni",
+   "od": 0,
+   "do": 0.3,
+   "ime": "L.U.1|stariji stupci|P|otisak",
+   "trouglova": 380,
+   "obuhvat": [
+    -93,
+    -92.58,
+    0,
+    92.14,
+    78.29,
+    0.3
+   ]
+  },
+  {
+   "cvor": "L.U.2",
+   "deo": "kurtina",
+   "nivo": "I",
+   "gradja": "opus_mixtum",
+   "linija": "",
+   "izvor": "R04 p077: šetna staza na vrhu bedema na visini platforme kula, 45 stopa = 30 lakata; R04 p068: 14,10 m",
+   "od": 10,
+   "do": 14.1,
+   "ime": "L.U.2|kurtina|I|opus_mixtum",
+   "trouglova": 496,
+   "obuhvat": [
+    -128.21,
+    -123.89,
+    10,
+    130.8,
+    107,
+    14.1
+   ]
+  },
+  {
+   "cvor": "L.U.2",
+   "deo": "kurtina",
+   "nivo": "N",
+   "gradja": "opus_mixtum",
+   "linija": "uopsteno",
+   "izvor": "R04 p076 (št. 74): odbrambeni zidovi „sačuvani su do visine od oko 10 m“ (otkopana polovina istočne i zapadne strane i ceo južni bedem); R05 s. 9: „zidine i danas mestimično dosežu visinu od 16 m“ (OB-K109)",
+   "od": 0,
+   "do": 10,
+   "ime": "L.U.2|kurtina|N|opus_mixtum",
+   "trouglova": 496,
+   "obuhvat": [
+    -128.21,
+    -123.89,
+    0,
+    130.8,
+    107,
+    10
+   ]
+  },
+  {
+   "cvor": "L.U.2",
+   "deo": "parapet šetne staze",
+   "nivo": "H",
+   "gradja": "gips",
+   "izvor": "R04 p062 (št. 60): sa poslednjeg sprata kula izlazilo se „na šetnu stazu na odbrambenom zidu, koja, oivičena parapetima, postoji na mnogim poznatim primerima“ (isto R06 p035). To je analogija, ne nalaz; visina i debljina nemaju meru.",
+   "od": 14.1,
+   "do": 15.1,
+   "ime": "L.U.2|parapet šetne staze|H|gips",
+   "trouglova": 936,
+   "obuhvat": [
+    -128.21,
+    -123.89,
+    14.1,
+    130.8,
+    107,
+    15.1
+   ]
+  },
+  {
+   "cvor": "L.U.2",
+   "deo": "stupci portika",
+   "nivo": "I",
+   "gradja": "opus_mixtum",
+   "linija": "",
+   "izvor": "R04 p077: visina stubaca 2 modula (modul 5 lakata, lakat 47,2–47,7 cm)",
+   "od": 2.25,
+   "do": 4.74,
+   "ime": "L.U.2|stupci portika|I|opus_mixtum",
+   "trouglova": 3021,
+   "obuhvat": [
+    -118.75,
+    -116.16,
+    2.25,
+    120.12,
+    98.26,
+    4.74
+   ]
+  },
+  {
+   "cvor": "L.U.2",
+   "deo": "stupci portika",
+   "nivo": "N",
+   "gradja": "opus_mixtum",
+   "linija": "uopsteno",
+   "izvor": "R04 p077: „visina očuvanog dela stubaca iznosi 2 do 2,5 m, a izuzetno dostiže i 4,5 m“",
+   "od": 0,
+   "do": 2.25,
+   "ime": "L.U.2|stupci portika|N|opus_mixtum",
+   "trouglova": 3021,
+   "obuhvat": [
+    -118.75,
+    -116.16,
+    0,
+    120.12,
+    98.26,
+    2.25
+   ]
+  },
+  {
+   "cvor": "L.U.IK",
+   "deo": "kapija galerije",
+   "nivo": "I",
+   "gradja": "opus_listatum",
+   "izvor": "R04 p069–p073: dve galerije nad ulazom zapadnih vrata; R04 p072: po plastici nađenoj pred istočnim vratima „i tamo postojale dve galerije“",
+   "od": 6.78,
+   "do": 17.6,
+   "ime": "L.U.IK|kapija galerije|I|opus_listatum",
+   "trouglova": 590,
+   "obuhvat": [
+    109.17,
+    -18.4,
+    6.78,
+    114.79,
+    8.51,
+    17.6
+   ]
+  },
+  {
+   "cvor": "L.U.IK",
+   "deo": "kapija",
+   "nivo": "N",
+   "gradja": "opus_listatum",
+   "linija": "analogija",
+   "izvor": "R04 p068: od fasade zapadnih vrata „sačuvan je donji deo do 6,78 m“",
+   "od": 2.38,
+   "do": 6.78,
+   "sokl_do": 2.23,
+   "sokl_gradja": "tufopescar_kvaderi",
+   "ime": "L.U.IK|kapija luk|N|opus_listatum",
+   "trouglova": 250,
+   "obuhvat": [
+    109.17,
+    -18.4,
+    2.38,
+    114.79,
+    8.51,
+    6.78
+   ]
+  },
+  {
+   "cvor": "L.U.IK",
+   "deo": "kapija",
+   "nivo": "N",
+   "gradja": "opus_listatum",
+   "linija": "analogija",
+   "izvor": "R04 p068: od fasade zapadnih vrata „sačuvan je donji deo do 6,78 m“",
+   "od": 0,
+   "do": 2.38,
+   "sokl_do": 2.23,
+   "sokl_gradja": "tufopescar_kvaderi",
+   "ime": "L.U.IK|kapija|N|opus_listatum",
+   "trouglova": 84,
+   "obuhvat": [
+    109.17,
+    -18.4,
+    0,
+    114.79,
+    8.51,
+    2.38
+   ]
+  },
+  {
+   "cvor": "L.U.IK",
+   "deo": "parapetne ploče galerija",
+   "nivo": "I",
+   "gradja": "beli_krecnjak",
+   "izvor": "R04 p069 (št. 67): baze slobodnih stubova prve galerije imaju „užljebljenja za parapetne ploče na dve naspramne strane“; R04 p070: od parapetnih ploča prve galerije „sačuvani ostaci triju njih (plan XVII)“, a pred istočnim vratima nađene su parapetne ploče „od tufopeščara i belog krečnjaka“; R04 p072: jedna ploča druge galerije „dokumentovana je nađenim fragmentima“. Element je nađen u ulomcima; visina, debljina i položaj u dubini otvora nisu u pročitanim stranama.",
+   "od": 9.5,
+   "do": 15.049999999999999,
+   "ime": "L.U.IK|parapetne ploče galerija|I|beli_krecnjak",
+   "trouglova": 72,
+   "obuhvat": [
+    111.29,
+    -10.32,
+    9.5,
+    112.66,
+    0.86,
+    15.05
+   ]
+  },
+  {
+   "cvor": "L.U.K",
+   "deo": "arkada platforme",
+   "nivo": "I",
+   "gradja": "beli_krecnjak",
+   "izvor": "R04 p068: platforma „spolja otvorena arkadama isklesanim od belog krečnjaka, od kojih su nađeni brojni komadi“; mere otvora 2,7 m i osnog razmaka 2,30 m su sa druge galerije zapadnih vrata (R04 p073), koja je od istog gradiva i profilacije (R04 p069)",
+   "od": 14.1,
+   "do": 17.6,
+   "ime": "L.U.K|arkada platforme|I|beli_krecnjak",
+   "trouglova": 20704,
+   "obuhvat": [
+    -151.21,
+    -148.14,
+    9.1,
+    154.96,
+    128.9,
+    22.6
+   ]
+  },
+  {
+   "cvor": "L.U.K",
+   "deo": "krov kule",
+   "nivo": "H",
+   "gradja": "gips",
+   "izvor": "baza/geometrija.json L.U.K visine_m.C (L5 procena modela); R04 p068: središnji deo kule „po svoj prilici“ viši, nosi drvenu konstrukciju; oblik krova nema tvrdnju",
+   "od": 17.6,
+   "do": 21.1,
+   "ime": "L.U.K|krov kule|H|gips",
+   "trouglova": 487,
+   "obuhvat": [
+    -149.32,
+    -146.02,
+    17.6,
+    153.15,
+    127.02,
+    21.1
+   ]
+  },
+  {
+   "cvor": "L.U.K",
+   "deo": "kule",
+   "nivo": "I",
+   "gradja": "opus_mixtum",
+   "linija": "",
+   "izvor": "R04 p068 (št. 66): platforma na visini od 45 stopa, 14,10 m; RT-003",
+   "od": 6,
+   "do": 14.1,
+   "ime": "L.U.K|kule|I|opus_mixtum",
+   "trouglova": 6719,
+   "obuhvat": [
+    -149.32,
+    -146.02,
+    6,
+    153.15,
+    127.02,
+    14.1
+   ]
+  },
+  {
+   "cvor": "L.U.K",
+   "deo": "kule",
+   "nivo": "N",
+   "gradja": "opus_mixtum",
+   "linija": "donja_granica",
+   "izvor": "OB-K000H (U6_AI_PORTAL): kule mlađeg utvrđenja očuvane preko 6 m visine",
+   "od": 0,
+   "do": 6,
+   "ime": "L.U.K|kule|N|opus_mixtum",
+   "trouglova": 6719,
+   "obuhvat": [
+    -149.32,
+    -146.02,
+    0,
+    153.15,
+    127.02,
+    6
+   ]
+  },
+  {
+   "cvor": "L.U.K",
+   "deo": "parapetne ploče platforme",
+   "nivo": "H",
+   "gradja": "gips",
+   "izvor": "R04 p072 (št. 70): na bazama stubova druge galerije zapadnih vrata „postoje žljebovi za parapetne ploče na dve naspramne strane, po čemu se videlo da je postojao neprekinuti niz otvora“; svodari platforme kula su iste profilacije, nešto viši (isto mesto). Za platformu kula ploče su analogija sa galerijom; visina ploče nije u pročitanim stranama.",
+   "od": 14.1,
+   "do": 15.049999999999999,
+   "ime": "L.U.K|parapetne ploče platforme|H|gips",
+   "trouglova": 4116,
+   "obuhvat": [
+    -149,
+    -145.59,
+    14.1,
+    152.64,
+    126.7,
+    15.05
+   ]
+  },
+  {
+   "cvor": "L.U.ZK",
+   "deo": "kapija galerije",
+   "nivo": "I",
+   "gradja": "opus_listatum",
+   "izvor": "R04 p069–p073: dve galerije nad ulazom zapadnih vrata; R04 p072: po plastici nađenoj pred istočnim vratima „i tamo postojale dve galerije“",
+   "od": 6.78,
+   "do": 17.6,
+   "ime": "L.U.ZK|kapija galerije|I|opus_listatum",
+   "trouglova": 734,
+   "obuhvat": [
+    -115.69,
+    -9.73,
+    6.78,
+    -108.1,
+    17.22,
+    17.6
+   ]
+  },
+  {
+   "cvor": "L.U.ZK",
+   "deo": "kapija",
+   "nivo": "N",
+   "gradja": "opus_listatum",
+   "linija": "analogija",
+   "izvor": "R04 p068: od fasade zapadnih vrata „sačuvan je donji deo do 6,78 m“",
+   "od": 2.38,
+   "do": 6.78,
+   "sokl_do": 2.23,
+   "sokl_gradja": "tufopescar_kvaderi",
+   "ime": "L.U.ZK|kapija luk|N|opus_listatum",
+   "trouglova": 388,
+   "obuhvat": [
+    -115.69,
+    -9.73,
+    2.38,
+    -108.1,
+    17.22,
+    6.78
+   ]
+  },
+  {
+   "cvor": "L.U.ZK",
+   "deo": "kapija",
+   "nivo": "N",
+   "gradja": "opus_listatum",
+   "linija": "analogija",
+   "izvor": "R04 p068: od fasade zapadnih vrata „sačuvan je donji deo do 6,78 m“",
+   "od": 0,
+   "do": 2.38,
+   "sokl_do": 2.23,
+   "sokl_gradja": "tufopescar_kvaderi",
+   "ime": "L.U.ZK|kapija|N|opus_listatum",
+   "trouglova": 154,
+   "obuhvat": [
+    -115.69,
+    -9.73,
+    0,
+    -108.1,
+    17.22,
+    2.38
+   ]
+  },
+  {
+   "cvor": "L.U.ZK",
+   "deo": "parapetne ploče galerija",
+   "nivo": "I",
+   "gradja": "beli_krecnjak",
+   "izvor": "R04 p069 (št. 67): baze slobodnih stubova prve galerije imaju „užljebljenja za parapetne ploče na dve naspramne strane“; R04 p070: od parapetnih ploča prve galerije „sačuvani ostaci triju njih (plan XVII)“, a pred istočnim vratima nađene su parapetne ploče „od tufopeščara i belog krečnjaka“; R04 p072: jedna ploča druge galerije „dokumentovana je nađenim fragmentima“. Element je nađen u ulomcima; visina, debljina i položaj u dubini otvora nisu u pročitanim stranama.",
+   "od": 9.5,
+   "do": 15.049999999999999,
+   "ime": "L.U.ZK|parapetne ploče galerija|I|beli_krecnjak",
+   "trouglova": 72,
+   "obuhvat": [
+    -113.35,
+    -2.24,
+    9.5,
+    -111.89,
+    9.1,
+    15.05
+   ]
+  }
+ ],
+ "javno": true,
+ "napomena_javno": "Javna kopija. Putanje oblika hod/…, blizanac-2/… i baza/… su radni fajlovi autora; u ovom repozitorijumu su samo oni pod v2/, studio/, atlas/ i baza/. Otisci u ulazi_sha256 su otisci radnih fajlova."
+}

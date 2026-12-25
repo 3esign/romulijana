@@ -1,0 +1,112 @@
+/* Romulijana · Hod — šetnja. Ceo ekran je prostor; tekst stoji na ivicama i javlja se kad ga pozoveš.
+   Dva pisma kao na listu: Instrument Serif (naslovi), Plus Jakarta Sans (tekst i brojevi, tabularno). */
+:root { --papir: #ece7da; --tus: #17171a; --tih: #6b675d; --cinober: #e34234; --k: 8px;
+  --senka: 0 1px 2px rgba(0,0,0,.8), 0 0 14px rgba(0,0,0,.5); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color: #fff; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; overscroll-behavior: none; }
+#platno { position: fixed; inset: 0; touch-action: none; }
+#platno canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+
+#nisan { position: fixed; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.55); opacity: .7; pointer-events: none; }
+#palac { position: fixed; width: 112px; height: 112px; margin: -56px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; pointer-events: none; display: none; }
+#palac i { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px; border-radius: 50%; background: rgba(255,255,255,.75); }
+
+#vrh { position: fixed; left: max(16px, env(safe-area-inset-left)); top: max(14px, env(safe-area-inset-top)); display: grid; gap: 2px; max-width: min(52ch, calc(100vw - 32px)); text-shadow: var(--senka); pointer-events: none; }
+#vrh small { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+#vrh b { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; line-height: 1.1; }
+#vrh span { font-size: 13px; line-height: 1.4; }
+
+#opis { position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: calc(76px + env(safe-area-inset-bottom)); display: grid; gap: 2px; max-width: min(46ch, calc(100vw - 32px)); text-shadow: var(--senka); pointer-events: none; transition: opacity 400ms ease-out; }
+#opis.tiho { opacity: 0; }
+#opis b { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 34px; line-height: 1; }
+#opis span { font-size: 13px; line-height: 1.4; }
+#opis i { font-style: normal; font-size: 11px; letter-spacing: .06em; opacity: .85; margin-top: 4px; }
+
+#karta, #teza { position: fixed; right: max(16px, env(safe-area-inset-right)); width: min(40ch, calc(100vw - 32px)); padding: 14px 16px 14px; background: rgba(236,231,218,.94); color: var(--tus); border-top: 2px solid var(--cinober); pointer-events: none; }
+#karta { top: max(14px, env(safe-area-inset-top)); display: grid; gap: 4px; }
+#karta[hidden], #teza[hidden] { display: none; }
+#karta small { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--tih); }
+#karta b { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; line-height: 1.05; }
+#karta span { font-size: 13px; }
+#karta p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.45; color: #3a382f; }
+#karta i { font-style: normal; font-size: 11px; color: var(--tih); margin-top: 4px; }
+#teza { bottom: calc(76px + env(safe-area-inset-bottom)); display: grid; gap: 6px; border-top-color: var(--tus); }
+#teza q { font-family: 'Instrument Serif', serif; font-size: 21px; line-height: 1.2; quotes: '„' '“'; }
+#teza cite { font-style: normal; font-size: 11.5px; color: var(--tih); }
+#teza .mera { font-size: 13px; line-height: 1.45; padding-top: 6px; border-top: 1px solid #bdb7a8; }
+#teza .mera b { color: var(--cinober); font-weight: 600; }
+#teza .ne { font-size: 11.5px; line-height: 1.4; color: var(--tih); }
+
+#traka { display: flex; gap: 6px; position: fixed; left: 0; right: 0; bottom: 0; padding: 10px max(12px, env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0)); }
+#traka button { flex: 0 0 auto; min-width: 48px; min-height: 48px; padding: 0 12px; display: flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.55); background: rgba(20,20,22,.42); color: #fff; font: inherit; font-size: 13px; border-radius: 2px; cursor: pointer; transition: background-color 160ms ease-out, border-color 160ms ease-out; touch-action: manipulation; }
+#traka button b { font-weight: 600; color: #ffb3a8; }
+#traka button.on { background: #fff; color: var(--tus); border-color: #fff; }
+#traka button.on b { color: var(--cinober); }
+#traka button:focus-visible, #kreni:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#traka .st { margin-left: auto; }
+#traka .st em { font-style: normal; opacity: .8; }
+
+body.papir #vrh, body.papir #opis { color: var(--tus); text-shadow: 0 0 10px rgba(240,236,226,.95); }
+body.papir #nisan { background: var(--tus); box-shadow: 0 0 0 1px rgba(255,255,255,.6); }
+
+#ulaz { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; background: rgba(18,18,20,.38); }
+#ulaz[hidden] { display: none; }
+body.ceka #opis, body.ceka #teza, body.ceka #karta, body.ceka #nisan { visibility: hidden; }
+#ulaz .list { width: min(58ch, 100%); padding: 28px 32px 26px; background: var(--papir); color: var(--tus); border-top: 3px solid var(--cinober); max-height: 100%; overflow: auto; }
+#ulaz small { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--tih); }
+#ulaz h1 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 40px; line-height: 1.05; margin: 8px 0 12px; letter-spacing: -.01em; }
+#ulaz .uvod { margin: 0 0 16px; font-size: 14.5px; line-height: 1.5; }
+#ulaz .tasteri { list-style: none; margin: 0 0 20px; padding: 12px 0 0; border-top: 1px solid #bdb7a8; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 13px; }
+#ulaz .tasteri li { display: contents; }
+#ulaz .tasteri kbd { font: inherit; font-weight: 600; white-space: nowrap; }
+#ulaz .tasteri span { color: #3a382f; }
+#kreni { min-height: 48px; padding: 0 28px; border: 0; background: var(--tus); color: #fff; font: inherit; font-size: 15px; font-weight: 600; border-radius: 2px; cursor: pointer; }
+#kreni:hover { background: #000; }
+#ulaz .granica { margin: 16px 0 0; font-size: 12px; line-height: 1.45; color: var(--tih); }
+
+@media (max-width: 700px) {
+  #vrh b { font-size: 21px; } #vrh span { font-size: 12px; }
+  #traka { flex-wrap: wrap; }
+  #traka button[data-m] { flex: 1 0 44px; justify-content: center; padding: 0 6px; }
+  #traka button[data-m] span { display: none; }
+  #traka .st { flex: 1 0 60%; order: 2; justify-content: center; margin-left: 0; }
+  #traka .pt { flex: 1 0 30%; order: 3; justify-content: center; }
+  #opis, #teza { bottom: calc(132px + env(safe-area-inset-bottom)); }
+  #opis b { font-size: 28px; }
+  #karta { top: auto; bottom: calc(132px + env(safe-area-inset-bottom)); }
+  #karta, #teza { right: 16px; left: 16px; width: auto; }
+  /* na uskom ekranu donji deo nosi jedan tekst: upit (pozvan) pre navoda, navod pre opisa stanja */
+  body.ima-kartu #teza, body.ima-kartu #opis, body.ima-tezu #opis { display: none; }
+  #ulaz { padding: 12px; } #ulaz .list { padding: 20px 20px 18px; } #ulaz h1 { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { #traka button, #opis { transition: none; } }
+
+/* uloge, poluge tela i zapis prolaska na ulaznom listu (25.12.2026) */
+#ulaz h2 { margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--tih); }
+#ulaz .uloge { display: grid; gap: 6px; margin: 0 0 18px; }
+#ulaz .uloge button { display: grid; gap: 2px; text-align: left; padding: 9px 12px; min-height: 48px; border: 1px solid #bdb7a8; background: transparent; color: var(--tus); font: inherit; border-radius: 2px; cursor: pointer; }
+#ulaz .uloge button b { font-size: 14.5px; font-weight: 600; }
+#ulaz .uloge button span { font-size: 12px; line-height: 1.35; color: #4a473c; }
+#ulaz .uloge button.on { border-color: var(--tus); box-shadow: inset 3px 0 0 var(--cinober); background: rgba(0,0,0,.04); }
+#ulaz .tasteri { margin-top: 20px; }
+#ulaz .poluge, #ulaz .zapis { margin: 0 0 16px; padding-top: 12px; border-top: 1px solid #bdb7a8; }
+#ulaz .poluge div { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: 13px; }
+#ulaz .poluge div span { flex: 0 0 52px; color: #3a382f; }
+#ulaz .poluge button, #ulaz .zapis button { min-height: 44px; padding: 0 14px; border: 1px solid #bdb7a8; background: transparent; color: var(--tus); font: inherit; font-size: 13px; border-radius: 2px; cursor: pointer; }
+#ulaz .poluge button.on { background: var(--tus); color: #fff; border-color: var(--tus); }
+#ulaz .zapis p { margin: 0 0 10px; font-size: 12.5px; line-height: 1.45; color: #3a382f; }
+#ulaz .zapis i { margin-left: 10px; font-style: normal; font-size: 12px; color: var(--tih); }
+#ulaz button:focus-visible { outline: 2px solid var(--tus); outline-offset: 2px; }
+#traka .mn { margin-left: 6px; }
+#teza cite + span { display: block; margin-top: 6px; }
+@media (max-width: 700px) {
+  /* na dodiru nema tastature: slova prečica se ne pišu, a šest stanja nose imena */
+  #traka button[data-m] { flex-direction: column; gap: 1px; min-height: 48px; }
+  #traka button[data-m] span { display: block; font-size: 9.5px; letter-spacing: .01em; opacity: .9; }
+  #traka .st b, #traka .pt b, #traka .mn b { display: none; }
+  #traka .st { flex: 1 0 100%; order: 2; }
+  #traka .pt { flex: 1 0 40%; order: 3; }
+  #traka .mn { flex: 1 0 40%; order: 4; justify-content: center; margin-left: 0; }
+  #opis, #teza { bottom: calc(184px + env(safe-area-inset-bottom)); }
+  #karta { bottom: calc(184px + env(safe-area-inset-bottom)); }
+}

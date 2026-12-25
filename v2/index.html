@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Felix Romuliana · Hod (v2)</title>
+<style>#ulaz .javno { margin: 10px 0 0; font-size: 12px; line-height: 1.45; color: var(--tih); } #ulaz .javno a { color: inherit; font-weight: 600; }</style>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="hod.css">
+<link rel="icon" href="data:,">
+<script type="importmap">{ "imports": { "three": "../atlas/vendor/three/build/three.module.js", "three/addons/": "../atlas/vendor/three/addons/" } }</script>
+</head>
+<body class="ceka">
+<div id="platno"></div>
+<div id="nisan" aria-hidden="true"></div>
+<div id="palac" aria-hidden="true"><i></i></div>
+<header id="vrh"><small></small><b></b><span></span></header>
+<aside id="karta" hidden></aside>
+<section id="teza" hidden></section>
+<div id="opis"></div>
+<nav id="traka"></nav>
+<div id="ulaz">
+  <div class="list">
+    <small>Romulijana · Hod</small>
+    <h1></h1>
+    <p class="uvod"></p>
+    <div class="uloge"></div>
+    <button id="kreni" type="button"></button>
+    <ul class="tasteri"></ul>
+    <div class="poluge"></div>
+    <div class="zapis"></div>
+    <p class="granica"></p>
+    <p class="javno" id="javno"></p>
+  </div>
+</div>
+<script>document.getElementById('javno').innerHTML = new URLSearchParams(location.search).get('j') === 'en' ? "Version 2, work in progress (2026-12-25). The bodies are derived from drawings of the Republic Institute for the Protection of Cultural Monuments (plans published as R04 Plan V, VI and XXXIV); rights in the drawings remain with their holder, published with permission. Poturak · Končarević · Popović. <a href=\"../studio/?jezik=en\">Studio (v1)</a> · <a href=\"../atlas/\">Atlas</a>" : "Verzija 2, radna (25.12.2026.). Tela su izvedena iz crteža Republičkog zavoda za zaštitu spomenika kulture (planovi objavljeni kao R04 Plan V, VI i XXXIV); prava na crtež ostaju kod nosioca, objavljeno uz dozvolu. Poturak · Končarević · Popović. <a href=\"../studio/\">Studio (v1)</a> · <a href=\"../atlas/\">Atlas</a>";</script>
+<script type="module" src="hod.js"></script>
+</body>
+</html>

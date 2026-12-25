@@ -456,6 +456,7 @@ function crtajBar() {
   <button class="btn" data-pogl="otvoreno">${L('Otvoreno', 'Open')} (${B.otvorenih})</button>
   <button class="btn st-izl-btn" id="st-izl-start">${L('Izlaganje ▸', 'Presentation ▸')}</button>
   <span class="st-broj">${B.tvrdnji} ${L('tvrdnji', 'claims')} · ${B.dokaza} ${L('dokaza', 'pieces of evidence')} · ${B.izvora} ${L('izvora', 'sources')}</span>
+  <a class="btn st-v2" href="../v2/${JEZIK.en ? '?j=en' : ''}" title="${L('Nova verzija: hod u visini oka od istočne kapije do Velikog hrama i Palate I', 'New version: a walk at eye level from the east gate to the large temple and Palace I')}">${L('Hod · v2 ↗', 'Walk · v2 ↗')}</a>
   <button class="btn st-jezik" id="st-jezik" lang="${JEZIK.en ? 'sr' : 'en'}" title="${L('English: naslovi, koraci izlaganja i čitanja; navodi ostaju na jeziku izvora', 'Srpski: merodavan tekst studija')}">${JEZIK.en ? 'SR' : 'EN'}</button>
   <button class="btn" id="st-alati" aria-pressed="${!sazeto}" title="${L('Razmera, faze, nivoi, planovi, geofizika, šetnja i ostali alati atlasa', 'Scale, phases, levels, plans, geophysics, walk and the other atlas tools (in Serbian)')}">${L('Alati atlasa', 'Atlas tools')} ${sazeto ? '▾' : '▴'}</button>`;
   bar.querySelectorAll('[data-pogl]').forEach(b => { b.onclick = () => poglavlje(b.dataset.pogl); b.classList.toggle('active', b.dataset.pogl === ST.poglavlje); });

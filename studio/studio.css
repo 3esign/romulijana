@@ -133,3 +133,6 @@ body.st-izlaganje #hud-bottom-left { display: none; }
 /* izbor jezika i napomena o prevodu */
 #st-bar .st-jezik { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; min-width: 38px; }
 .st-prevod { border-top: 1px dashed var(--border); padding-top: 6px; margin-top: 8px; font-style: italic; }
+
+/* javna verzija: veza ka Hodu (v2) */
+#st-bar .st-v2 { text-decoration: none; border-color: var(--accent); color: var(--accent); white-space: nowrap; }

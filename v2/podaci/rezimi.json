@@ -1,0 +1,1149 @@
+{
+ "schema": "romulijana/hod-rezimi/v1",
+ "javno": true,
+ "napomena_javno": "Javna kopija. Putanje oblika hod/…, blizanac-2/… i baza/… su radni fajlovi autora; u ovom repozitorijumu su samo oni pod v2/, studio/, atlas/ i baza/. Otisci u ulazi_sha256 su otisci radnih fajlova.",
+ "sta_je_sta": "Svi brojevi vidljivosti i puta su račun nad modelom (sloj studio_ogled, nivo L4), ne nalaz sa terena ni opažaj istorijskog posmatrača. Nalaz su samo mere iz premera i tvrdnje baze na koje se pozivamo po id-ju.",
+ "teze": [
+  {
+   "id": "T01",
+   "pojam": "prag kao zona",
+   "delo": "W. Benjamin, The Arcades Project, prev. H. Eiland i K. McLaughlin, Belknap/Harvard 1999",
+   "mesto": "O2a,1",
+   "strana": "494",
+   "citano": "lokalni PDF sa tekstnim slojem",
+   "navod": "The threshold must be carefully distinguished from the boundary. A Schwelle <threshold> is a zone.",
+   "tvrdi": "Prag nije linija nego pojas u kome se nešto menja; reč nosi i tektonski i ceremonijalni kontekst.",
+   "vrsta_u_izvoru": "racunljivo",
+   "prostorni_element": [
+    {
+     "vrsta": "vrata",
+     "id": "D/F zapad",
+     "sirina_m": 1.75
+    },
+    {
+     "vrsta": "vrata",
+     "id": "D/F istok",
+     "sirina_m": 1.22
+    },
+    {
+     "vrsta": "prag",
+     "id": "F/G prag",
+     "sirina_m": 3.32
+    },
+    {
+     "vrsta": "cvor",
+     "id": "L.U.IK",
+     "debljina_kurtine_m": 3.7,
+     "razmak_kula_m": 6.99
+    }
+   ],
+   "opazaj": {
+    "velicina": "dubina zone praga",
+    "jedinica": "m",
+    "kako": "debljina zida + dubina trema ili predvorja do sledeće ivice (stilobat, lice unutrašnjeg zida)"
+   },
+   "racuna_se_danas": {
+    "stanje": "delom",
+    "gde": "studio/podloga/palata-i.json vrata[].sirina; studio/model/visine.json V18; mlađi bedem sa ključnog plana Zavoda (R04 Plan V) debljina",
+    "vrednost": "širine 1.75 / 1.22 / 3.32 m; dubina trema 3.58 m; kurtina 3.7 m. Zbir „dubina zone“ nije zapisan ni za jedan prag."
+   },
+   "ne_moze_da_tvrdi": "Benjamin govori o modernom iskustvu i o etimologiji nemačke reči. Iz toga ne sledi šta je posetilac iz 311. doživeo na pragu. Geometrijska vidljivost nije opažanje ni doživljaj; opis susreta sa spomenikom svedoči o današnjem posmatraču (T19, T28), a savremene kategorije nisu rimski način gledanja (T29).",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T02",
+   "pojam": "tektonski i ceremonijalni kontekst praga",
+   "delo": "W. Benjamin, The Arcades Project, prev. H. Eiland i K. McLaughlin, Belknap/Harvard 1999",
+   "mesto": "O2a,1",
+   "strana": "494",
+   "citano": "lokalni PDF sa tekstnim slojem",
+   "navod": "it is necessary to keep in mind the immediate tectonic and ceremonial context which has brought the word to its …",
+   "tvrdi": "Značenje praga dolazi iz građenja i iz obreda zajedno.",
+   "vrsta_u_izvoru": "pokazivo",
+   "prostorni_element": [
+    {
+     "vrsta": "prag",
+     "id": "F/G prag"
+    },
+    {
+     "vrsta": "ceremonija",
+     "id": "C2"
+    }
+   ],
+   "opazaj": {
+    "velicina": "popunjenost dve kolone praga",
+    "jedinica": "broj redova sa izvorom",
+    "kako": "tektonska kolona: mere praga iz premera; ceremonijalna kolona: tvrdnje baze o obredu na tom pragu"
+   },
+   "racuna_se_danas": {
+    "stanje": "da",
+    "gde": "blizanac-2/izvor/sadrzaj.json ceremonije[C2].literatura, ne_znamo_sr",
+    "vrednost": "ceremonijalna kolona: 0 izvora baze („Ceremonijal Palate I ne potvrđuje nijedan izvor u bazi“)"
+   },
+   "ne_moze_da_tvrdi": "Ceremonijal Palate I nije potvrđen nijednim izvorom u bazi; tektonska kolona ne sme da popuni ceremonijalnu. Geometrijska vidljivost nije opažanje ni doživljaj; opis susreta sa spomenikom svedoči o današnjem posmatraču (T19, T28), a savremene kategorije nisu rimski način gledanja (T29).",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T03",
+   "pojam": "trag i aura",
+   "delo": "W. Benjamin, The Arcades Project, prev. H. Eiland i K. McLaughlin, Belknap/Harvard 1999",
+   "mesto": "M16a,4",
+   "strana": "447",
+   "citano": "lokalni PDF sa tekstnim slojem",
+   "navod": "The trace is appearance of a nearness, however far removed the thing that left it behind may be. The aura …",
+   "tvrdi": "Trag približava ono što je daleko; aura udaljava ono što je blizu.",
+   "vrsta_u_izvoru": "pokazivo",
+   "prostorni_element": [
+    {
+     "vrsta": "cvor",
+     "id": "L.P.PE"
+    },
+    {
+     "vrsta": "telo",
+     "id": "svako telo ispod linije nalaza"
+    }
+   ],
+   "opazaj": {
+    "velicina": "udeo nađenog u onome što se vidi",
+    "jedinica": "udeo površine kadra (0–1)",
+    "kako": "površine sa nivoom „nađeno“ prema svim površinama tela u kadru; traži nova tela sa nivoom po delu"
+   },
+   "racuna_se_danas": {
+    "stanje": "ne",
+    "gde": null,
+    "vrednost": "visine sloja A postoje u baza/geometrija.json, ali su procena modela; nivo po delu tela uvodi ugovor matrice"
+   },
+   "ne_moze_da_tvrdi": "Ovo je pojmovni par, ne klasifikacija dokaza. Nivo znanja (L1–L5) i dalje dodeljuje matrica građe. Geometrijska vidljivost nije opažanje ni doživljaj; opis susreta sa spomenikom svedoči o današnjem posmatraču (T19, T28), a savremene kategorije nisu rimski način gledanja (T29).",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T04",
+   "pojam": "istorijski indeks",
+   "delo": "W. Benjamin, The Arcades Project, prev. H. Eiland i K. McLaughlin, Belknap/Harvard 1999",
+   "mesto": "N3,1",
+   "strana": "462",
+   "citano": "lokalni PDF sa tekstnim slojem",
+   "navod": "For the historical index of the images not only says that they belong to a particular time; it says, above …",
+   "tvrdi": "Slika prošlosti pripada svom vremenu i postaje čitljiva tek u jednom kasnijem.",
+   "vrsta_u_izvoru": "pokazivo",
+   "prostorni_element": [
+    {
+     "vrsta": "zapis",
+     "id": "zapis_prolaska.zaglavlje"
+    }
+   ],
+   "opazaj": null,
+   "razlog_bez_opazaja": "nije opažaj nego oznaka zapisa: svaki iskaz nosi vreme na koje se odnosi i vreme (verziju scene) u kome je postao čitljiv. Preuzeto u zapis_prolaska.zaglavlje.",
+   "racuna_se_danas": {
+    "stanje": "nije_primenljivo"
+   },
+   "ne_moze_da_tvrdi": "Benjamin govori o slikama u istorijskom saznanju, ne o opažanju. Isti fragment izričito se odvaja od fenomenologije.",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T05",
+   "pojam": "konstelacija",
+   "delo": "W. Benjamin, The Arcades Project, prev. H. Eiland i K. McLaughlin, Belknap/Harvard 1999",
+   "mesto": "N2a,3",
+   "strana": "462",
+   "citano": "lokalni PDF sa tekstnim slojem",
+   "navod": "image is that wherein what has been comes together in a flash with the now to form a constellation.",
+   "tvrdi": "Slika je mesto gde se ono što je bilo i sada sklapaju odjednom.",
+   "vrsta_u_izvoru": "pokazivo",
+   "prostorni_element": [
+    {
+     "vrsta": "prag",
+     "id": "F/G prag"
+    }
+   ],
+   "opazaj": {
+    "velicina": "odnos sačuvane i pretpostavljene visine na istom mestu",
+    "jedinica": "m prema m",
+    "kako": "visina nađenog (plinta) i visina hipoteze (trem) čitane na istom pragu, bez prelaza"
+   },
+   "racuna_se_danas": {
+    "stanje": "delom",
+    "gde": "studio/model/visine.json V12, V18",
+    "vrednost": "0.335 m (plinte II i III pred G) prema 3.58 m (niži stub sa plintom, kapitelom i gredom = dubina trema); odnos nije zapisan kao podatak"
+   },
+   "ne_moze_da_tvrdi": "Isti fragment kaže da se dijalektičke slike sreću u jeziku. Montaža u 3D modelu je analogija, ne primena. Geometrijska vidljivost nije opažanje ni doživljaj; opis susreta sa spomenikom svedoči o današnjem posmatraču (T19, T28), a savremene kategorije nisu rimski način gledanja (T29).",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T06",
+   "pojam": "montaža kao metod",
+   "delo": "W. Benjamin, The Arcades Project, prev. H. Eiland i K. McLaughlin, Belknap/Harvard 1999",
+   "mesto": "N1a,8",
+   "strana": "460",
+   "citano": "lokalni PDF sa tekstnim slojem",
+   "navod": "Method of this project: literary montage. I needn't say anything. Merely show.",
+   "tvrdi": "Argument se gradi ređanjem građe, bez tumačenja koje je prekriva.",
+   "vrsta_u_izvoru": "pokazivo",
+   "prostorni_element": [
+    {
+     "vrsta": "put",
+     "id": "ceo put"
+    }
+   ],
+   "opazaj": null,
+   "razlog_bez_opazaja": "način izlaganja, ne veličina: kadar nosi navod, redove građe i status. Izbor kadrova se beleži u zapisu prolaska (ušlo u kadar).",
+   "racuna_se_danas": {
+    "stanje": "nije_primenljivo"
+   },
+   "ne_moze_da_tvrdi": "To je način izlaganja, ne dokaz. Izbor kadrova je tumačenje i mora biti naveden.",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T07",
+   "pojam": "istovremenost u jednoj prostoriji",
+   "delo": "W. Benjamin, The Arcades Project, prev. H. Eiland i K. McLaughlin, Belknap/Harvard 1999",
+   "mesto": "M1a,3",
+   "strana": "418",
+   "citano": "lokalni PDF sa tekstnim slojem",
+   "navod": "everything potentially taking place in this one single room is perceived simultaneously.",
+   "tvrdi": "U jednom prostoru se odjednom opaža sve što se u njemu moglo dogoditi.",
+   "vrsta_u_izvoru": "pokazivo",
+   "prostorni_element": [
+    {
+     "vrsta": "cvor",
+     "id": "L.P.1"
+    },
+    {
+     "vrsta": "cvor",
+     "id": "L.HR"
+    }
+   ],
+   "opazaj": {
+    "velicina": "broj faza na istom mestu",
+    "jedinica": "broj",
+    "kako": "dužina polja faze[] čvora u matrici"
+   },
+   "racuna_se_danas": {
+    "stanje": "da",
+    "gde": "blizanac-2/podaci/v2.json matrica.cvorovi[].faze",
+    "vrednost": "15 od 27 čvorova nosi više od jedne faze"
+   },
+   "ne_moze_da_tvrdi": "Opis je šetačevog iskustva u Parizu XIX veka. Faze Palate I na ovom putu nisu razdvojene po visini. Geometrijska vidljivost nije opažanje ni doživljaj; opis susreta sa spomenikom svedoči o današnjem posmatraču (T19, T28), a savremene kategorije nisu rimski način gledanja (T29).",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T08",
+   "pojam": "raz-daljenje (Ent-fernung)",
+   "delo": "M. Heidegger, Being and Time, prev. J. Macquarrie i E. Robinson, Blackwell 1962",
+   "mesto": "§23, H. 105",
+   "strana": "139",
+   "citano": "lokalni PDF sa tekstnim slojem",
+   "navod": "\"De-severing\" amounts to making the farness vanish—that is, making the remoteness of something disappear, bringing it close.",
+   "tvrdi": "Blizina je nešto što čovek čini, a ne rastojanje koje zatiče.",
+   "vrsta_u_izvoru": "racunljivo",
+   "prostorni_element": [
+    {
+     "vrsta": "put",
+     "id": "IK>c2"
+    },
+    {
+     "vrsta": "put",
+     "id": "IK>p4"
+    },
+    {
+     "vrsta": "vrata",
+     "id": "16/F"
+    }
+   ],
+   "opazaj": {
+    "velicina": "trošak dolaska prema pravoj liniji",
+    "jedinica": "m prema m (i broj pragova, skretanja, stepenika)",
+    "kako": "put.m / put.prava_m; pragovi i stepenici se broje na mreži prolaza"
+   },
+   "racuna_se_danas": {
+    "stanje": "delom",
+    "gde": "blizanac-2/racun/stajalista.json put (kolone m, prava_m)",
+    "vrednost": "IK>c2 243.9 prema 167.8 m; IK>p4 226.8 prema 149.5 m. Broj pragova i skretanja za ceo kompleks nije u računu."
+   },
+   "ne_moze_da_tvrdi": "Raz-daljenje je egzistencijal, ne mera. Svaki broj koji ga zamenjuje ponovo ga pretvara u rastojanje; model daje analogiju. Geometrijska vidljivost nije opažanje ni doživljaj; opis susreta sa spomenikom svedoči o današnjem posmatraču (T19, T28), a savremene kategorije nisu rimski način gledanja (T29).",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T09",
+   "pojam": "težak put je duži",
+   "delo": "M. Heidegger, Being and Time, prev. J. Macquarrie i E. Robinson, Blackwell 1962",
+   "mesto": "§23, H. 106",
+   "strana": "140–141",
+   "citano": "lokalni PDF sa tekstnim slojem",
+   "navod": "A pathway which is long 'Objectively' can be much shorter than one which is 'Objectively' shorter still but which is …",
+   "tvrdi": "Dužina puta zavisi od toga kako se njime ide.",
+   "vrsta_u_izvoru": "racunljivo",
+   "prostorni_element": [
+    {
+     "vrsta": "put",
+     "id": "IK>p1"
+    },
+    {
+     "vrsta": "vrata",
+     "id": "D/F istok"
+    }
+   ],
+   "opazaj": {
+    "velicina": "tvrdoća puta",
+    "jedinica": "m uspona i pada; broj stepenika",
+    "kako": "put.uspon_m i put.pad_m po reljefu; stepenici se samo broje"
+   },
+   "racuna_se_danas": {
+    "stanje": "delom",
+    "gde": "blizanac-2/racun/stajalista.json put (kolone uspon_m, pad_m)",
+    "vrednost": "IK>p1: 1118.3 m sa 54.8 m uspona i 6.4 m pada. Visine stepenika nisu date nigde (granica teze)."
+   },
+   "ne_moze_da_tvrdi": "Visina stepenika na prelazima nije data nigde (K25); težinu puta ne možemo izmeriti, samo prebrojati. Geometrijska vidljivost nije opažanje ni doživljaj; opis susreta sa spomenikom svedoči o današnjem posmatraču (T19, T28), a savremene kategorije nisu rimski način gledanja (T29).",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T10",
+   "pojam": "mera nije blizina",
+   "delo": "M. Heidegger, Being and Time, prev. J. Macquarrie i E. Robinson, Blackwell 1962",
+   "mesto": "§23, H. 106",
+   "strana": "141",
+   "citano": "lokalni PDF sa tekstnim slojem",
+   "navod": "The Objective distances of Things present-at-hand do not coincide with the remoteness and closeness of what is ready-to-hand within-the-world.",
+   "tvrdi": "Izmerena rastojanja i blizina u upotrebi nisu isto.",
+   "vrsta_u_izvoru": "pokazivo",
+   "prostorni_element": [
+    {
+     "vrsta": "put",
+     "id": "svi putevi IK>*"
+    }
+   ],
+   "opazaj": {
+    "velicina": "razlika metarskog i pređenog",
+    "jedinica": "m",
+    "kako": "put.m − put.prava_m, prikazano uz svaku preuređenu osnovu (kočnica za T08 i T09)"
+   },
+   "racuna_se_danas": {
+    "stanje": "da",
+    "gde": "blizanac-2/racun/stajalista.json put",
+    "vrednost": "najveća razlika na IK>p4 77.3 m, IK>c2 76.1 m"
+   },
+   "ne_moze_da_tvrdi": "Hajdeger opisuje svakodnevno baratanje stvarima, ne dvorski prostor kome se pristupa po dozvoli. Geometrijska vidljivost nije opažanje ni doživljaj; opis susreta sa spomenikom svedoči o današnjem posmatraču (T19, T28), a savremene kategorije nisu rimski način gledanja (T29).",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T11",
+   "pojam": "granica kao početak",
+   "delo": "M. Heidegger, Poetry, Language, Thought, prev. A. Hofstadter, Perennial Classics 2001 (fajl je imenovan 1971, paginacija je izdanja 2001)",
+   "mesto": "Building Dwelling Thinking",
+   "strana": "152",
+   "citano": "lokalni PDF sa tekstnim slojem",
+   "navod": "A boundary is not that at which something stops but, as the Greeks recognized, the boundary is that from which …",
+   "tvrdi": "Od granice nešto počinje da bude prisutno.",
+   "vrsta_u_izvoru": "pokazivo",
+   "prostorni_element": [
+    {
+     "vrsta": "ivica",
+     "id": "stilobat peristila F"
+    }
+   ],
+   "opazaj": null,
+   "razlog_bez_opazaja": "ontološka tvrdnja; daje samo redosled crtanja (prvo ivica). Spor sa T01 ostaje zapisan: Benjamin razdvaja prag od granice, Hajdeger granicu čita kao početak.",
+   "racuna_se_danas": {
+    "stanje": "nije_primenljivo"
+   },
+   "ne_moze_da_tvrdi": "Tvrdnja je ontološka, ne opažajna. Uz T01 daje spor koji treba zadržati: Benjamin razdvaja prag od granice, Hajdeger granicu čita kao početak.",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T12",
+   "pojam": "mesto nastaje građevinom",
+   "delo": "M. Heidegger, Poetry, Language, Thought, prev. A. Hofstadter, Perennial Classics 2001 (fajl je imenovan 1971, paginacija je izdanja 2001)",
+   "mesto": "Building Dwelling Thinking",
+   "strana": "150",
+   "citano": "lokalni PDF sa tekstnim slojem",
+   "navod": "It does not just connect banks that are already there. The banks emerge as banks only as the bridge crosses …",
+   "tvrdi": "Građevina ne spaja već postojeća mesta, nego ih tek čini mestima.",
+   "vrsta_u_izvoru": "racunljivo",
+   "prostorni_element": [
+    {
+     "vrsta": "cvor",
+     "id": "L.P.PE"
+    },
+    {
+     "vrsta": "cvor",
+     "id": "L.U.1"
+    }
+   ],
+   "opazaj": {
+    "velicina": "povezanost sa telom i bez njega",
+    "jedinica": "m puta; broj dostupnih mesta",
+    "kako": "isti put računat sa telom i bez njega; razlika dužine i dostupnosti"
+   },
+   "racuna_se_danas": {
+    "stanje": "delom",
+    "gde": "blizanac-2/racun/stajalista.json stanice[].put.sa_starijim_m",
+    "vrednost": "sa starijim bedemom h3 118.9 → 128.2 m, k1 110.6 → 113 m. Mreža sa peristilom F i bez njega nije u ovom računu."
+   },
+   "ne_moze_da_tvrdi": "Primer je most u pejzažu i deo učenja o četvorstvu. Povezanost u mreži je naš prevod, ne Hajdegerov pojam. Geometrijska vidljivost nije opažanje ni doživljaj; opis susreta sa spomenikom svedoči o današnjem posmatraču (T19, T28), a savremene kategorije nisu rimski način gledanja (T29).",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T13",
+   "pojam": "prostor iz mesta",
+   "delo": "M. Heidegger, Poetry, Language, Thought, prev. A. Hofstadter, Perennial Classics 2001 (fajl je imenovan 1971, paginacija je izdanja 2001)",
+   "mesto": "Building Dwelling Thinking",
+   "strana": "152",
+   "citano": "lokalni PDF sa tekstnim slojem",
+   "navod": "spaces receive their being from locations and not from \"space.\"",
+   "tvrdi": "Prostori potiču od mesta, a ne od apstraktnog prostora.",
+   "vrsta_u_izvoru": "samo tumacenje",
+   "prostorni_element": [
+    {
+     "vrsta": "put",
+     "id": "ceo put"
+    }
+   ],
+   "opazaj": null,
+   "razlog_bez_opazaja": "ne daje nijednu meru (granica u izvoru); služi kao pravilo redosleda gradnje scene od mesta i pragova.",
+   "racuna_se_danas": {
+    "stanje": "nije_primenljivo"
+   },
+   "ne_moze_da_tvrdi": "Ne daje nijednu meru; služi kao pravilo redosleda izgradnje scene.",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T14",
+   "pojam": "hram daje stvarima lik",
+   "delo": "M. Heidegger, Poetry, Language, Thought, prev. A. Hofstadter, Perennial Classics 2001 (fajl je imenovan 1971, paginacija je izdanja 2001)",
+   "mesto": "The Origin of the Work of Art",
+   "strana": "42",
+   "citano": "lokalni PDF sa tekstnim slojem",
+   "navod": "The temple, in its standing there, first gives to things their look and to men their outlook on themselves.",
+   "tvrdi": "Građevina određuje kako se vidi ono oko nje.",
+   "vrsta_u_izvoru": "samo tumacenje",
+   "prostorni_element": [
+    {
+     "vrsta": "cvor",
+     "id": "L.H.V"
+    },
+    {
+     "vrsta": "stajaliste",
+     "id": "h1"
+    },
+    {
+     "vrsta": "stajaliste",
+     "id": "c1"
+    },
+    {
+     "vrsta": "stajaliste",
+     "id": "k1"
+    }
+   ],
+   "opazaj": {
+    "velicina": "udeo vidljivog tela hrama i žrtvenika sa prilaza",
+    "jedinica": "udeo (0–1); ugaona visina u stepenima",
+    "kako": "zraci od oka do tačaka cilja kroz tela modela, u 54 odnosno 27 varijanti"
+   },
+   "racuna_se_danas": {
+    "stanje": "da",
+    "gde": "blizanac-2/racun/stajalista.json stanice[h1|c1|k1|h2|k2|k3].vid",
+    "vrednost": "h1: 0.956 (sa starijim bedemom 0), daljina 86.8 m, 2.72°; žrtvenik: c1 0.538, k1 0.5 [0.365–0.692], h2 0.769, k2 0, k3 0"
+   },
+   "ne_moze_da_tvrdi": "Grčki hram kao primer istine u umetničkom delu; ne govori o vidljivosti u geometrijskom smislu. Geometrijska vidljivost nije opažanje ni doživljaj; opis susreta sa spomenikom svedoči o današnjem posmatraču (T19, T28), a savremene kategorije nisu rimski način gledanja (T29).",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T15",
+   "pojam": "dubina kao osa kretanja",
+   "delo": "A. Schmarsow, Das Wesen der architektonischen Schöpfung, Leipzig: Hiersemann 1894 (predavanje 8.11.1893)",
+   "mesto": "bez paginacije u prepisu",
+   "strana": "—",
+   "citano": "javni prepis celog teksta (cloud-cuckoo.net), bez paginacije",
+   "navod": "die wichtigste Ausdehnung für das eigentliche Raumgebilde vielmehr die Richtung unserer freien Bewegung, also nach vorwärts, und zugleich unsers Blickes, …",
+   "tvrdi": "Najvažnija mera prostora je pravac slobodnog kretanja i pogleda napred, to jest dubina.",
+   "vrsta_u_izvoru": "racunljivo",
+   "prostorni_element": [
+    {
+     "vrsta": "osa",
+     "id": "kapije"
+    },
+    {
+     "vrsta": "stajaliste",
+     "id": "h1"
+    }
+   ],
+   "opazaj": {
+    "velicina": "slobodna dužina u pravcu ulaska",
+    "jedinica": "m",
+    "kako": "od praga u pravcu kretanja do prvog tela; jedna vrednost po vratima"
+   },
+   "racuna_se_danas": {
+    "stanje": "delom",
+    "gde": "blizanac-2/podaci/v2.json ose[kapije]; blizanac-2/racun/stajalista.json stanice[h1].vid.daljina_m",
+    "vrednost": "osa kapija 236.1 m, azimut 88.54° ± 1.7°; sa praga do tela hrama 86.8 m. Slobodna dužina po vratima nije računata."
+   },
+   "ne_moze_da_tvrdi": "Polazi od jednog uspravnog tela i psihologije s kraja XIX veka; nema istorijskog posmatrača. Prepis je javan, strana originala nije utvrđena. Geometrijska vidljivost nije opažanje ni doživljaj; opis susreta sa spomenikom svedoči o današnjem posmatraču (T19, T28), a savremene kategorije nisu rimski način gledanja (T29).",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T16",
+   "pojam": "pogled od ulaza do oltara",
+   "delo": "A. Schmarsow, Das Wesen der architektonischen Schöpfung, Leipzig: Hiersemann 1894 (predavanje 8.11.1893)",
+   "mesto": "bez paginacije u prepisu",
+   "strana": "—",
+   "citano": "javni prepis celog teksta (cloud-cuckoo.net), bez paginacije",
+   "navod": "Ausbildung des perspektivischen Durchblicks vom Eintritt bis zum Hochaltar im Chore.",
+   "tvrdi": "Gde preovlađuje dubina, karakter građevine je u pogledu od ulaza do cilja u dnu.",
+   "vrsta_u_izvoru": "racunljivo",
+   "prostorni_element": [
+    {
+     "vrsta": "stajaliste",
+     "id": "p5"
+    },
+    {
+     "vrsta": "stajaliste",
+     "id": "p6"
+    },
+    {
+     "vrsta": "cvor",
+     "id": "L.P.AU"
+    }
+   ],
+   "opazaj": {
+    "velicina": "udeo cilja u dnu vidljiv sa ulaza",
+    "jedinica": "udeo (0–1)",
+    "kako": "zraci od oka na pragu do luka apside"
+   },
+   "racuna_se_danas": {
+    "stanje": "da",
+    "gde": "blizanac-2/racun/stajalista.json stanice[p5|p6].vid",
+    "vrednost": "luk apside G: sa praga F/G 0.75, iz dvorane 0.813 (zaklanja zid Palate I)"
+   },
+   "ne_moze_da_tvrdi": "Schmarsow govori o zapadnoj bazilici. Na platformu niše u D se po R06 nije penjalo; šta je u niši stajalo nije potvrđeno. Geometrijska vidljivost nije opažanje ni doživljaj; opis susreta sa spomenikom svedoči o današnjem posmatraču (T19, T28), a savremene kategorije nisu rimski način gledanja (T29).",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T17",
+   "pojam": "arhitektura kao oblikovanje prostora",
+   "delo": "A. Schmarsow, Das Wesen der architektonischen Schöpfung, Leipzig: Hiersemann 1894 (predavanje 8.11.1893)",
+   "mesto": "bez paginacije u prepisu",
+   "strana": "—",
+   "citano": "javni prepis celog teksta (cloud-cuckoo.net), bez paginacije",
+   "navod": "Die Architektur ist also Raumgestalterin nach den Idealformen der menschlichen Raumanschauung.",
+   "tvrdi": "Predmet arhitekture je prostor, a ne zid.",
+   "vrsta_u_izvoru": "racunljivo",
+   "prostorni_element": [
+    {
+     "vrsta": "cvor",
+     "id": "L.P.PE (trem F)"
+    }
+   ],
+   "opazaj": {
+    "velicina": "zapremina vazduha prostorije",
+    "jedinica": "m³",
+    "kako": "površina osnove × visina iz izvora"
+   },
+   "racuna_se_danas": {
+    "stanje": "ne",
+    "gde": "studio/model/visine.json bez_izvora",
+    "vrednost": "visinu iz izvora ima samo trem F (3.58 m); bez izvora: 6 stavki"
+   },
+   "ne_moze_da_tvrdi": "Na ovom putu visinu iz izvora ima samo trem F (3,4–3,6 m). Zapremine D i G ostaju ručica. Geometrijska vidljivost nije opažanje ni doživljaj; opis susreta sa spomenikom svedoči o današnjem posmatraču (T19, T28), a savremene kategorije nisu rimski način gledanja (T29).",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T18",
+   "pojam": "izovista",
+   "delo": "M. L. Benedikt, To take hold of space: isovists and isovist fields, Environment and Planning B 6(1), 1979, 47–65",
+   "mesto": "sažetak",
+   "strana": "47",
+   "citano": "samo sažetak (EconPapers zapis); pun tekst zatvoren (Semantic Scholar: status CLOSED, 22.12.2026)",
+   "navod": "An isovist is the set of all points visible from a given vantage point in space and with respect to …",
+   "tvrdi": "Vidljivo iz jedne tačke može se opisati kao skup i izmeriti.",
+   "vrsta_u_izvoru": "racunljivo",
+   "prostorni_element": [
+    {
+     "vrsta": "stajaliste",
+     "id": "p3"
+    },
+    {
+     "vrsta": "stajaliste",
+     "id": "p4"
+    },
+    {
+     "vrsta": "prag",
+     "id": "F/G prag"
+    }
+   ],
+   "opazaj": {
+    "velicina": "izovista sa praga",
+    "jedinica": "udeo vidljivog praga (0–1); površina m²",
+    "kako": "skup tačaka vidljivih iz tačke oka u visini oka"
+   },
+   "racuna_se_danas": {
+    "stanje": "delom",
+    "gde": "blizanac-2/racun/stajalista.json stanice[p3|p4].vid",
+    "vrednost": "prag F/G: sa D/F zapad 0.33, sa D/F istok 0.76 (bez stabala 1). Površina izoviste nije u ovom računu."
+   },
+   "ne_moze_da_tvrdi": "Geometrijska vidljivost nije opažanje ni pažnja. Zaklon zavisi od prečnika stabla u visini oka, a mi imamo samo plinte. Pročitan je sažetak, ne rad. Geometrijska vidljivost nije opažanje ni doživljaj; opis susreta sa spomenikom svedoči o današnjem posmatraču (T19, T28), a savremene kategorije nisu rimski način gledanja (T29).",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T19",
+   "pojam": "kritika utelovljenog uvida",
+   "delo": "J. Brück, Experiencing the past? The development of a phenomenological archaeology in British prehistory, Archaeological Dialogues 12(1), 2005, 45–72",
+   "mesto": "sažetak",
+   "strana": "45",
+   "citano": "pun tekst, PDF izdavača (Cambridge Core, slobodan pristup)",
+   "navod": "The suggestion that the archaeologist's embodied engagement with an ancient monument or landscape can provide an insight into past experiences …",
+   "tvrdi": "Sumnja se da telo istraživača daje uvid u nekadašnje doživljaje.",
+   "vrsta_u_izvoru": "samo tumacenje",
+   "prostorni_element": [
+    {
+     "vrsta": "pravilo",
+     "id": "upis reda doživljaja"
+    }
+   ],
+   "opazaj": null,
+   "razlog_bez_opazaja": "kočnica, ne mera: nijedan red nema oblik „posetilac je osećao“. Pročitan je sažetak i dve strane, ne ceo argument (granica u izvoru).",
+   "racuna_se_danas": {
+    "stanje": "nije_primenljivo"
+   },
+   "ne_moze_da_tvrdi": "Rečenica je iz sažetka. Pun tekst je preuzet, ali su pročitane samo str. 45 i 57 i mesta nađena pretragom; ceo argument nije čitan redom.",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T20",
+   "pojam": "dubina pripada perspektivi",
+   "delo": "M. Merleau-Ponty, Phenomenology of Perception, prev. C. Smith, Routledge & Kegan Paul 1962 (franc. 1945)",
+   "mesto": "Part Two, 2 Space",
+   "strana": "256",
+   "citano": "javni sken sa tekstnim slojem (archive.org), tekst podeljen po listovima",
+   "navod": "depth forces us to reject the preconceived notion of the world and rediscover the primordial experience from which it springs: …",
+   "tvrdi": "Dubina nije širina gledana sa strane: pripada položaju onoga ko gleda, a ne stvarima, pa je osnova ne sadrži.",
+   "vrsta_u_izvoru": "pokazivo",
+   "prostorni_element": [
+    {
+     "vrsta": "uloga",
+     "id": "sve (oko)"
+    },
+    {
+     "vrsta": "stajaliste",
+     "id": "h1"
+    },
+    {
+     "vrsta": "stajaliste",
+     "id": "s2"
+    }
+   ],
+   "opazaj": {
+    "velicina": "osetljivost vidljivosti na položaj oka",
+    "jedinica": "promena udela (0–1) za ±10 cm oka",
+    "kako": "isti cilj sa oka 1.55 / 1.65 / 1.75 m; model tvrdi samo položaj oka, ne veličinu dubine"
+   },
+   "racuna_se_danas": {
+    "stanje": "da",
+    "gde": "blizanac-2/racun/stajalista.json stanice[].vid.osetljivost.oko",
+    "vrednost": "h1 0.005, s2 0.025; na ostalim stajalištima 0"
+   },
+   "ne_moze_da_tvrdi": "Opis opažanja savremenog subjekta, čitan u engleskom prevodu. Dubina ovde nije mera u metrima, pa je model ne računa, samo postavlja oko. Istorijski posmatrač nije obuhvaćen. Geometrijska vidljivost nije opažanje ni doživljaj; opis susreta sa spomenikom svedoči o današnjem posmatraču (T19, T28), a savremene kategorije nisu rimski način gledanja (T29).",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T21",
+   "pojam": "vizura kao poluzatvoren skup vidljivih površina",
+   "delo": "J. J. Gibson, The Ecological Approach to Visual Perception, Lawrence Erlbaum 1986 (preštampano izdanje iz 1979)",
+   "mesto": "Ch. 11, The Problem of Orientation",
+   "strana": "198",
+   "citano": "javni sken sa tekstnim slojem (archive.org), dve štampane strane po listu PDF-a",
+   "navod": "A vista is what is seen from here, with the proviso that \"here\" is not a point but an extended …",
+   "tvrdi": "Mesto je vizura; vizure su vezane u niz, a sledeća se otvara na ivici vrata.",
+   "vrsta_u_izvoru": "racunljivo",
+   "prostorni_element": [
+    {
+     "vrsta": "stajaliste",
+     "id": "p1"
+    },
+    {
+     "vrsta": "vrata",
+     "id": "D/F zapad"
+    }
+   ],
+   "opazaj": {
+    "velicina": "vizura sa pojasa, ne iz tačke",
+    "jedinica": "m bočnog pomaka do promene; površina m²",
+    "kako": "vidljivost računata za pojas praga; najmanji bočni korak posle kog se cilj otvara"
+   },
+   "racuna_se_danas": {
+    "stanje": "delom",
+    "gde": "blizanac-2/racun/stajalista.json stanice[p1].vid.korak",
+    "vrednost": "p1: sa mesta 0, posle 1.9 m levo 1 (zaklanja stubac tetrapilona). Vizura sa pojasa praga nije računata."
+   },
+   "ne_moze_da_tvrdi": "Gibson govori o snalaženju živog posmatrača u okruženju koje postoji. Kod nas su zaklanjajuće ivice (stabla, zidovi) hipoteza, pa je i vizura hipoteza. Broj strane je na skenu poluodsečen; 198 je izveden iz niza susednih strana. Geometrijska vidljivost nije opažanje ni doživljaj; opis susreta sa spomenikom svedoči o današnjem posmatraču (T19, T28), a savremene kategorije nisu rimski način gledanja (T29).",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T22",
+   "pojam": "otvaranje napred, zatvaranje iza",
+   "delo": "J. J. Gibson, The Ecological Approach to Visual Perception, Lawrence Erlbaum 1986 (preštampano izdanje iz 1979)",
+   "mesto": "Ch. 11, The Problem of Orientation",
+   "strana": "198",
+   "citano": "javni sken sa tekstnim slojem (archive.org), dve štampane strane po listu PDF-a",
+   "navod": "To go from one place to another involves the opening up of the vista ahead and closing in of the …",
+   "tvrdi": "Kretanje između mesta je povratna promena: ono što se otkriva napred i ono što se zaklanja iza.",
+   "vrsta_u_izvoru": "racunljivo",
+   "prostorni_element": [
+    {
+     "vrsta": "put",
+     "id": "IK → h1 → h2"
+    }
+   ],
+   "opazaj": {
+    "velicina": "prirast i gubitak vidljive površine po metru hoda",
+    "jedinica": "m² po m",
+    "kako": "razlika izovista između dva uzastopna uzorka puta; isti put unazad daje iste vrednosti sa obrnutim znakom (provera modela)"
+   },
+   "racuna_se_danas": {
+    "stanje": "ne",
+    "gde": null,
+    "vrednost": "račun postoji samo u tačkama stajališta, ne duž puta"
+   },
+   "ne_moze_da_tvrdi": "Tvrdnja je o optičkoj promeni, ne o značenju. Sl. 11.2 na str. 199 prikazuje hodnik koji izlazi na dvorište; sličnost sa D→F je naša, ne Gibsonova. Geometrijska vidljivost nije opažanje ni doživljaj; opis susreta sa spomenikom svedoči o današnjem posmatraču (T19, T28), a savremene kategorije nisu rimski način gledanja (T29).",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T23",
+   "pojam": "serijska vizura",
+   "delo": "G. Cullen, The Concise Townscape, Architectural Press / Van Nostrand Reinhold 1971 (Townscape 1961)",
+   "mesto": "Introduction, 1. Concerning Optics",
+   "strana": "9",
+   "citano": "javni sken sa tekstnim slojem (archive.org), tekst podeljen po listovima",
+   "navod": "although the pedestrian walks through the town at a uniform speed, the scenery of towns is often revealed in a …",
+   "tvrdi": "Pri ravnomernom hodu prizor se ne menja ravnomerno, nego u skokovima.",
+   "vrsta_u_izvoru": "racunljivo",
+   "prostorni_element": [
+    {
+     "vrsta": "stajaliste",
+     "id": "h1"
+    },
+    {
+     "vrsta": "stajaliste",
+     "id": "p1"
+    }
+   ],
+   "opazaj": {
+    "velicina": "skok vidljivosti između dva koraka",
+    "jedinica": "promena udela (0–1) po koraku",
+    "kako": "nagla promena udela vidljivog cilja između uzastopnih uzoraka; mesta skoka se porede sa pragovima"
+   },
+   "racuna_se_danas": {
+    "stanje": "ne",
+    "gde": null,
+    "vrednost": "duž puta nije računato; u tačkama postoje dva skoka: p1 0 → 1 za 1.9 m, h1 0 ↔ 0.956 po pretpostavci"
+   },
+   "ne_moze_da_tvrdi": "Cullen piše o gradu i o alatu projektanta iz 1961; cilj mu je „impact on the emotions“, što model ne meri. Palata nije grad. Geometrijska vidljivost nije opažanje ni doživljaj; opis susreta sa spomenikom svedoči o današnjem posmatraču (T19, T28), a savremene kategorije nisu rimski način gledanja (T29).",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T24",
+   "pojam": "put kao montaža",
+   "delo": "S. M. Eisenstein, Montage and Architecture (oko 1938), prev. M. Glenny, Assemblage 10, 1989, 111–131",
+   "mesto": "početak teksta",
+   "strana": "prepis 1",
+   "citano": "javni prepis teksta bez paginacije časopisa (18 strana prepisa)",
+   "navod": "In the past, however, the opposite was the case: the spectator moved between [a series of] carefully disposed phenomena that …",
+   "tvrdi": "Pre filma, gledalac se kretao između raspoređenih pojava i primao ih redom; put je niz kadrova.",
+   "vrsta_u_izvoru": "pokazivo",
+   "prostorni_element": [
+    {
+     "vrsta": "staza",
+     "id": "sve"
+    }
+   ],
+   "opazaj": {
+    "velicina": "dužina kadra",
+    "jedinica": "m hoda između dva praga ili stajališta",
+    "kako": "put između uzastopnih stajališta staze"
+   },
+   "racuna_se_danas": {
+    "stanje": "da",
+    "gde": "blizanac-2/racun/staza.mjs izracunaj() nad blizanac-2/podaci/v2.json staza",
+    "vrednost": "staza „Gde najmanje znamo“: h1 13 m, h2 83.2 m, k1 14.6 m, c1 9.6 m …"
+   },
+   "ne_moze_da_tvrdi": "Eisenstein čita Akropolj preko Choisyja i naziva ga filmom po analogiji. Iz toga ne sledi da su graditelji palate raspoređivali prizore. Čitan je javni prepis; strana u časopisu nije proverena. Geometrijska vidljivost nije opažanje ni doživljaj; opis susreta sa spomenikom svedoči o današnjem posmatraču (T19, T28), a savremene kategorije nisu rimski način gledanja (T29).",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T25",
+   "pojam": "atmosfera",
+   "delo": "G. Böhme, Atmosphere as the Fundamental Concept of a New Aesthetics, Thesis Eleven 36, 1993, 113–126",
+   "mesto": "6. The Making of Atmospheres",
+   "strana": "122",
+   "citano": "PDF izdavača (SAGE) sa tekstnim slojem",
+   "navod": "Atmosphere is the common reality of the perceiver and the perceived.",
+   "tvrdi": "Atmosfera nije svojstvo stvari ni stanje posmatrača, nego ono što im je zajedničko u prisustvu.",
+   "vrsta_u_izvoru": "samo tumacenje",
+   "prostorni_element": [
+    {
+     "vrsta": "put",
+     "id": "ceo put"
+    }
+   ],
+   "opazaj": null,
+   "razlog_bez_opazaja": "ne računa se (operacija u izvoru). Može se samo popisati šta izvor daje i šta ne: „Vreme (magla, kiša, sneg) je atmosfera modela, ne podatak: u korpusu nema nijednog zapisa o vremenu.“",
+   "racuna_se_danas": {
+    "stanje": "nije_primenljivo"
+   },
+   "ne_moze_da_tvrdi": "Traži prisutno telo. Rekonstrukcija nema svetlo, zvuk ni visinu pokrova iz izvora, pa se o atmosferi palate 311. godine ne tvrdi ništa.",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T26",
+   "pojam": "neutralna zona se sužava do praga",
+   "delo": "A. van Gennep, Les rites de passage, Paris: Nourry 1909 (reprint Picard 1981)",
+   "mesto": "ch. II, Le passage matériel",
+   "strana": "25",
+   "citano": "digitalno izdanje Les Classiques des sciences sociales 2014, sa oznakama strana izvornika u uglastim zagradama",
+   "navod": "la zone neutre se rétrécit progressivement, jusqu'à n'être (sauf pour le pronaos, le narthex, le vestibulum, etc.) qu'une simple pierre, …",
+   "tvrdi": "Prag je ostatak šire neutralne zone; predvorja (pronaos, narteks, vestibul) su mesta gde je ta zona ostala prostor.",
+   "vrsta_u_izvoru": "racunljivo",
+   "prostorni_element": [
+    {
+     "vrsta": "cvor",
+     "id": "L.U.IK"
+    },
+    {
+     "vrsta": "prag",
+     "id": "F/G prag"
+    },
+    {
+     "vrsta": "tvrdnja",
+     "id": "RT-002"
+    }
+   ],
+   "opazaj": {
+    "velicina": "dubina neutralne zone",
+    "jedinica": "m",
+    "kako": "od spoljnog lica prvog zida do unutrašnjeg lica poslednjeg; na istočnoj kapiji: kurtina mlađeg bedema + međuprostor do starijeg bedema"
+   },
+   "racuna_se_danas": {
+    "stanje": "delom",
+    "gde": "mlađi bedem sa ključnog plana Zavoda (R04 Plan V) debljina; baza/tvrdnje-topologija.jsonl RT-002",
+    "vrednost": "kurtina 3.7 m; mlađi bedem je po RT-002 na 10,95 m od starijeg. Zbir zone nije zapisan."
+   },
+   "ne_moze_da_tvrdi": "Etnografsko uopštavanje iz 1909. na građi mnogih naroda; ne govori o rimskoj palati. Ovo je izvor na koji se Benjamin oslanja u O2a,1 (T01). Čitano u digitalnom izdanju; strana 25 je oznaka izvornika. Geometrijska vidljivost nije opažanje ni doživljaj; opis susreta sa spomenikom svedoči o današnjem posmatraču (T19, T28), a savremene kategorije nisu rimski način gledanja (T29).",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T27",
+   "pojam": "vrata kao granica dva sveta",
+   "delo": "A. van Gennep, Les rites de passage, Paris: Nourry 1909 (reprint Picard 1981)",
+   "mesto": "ch. II, Le passage matériel",
+   "strana": "26",
+   "citano": "digitalno izdanje Les Classiques des sciences sociales 2014, sa oznakama strana izvornika u uglastim zagradama",
+   "navod": "la porte est la limite entre le monde étranger et le monde domestique s'il s'agit d'une habitation ordinaire, entre le …",
+   "tvrdi": "Vrata razdvajaju spoljašnje od domaćeg, a kod hrama svetovno od svetog; preći prag znači pripojiti se novom svetu.",
+   "vrsta_u_izvoru": "samo tumacenje",
+   "prostorni_element": [
+    {
+     "vrsta": "stajaliste",
+     "id": "p2"
+    },
+    {
+     "vrsta": "stajaliste",
+     "id": "k4"
+    },
+    {
+     "vrsta": "stajaliste",
+     "id": "h1"
+    }
+   ],
+   "opazaj": {
+    "velicina": "veličina vrata u pogledu",
+    "jedinica": "stepeni; m daljine",
+    "kako": "ugaona visina otvora kapije sa stajališta pred njom"
+   },
+   "racuna_se_danas": {
+    "stanje": "da",
+    "gde": "blizanac-2/racun/stajalista.json stanice[p2|k4].vid",
+    "vrednost": "istočna kapija sa 18 m: 12.15°; zapadna sa 19.8 m: 8.3°. Šta vrata razdvajaju, podaci ne kažu (samo širina i tip)."
+   },
+   "ne_moze_da_tvrdi": "Rečenica govori o kući i hramu uopšte. Koji je prag palate bio obredni, izvor ne kaže; ceremonijal je tumačenje. Geometrijska vidljivost nije opažanje ni doživljaj; opis susreta sa spomenikom svedoči o današnjem posmatraču (T19, T28), a savremene kategorije nisu rimski način gledanja (T29).",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T28",
+   "pojam": "sopstveni susret govori o sadašnjosti",
+   "delo": "J. Brück, Experiencing the past? The development of a phenomenological archaeology in British prehistory, Archaeological Dialogues 12(1), 2005, 45–72",
+   "mesto": "Theories of knowledge",
+   "strana": "57",
+   "citano": "pun tekst, PDF izdavača (Cambridge Core, slobodan pristup)",
+   "navod": "Describing our own embodied encounters with landscapes, monuments and objects tells us more about contemporary perceptions and preoccupations than it …",
+   "tvrdi": "Opis sopstvenog telesnog susreta sa spomenikom svedoči o današnjem opažanju, a ne o prošlom.",
+   "vrsta_u_izvoru": "samo tumacenje",
+   "prostorni_element": [
+    {
+     "vrsta": "pravilo",
+     "id": "oznaka spekulacije"
+    }
+   ],
+   "opazaj": null,
+   "razlog_bez_opazaja": "kočnica: opis sopstvenog susreta svedoči o sadašnjem opažanju. Zapis prolaska je zato podatak o današnjem posetiocu, ne o posetiocu iz 311.",
+   "racuna_se_danas": {
+    "stanje": "nije_primenljivo"
+   },
+   "ne_moze_da_tvrdi": "Brück raspravlja o britanskoj praistoriji i ne odbacuje pristup u celini. Ovde služi kao kočnica, ne kao dokaz protiv modela.",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T29",
+   "pojam": "istorijski posmatrač",
+   "delo": "J. Elsner, Art and the Roman Viewer: The Transformation of Art from the Pagan World to Christianity, Cambridge UP 1995",
+   "mesto": "ch. 2 Viewing and Society",
+   "strana": "63",
+   "citano": "sken knjige bez tekstnog sloja (Academia.edu, kopija autora; preuzeo Semir); navodi prepisani sa slike strane",
+   "navod": "they do not offer any insight into Roman ways of looking at, or thinking about, art. Indeed, they confuse our …",
+   "tvrdi": "Savremene kategorije (ovde Mauova „četiri stila“) ne govore kako je gledao Rimljanin; nameću građi savremen okvir.",
+   "vrsta_u_izvoru": "samo tumacenje",
+   "prostorni_element": [
+    {
+     "vrsta": "pravilo",
+     "id": "čiji je okvir"
+    }
+   ],
+   "opazaj": null,
+   "razlog_bez_opazaja": "kočnica: svaki red doživljaja nosi oznaku čiji je okvir (savremen ili rimski izvor). T01 i T20–T25 su savremeni okviri.",
+   "racuna_se_danas": {
+    "stanje": "nije_primenljivo"
+   },
+   "ne_moze_da_tvrdi": "Elsner govori o kategorijama istoričara umetnosti i o kućama Pompeja i Herkulaneuma iz 1. veka, ne o tetrarhijskoj palati. Kočnica važi i za naše teorije, ali sam Elsner to ne kaže o njima.",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T30",
+   "pojam": "pluteus: niski zid među stubovima peristila",
+   "delo": "J. Elsner, Art and the Roman Viewer: The Transformation of Art from the Pagan World to Christianity, Cambridge UP 1995",
+   "mesto": "ch. 2, Villa of the Mysteries",
+   "strana": "64",
+   "citano": "sken knjige bez tekstnog sloja (Academia.edu, kopija autora; preuzeo Semir); navodi prepisani sa slike strane",
+   "navod": "A low wall of some 1.5 metres – the technical term is a \"pluteus\" – was inserted between the columns …",
+   "tvrdi": "Peristil može imati zid od oko 1,5 m između stubova; stubovi su se dizali još oko 1,5 m iznad njega (str. 65).",
+   "vrsta_u_izvoru": "racunljivo",
+   "prostorni_element": [
+    {
+     "vrsta": "cvor",
+     "id": "L.P.PE"
+    }
+   ],
+   "opazaj": {
+    "velicina": "vidljivost preko niskog zida među stubovima",
+    "jedinica": "udeo (0–1) po visini oka",
+    "kako": "izovista iz trema sa zidom od oko 1,5 m i bez njega, za oko 1.55 / 1.65 / 1.75 m"
+   },
+   "racuna_se_danas": {
+    "stanje": "ne",
+    "gde": null,
+    "vrednost": "scenario nije računat; za peristil F nema dokaza o pluteusu (granica u izvoru)"
+   },
+   "ne_moze_da_tvrdi": "Jedan pregrađen peristil u Pompejima iz 1. veka. Za peristil F nema dokaza o pluteusu; ovo je samo opseg za scenario, ne građa F. Geometrijska vidljivost nije opažanje ni doživljaj; opis susreta sa spomenikom svedoči o današnjem posmatraču (T19, T28), a savremene kategorije nisu rimski način gledanja (T29).",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T31",
+   "pojam": "pogled iz dvorišta je spolja ka unutra",
+   "delo": "J. Elsner, Art and the Roman Viewer: The Transformation of Art from the Pagan World to Christianity, Cambridge UP 1995",
+   "mesto": "ch. 2, Villa of the Mysteries",
+   "strana": "66",
+   "citano": "sken knjige bez tekstnog sloja (Academia.edu, kopija autora; preuzeo Semir); navodi prepisani sa slike strane",
+   "navod": "Although the beholder stands \"inside\" the court, his view is not from the inside out (as in a painted room) …",
+   "tvrdi": "Peristil obrće unutra i spolja: ko stoji u otvorenom dvorištu gleda iz vazduha u kuću; ko stoji u tremu gleda preko zida u dvorište i dalje u trem preko puta.",
+   "vrsta_u_izvoru": "racunljivo",
+   "prostorni_element": [
+    {
+     "vrsta": "cvor",
+     "id": "L.P.PE (dvorište i trem)"
+    },
+    {
+     "vrsta": "prag",
+     "id": "F/G prag"
+    }
+   ],
+   "opazaj": {
+    "velicina": "razlika dve izoviste",
+    "jedinica": "udeo neba, trema preko puta i praga G",
+    "kako": "tačka A u otvorenom dvorištu i tačka B u tremu; poređenje onoga što vide"
+   },
+   "racuna_se_danas": {
+    "stanje": "ne",
+    "gde": null,
+    "vrednost": "dve tačke nisu postavljene u ovom računu"
+   },
+   "ne_moze_da_tvrdi": "Primer je jedna vila sa pluteusom; bez pluteusa razlika A/B je slabija. Elsner tvrdi da naglasak na gledanju nije anahronizam (str. 67), ali to izvodi iz rimskih pesnika, ne iz merenja. Geometrijska vidljivost nije opažanje ni doživljaj; opis susreta sa spomenikom svedoči o današnjem posmatraču (T19, T28), a savremene kategorije nisu rimski način gledanja (T29).",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  },
+  {
+   "id": "T32",
+   "pojam": "izovista i zaklonjena granica",
+   "delo": "L. S. Davis, M. L. Benedikt, Computational Models of Space: Isovists and Isovist Fields, TR-93, Computer Sciences Dept., University of Texas at Austin, mart 1979",
+   "mesto": "1. Introduction",
+   "strana": "b. br.",
+   "citano": "sken tehničkog izveštaja bez tekstnog sloja (preuzeo Semir); navodi prepisani sa slike strane; strane izveštaja nisu numerisane, pa se navodi list PDF-a",
+   "navod": "This is called the occluded boundary of Vx.",
+   "tvrdi": "Granica izoviste ima dva dela: deo koji je zid prostora i deo koji prolazi kroz prostor, gde pogled prestaje zbog zaklona.",
+   "vrsta_u_izvoru": "racunljivo",
+   "prostorni_element": [
+    {
+     "vrsta": "prag",
+     "id": "F/G prag"
+    },
+    {
+     "vrsta": "stajaliste",
+     "id": "p3"
+    }
+   ],
+   "opazaj": {
+    "velicina": "zaklonjena granica izoviste na pragu",
+    "jedinica": "m (dužina); danas udeo",
+    "kako": "deo praga G do kog pogled ne stiže zbog zaklona"
+   },
+   "racuna_se_danas": {
+    "stanje": "delom",
+    "gde": "blizanac-2/racun/stajalista.json stanice[p3].vid.udeo",
+    "vrednost": "zaklonjeno 0.67 praga F/G sa D/F zapad (širina praga 3.32 m); dužina granice nije izražena u metrima"
+   },
+   "ne_moze_da_tvrdi": "Izveštaj radi u ravni (2D poligoni); autori kažu da je izovista predložena kao model opažanja prostora, ne da ga dokazuje. Ovo nije članak „To Take Hold of Space“; T18 ostaje na njegovom sažetku. Geometrijska vidljivost nije opažanje ni doživljaj; opis susreta sa spomenikom svedoči o današnjem posmatraču (T19, T28), a savremene kategorije nisu rimski način gledanja (T29).",
+   "vezao": "k3, 25.12.2026 (veza teze i mesta je predlog; brojevi su iz navedenog fajla)"
+  }
+ ],
+ "teze_zbir": {
+  "ukupno": 32,
+  "sa_merljivim_opazajem": 24,
+  "bez_opazaja": [
+   "T04",
+   "T06",
+   "T11",
+   "T13",
+   "T19",
+   "T25",
+   "T28",
+   "T29"
+  ],
+  "racuna_se_danas": {
+   "da": [
+    "T02",
+    "T07",
+    "T10",
+    "T14",
+    "T16",
+    "T20",
+    "T24",
+    "T27"
+   ],
+   "delom": [
+    "T01",
+    "T05",
+    "T08",
+    "T09",
+    "T12",
+    "T15",
+    "T18",
+    "T21",
+    "T26",
+    "T32"
+   ],
+   "ne": [
+    "T03",
+    "T17",
+    "T22",
+    "T23",
+    "T30",
+    "T31"
+   ]
+  },
+  "u_blizancu_2_prikazano": 17,
+  "nepotvrdjeno_u_izvoru": [
+   {
+    "pojam": "izovista, pun rad",
+    "delo": "M. L. Benedikt 1979 (T18)",
+    "zasto": "pun tekst članka iz Environment and Planning B nije dostupan; umesto njega pročitan je izveštaj Davis & Benedikt TR-93 iz iste godine (T32)"
+   },
+   {
+    "pojam": "put kao montaža, strana u časopisu",
+    "delo": "S. Eisenstein, Assemblage 10 (T24)",
+    "zasto": "navod potvrđen u javnom prepisu; paginacija časopisa nije proverena"
+   },
+   {
+    "pojam": "dubina, izvornik",
+    "delo": "M. Merleau-Ponty, Phénoménologie de la perception, 1945 (T20)",
+    "zasto": "čitan engleski prevod iz 1962; francuski izvornik nije"
+   },
+   {
+    "pojam": "vrsta provere za ELS i DB",
+    "delo": "T29–T32",
+    "zasto": "skenovi bez OCR-a: navod je pročitan na slici strane i prepisan; mašinska provera poredi sa prepisom, ne sa nezavisnim tekstom"
+   }
+  ]
+ },
+ "zapis_prolaska": {
+  "svrha": "građa za dva rada: šta se sa puta moglo videti, šta je posetilac stvarno gledao, šta je izdvojio i šta je zapamtio",
+  "zaglavlje": {
+   "verzija_scene_sha256": "otisak tela i ugovora",
+   "rezim": "R1 | R2 | R3 | R4",
+   "uloga": "id uloge ili null",
+   "staza": "id staze ili null",
+   "poluge": "stanje ključeva visine, oko, reljef, stariji, faza, pretpostavke[]",
+   "sunce": "datum i sat ili null",
+   "materijalizacija": "M1–M6",
+   "kompozicija": "K1–K6",
+   "vreme_na_koje_se_odnosi": "npr. oko 311 (T04)",
+   "vreme_zapisa": "ISO datum; verzija scene (T04)",
+   "okvir": "savremen (T29)"
+  },
+  "zapisi": [
+   {
+    "id": "Z1",
+    "naziv": "moglo se videti",
+    "sta": "za svaki uzorak puta: tela čiji je bar deo vidljiv iz tačke oka, nezavisno od pravca pogleda",
+    "polja": {
+     "t_s": "s od početka",
+     "xz": "m",
+     "oko_m": "m",
+     "tela": "[{ cvor, deo, nivo, udeo_vidljivog 0–1 }]"
+    },
+    "uzorak": "po pređenom metru, ne po vremenu (da hod različite brzine da isti zapis)"
+   },
+   {
+    "id": "Z2",
+    "naziv": "ušlo u kadar",
+    "sta": "tela koja su bila u vidnom polju kamere i nezaklonjena",
+    "polja": {
+     "t_s": "s",
+     "pravac_deg": "azimut i nagib pogleda",
+     "tela": "[{ cvor, deo, udeo_ekrana 0–1 }]",
+     "trajanje_s": "s u kadru po telu"
+    },
+    "uzorak": "isti kao Z1"
+   },
+   {
+    "id": "Z3",
+    "naziv": "izdvojeno",
+    "sta": "čin posetioca: upit površine (Q), zastoj, promena materijalizacije ili poluge, zapis pitanja",
+    "polja": {
+     "t_s": "s",
+     "xz": "m",
+     "cin": "upit | zastoj | materijalizacija | poluga | pitanje | pretpostavka",
+     "cilj": "{ cvor, deo, nivo, tvrdnje[] }",
+     "trajanje_s": "s"
+    },
+    "napomena": "prag zastoja u sekundama je parametar studija; nema ga u podacima i ovde se ne zadaje"
+   },
+   {
+    "id": "Z4",
+    "naziv": "zapamćeno",
+    "sta": "posle hoda: mesta koja posetilac sam označi na praznoj osnovi i redosled kojim ih navodi",
+    "polja": {
+     "mesta": "[{ xz ili cvor, red, opis }]",
+     "odstupanje_m": "m od stvarnog mesta, računa studio"
+    },
+    "osnov": "STUDIO-LICNOST.md §8: „poznavanje lokaliteta pre i posle (plan iz sećanja)“"
+   }
+  ],
+  "privatnost": "zapis ostaje u pregledaču na uređaju; izlazi samo kao fajl koji posetilac sam sačuva; nema slanja na mrežu, imena ni oznake uređaja",
+  "granica": "zapis je podatak o današnjem posetiocu modela (T28). Z1 je račun nad modelom; Z2–Z4 su ponašanje jedne osobe, ne opažaj istorijskog posmatrača."
+ }
+}

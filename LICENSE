@@ -86,6 +86,35 @@ svog porekla. This repository is licensed by layer, as follows.
    the atlas authors, on 24 Dec 2026. The layer
    will be removed at the holder's request.
 
+5b. Tela Hoda (v2) / Bodies of the Walk (v2)
+   v2/podaci/tela.glb, tela.json i tela-ugovor.json: tela bedema, kula,
+   kapija, stubaca portika, Velikog hrama i Palate I izvedena su iz
+   crteža Republičkog zavoda za zaštitu spomenika kulture (planovi
+   objavljeni kao R04 Plan V, VI i XXXIV; W20 str. 55). Osnova je
+   precrtana, visine su iz izvora navedenih uz svako telo ili su
+   označena pretpostavka autora.
+   Prava na crtež ostaju kod nosioca. Ovaj sloj NIJE pod licencom iz
+   tačke 2 i ne sme se dalje koristiti bez dozvole nosioca prava.
+   Objavljen je uz dozvolu, odlukom autora atlasa 25.12.2026.
+   Na zahtev nosioca sloj se uklanja.
+   Kod u v2/ je pod MIT (tačka 1); teze sa navodima u
+   v2/podaci/rezimi.json potpadaju pod tačke 2 i 4. Fontovi u v2/fonts/
+   su pod OFL-1.1 (tekst licence uz fajlove).
+   v2/podaci/tela.glb, tela.json and tela-ugovor.json: the bodies of the
+   ramparts, towers, gates, portico piers, the large temple and Palace I
+   are derived from drawings of the Republic Institute for the Protection
+   of Cultural Monuments (plans published as R04 Plan V, VI and XXXIV;
+   W20 p. 55). Plans are traced; heights come from the sources cited
+   with each body or are marked as the authors' conjecture.
+   Rights in the drawings remain with their holder. This layer is NOT
+   under the licence of item 2 and may not be reused without the
+   permission of the rights holder. It was published with permission, by
+   decision of the atlas authors, on 25 Dec 2026. The layer will be
+   removed at the holder's request.
+   Code in v2/ is MIT (item 1); the theses with quotations in
+   v2/podaci/rezimi.json fall under items 2 and 4. Fonts in v2/fonts/ are
+   under OFL-1.1 (licence text alongside the files).
+
 ----------------------------------------------------------------------
 
 MIT License

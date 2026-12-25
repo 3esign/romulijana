@@ -1,0 +1,502 @@
+{
+ "javno": true,
+ "napomena_javno": "Javna kopija. Putanje oblika hod/…, blizanac-2/… i baza/… su radni fajlovi autora; u ovom repozitorijumu su samo oni pod v2/, studio/, atlas/ i baza/. Otisci u ulazi_sha256 su otisci radnih fajlova.",
+ "nivo_prava": "3 · izvedeno iz crteža; prava ostaju kod nosioca (Republički zavod za zaštitu spomenika kulture, Beograd); objavljeno uz dozvolu, odlukom autora atlasa 2026-12-25; nije pod CC BY-SA (LICENSE, tačka 5b)",
+ "schema": "romulijana/hod-tela-ugovor/v1",
+ "datum": "2026-12-25",
+ "pravilo": "Svaka mera ovde ima izvor ili piše da ga nema. Blender skripta gradi.py čita samo ovaj fajl i premer; promena broja ovde menja telo. Nivo: N = nađeno (očuvano na terenu), I = izvedeno (mera ili element iz izvora, telo dopunjeno), H = hipoteza (pretpostavka autora ili projekta), P = praznina (nema tvrdnje; gradi se samo otisak). Vrsta linije nalaza: izmereno_na_mestu, uopsteno (važi za ceo sklop, ne za taj potez), donja_granica, analogija (mera sa drugog mesta), procena (model ili fotografija; nema mere u korpusu).",
+ "okvir": "model atlasa: x istok, z jug, y gore, metri; tlo je ravan y = 0 (mikroreljef unutar bedema ne postoji u podacima)",
+ "premer": {
+  "linije": "ključni plan Zavoda, linije (objavljen kao R04 Plan V, PDF str. 55)",
+  "mladji": "mlađi bedem sa ključnog plana Zavoda (R04 Plan V)",
+  "stariji": "stariji bedem sa plana Zavoda (R04 Plan VI, PDF str. 58)",
+  "hram": "studio/podloga/hram.json",
+  "hram_polozaj": "studio/podloga/hram-polozaj.json",
+  "palata": "studio/podloga/palata-i.json",
+  "palata_polozaj": "studio/podaci/studio.json",
+  "eps_spajanja_m": 0.02,
+  "odbaceno": "entiteti širi od 250 m, južnije od z = 135 ili zapadnije od x = −152 (okvir lista, razmernik, znak severa)"
+ },
+ "mladji": {
+  "kurtina": {
+   "cvor": "L.U.2",
+   "gradja": "opus_mixtum",
+   "slog": {
+    "sloj_izravnanja_razmak_m": [
+     1.8,
+     2.5
+    ],
+    "redova_opeke": 3,
+    "izvor": "R04 p077 (št. 75): „zidano u mešovitoj tehnici (opus mixtum), sa slojevima za izravnavanje na razmacima od 1,8 do 2,5 m od po tri reda opeka“"
+   },
+   "debljina": {
+    "premer_m": 3.7,
+    "tekst_m": [
+     3.6,
+     3.62
+    ],
+    "izvor": "premer: 37 lica kurtina, rasip 0,00 m (PREMER-BEDEM.md); tekst: R04 p077",
+    "napomena": "obe vrednosti ostaju; telo ide po premeru"
+   },
+   "pojasi": [
+    {
+     "nivo": "N",
+     "od": 0,
+     "do": 10,
+     "linija": "uopsteno",
+     "izvor": "R04 p076 (št. 74): odbrambeni zidovi „sačuvani su do visine od oko 10 m“ (otkopana polovina istočne i zapadne strane i ceo južni bedem); R05 s. 9: „zidine i danas mestimično dosežu visinu od 16 m“ (OB-K109)",
+     "napomena": "po potezu nije izmereno; kod istočne kapije fotografija W62 pokazuje niže ostatke"
+    },
+    {
+     "nivo": "I",
+     "od": 10,
+     "do": 14.1,
+     "izvor": "R04 p077: šetna staza na vrhu bedema na visini platforme kula, 45 stopa = 30 lakata; R04 p068: 14,10 m",
+     "napomena": "teorijska rekonstrukcija iz kula zapadnih vrata"
+    }
+   ],
+   "parapet": {
+    "nivo": "H",
+    "gradja": "gips",
+    "visina_m": 1,
+    "debljina_m": 0.5,
+    "strana": "spoljna",
+    "izvor": "R04 p062 (št. 60): sa poslednjeg sprata kula izlazilo se „na šetnu stazu na odbrambenom zidu, koja, oivičena parapetima, postoji na mnogim poznatim primerima“ (isto R06 p035). To je analogija, ne nalaz; visina i debljina nemaju meru.",
+    "bez_izvora": [
+     "visina_m",
+     "debljina_m",
+     "strana"
+    ]
+   },
+   "iznad": "zupci: R06 p058 ih pominje samo u idealnoj rekonstrukciji kula po reljefima; R04 p207 govori o kruništima sa grudobranima tek u obnovi posle Avara. Ne grade se."
+  },
+  "kule": {
+   "cvor": "L.U.K",
+   "gradja": "opus_mixtum",
+   "gradja_izvor": "R04 p077 za celo novo postrojenje; posebna tvrdnja o građi kula nije nađena u bazi (ranija rečenica iz plana „opeka dole, opus mixtum gore, venac na konzolama“ nema sidro)",
+   "pojasi": [
+    {
+     "nivo": "N",
+     "od": 0,
+     "do": 6,
+     "linija": "donja_granica",
+     "izvor": "OB-K000H (U6_AI_PORTAL): kule mlađeg utvrđenja očuvane preko 6 m visine"
+    },
+    {
+     "nivo": "I",
+     "od": 6,
+     "do": 14.1,
+     "izvor": "R04 p068 (št. 66): platforma na visini od 45 stopa, 14,10 m; RT-003",
+     "napomena": "utvrđeno na kulama zapadnih vrata; ostale kule „imaju istu osnovnu strukturu“ (R04 p075)"
+    }
+   ],
+   "arkada": {
+    "nivo": "I",
+    "gradja": "beli_krecnjak",
+    "od": 14.1,
+    "visina_otvora_m": 2.7,
+    "osni_razmak_m": 2.3,
+    "sirina_otvora_m": 1.6,
+    "debljina_m": 0.6,
+    "nadvisenje_m": 0.8,
+    "izvor": "R04 p068: platforma „spolja otvorena arkadama isklesanim od belog krečnjaka, od kojih su nađeni brojni komadi“; mere otvora 2,7 m i osnog razmaka 2,30 m su sa druge galerije zapadnih vrata (R04 p073), koja je od istog gradiva i profilacije (R04 p069)",
+    "bez_izvora": [
+     "sirina_otvora_m",
+     "debljina_m",
+     "nadvisenje_m"
+    ],
+    "parapetna_ploca": {
+     "nivo": "H",
+     "gradja": "gips",
+     "visina_m": 0.95,
+     "debljina_m": 0.15,
+     "izvor": "R04 p072 (št. 70): na bazama stubova druge galerije zapadnih vrata „postoje žljebovi za parapetne ploče na dve naspramne strane, po čemu se videlo da je postojao neprekinuti niz otvora“; svodari platforme kula su iste profilacije, nešto viši (isto mesto). Za platformu kula ploče su analogija sa galerijom; visina ploče nije u pročitanim stranama.",
+     "bez_izvora": [
+      "visina_m",
+      "debljina_m"
+     ]
+    }
+   },
+   "krov": {
+    "nivo": "H",
+    "gradja": "gips",
+    "visina_m": 3.5,
+    "izvor": "baza/geometrija.json L.U.K visine_m.C (L5 procena modela); R04 p068: središnji deo kule „po svoj prilici“ viši, nosi drvenu konstrukciju; oblik krova nema tvrdnju"
+   },
+   "unutrasnjost": "prsten prostorije i središnji stupci dolaze iz linija premera kao osnova; svodovi nisu građeni u ovom koraku",
+   "poznata_greska_premera": "kula 5 (jugoistočna ugaona) na crtežu nema krug prostorije, pa izlazi puna"
+  },
+  "kapija": {
+   "cvorovi": {
+    "istok": "L.U.IK",
+    "zapad": "L.U.ZK"
+   },
+   "pojas_oko_vrata_m": 9,
+   "gradja": "opus_listatum",
+   "sokl": {
+    "do_m": 2.23,
+    "gradja": "tufopescar_kvaderi",
+    "izvor": "R04 p068: fasada zapadnih vrata „zidan je do 2,23 m pravilno obrađenim kvaderima sivog tufopeščara … a od te visine, iznad podeonog venca, tehnikom opus listatum, gde se naizmenično smenjuje red kamenih blokova sa dva i tri reda opeka“"
+   },
+   "pojasi": [
+    {
+     "nivo": "N",
+     "od": 0,
+     "do": 6.78,
+     "linija": "analogija",
+     "izvor": "R04 p068: od fasade zapadnih vrata „sačuvan je donji deo do 6,78 m“",
+     "napomena": "za istočnu kapiju mera nije nađena u korpusu; fotografija W62 pokazuje niže ostatke"
+    },
+    {
+     "nivo": "I",
+     "od": 6.78,
+     "do": 17.6,
+     "izvor": "R04 p069–p073: dve galerije nad ulazom zapadnih vrata; R04 p072: po plastici nađenoj pred istočnim vratima „i tamo postojale dve galerije“",
+     "napomena": "gornja ivica = vrh arkade kula (14,10 + 2,7 + 0,8)"
+    }
+   ],
+   "vrata": {
+    "sirina_premer_m": {
+     "istok": 4.43,
+     "zapad": 4.6
+    },
+    "sirina_tekst_m": [
+     4.72,
+     4.77
+    ],
+    "oslonac_luka_m": 2.38,
+    "teme_m": 4.75,
+    "izvor": "premer: dužina spoljne linije praga na ključnom planu; tekst: R04 p068 (modul 5 lakata = polovina širine vrata, lakat 47,2–47,7 cm), R04 p073: „vrata visoka do temena 15 stopa“; luk polukružan na podeonom vencu (R04 p068)",
+    "napomena": "tri vrednosti širine ostaju; telo ide po premeru, teme po tekstu"
+   },
+   "nise": {
+    "visina_m": 2.38,
+    "linija": "procena",
+    "izvor": "osnova: lukovi niša na ključnom planu (R04 p068: „po jedna stepenasto usečena polukružna niša, zasvedena polukalotom“); visina: izjednačena sa osloncem luka vrata, po fotografiji W62; mere nema u korpusu; polukalota nije građena"
+   },
+   "galerija_1": {
+    "pod_m": 9.5,
+    "visina_otvora_m": 2.7,
+    "dubina_m": 1.2,
+    "izvor": "R04 p073: pod prve galerije na dvostrukoj visini temena vrata (2 × 15 stopa); R04 p071: po jedan otvor tačno iznad prizemnih niša, istog raspona",
+    "bez_izvora": [
+     "visina_otvora_m",
+     "dubina_m"
+    ]
+   },
+   "parapetna_ploca": {
+    "nivo": "I",
+    "gradja": "beli_krecnjak",
+    "visina_m": 0.95,
+    "debljina_m": 0.15,
+    "uvuceno_m": 0.35,
+    "izvor": "R04 p069 (št. 67): baze slobodnih stubova prve galerije imaju „užljebljenja za parapetne ploče na dve naspramne strane“; R04 p070: od parapetnih ploča prve galerije „sačuvani ostaci triju njih (plan XVII)“, a pred istočnim vratima nađene su parapetne ploče „od tufopeščara i belog krečnjaka“; R04 p072: jedna ploča druge galerije „dokumentovana je nađenim fragmentima“. Element je nađen u ulomcima; visina, debljina i položaj u dubini otvora nisu u pročitanim stranama.",
+    "bez_izvora": [
+     "visina_m",
+     "debljina_m",
+     "uvuceno_m"
+    ]
+   },
+   "galerija_2": {
+    "pod_m": 14.1,
+    "visina_otvora_m": 2.7,
+    "osni_razmak_m": 2.3,
+    "sirina_otvora_m": 1.6,
+    "otvora": 3,
+    "dubina_m": 1.2,
+    "izvor": "R04 p073: osovinski razmak stubova 2,30 m, visina otvora 2,7 m; R04 p069: pretpostavljeno da je na visini platforme kula",
+    "bez_izvora": [
+     "sirina_otvora_m",
+     "otvora",
+     "dubina_m"
+    ]
+   }
+  },
+  "portik": {
+   "cvor": "L.U.2",
+   "deo": "stupci portika",
+   "gradja": "opus_mixtum",
+   "najveca_povrsina_stupca_m2": 15,
+   "pojasi": [
+    {
+     "nivo": "N",
+     "od": 0,
+     "do": 2.25,
+     "linija": "uopsteno",
+     "izvor": "R04 p077: „visina očuvanog dela stubaca iznosi 2 do 2,5 m, a izuzetno dostiže i 4,5 m“"
+    },
+    {
+     "nivo": "I",
+     "od": 2.25,
+     "do": 4.74,
+     "izvor": "R04 p077: visina stubaca 2 modula (modul 5 lakata, lakat 47,2–47,7 cm)"
+    }
+   ],
+   "iznad": "lukovi i krstasti svodovi do 30 stopa (9,42 m) su rekonstrukcija iz proporcija (R04 p077); nisu građeni u ovom koraku"
+  }
+ },
+ "stariji": {
+  "cvor": "L.U.1",
+  "gradja": "lomljeni_kamen",
+  "gradja_izvor": "nema tvrdnje o slogu starijeg bedema u bazi",
+  "stanja": {
+   "stoji": "kurtine i kule do pune visine",
+   "kule": "kurtine porušene, kule stoje: R04 p077 mlađi zid „podizan je kada je stariji već bio porušen“, a R04 p073 i p076 da su kule starijeg utvrđenja preoblikovane i da su stupci portika ugrađeni između njih",
+   "srusen": "samo nađeno stanje"
+  },
+  "pojasi": [
+   {
+    "nivo": "N",
+    "od": 0,
+    "do": 2.2,
+    "linija": "procena",
+    "izvor": "baza/geometrija.json L.U.1 visine_m.A (L5 procena modela); mere očuvane visine nema u kuriranim opažanjima"
+   },
+   {
+    "nivo": "H",
+    "od": 2.2,
+    "do": 8,
+    "izvor": "baza/geometrija.json L.U.1 visine_m.A + B = 8,0 m (L5 procena modela); nema mere u korpusu"
+   }
+  ],
+  "stupci": {
+   "nivo": "P",
+   "do": 0.3,
+   "najveca_povrsina_m2": 8,
+   "izvor": "linije premera; R04 p076: stupci starijeg portika bili su porušeni"
+  }
+ },
+ "hram": {
+  "cvor": "L.H.V",
+  "temelj": {
+   "nivo": "N",
+   "gradja": "lomljeni_kamen",
+   "do": 0.15,
+   "izvor": "RH-001 (W79 str. 136): platforma od lomljenog kamena 32,4 × 23,8 m; osnova po premeru"
+  },
+  "jezgro": {
+   "nivo": "N",
+   "gradja": "trpanac",
+   "dim_m": [
+    21.5,
+    18.75
+   ],
+   "do": 3.2,
+   "linija": "izmereno_na_mestu",
+   "izvor": "RH-001: jezgro stereobata od trpanca 21,5 × 18,75 m, sačuvano do 3,2 m",
+   "polozaj": "u osi stereobata; pomak nije u izvoru"
+  },
+  "stereobat": {
+   "nivo": "I",
+   "gradja": "pescar_kvaderi",
+   "visina_m": 4.4,
+   "visina_drugi_izvor_m": 4.5,
+   "red_m": 0.2315,
+   "izvor": "W79 str. 138 (OB-K010B): 19 redova × 23,15 cm = 4,40 m; R04 p082: 4,5 m; osnova po premeru (31,47 × 21,45 m), tekst 30,20 × 21,76 m (RH-001)",
+   "napomena": "obloga je rekonstrukcija iz otisaka u malteru; samo nekoliko blokova je in situ"
+  },
+  "stepeniste": {
+   "nivo": "I",
+   "gradja": "pescar_kvaderi",
+   "gazista": 14,
+   "izvor": "premer (hram.json gazista_x); RH-001: podloga stepeništa široka 13 m"
+  },
+  "cela": {
+   "gradja": "opus_mixtum_hram",
+   "slog": {
+    "kamen_m": 0.75,
+    "redova_kamena": 3,
+    "redova_opeke": 3,
+    "izvor": "RH-003 (W79 str. 137): po tri reda pritesanog kamena oko 75 cm i tri reda opeke"
+   },
+   "zidovi_m": {
+    "sever": 2.1,
+    "jug": 1.84,
+    "istok": 0.9,
+    "zapad": 0.9
+   },
+   "ocuvano_m": {
+    "sever": 1,
+    "jug": 2.6,
+    "istok": 1,
+    "zapad": 0.1
+   },
+   "izvor": "RH-003: severni 2,1 m (sačuvan prosečno do 1 m), južni 1,84 m (do 2,60 m), istočni 90 cm; zapadni nije sačuvan (aditon poznat po 10 cm opeke)",
+   "bez_izvora": [
+    "zidovi_m.zapad",
+    "ocuvano_m.istok"
+   ],
+   "visina_m": 11.43,
+   "visina_nivo": "H",
+   "visina_izvor": "RH-007 (W79, predlog): unutrašnji prostor cele upisan u kvadrat, teme svoda na visini jednakoj širini cele; širina = 15,37 − 2,1 − 1,84 = 11,43 m",
+   "ante_m": 2.1,
+   "ante_gradja": "beli_krecnjak",
+   "ante_izvor": "RH-003: zidovi se produžavaju 2,1 m izvan cele i obrazuju ante od blokova belog krečnjaka sa školjkama",
+   "portal": {
+    "sirina_m": 3.6,
+    "visina_m": 7.2,
+    "nivo": "H",
+    "izvor": "nema mere; pretpostavka projekta 1 : 2"
+   }
+  },
+  "stubovi_bocni": {
+   "nivo": "I",
+   "gradja": "beli_mermer",
+   "precnik_m": 0.47,
+   "visina_m": 3.87,
+   "broj_po_strani": 9,
+   "osni_razmak_m": 1.87,
+   "od_ivice_m": 0.6,
+   "izvor": "RH-004: jedan potpuno očuvan mermerni stub Ø 47 cm × 3,87 m; RH-006 (predlog): devet stubova po strani, osni razmak 1,87 m",
+   "bez_izvora": [
+    "od_ivice_m"
+   ]
+  },
+  "stubovi_procelja": {
+   "nivo": "H",
+   "gradja": "zelena_breca",
+   "precnik_m": 0.65,
+   "visina_m": 6.5,
+   "polozaji_y_m": [
+    -5.45,
+    -2.175,
+    2.175,
+    5.45
+   ],
+   "x_m": -7.4,
+   "izvor": "RH-004: zeleni stubovi Ø 65 cm (pripadnost hramu je zaključak); RH-012: četiri stuba, rastojanje krajnjih oko 10,9 m, srednje polje 4,2–4,5 m (naše merenje na reprodukciji); visina nema izvor (pravilo 10 prečnika)",
+   "bez_izvora": [
+    "visina_m",
+    "x_m"
+   ]
+  },
+  "krov": {
+   "nivo": "H",
+   "gradja": "mermerne_tegule",
+   "nagib_deg": 20,
+   "greda_m": 1.2,
+   "izvor": "RH-005 (predlog, varijanta 3): ceo hram pod jednim krovom; RH-004: mermerne ploče u obliku tegula (verovatno krovni pokrivač); nagib i greda nemaju izvor",
+   "bez_izvora": [
+    "nagib_deg",
+    "greda_m"
+   ]
+  },
+  "zrtvenik": {
+   "nivo": "H",
+   "gradja": "pescar_kvaderi",
+   "visina_m": 1.5,
+   "raspon_m": [
+    1,
+    2.2
+   ],
+   "otisak_nivo": "N",
+   "izvor": "osnova po premeru; R04 p082: „masivnim žrtvenikom na 9 m ispred ulaza“; visina nema meru (raspon pretpostavke iz hram-racun.mjs)"
+  }
+ },
+ "palata": {
+  "okvir": "lokalni okvir premera: centar fontane (0,0), X istok, Y sever; svet = fontana_xz + X·[cos u, sin u] + Y·[sin u, −cos u] (studio/podaci/studio.json → palata; položaj ±5 m prema modelu, rms prenosa 0,39 m)",
+  "cvorovi": {
+   "palata": "L.P.1",
+   "peristil": "L.P.PE",
+   "dvorana_G": "L.P.AU"
+  },
+  "osnova": {
+   "izvor": "maska zida iz crteža Zavoda (studio/podloga/palata-i.json → grid, ćelija 5 cm); obris se vadi iz maske i uprošćava na 4 cm; simboli stubova se iz maske izuzimaju. Otvori vrata su odsustvo zida u masci; nadvratnici nisu građeni.",
+   "uproscavanje_m": 0.04,
+   "dodat_otvor": "2/A po R04 Plan XXXIV/XXXV (crtež Zavoda tu crta pun zid)"
+  },
+  "zidovi": {
+   "gradja": "zid_neopisan",
+   "gradja_izvor": "slog zidova Palate I nije u bazi tvrdnji; nađeni deo se crta kao zid bez sloga",
+   "pojasi": [
+    {
+     "nivo": "N",
+     "od": 0,
+     "do": 0.5,
+     "linija": "analogija",
+     "izvor": "R06 p131:26–27 (visine.json V1): sačuvana visina zidova dvorane A je 0,5–1,5 m; za peristil F i ostale prostorije nije objavljena. Uzeta je donja vrednost."
+    },
+    {
+     "nivo": "H",
+     "od": 0.5,
+     "do": 6,
+     "izvor": "bez izvora: visina zidova F, G i ostalih prostorija nije u korpusu; 6 m je srednja ručica studija (4,5 / 6 / 8 m, studio/model/stanja-model.mjs)"
+    }
+   ],
+   "iznad": "krovovi i svodovi dvorana, prozori i nadvratnici nemaju tvrdnju i nisu građeni: prostorije su otvorene ka nebu"
+  },
+  "peristil": {
+   "izvor_tvrdnja": "RT-005 (R04 p094): 15,30 × 23,50 m, tremovi na četiri strane, niži stubovi jonski, viši i jači par pred severnom dvoranom korintski, središte pokriveno mermernim pločama, fontana u osi ulaza u dvoranu 7",
+   "gradja_stubova": "zid_neopisan",
+   "gradja_stubova_izvor": "kamen stubova nije u pročitanim stranama",
+   "plinta": {
+    "nivo": "N",
+    "visina_m": 0.125,
+    "visina_jaci_m": 0.335,
+    "strana_jaci_m": 0.75,
+    "izvor": "R06 p136:25 i R04 p094:28 (V11): plinte 10–15 cm iznad stilobata, uzeta sredina; R06 p136:31 (V12): plinte II i III pred G visoke 33,5 cm, gornja ravan 75 × 75 cm"
+   },
+   "baza": {
+    "nivo": "I",
+    "visina_m": 0.155,
+    "visina_jaci_m": 0.185,
+    "izvor": "R06 p137:6 i p137:8 (V13a, V13b): mera sa ulomka; položaj na stubu je proračun autora"
+   },
+   "stablo": {
+    "nivo": "I",
+    "visina_m": 2.93,
+    "visina_jaci_m": 3.83,
+    "izvor": "R06 p139:12–13 (V16): manje stablo 2,93 m, 15 modula; R06 p139:27–28 (V17): veće stablo severnog trema 3,83 m. Proračun autora, ne ceo nađen stub. Poluprečnik je simbol sa crteža (0,242 i 0,296 m); prečnik stabla u visini oka nije u izvoru."
+   },
+   "kapitel": {
+    "nivo": "I",
+    "visina_m": 0.175,
+    "izvor": "R06 p137:40 (V14): jonski kapitel inv. 152, 17,5 cm"
+   },
+   "kapitel_jaci": {
+    "nivo": "H",
+    "visina_m": 0.45,
+    "izvor": "korintski kapitel višeg para: visina nije u izvoru; 0,45 m je ručica studija (0,35 / 0,45 / 0,6)"
+   },
+   "greda": {
+    "nivo": "I",
+    "vrh_m": 3.58,
+    "izvor": "R04 p094:9 (V18): niži stubovi „zajedno sa plintom, kapitelom i gornjom gredom, bili visoki 3,58 m, koliko iznosi i dubina tremova“",
+    "nad_jacim_parom": "bez izvora; gradi se kao pretpostavka od vrha višeg kapitela, iste debljine"
+   },
+   "krov_trema": {
+    "nivo": "H",
+    "gradja": "gips",
+    "nagib_deg": 12,
+    "debljina_m": 0.12,
+    "izvor": "bez izvora: krov trema i njegov nagib nisu u korpusu; 12° je srednja ručica studija (0 / 12 / 20)"
+   },
+   "pod_dvorista": {
+    "nivo": "I",
+    "gradja": "beli_mermer",
+    "do": 0.03,
+    "izvor": "RT-005 (R04 p094:19): središte „pokriveno velikim pravougaonim mermernim pločama“; obuhvat je pravougaonik kolonade, raspored ploča nije građen"
+   },
+   "sud": {
+    "nivo": "H",
+    "gradja": "gips",
+    "visina_m": 0.6,
+    "poluprecnik_m": 0.87,
+    "otisak_nivo": "N",
+    "izvor": "položaj iz crteža; prečnik 1,74 m po R06 št. 106; visina nije data"
+   },
+   "pluteus": "nije građen: za peristil F nema dokaza (scenario T30, Elsner 1995)"
+  },
+  "prag_G": {
+   "nivo": "N",
+   "gradja": "beli_mermer",
+   "do": 0.035,
+   "izvor": "širina 3,32 m: premer 21.12.2026 (MERE.csv); otvor u masci 3,30 m; visina praga nije u izvoru (traka 3,5 cm kao u drugom prolazu)"
+  },
+  "nivoi": "razlike nivoa poda (stepenik 0,195 m, R04 str. 87–90) nisu građene: ceo pod palate je na datumu"
+ },
+ "tlo": {
+  "poluprecnik_m": 420,
+  "izvor": "unutar bedema i 30 m oko njega ravan datum (mikroreljef ne postoji u podacima); dalje reljef iz Copernicus GLO-30 uzorkovanog na 100 m (atlas/atlas-podaci.json → dem_glo30), sveden na kotu 195 m. To je oblik okoline, ne visina za hod."
+ }
+}

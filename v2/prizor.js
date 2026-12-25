@@ -1,0 +1,209 @@
+// Romulijana · Hod — prizor za šetnju: ista tela, ista građa i istih šest materijalizacija kao na listu (list/list.js),
+// složeni kao modul koji se crta svaki kadar. Pravila izgleda su u ART_BIBLE.md; ovde se ništa ne dodaje slici.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
+import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import { GRADJA, NIVO, hodMaterijal, SRAFURA, DODIR_U } from './gradja.js';
+import { uPrizoru, teren } from './hodac.js';
+import { poljeDodira } from './dodir.js';
+
+export const DAN = 122;              // 1. maj 305. po julijanskom = 2. maj proleptički gregorijanski
+export const SIRINA = 43.899206;     // W66
+export const MAT = [
+  { id: 1, ime: 'Kamen', en: 'Stone', red: 'Sve stoji, a vidi se šta je šta: slog je nađeno, glatko je dopuna iz mere u izvoru, belo sa šrafurom je pretpostavka, cinober je visina do koje je zid nađen.',
+    red_en: 'Everything stands, and you can tell what is what: coursed masonry is what was found, smooth is completion from a measure in a source, white with hatching is conjecture, the vermilion line is the height to which the wall survives.' },
+  { id: 2, ime: 'Nađeno', en: 'Found', red: 'Samo ono što je očuvano na terenu, do visine koju daje izvor. Bleda masa je nosač bez nalaza. Što nije nađeno, ne nosi te.',
+    red_en: 'Only what survives on site, up to the height a source gives. The pale mass is a carrier without a find. What was not found does not carry you.' },
+  { id: 3, ime: 'Gips', en: 'Plaster', red: 'Ista tela bez građe: masa i sunce.', red_en: 'The same bodies without material: mass and sun.' },
+  { id: 4, ime: 'Crtež', en: 'Drawing', red: 'Tuš na papiru. Šrafura je strana okrenuta od sunca, ukrštena šrafura je senka.', red_en: 'Ink on paper. Hatching is the side turned from the sun, cross-hatching is cast shadow.' },
+  { id: 5, ime: 'Znanje', en: 'Knowledge', red: 'Tamno je nađeno, srednje izvedeno, svetlo pretpostavka. Pruge: visina nije izmerena na tom mestu.',
+    red_en: 'Dark is found, middle is derived, light is conjecture. Stripes: the height was not measured at that spot.' },
+  { id: 6, ime: 'Opažaj', en: 'Perception', red: 'Boja je ono što se sa tvog mesta vidi. Veliki hram i stariji bedem naziru se plavo kroz sve što ih zaklanja.',
+    red_en: 'Colour is what can be seen from where you stand. The Large Temple and the older rampart show through in blue wherever something hides them.' }
+];
+export const STANJA = {
+  stoji: { sr: 'stoji', en: 'standing' },
+  kule: { sr: 'kurtine porušene, kule stoje', en: 'curtains demolished, towers standing' },
+  srusen: { sr: 'srušen', en: 'demolished' }
+};
+const ZN = { N: '#1f3d4d', I: '#5f93a6', H: '#c5d5d3', P: '#dcd6c6' };
+const DUH = ['L.U.1', 'L.H.V'];      // slojevi koji se naziru kroz zaklon, svaki za sebe: hram se nazire i kroz stariju kulu
+
+export function sunce(dan, sat, sirinaDeg) {
+  const r = Math.PI / 180, fi = sirinaDeg * r;
+  const dek = 23.44 * r * Math.sin(2 * Math.PI * (284 + dan) / 365);
+  const H = 15 * r * (sat - 12);
+  const vis = Math.asin(Math.sin(fi) * Math.sin(dek) + Math.cos(fi) * Math.cos(dek) * Math.cos(H));
+  const az = Math.atan2(-Math.sin(H) * Math.cos(dek), Math.cos(fi) * Math.sin(dek) - Math.sin(fi) * Math.cos(dek) * Math.cos(H));
+  return { vis, az, pravac: new THREE.Vector3(Math.sin(az) * Math.cos(vis), Math.sin(vis), -Math.cos(az) * Math.cos(vis)) };
+}
+
+export async function prizor({ sat = 9.5, mob = false, sredina = [40, -10], pola = 138, dodir: DODIR_NA = true } = {}) {
+  const SU = sunce(DAN, sat, SIRINA);
+  const renderer = new THREE.WebGLRenderer({ antialias: true, stencil: true, powerPreference: 'high-performance' });
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
+  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
+  const DPR = Math.min(devicePixelRatio || 1, 1.5);
+  const scene = new THREE.Scene();
+  const NEBO_H = new THREE.Color(0.74, 0.82, 0.90), NEBO_Z = new THREE.Color(0.16, 0.36, 0.72);
+  const MAGLA = 0.0011, GIPS_H = new THREE.Color(0.70, 0.70, 0.68);
+  scene.fog = new THREE.FogExp2(NEBO_H.clone(), MAGLA);
+  const camera = new THREE.PerspectiveCamera(55, 16 / 9, 0.12, 6000);
+  camera.rotation.order = 'YXZ';
+
+  const nebo = new THREE.Mesh(new THREE.SphereGeometry(4000, 32, 16), new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: { uH: { value: NEBO_H }, uZ: { value: NEBO_Z }, uS: { value: SU.pravac }, uPapir: { value: 0 }, uNacin: { value: 0 } },
+    vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform vec3 uH; uniform vec3 uZ; uniform vec3 uS; uniform float uPapir; uniform int uNacin; varying vec3 vD;
+      void main(){ vec3 d = normalize(vD); float t = pow(clamp(d.y, 0.0, 1.0), 0.62);
+        vec3 c = mix(uH, uZ, t); float s = max(dot(d, normalize(uS)), 0.0);
+        c += vec3(1.0, 0.93, 0.8) * (pow(s, 600.0) * 6.0 + pow(s, 12.0) * 0.18);
+        c = mix(c, uH, step(d.y, 0.0));
+        if (uNacin == 1) c = mix(vec3(0.70, 0.70, 0.68), vec3(0.44, 0.45, 0.47), t);
+        if (uNacin == 2) c = vec3(0.90, 0.87, 0.80);
+        gl_FragColor = vec4(mix(c, vec3(40.0), uPapir), 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`
+  }));
+  scene.add(nebo);
+  const SUN_I = 5.0, NEB_I = 1.5;
+  const sunSvetlo = new THREE.DirectionalLight(new THREE.Color(1.0, 0.95, 0.86), SUN_I);
+  const nebSvetlo = new THREE.HemisphereLight(new THREE.Color(0.66, 0.78, 1.0), new THREE.Color(0.62, 0.56, 0.44), NEB_I);
+  sunSvetlo.castShadow = true;
+  scene.add(sunSvetlo, sunSvetlo.target, nebSvetlo);
+  const sr = new THREE.Vector3(sredina[0], 0, sredina[1]);
+  sunSvetlo.position.copy(sr).addScaledVector(SU.pravac, 600); sunSvetlo.target.position.copy(sr);
+  const sc = sunSvetlo.shadow.camera; sc.left = -pola; sc.right = pola; sc.top = pola; sc.bottom = -pola; sc.near = 100; sc.far = 1200; sc.updateProjectionMatrix();
+  sunSvetlo.shadow.mapSize.set(mob ? 2048 : 4096, mob ? 2048 : 4096); sunSvetlo.shadow.bias = -0.0005; sunSvetlo.shadow.normalBias = 0.06;
+
+  const tloMat = hodMaterijal({ gradja: GRADJA.tlo, nivo: 0 });
+  const tlo = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000, 200, 200).rotateX(-Math.PI / 2), tloMat);
+  tlo.receiveShadow = true; tlo.position.y = -0.01; scene.add(tlo);
+
+  const duhMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.08, 0.16, 0.36), transparent: true, opacity: 0.30, depthFunc: THREE.GreaterDepth, depthWrite: false, fog: false, side: THREE.DoubleSide,
+    stencilWrite: true, stencilRef: 1, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp });
+  const maskaMat = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthFunc: THREE.LessEqualDepth, fog: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2,
+    stencilWrite: true, stencilRef: 1, stencilFunc: THREE.AlwaysStencilFunc, stencilZPass: THREE.ReplaceStencilOp });
+  const tusMat = new LineMaterial({ color: 0x000000, linewidth: 1.5, fog: false });
+
+  // merna letva od 2 m, podeljena na 50 cm: jedina mera čoveka u prizoru
+  const letve = new THREE.Group(); scene.add(letve);
+  function letva(x, z) {
+    const g = new THREE.Group();
+    for (let i = 0; i < 4; i++) { const d = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.5, 0.07), new THREE.MeshStandardMaterial({ color: i % 2 ? 0xf2efe6 : 0xd23a2c, roughness: 0.8 })); d.position.y = 0.25 + i * 0.5; d.castShadow = true; g.add(d); }
+    g.position.set(x, 0, z); letve.add(g); return g;
+  }
+
+  const T = await (await fetch('./podaci/tela.json')).json();
+  // tlo van bedema prati reljef okoline (DEM 100 m); unutra i 30 m oko bedema ostaje ravan datum
+  const visinaTla = teren(T.teren);
+  { const p = tlo.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, visinaTla(p.getX(i), p.getZ(i))); p.needsUpdate = true; tlo.geometry.computeVertexNormals(); }
+  const gltf = await new GLTFLoader().loadAsync('./podaci/tela.glb');
+  gltf.scene.updateMatrixWorld(true);
+  const linTip = { izmereno_na_mestu: 0, uopsteno: 1, donja_granica: 1, analogija: 1, procena: 1 };
+  const tela = [];
+  const mreze = []; gltf.scene.traverse(o => { if (o.isMesh) mreze.push(o); });      // ivice se dodaju telima, pa se spisak pravi pre toga
+  mreze.forEach(o => {
+    const a = o.userData, g = GRADJA[a.gradja] ?? 0, n = NIVO[a.nivo] ?? 2;
+    o.material = hodMaterijal({ gradja: g, nivo: n, linY: a.nivo === 'N' && a.linija ? a.do : null, linTip: linTip[a.linija] ?? 0,
+      soklDo: a.sokl_do || 0, red: a.red || 0.2315, zn: ZN[a.nivo] || ZN.H, pruge: a.nivo === 'N' && a.linija && a.linija !== 'izmereno_na_mestu',
+      dodirSloj: (a.od || 0) >= 3, dodirOd: a.od || 0, dodirPod: /stereobat|stepenište|jezgro|temelj|žrtvenik/.test(a.deo || '') ? 2 : /pod dvorišta|prag|plinte/.test(a.deo || '') ? 1 : 0 });
+    o.castShadow = true; o.receiveShadow = true;
+    const iv = new LineSegments2(new LineSegmentsGeometry().fromEdgesGeometry(new THREE.EdgesGeometry(o.geometry, 30)), tusMat); iv.visible = false; o.add(iv);
+    tela.push({ mesh: o, meta: a, ivice: iv });
+  });
+  scene.add(gltf.scene);
+
+  // trouglovi tela u koordinatama sveta: isti niz čitaju sudar, račun vidljivosti i polje dodira
+  const soup = tela.map(({ mesh }) => {
+    const g = mesh.geometry, p = g.attributes.position, ix = g.index, n = ix ? ix.count : p.count, out = new Float32Array(n * 3), v = new THREE.Vector3();
+    for (let i = 0; i < n; i++) { v.fromBufferAttribute(p, ix ? ix.getX(i) : i).applyMatrix4(mesh.matrixWorld); out[i * 3] = v.x; out[i * 3 + 1] = v.y; out[i * 3 + 2] = v.z; }
+    return { pos: out, od: mesh.userData.od || 0, do: mesh.userData.do };
+  });
+  // polje dodira: jedno po skupu tela u prizoru (najviše četiri: Nađeno i tri stanja starijeg bedema), računa se kad zatreba
+  const polja = new Map(); let okvirPolja = null; const dodirMs = {};
+  function dodir(kljuc) {
+    let p = polja.get(kljuc);
+    if (!p) {
+      const t0 = performance.now(), akt = Uint8Array.from(tela, t => t.mesh.visible ? 1 : 0);
+      const r = poljeDodira(soup, akt, { n: mob ? 1024 : 2048, okvir: okvirPolja });
+      if (!okvirPolja) okvirPolja = [r.x0, r.z0, r.strana];
+      const tx = new THREE.DataTexture(r.podaci, r.n, r.n, THREE.RGBAFormat, THREE.UnsignedByteType);
+      tx.magFilter = tx.minFilter = THREE.LinearFilter; tx.wrapS = tx.wrapT = THREE.ClampToEdgeWrapping; tx.colorSpace = THREE.NoColorSpace; tx.needsUpdate = true;
+      p = { tx, r }; polja.set(kljuc, p); dodirMs[kljuc] = +(performance.now() - t0).toFixed(0);
+    }
+    DODIR_U.uDodir.value = p.tx; DODIR_U.uDodirOkvir.value.set(p.r.x0, p.r.z0, 1 / p.r.strana, 0);
+    return p.r;
+  }
+
+  let composer, izlazPass, srafPass;
+  function velicina(w, h) {
+    renderer.setPixelRatio(DPR); renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.fov = w / h < 1 ? 70 : 55; camera.updateProjectionMatrix();
+    tusMat.resolution.set(w, h);
+    if (!composer) {
+      composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(w * DPR, h * DPR, { type: THREE.HalfFloatType, samples: mob ? 0 : 4 }));
+      srafPass = new ShaderPass(SRAFURA); srafPass.uniforms.uPx.value = DPR;
+      srafPass.uniforms.uRef.value = 0.90 / Math.PI * (SUN_I * 0.95 * Math.sin(SU.vis) + NEB_I * 0.73);
+      izlazPass = new OutputPass();
+      composer.addPass(new RenderPass(scene, camera)); composer.addPass(srafPass); composer.addPass(izlazPass);
+    }
+    composer.setPixelRatio(DPR); composer.setSize(w, h);
+  }
+
+  // šta je od tela u prizoru za dato stanje; vraća true ako se skup tela promenio (tada sudar i senka prate)
+  let kljucTela = '';
+  function vidljivost(m, stariji) {
+    for (const t of tela) {
+      const v = uPrizoru(t.meta, m, stariji);
+      t.mesh.visible = v; t.mesh.castShadow = v;
+      if (t.ivice) t.ivice.visible = v && m === 4;
+    }
+    const k = m === 2 ? 'N' : 'S' + stariji; const novo = k !== kljucTela; kljucTela = k; return novo;
+  }
+  function primeni(m, stariji) {
+    const novo = vidljivost(m, stariji);
+    for (const t of tela) t.mesh.material.userData.u.uM.value = m;
+    tloMat.userData.u.uM.value = m;
+    const crtez = m === 4;
+    nebo.material.uniforms.uPapir.value = crtez ? 1 : 0;
+    scene.fog.density = crtez || m === 5 ? 0 : MAGLA;
+    scene.fog.color.copy(m === 3 ? GIPS_H : NEBO_H);
+    nebo.material.uniforms.uNacin.value = m === 3 ? 1 : m === 5 ? 2 : 0;
+    renderer.toneMappingExposure = m === 3 ? 0.80 : 1.0;
+    srafPass.enabled = crtez; izlazPass.enabled = !crtez;
+    if (novo) renderer.shadowMap.needsUpdate = true;
+    if (DODIR_NA) { dodir(kljucTela); DODIR_U.uDodirJ.value = m === 5 ? 0.5 : 1; } else DODIR_U.uDodirJ.value = 0;
+    return novo;
+  }
+  function crtaj(m) {
+    if (m !== 6) { composer.render(); return; }
+    // Opažaj: prvo prizor, pa ista tela još jednom samo tamo gde su iza nečega (dubina veća od već upisane)
+    renderer.setRenderTarget(null); renderer.render(scene, camera);
+    const pv = [nebo.visible, tlo.visible, renderer.autoClear, scene.fog];
+    nebo.visible = false; tlo.visible = false; letve.visible = false; renderer.autoClear = false; scene.fog = null;
+    const bio = tela.map(t => t.mesh.visible);
+    for (const sloj of DUH) {
+      tela.forEach((t, i) => { t.mesh.visible = bio[i] && t.meta.cvor === sloj; });
+      if (!tela.some(t => t.mesh.visible)) continue;
+      renderer.clearStencil();
+      // gde je sloj sam vidljiv, ne boji se: šablon beleži njegove vidljive piksele; zaklonjeno boji piksel jednom
+      scene.overrideMaterial = maskaMat; renderer.render(scene, camera);
+      scene.overrideMaterial = duhMat; renderer.render(scene, camera);
+    }
+    tela.forEach((t, i) => { t.mesh.visible = bio[i]; }); letve.visible = true;
+    scene.overrideMaterial = null; nebo.visible = pv[0]; tlo.visible = pv[1]; renderer.autoClear = pv[2]; scene.fog = pv[3];
+  }
+  // lokalni okvir hrama (x istok, y sever; ishodište istočna ivica stereobata u osi stepeništa) → svet
+  const u = T.hram.ugao_rad, o = T.hram.ishodiste_xz;
+  const hl = (lx, ly, y = 0) => new THREE.Vector3(o[0] + lx * Math.cos(u) + ly * Math.sin(u), y, o[1] + lx * Math.sin(u) - ly * Math.cos(u));
+  return { renderer, scene, camera, tela, soup, T, SU, DPR, velicina, primeni, crtaj, letva, hl, dodirMs, visinaTla };
+}
