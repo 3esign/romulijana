@@ -9,28 +9,49 @@
 
 export const DODIR = { usko_m: 0.6, siroko_m: 3.0 };
 
-function razlij(a, b, n, r) {      // tri prolaza kutijom u oba pravca ≈ Gaus; a je ulaz i izlaz, b radni niz
-  const w = 2 * r + 1, k = 1 / w;
-  for (let p = 0; p < 3; p++) {
-    for (let y = 0; y < n; y++) {
-      const o = y * n; let s = 0;
-      for (let x = -r; x <= r; x++) s += a[o + Math.min(n - 1, Math.max(0, x))];
-      for (let x = 0; x < n; x++) { b[o + x] = s * k; s += a[o + Math.min(n - 1, x + r + 1)] - a[o + Math.max(0, x - r)]; }
-    }
-    for (let x = 0; x < n; x++) {
-      let s = 0;
-      for (let y = -r; y <= r; y++) s += b[Math.min(n - 1, Math.max(0, y)) * n + x];
-      for (let y = 0; y < n; y++) { a[y * n + x] = s * k; s += b[Math.min(n - 1, y + r + 1) * n + x] - b[Math.max(0, y - r) * n + x]; }
-    }
+// Tri prolaza kutijom u oba pravca ≈ Gaus; a je ulaz i izlaz, b radni niz. Računa se samo prozor [x0..x1] × [y0..y1]:
+// pozivalac ga zadaje tako da je van njega sve nula i posle razlivanja (obuhvat zauzetih tačaka proširen za 3r + 1).
+// Uspravan prolaz ide red po red sa zbirom po koloni (zb), pa procesor čita niz redom; redosled sabiranja u svakoj
+// koloni je isti kao u prolazu kolonu po kolonu, i izlaz je isti do poslednjeg bita (proba: alati/proba-dodir.mjs).
+// Jedan prolaz je jedan korak računa: vodoravan (a → b), pa uspravan (b → a).
+function vodoravno(a, b, n, r, x0, x1, y0, y1) {
+  const k = 1 / (2 * r + 1);
+  for (let y = y0; y <= y1; y++) {
+    const o = y * n; let s = 0;
+    for (let x = x0 - r; x <= x0 + r; x++) s += a[o + Math.min(x1, Math.max(x0, x))];
+    for (let x = x0; x <= x1; x++) { b[o + x] = s * k; s += a[o + Math.min(x1, x + r + 1)] - a[o + Math.max(x0, x - r)]; }
   }
+}
+function uspravno(a, b, n, r, x0, x1, y0, y1, zb) {
+  const k = 1 / (2 * r + 1);
+  zb.fill(0, x0, x1 + 1);
+  for (let y = y0 - r; y <= y0 + r; y++) { const o = Math.min(y1, Math.max(y0, y)) * n; for (let x = x0; x <= x1; x++) zb[x] += b[o + x]; }
+  for (let y = y0; y <= y1; y++) {
+    const o = y * n, o1 = Math.min(y1, y + r + 1) * n, o0 = Math.max(y0, y - r) * n;
+    for (let x = x0; x <= x1; x++) { a[o + x] = zb[x] * k; zb[x] += b[o1 + x] - b[o0 + x]; }
+  }
+}
+// obuhvat tačaka sloja koje nisu nula, proširen za m tačaka i odsečen na polje; null ako je sloj prazan
+function obuhvat(L, n, m) {
+  let x0 = n, x1 = -1, y0 = n, y1 = -1;
+  for (let y = 0; y < n; y++) { const o = y * n; let prvi = -1, zadnji = -1;
+    for (let x = 0; x < n; x++) if (L[o + x] !== 0) { if (prvi < 0) prvi = x; zadnji = x; }
+    if (prvi >= 0) { if (prvi < x0) x0 = prvi; if (zadnji > x1) x1 = zadnji; if (y < y0) y0 = y; y1 = y; } }
+  if (x1 < 0) return null;
+  return [Math.max(0, x0 - m), Math.min(n - 1, x1 + m), Math.max(0, y0 - m), Math.min(n - 1, y1 + m)];
 }
 // poluprečnik kutije za traženo σ u tačkama: σ² = 3 (w² − 1) / 12, w = 2r + 1
 const rZa = sig => Math.max(1, Math.round((Math.sqrt(4 * sig * sig + 1) - 1) / 2));
 const sigmaZa = r => Math.sqrt(3 * ((2 * r + 1) ** 2 - 1) / 12);
 
 // tela: [{ pos: Float32Array, od, do }] (od, do: donja i gornja visina tela u metrima), aktivno: Uint8Array ili null;
-// okvir: [x0, z0, strana] ili null (tada iz obuhvata svih tela, da polje pokriva isto mesto u svakom stanju prizora)
-export function poljeDodira(tela, aktivno, { n = 2048, okvir = null, margina = 14 } = {}) {
+// okvir: [x0, z0, strana] ili null (tada iz obuhvata svih tela, da polje pokriva isto mesto u svakom stanju prizora).
+// Račun je niz kratkih koraka (popuna, pa po jedan prolaz razlivanja): poljeDodira ih izvrši odjednom, a
+// poljeDodiraPostupno između koraka pušta stranu da diše (dah), pa ulazni list ostaje živ dok se polje računa.
+export function poljeDodira(tela, aktivno, opcije) { const k = koraciPolja(tela, aktivno, opcije); for (const f of k.koraci) f(); return k.ishod(); }
+export async function poljeDodiraPostupno(tela, aktivno, opcije, dah) { const k = koraciPolja(tela, aktivno, opcije); for (const f of k.koraci) { f(); await dah(); } return k.ishod(); }
+
+function koraciPolja(tela, aktivno, { n = 2048, okvir = null, margina = 14 } = {}) {
   let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
   if (okvir) { x0 = okvir[0]; z0 = okvir[1]; x1 = x0 + okvir[2]; z1 = z0 + okvir[2]; }
   else {
@@ -53,8 +74,8 @@ export function poljeDodira(tela, aktivno, { n = 2048, okvir = null, margina = 1
       for (let c = c0; c <= c1; c++) if (L[o + c] < v) L[o + c] = v;
     }
   };
-  let lica = 0;
-  tela.forEach((t, ti) => {
+  let lica = 0; const koraci = [];
+  koraci.push(() => tela.forEach((t, ti) => {
     if (aktivno && !aktivno[ti]) return;
     const od = t.od || 0, vis = (t.do == null ? od + 2 : t.do) - od; if (od >= 9 || vis <= 0) return;
     const sloj = od < 3 ? A : B, v = Math.min(1, vis / 0.9), p = t.pos;
@@ -65,12 +86,20 @@ export function poljeDodira(tela, aktivno, { n = 2048, okvir = null, margina = 1
       if (L < 1e-9 || ny / L < 0.5) continue;
       popuni(sloj, ax, az, bx, bz, cx, cz, v); lica++;
     }
-  });
+  }));
   const ru = rZa(DODIR.usko_m / px), rs = rZa(DODIR.siroko_m / px);
-  const out = new Uint8Array(n * n * 4), rad = new Float32Array(n * n), kop = new Float32Array(n * n);
+  const out = new Uint8Array(n * n * 4), rad = new Float32Array(n * n), kop = new Float32Array(n * n), zb = new Float64Array(n);
   [[A, 0], [B, 2]].forEach(([L, k]) => {
-    kop.set(L); razlij(kop, rad, n, ru); for (let i = 0; i < n * n; i++) out[i * 4 + k] = Math.min(255, Math.round(kop[i] * 255));
-    kop.set(L); razlij(kop, rad, n, rs); for (let i = 0; i < n * n; i++) out[i * 4 + k + 1] = Math.min(255, Math.round(kop[i] * 255));
+    [[ru, 0], [rs, 1]].forEach(([r, kan]) => {
+      let o = null;      // prozor računa; prazan sloj ostaje nula
+      koraci.push(() => { o = obuhvat(L, n, 3 * r + 1); if (o) kop.set(L); });
+      for (let p = 0; p < 3; p++) {
+        koraci.push(() => { if (o) vodoravno(kop, rad, n, r, o[0], o[1], o[2], o[3]); });
+        koraci.push(() => { if (o) uspravno(kop, rad, n, r, o[0], o[1], o[2], o[3], zb); });
+      }
+      koraci.push(() => { if (!o) return;
+        for (let y = o[2]; y <= o[3]; y++) for (let i = y * n + o[0], kraj = y * n + o[1]; i <= kraj; i++) out[i * 4 + k + kan] = Math.min(255, Math.round(kop[i] * 255)); });
+    });
   });
-  return { n, x0, z0, strana, px, podaci: out, lica, sigma_usko_m: +(sigmaZa(ru) * px).toFixed(3), sigma_siroko_m: +(sigmaZa(rs) * px).toFixed(3) };
+  return { koraci, ishod: () => ({ n, x0, z0, strana, px, podaci: out, lica, sigma_usko_m: +(sigmaZa(ru) * px).toFixed(3), sigma_siroko_m: +(sigmaZa(rs) * px).toFixed(3) }) };
 }

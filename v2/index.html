@@ -26,6 +26,7 @@
     <p class="uvod"></p>
     <div class="uloge"></div>
     <button id="kreni" type="button"></button>
+    <p class="ucitava" id="ucitava" role="status"></p>
     <ul class="tasteri"></ul>
     <div class="poluge"></div>
     <div class="zapis"></div>
@@ -33,6 +34,7 @@
     <p class="javno" id="javno"></p>
   </div>
 </div>
+<script type="module" src="ulaz.js"></script>
 <script>document.getElementById('javno').innerHTML = new URLSearchParams(location.search).get('j') === 'en' ? "Version 2, work in progress (2026-12-25). The bodies are derived from drawings of the Republic Institute for the Protection of Cultural Monuments (plans published as R04 Plan V, VI and XXXIV); rights in the drawings remain with their holder, published with permission. Poturak · Končarević · Popović. <a href=\"../studio/?jezik=en\">Studio (v1)</a> · <a href=\"../atlas/\">Atlas</a>" : "Verzija 2, radna (25.12.2026.). Tela su izvedena iz crteža Republičkog zavoda za zaštitu spomenika kulture (planovi objavljeni kao R04 Plan V, VI i XXXIV); prava na crtež ostaju kod nosioca, objavljeno uz dozvolu. Poturak · Končarević · Popović. <a href=\"../studio/\">Studio (v1)</a> · <a href=\"../atlas/\">Atlas</a>";</script>
 <script type="module" src="hod.js"></script>
 </body>

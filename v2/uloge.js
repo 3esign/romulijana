@@ -40,6 +40,20 @@ export const CILJEVI = {
   pragG: { sr: 'praga dvorane G', en: 'of the threshold of hall G', ime_sr: 'prag dvorane G', ime_en: 'threshold of hall G', je: a => a.deo === 'prag F/G' }
 };
 
+// opis uloga bez prizora: ulazni list (ulaz.js) ga ispisuje pre nego što tela stignu; polazak, cilj i stajališta dodaje uloge()
+export const OPIS = [
+  { id: 'slobodan', rezim: 'R1', sr: 'Slobodan hod', en: 'Free walk', zastupa_sr: 'Niko se ne zastupa: biraš put sam.', zastupa_en: 'No one is represented: you choose the way.' },
+  { id: 'hodocasnik', rezim: 'R2', sr: 'Hodočasnik kod kapije', en: 'Pilgrim at the gate',
+    zastupa_sr: 'Zastupa onoga ko prilazi spolja i ne zna raspored. Ne zastupa dvorjane ni graditelje.', zastupa_en: 'Stands for someone approaching from outside who does not know the layout. Not for courtiers or builders.' },
+  { id: 'kamenorezac', rezim: 'R2', sr: 'Kamenorezac u predvorju', en: 'Stonecutter in the forecourt',
+    zastupa_sr: 'Zastupa radnika na gradilištu Velikog hrama. Ne zastupa učesnika obreda ni posetioca.', zastupa_en: 'Stands for a worker on the building site of the Large Temple. Not for a participant in the rite or a visitor.' },
+  { id: 'car', rezim: 'R2', sr: 'Car na podijumu', en: 'Emperor on the podium',
+    zastupa_sr: 'Zastupa pogled sa najvišeg mesta obreda. Izvori ne kažu da je Galerije boravio u dovršenoj palati.', zastupa_en: 'Stands for the view from the highest place of the rite. The sources do not say that Galerius stayed in the finished palace.' },
+  { id: 'poslanik', rezim: 'R2', sr: 'Poslanik u audijenciji', en: 'Envoy at the audience',
+    zastupa_sr: 'Zastupa gosta koji dolazi po dozvoli. Trasa od kapije do dvorane D nije rekonstruisana u izvorima.', zastupa_en: 'Stands for a guest who comes by permission. The route from the gate to hall D is not reconstructed in the sources.' }
+];
+const opis = id => OPIS.find(x => x.id === id);
+
 const ka = (a, b) => Math.atan2(-(b.x - a.x), -(b.z - a.z));      // pravac hodača: napred je (−sin, −cos)
 
 // uloge sa polaskom, ciljem i stajalištima. b2 = broj Blizanca 2 na tom stajalištu (udeo cilja, raspon kroz varijante) za poređenje.
@@ -47,28 +61,19 @@ export function uloge(T, O, PA) {
   const st = (id, sr, en, x, z, cilj, b2, opis) => ({ id, sr, en, x, z, cilj, b2, opis });
   const Z = O.hl(13.9, -1.0);                                    // sredina žrtvenika (lokalni okvir hrama)
   const L = [
-    { id: 'slobodan', rezim: 'R1', sr: 'Slobodan hod', en: 'Free walk', zastupa_sr: 'Niko se ne zastupa: biraš put sam.', zastupa_en: 'No one is represented: you choose the way.',
-      pocetak: O.POCETAK, pravac: O.PRAVAC0, y_max: 0.5, cilj: 'hram', stanice: [] },
-    { id: 'hodocasnik', rezim: 'R2', sr: 'Hodočasnik kod kapije', en: 'Pilgrim at the gate',
-      zastupa_sr: 'Zastupa onoga ko prilazi spolja i ne zna raspored. Ne zastupa dvorjane ni graditelje.', zastupa_en: 'Stands for someone approaching from outside who does not know the layout. Not for courtiers or builders.',
-      pocetak: O.POCETAK, pravac: O.PRAVAC0, y_max: 0.5, cilj: 'hram',
+    { ...opis('slobodan'), pocetak: O.POCETAK, pravac: O.PRAVAC0, y_max: 0.5, cilj: 'hram', stanice: [] },
+    { ...opis('hodocasnik'), pocetak: O.POCETAK, pravac: O.PRAVAC0, y_max: 0.5, cilj: 'hram',
       stanice: [st('h1', 'Prag istočne kapije, pogled ka Velikom hramu', 'Threshold of the east gate, looking at the Large Temple', 110.66, -4.13, 'hram', { udeo: 0.956, raspon: [0, 1], opis: 'stariji bedem srušen 0,956; stoji 0' }),
         st('h2', 'Predvorje ispred stepeništa, van ose', 'Forecourt before the stairs, off axis', 31.26, 20.0, 'zrtvenik', { udeo: 0.769, raspon: [0.462, 0.769] })] },
-    { id: 'kamenorezac', rezim: 'R2', sr: 'Kamenorezac u predvorju', en: 'Stonecutter in the forecourt',
-      zastupa_sr: 'Zastupa radnika na gradilištu Velikog hrama. Ne zastupa učesnika obreda ni posetioca.', zastupa_en: 'Stands for a worker on the building site of the Large Temple. Not for a participant in the rite or a visitor.',
-      pocetak: { x: 24.04, z: 16.87 }, pravac: ka({ x: 24.04, z: 16.87 }, Z), y_max: 0.5, cilj: 'zrtvenik',
+    { ...opis('kamenorezac'), pocetak: { x: 24.04, z: 16.87 }, pravac: ka({ x: 24.04, z: 16.87 }, Z), y_max: 0.5, cilj: 'zrtvenik',
       stanice: [st('k2', 'Na tlu uz severno krilo', 'On the ground by the north wing', 24.04, 16.87, 'zrtvenik', { udeo: 0, raspon: [0, 0] }),
         st('k3', 'Na tlu uz podijum, dalje na zapadu', 'On the ground by the podium, further west', 15.05, 17.46, 'zrtvenik', { udeo: 0, raspon: [0, 0] }),
         st('k1', 'Bočna ivica trema, na podijumu', 'Side edge of the porch, on the podium', 18.26, 20.46, 'zrtvenik', { udeo: 0.5, raspon: [0.365, 0.692] })] },
-    { id: 'car', rezim: 'R2', sr: 'Car na podijumu', en: 'Emperor on the podium',
-      zastupa_sr: 'Zastupa pogled sa najvišeg mesta obreda. Izvori ne kažu da je Galerije boravio u dovršenoj palati.', zastupa_en: 'Stands for the view from the highest place of the rite. The sources do not say that Galerius stayed in the finished palace.',
-      pocetak: { x: 19.87, z: 29.77 }, pravac: ka({ x: 19.87, z: 29.77 }, Z), y_max: 5.0, cilj: 'zrtvenik',
+    { ...opis('car'), pocetak: { x: 19.87, z: 29.77 }, pravac: ka({ x: 19.87, z: 29.77 }, Z), y_max: 5.0, cilj: 'zrtvenik',
       stanice: [st('c1', 'Pronaos Velikog hrama, na osi žrtvenika', 'Pronaos of the Large Temple, on the axis of the altar', 19.87, 29.77, 'zrtvenik', { udeo: 0.538, raspon: [0.538, 0.538] }),
         st('c2', 'Dvorana G: pred apsidom', 'Hall G: before the apse', -27.9, -76.2, 'pragG', { udeo: 1, raspon: [1, 1] })] }
   ];
-  if (PA) L.push({ id: 'poslanik', rezim: 'R2', sr: 'Poslanik u audijenciji', en: 'Envoy at the audience',
-    zastupa_sr: 'Zastupa gosta koji dolazi po dozvoli. Trasa od kapije do dvorane D nije rekonstruisana u izvorima.', zastupa_en: 'Stands for a guest who comes by permission. The route from the gate to hall D is not reconstructed in the sources.',
-    pocetak: { x: 141.66, z: -4.13 }, pravac: O.PRAVAC0, y_max: 0.5, cilj: 'pragG',
+  if (PA) L.push({ ...opis('poslanik'), pocetak: { x: 141.66, z: -4.13 }, pravac: O.PRAVAC0, y_max: 0.5, cilj: 'pragG',
     stanice: [st('p2', 'Pred istočnom kapijom', 'Before the east gate', 141.66, -4.13, 'pragG', null),
       st('p3', 'Prag D/F zapad', 'Threshold D/F west', -33.9, -46.05, 'pragG', { udeo: 0.33, raspon: [0.33, 1], opis: 'sa stubovima 0,33; bez stubova 1' }),
       st('p4', 'Prag D/F istok', 'Threshold D/F east', -19.63, -46.62, 'pragG', { udeo: 0.76, raspon: [0.76, 1] }),

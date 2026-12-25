@@ -7,20 +7,17 @@ import { gradi, uzorci } from './sudar.js';
 import { OKO, KORAK, HOD, BRZO, okviri, hodac, racunVida, zonaKapije, bocno } from './hodac.js';
 import { palata, mestoPalate, MESTA_PALATE, CILJEVI, uloge, OCI, KORACI } from './uloge.js';
 import { merilo, zapisnik } from './zapis.js';
+import { U, EN, MOB, t, ulogeHtml } from './ulaz.js';      // ulazni list je već ispisan; odatle su jezik, vrsta uređaja i stanje učitavanja
 
 const Q = new URLSearchParams(location.search);
-const EN = Q.get('j') === 'en';
-const MOB = matchMedia('(pointer: coarse)').matches || innerWidth < 700;
 const SAT = +(Q.get('sat') || 9.5);
 const R = { greske: [] };
 window.__MERA = R;
 addEventListener('error', e => { R.greske.push(String(e.message)); document.title = 'GRESKA: ' + e.message; });
 addEventListener('unhandledrejection', e => { R.greske.push(String(e.reason && e.reason.stack || e.reason)); document.title = 'GRESKA: ' + e.reason; });
 
-const t = (sr, en) => EN ? en : sr;
 const br = (x, d = 0) => x.toFixed(d).replace('.', EN ? '.' : ',');
 const $ = id => document.getElementById(id);
-document.documentElement.lang = EN ? 'en' : 'sr-Latn';
 
 const CVOR = { 'L.U.2': ['Mlađi bedem', 'Younger rampart'], 'L.U.K': ['Kule mlađeg bedema', 'Towers of the younger rampart'], 'L.U.IK': ['Istočna kapija', 'East gate'],
   'L.U.ZK': ['Zapadna kapija', 'West gate'], 'L.U.1': ['Stariji bedem', 'Older rampart'], 'L.H.V': ['Veliki hram', 'Large Temple'],
@@ -35,7 +32,9 @@ const LINIJA_IME = { izmereno_na_mestu: ['očuvana visina izmerena na tom mestu'
   procena: ['očuvana visina je procena modela', 'surviving height is a model estimate'] };
 
 async function pokreni() {
-  const P = await prizor({ sat: SAT, mob: MOB, dodir: Q.get('dodir') !== '0' });
+  const M_POLAZNO = Math.min(6, Math.max(1, +(Q.get('m') || 1)));
+  const P = await prizor({ sat: SAT, mob: MOB, dodir: Q.get('dodir') !== '0', m: M_POLAZNO, napredak: U.faza });
+  const tPrizor = performance.now();
   const { camera, tela, T } = P;
   const platno = $('platno'), c = P.renderer.domElement; platno.appendChild(c);
   const soup = P.soup;
@@ -49,7 +48,7 @@ async function pokreni() {
   if (PA) { const lp = PA.uSvet(-3.4, -5.2); P.letva(lp.x, lp.z); }
 
   // ---------------------------------------------------------------- stanje
-  let m = Math.min(6, Math.max(1, +(Q.get('m') || 1))), stariji = STANJA[Q.get('stariji')] ? Q.get('stariji') : 'kule';
+  let m = M_POLAZNO, stariji = STANJA[Q.get('stariji')] ? Q.get('stariji') : 'kule';
   let treba = true;
   const { H, pomeri } = hodac(S, POCETAK, O.PRAVAC0, P.visinaTla);
   // ciljevi pogleda: tačke po površini tela cilja; aktivan cilj zadaje uloga (ili mesto, u slobodnom hodu)
@@ -107,7 +106,7 @@ async function pokreni() {
   const vrh = $('vrh'), opis = $('opis'), traka = $('traka'), karta = $('karta'), teza = $('teza'), ulaz = $('ulaz');
   const ulogeEl = ulaz.querySelector('.uloge'), polugeEl = ulaz.querySelector('.poluge'), zapisEl = ulaz.querySelector('.zapis');
   function osveziUlaz() {
-    ulogeEl.innerHTML = `<h2>${t('Uloga', 'Role')}</h2>` + ULOGE.map(u => `<button type="button" data-u="${u.id}" class="${u === uloga ? 'on' : ''}"><b>${t(u.sr, u.en)}</b><span>${t(u.zastupa_sr, u.zastupa_en)}</span></button>`).join('');
+    ulogeEl.innerHTML = ulogeHtml(ULOGE, uloga.id);
     polugeEl.innerHTML = `<h2>${t('Telo: poluge studija, bez izvora', 'Body: studio levers, no source')}</h2>` +
       `<div><span>${t('oko', 'eye')}</span>${OCI.map(v => `<button type="button" data-oko="${v}" class="${v === oko ? 'on' : ''}">${br(v, 2)} m</button>`).join('')}</div>` +
       `<div><span>${t('korak', 'pace')}</span>${KORACI.map(v => `<button type="button" data-korak="${v}" class="${v === korakHoda ? 'on' : ''}">${br(v, 1)} m/s</button>`).join('')}</div>`;
@@ -115,6 +114,7 @@ async function pokreni() {
     zapisEl.innerHTML = `<h2>${t('Zapis prolaska', 'Walk record')}</h2><p>${z ? t(`${z.z1.length} uzoraka, ${br(H.predjeno)} m, ${z.z3.length} činova. Šta se sa puta moglo videti, šta je ušlo u kadar i šta si izdvojio. Ostaje na ovom uređaju dok ga sam ne sačuvaš.`, `${z.z1.length} samples, ${br(H.predjeno)} m, ${z.z3.length} acts. What could be seen from the path, what entered the frame and what you singled out. Stays on this device until you save it.`) : ''}</p>` +
       `<button type="button" data-zapis="1">${t('Sačuvaj zapis kao fajl', 'Save the record as a file')}</button>` + (R.sacuvano ? `<i>${t('sačuvano', 'saved')}: ${R.sacuvano}</i>` : '');
   }
+  U.preuzeto = true;      // odavde izbor uloge i Kreni vodi ovaj modul (ulaz.js prestaje da ih pamti)
   ulaz.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || b.id === 'kreni') return;
     if (b.dataset.u) { postaviUlogu(b.dataset.u); kamera(); }
@@ -220,21 +220,11 @@ async function pokreni() {
   }
 
   // ---------------------------------------------------------------- ulaz
-  $('ulaz').querySelector('h1').textContent = t('Od istočne kapije do Velikog hrama i Palate I', 'From the east gate to the Large Temple and Palace I');
-  $('ulaz').querySelector('.uvod').textContent = t('Hodaš u visini oka kroz ono što znamo. Slog zida je nađeno, glatko je dopuna iz mere u izvoru, belo sa šrafurom je pretpostavka, a cinober linija je visina do koje je zid nađen.',
-    'You walk at eye level through what we know. Coursed masonry is what was found, smooth is completion from a measure in a source, white with hatching is conjecture, and the vermilion line is the height to which the wall survives.');
-  const tast = MOB ? [[t('levi palac', 'left thumb'), t('hod; do ivice kruga je brže', 'walk; push to the rim to go faster')], [t('desni palac', 'right thumb'), t('pogled', 'look')],
-      ['1–6', t('stanje prizora', 'state of the scene')], ['B', t('stariji bedem: stoji, samo kule, srušen', 'older rampart: standing, towers only, demolished')], ['Q', t('šta gledam i odakle je mera', 'what I am looking at and where the measure comes from')]]
-    : [['W A S D', t('hod (strelice takođe); Shift je brže', 'walk (arrows too); Shift is faster')], [t('miš', 'mouse'), t('pogled', 'look')], ['1–6', t('stanje prizora', 'state of the scene')],
-      ['B', t('stariji bedem: stoji, samo kule, srušen', 'older rampart: standing, towers only, demolished')], ['Q', t('šta gledam i odakle je mera', 'what I am looking at and where the measure comes from')],
-      ['R', t('nazad pred kapiju', 'back before the gate')], ['Esc', t('pauza', 'pause')]];
-  $('ulaz').querySelector('.tasteri').innerHTML = tast.map(([a, b]) => `<li><kbd>${a}</kbd><span>${b}</span></li>`).join('');
-  $('ulaz').querySelector('.granica').textContent = t('Ko zastane, dobija navod vezan za to mesto i broj izračunat sa njega. Tlo je ravan datum, tela su mase bez unutrašnjosti, a vidljivost je račun nad modelom.',
-    'Stop walking and you get a quotation tied to that place with a number computed from it. The ground is a flat datum, bodies are masses without interiors, and visibility is a computation on the model.');
-  const kreni = $('kreni'); kreni.textContent = t('Kreni', 'Start');
+  const kreni = $('kreni');      // naslov, uvod, tasteri i granica su ispisani u ulaz.js, pre prizora
   let aktivan = false, zakljucan = false;
   function zakljucaj() { if (MOB || !c.requestPointerLock) return; try { const p = c.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
-  function pocni() { aktivan = true; ulaz.hidden = true; document.body.classList.remove('ceka'); kreni.textContent = t('Nastavi', 'Continue'); zakljucaj(); pokaziOpis(); treba = true; }
+  function pocni() { if (!U.spreman) { U.zakazi(); return; }      // prizor se još priprema: zapamti, hod polazi sam
+    aktivan = true; ulaz.hidden = true; document.body.classList.remove('ceka'); kreni.textContent = t('Nastavi', 'Continue'); zakljucaj(); pokaziOpis(); treba = true; }
   function pauza() { aktivan = false; osveziUlaz(); ulaz.hidden = false; document.body.classList.add('ceka'); tasteri.clear(); palac = null; pogled = null; $('palac').style.display = 'none'; if (document.pointerLockElement) document.exitPointerLock(); kreni.focus(); }
   kreni.addEventListener('click', pocni);
   document.addEventListener('pointerlockchange', () => { const bio = zakljucan; zakljucan = document.pointerLockElement === c; if (bio && !zakljucan && aktivan) pauza(); });
@@ -284,8 +274,10 @@ async function pokreni() {
   // ---------------------------------------------------------------- krug
   const mera = () => { P.velicina(innerWidth, innerHeight); treba = true; };
   addEventListener('resize', mera); mera();
+  // polje dodira (u koracima) i program senčenja (u grafici) pripremaju se dok je list već upotrebljiv; tek onda prvo stanje i prvi kadar
+  const tSlozen = performance.now(); U.faza('sencenje'); const priprema = await P.pripremi(m, stariji);
   stanje(m, stariji);
-  postaviUlogu(ULOGE.some(u => u.id === Q.get('uloga')) ? Q.get('uloga') : 'slobodan');
+  postaviUlogu(U.uloga);      // izbor sa ulaznog lista (ili iz adrese) napravljen pre nego što je prizor stigao
   const poz = (Q.get('poz') || '').split(',').map(Number);
   if (poz.length >= 2 && poz.every(isFinite)) { H.x = poz[0]; H.z = poz[1]; if (poz.length > 2) H.pravac = poz[2] * Math.PI / 180; if (poz.length > 3) H.nagib = poz[3] * Math.PI / 180; H.y = S.tlo(H.x, H.z, (poz[4] || 0) + KORAK); }
 
@@ -345,8 +337,11 @@ async function pokreni() {
   if (Q.get('snimak')) { ulaz.hidden = true; document.body.classList.remove('ceka'); }
   if (Q.get('snimak')) { if (Q.get('q')) upit = true; aktivan = !!Q.get('teza'); if (aktivan) mirno = 5; }
   kamera(); vid = udeoHrama(H.x, H.y + oko, H.z); vidMesto = { x: H.x, y: H.y, z: H.z }; osveziVrh(); osveziTraku(); if (upit) osveziKartu();
-  requestAnimationFrame(sad => { proslo = sad; korak(sad);
+  requestAnimationFrame(sad => { proslo = sad; const tK = performance.now(); korak(sad); const prviKadar = Math.round(performance.now() - tK);
+    U.spremno();
+    R.ucitavanje = { list_ms: Math.round(U.t0), ...U.faze, slaganje_ms: Math.round(tSlozen - tPrizor), ...priprema, prvi_kadar_ms: prviKadar, programa: P.renderer.info.programs.length, kreni_pre_spremnog: U.kreni };
+    if (U.kreni && !Q.get('snimak')) pocni();
     setTimeout(() => { R.kadrova = kadrova; R.ms_po_kadru = kadrova ? +(zbirMs / kadrova).toFixed(2) : null; R.stanje = window.__HOD.stanje(); document.title = 'GOTOVO'; }, Q.get('teza') ? 2600 : 600); });
 }
 
-pokreni().catch(e => { R.greske.push(String(e && e.stack || e)); document.title = 'GRESKA: ' + (e && e.message || e); });
+pokreni().catch(e => { R.greske.push(String(e && e.stack || e)); U.faza('greska'); document.title = 'GRESKA: ' + (e && e.message || e); });

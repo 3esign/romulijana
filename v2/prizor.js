@@ -11,7 +11,7 @@ import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { GRADJA, NIVO, hodMaterijal, SRAFURA, DODIR_U } from './gradja.js';
 import { uPrizoru, teren } from './hodac.js';
-import { poljeDodira } from './dodir.js';
+import { poljeDodira, poljeDodiraPostupno } from './dodir.js';
 
 export const DAN = 122;              // 1. maj 305. po julijanskom = 2. maj proleptički gregorijanski
 export const SIRINA = 43.899206;     // W66
@@ -44,7 +44,14 @@ export function sunce(dan, sat, sirinaDeg) {
   return { vis, az, pravac: new THREE.Vector3(Math.sin(az) * Math.cos(vis), Math.sin(vis), -Math.cos(az) * Math.cos(vis)) };
 }
 
-export async function prizor({ sat = 9.5, mob = false, sredina = [40, -10], pola = 138, dodir: DODIR_NA = true } = {}) {
+// adrese tela (javna kopija ih prepisuje: hod/alati/javno.cjs)
+const OPIS_TELA = './podaci/tela.json', GLB_TELA = './podaci/tela.glb';
+// pusti stranu da nacrta stanje i primi taster; poruka umesto tajmera, jer se tajmeri u nizu i u pozadinskom listu usporavaju
+const dah = () => new Promise(r => { const k = new MessageChannel(); k.port1.onmessage = () => { k.port1.close(); r(); }; k.port2.postMessage(0); });
+
+// napredak(faza, udeo): 'tela' sa udelom 0–1 dok stižu, 'prizor' dok se slaže; ulazni list to ispisuje pod dugmetom.
+// m je stanje prizora sa kojim se polazi: po njemu se bira program senčenja koji se prevodi prvi.
+export async function prizor({ sat = 9.5, mob = false, sredina = [40, -10], pola = 138, dodir: DODIR_NA = true, m: M0 = 1, napredak = () => {} } = {}) {
   const SU = sunce(DAN, sat, SIRINA);
   const renderer = new THREE.WebGLRenderer({ antialias: true, stencil: true, powerPreference: 'high-performance' });
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
@@ -102,11 +109,16 @@ export async function prizor({ sat = 9.5, mob = false, sredina = [40, -10], pola
     g.position.set(x, 0, z); letve.add(g); return g;
   }
 
-  const T = await (await fetch('./podaci/tela.json')).json();
+  // opis tela i sama tela traže se odjednom; udeo se meri prema veličini iz opisa (odgovor stiže sabijen, pa zaglavlje ne daje pravu dužinu)
+  let T = null; napredak('tela', 0);
+  const stizu = new GLTFLoader().loadAsync(GLB_TELA, e => { const sve = (T && T.glb && T.glb.bajtova) || 0; if (sve) napredak('tela', Math.min(1, e.loaded / sve)); });
+  stizu.catch(() => {});      // greška se javlja na await ispod, ne kao neuhvaćeno obećanje
+  T = await (await fetch(OPIS_TELA)).json();
   // tlo van bedema prati reljef okoline (DEM 100 m); unutra i 30 m oko bedema ostaje ravan datum
   const visinaTla = teren(T.teren);
   { const p = tlo.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, visinaTla(p.getX(i), p.getZ(i))); p.needsUpdate = true; tlo.geometry.computeVertexNormals(); }
-  const gltf = await new GLTFLoader().loadAsync('./podaci/tela.glb');
+  const gltf = await stizu;
+  napredak('prizor'); await dah();
   gltf.scene.updateMatrixWorld(true);
   const linTip = { izmereno_na_mestu: 0, uopsteno: 1, donja_granica: 1, analogija: 1, procena: 1 };
   const tela = [];
@@ -130,15 +142,26 @@ export async function prizor({ sat = 9.5, mob = false, sredina = [40, -10], pola
   });
   // polje dodira: jedno po skupu tela u prizoru (najviše četiri: Nađeno i tri stanja starijeg bedema), računa se kad zatreba
   const polja = new Map(); let okvirPolja = null; const dodirMs = {};
+  const N_POLJA = mob ? 1024 : 2048;
+  function cuvajPolje(kljuc, r, t0) {
+    if (!okvirPolja) okvirPolja = [r.x0, r.z0, r.strana];
+    const tx = new THREE.DataTexture(r.podaci, r.n, r.n, THREE.RGBAFormat, THREE.UnsignedByteType);
+    tx.magFilter = tx.minFilter = THREE.LinearFilter; tx.wrapS = tx.wrapT = THREE.ClampToEdgeWrapping; tx.colorSpace = THREE.NoColorSpace; tx.needsUpdate = true;
+    const p = { tx, r }; polja.set(kljuc, p); dodirMs[kljuc] = +(performance.now() - t0).toFixed(0); return p;
+  }
+  const kljucZa = (m, stariji) => m === 2 ? 'N' : 'S' + stariji;
+  // polje za polazno stanje, u koracima: strana ne staje dok se računa (pri promeni stanja polje se računa odjednom, kao i pre)
+  async function dodirUnapred(m, stariji) {
+    const kljuc = kljucZa(m, stariji); if (polja.has(kljuc)) return;
+    const t0 = performance.now(), akt = Uint8Array.from(tela, t => uPrizoru(t.meta, m, stariji) ? 1 : 0);
+    const r = await poljeDodiraPostupno(soup, akt, { n: N_POLJA, okvir: okvirPolja }, dah);
+    if (!polja.has(kljuc)) cuvajPolje(kljuc, r, t0);
+  }
   function dodir(kljuc) {
     let p = polja.get(kljuc);
     if (!p) {
       const t0 = performance.now(), akt = Uint8Array.from(tela, t => t.mesh.visible ? 1 : 0);
-      const r = poljeDodira(soup, akt, { n: mob ? 1024 : 2048, okvir: okvirPolja });
-      if (!okvirPolja) okvirPolja = [r.x0, r.z0, r.strana];
-      const tx = new THREE.DataTexture(r.podaci, r.n, r.n, THREE.RGBAFormat, THREE.UnsignedByteType);
-      tx.magFilter = tx.minFilter = THREE.LinearFilter; tx.wrapS = tx.wrapT = THREE.ClampToEdgeWrapping; tx.colorSpace = THREE.NoColorSpace; tx.needsUpdate = true;
-      p = { tx, r }; polja.set(kljuc, p); dodirMs[kljuc] = +(performance.now() - t0).toFixed(0);
+      p = cuvajPolje(kljuc, poljeDodira(soup, akt, { n: N_POLJA, okvir: okvirPolja }), t0);
     }
     DODIR_U.uDodir.value = p.tx; DODIR_U.uDodirOkvir.value.set(p.r.x0, p.r.z0, 1 / p.r.strana, 0);
     return p.r;
@@ -167,7 +190,7 @@ export async function prizor({ sat = 9.5, mob = false, sredina = [40, -10], pola
       t.mesh.visible = v; t.mesh.castShadow = v;
       if (t.ivice) t.ivice.visible = v && m === 4;
     }
-    const k = m === 2 ? 'N' : 'S' + stariji; const novo = k !== kljucTela; kljucTela = k; return novo;
+    const k = kljucZa(m, stariji); const novo = k !== kljucTela; kljucTela = k; return novo;
   }
   function primeni(m, stariji) {
     const novo = vidljivost(m, stariji);
@@ -183,6 +206,21 @@ export async function prizor({ sat = 9.5, mob = false, sredina = [40, -10], pola
     if (novo) renderer.shadowMap.needsUpdate = true;
     if (DODIR_NA) { dodir(kljucTela); DODIR_U.uDodirJ.value = m === 5 ? 0.5 : 1; } else DODIR_U.uDodirJ.value = 0;
     return novo;
+  }
+  // Prevođenje senčenja van glavne niti (KHR_parallel_shader_compile; bez njega isto što i pre: čeka se u prvom kadru).
+  // Program zavisi od mete crtanja: kroz composer se crta u metu bez tonskog preslikavanja, a Opažaj pravo na ekran.
+  // Prevođenje programa za polazno stanje kreće čim je prizor složen (dno ove funkcije), pa teče uporedo sa sudarom i poljem dodira.
+  // pripremi(m, stariji) dočeka polje i taj program; drugi program se posle toga prevodi u pozadini, da prvi prelaz ne zakoči kadar.
+  const prevedi = naEkran => { renderer.setRenderTarget(naEkran ? null : composer.renderTarget1); const o = renderer.compileAsync(scene, camera); renderer.setRenderTarget(null); return o; };
+  let prvoPrevodjenje = null, tPrevodjenja = 0, prevedenoZa = 0;
+  async function pripremi(m, stariji) {
+    const t0 = performance.now();
+    if (DODIR_NA) await dodirUnapred(m, stariji);
+    const tD = performance.now();
+    await ((m === 6) === (M0 === 6) ? prvoPrevodjenje : prevedi(m === 6));
+    prevedenoZa = Math.round(performance.now() - tPrevodjenja);
+    setTimeout(() => { prevedi(m !== 6).catch(() => {}); }, 2500);
+    return { dodir_ms: Math.round(tD - t0), cekanje_sencenja_ms: Math.round(performance.now() - tD), sencenje_od_slaganja_ms: prevedenoZa };
   }
   function crtaj(m) {
     if (m !== 6) { composer.render(); return; }
@@ -205,5 +243,6 @@ export async function prizor({ sat = 9.5, mob = false, sredina = [40, -10], pola
   // lokalni okvir hrama (x istok, y sever; ishodište istočna ivica stereobata u osi stepeništa) → svet
   const u = T.hram.ugao_rad, o = T.hram.ishodiste_xz;
   const hl = (lx, ly, y = 0) => new THREE.Vector3(o[0] + lx * Math.cos(u) + ly * Math.sin(u), y, o[1] + lx * Math.sin(u) - ly * Math.cos(u));
-  return { renderer, scene, camera, tela, soup, T, SU, DPR, velicina, primeni, crtaj, letva, hl, dodirMs, visinaTla };
+  velicina(innerWidth, innerHeight); tPrevodjenja = performance.now(); prvoPrevodjenje = prevedi(M0 === 6);
+  return { renderer, scene, camera, tela, soup, T, SU, DPR, velicina, primeni, pripremi, crtaj, letva, hl, dodirMs, visinaTla };
 }

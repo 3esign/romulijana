@@ -74,9 +74,18 @@ vec3 hodBoja(){
   vec3 pescar = S(188., 170., 134.), krecnjak = S(216., 209., 193.), mermer = S(234., 232., 226.), gips = S(228., 224., 216.);
   vec3 lom = S(148., 142., 126.);
   vec3 cinober = S(227., 66., 52.);
-  float zrno = fbm(vec2(s, h) * 1.7);
-  float sitno = fbm(vec2(s, h) * 23.0) * (1.0 - smoothstep(0.004, 0.03, px));
-  float mak = fbm(vec2(s * 0.085, h * 0.17) + 11.0);
+  // Šum se u programu poziva na pet mesta, a ne na dvanaest: zid i tlo, i građe koje se međusobno isključuju, dele mesto,
+  // a svako mesto dobija iste koordinate kao pre. Prevodilac umeće telo funkcije na svakom mestu poziva, pa je
+  // prevođenje ovog programa trajalo oko 3 s (mera 25.12.2026, RX 580); izgled se ne menja.
+  bool jeTlo = uGradja == 12; vec2 sh = vec2(s, h);
+  float fa = fbm(jeTlo ? p.xz * 0.035 + 3.0 : sh * 1.7);
+  float fb = fbm(jeTlo ? p.xz * 0.55 + 9.0 : sh * 23.0);
+  float fc = fbm(jeTlo ? p.xz * 5.5 : vec2(s * 0.085, h * 0.17) + 11.0);
+  float fd = fbm(jeTlo ? p.xz * 31.0 : uGradja == 6 ? vec2(s * 0.6, h * 2.4) : uGradja == 7 ? sh * 9.0 : uGradja == 13 ? sh * 0.8 : sh * 0.9);
+  float fe = fbm(p.xz * 0.21 + 5.0);      // talas tla
+  float zrno = fa;
+  float sitno = fb * (1.0 - smoothstep(0.004, 0.03, px));
+  float mak = fc;
   vec3 baza = gips; vec3 srednja = gips; vec2 rd = vec2(0.0, 0.5); float slog = 0.0; float dub = 0.012;
   if (uGradja == 1) {            // opus mixtum bedema: sloj od tri reda opeke na 1,8–2,5 m (R04 p077)
     float per = 2.15; float y = mod(h, per);
@@ -99,28 +108,28 @@ vec3 hodBoja(){
     else { baza = opeka; rd = hodRed(s, y - 0.75, 0.0667, 0.44, 0.018, px); }
     srednja = mix(kamen, opeka, 0.21); slog = 1.0;
   } else if (uGradja == 5) { baza = krecnjak; rd = hodRed(s, h, 0.39, 0.82, 0.008, px); srednja = krecnjak; slog = 1.0; dub = 0.005;
-  } else if (uGradja == 6) { baza = mermer * (0.94 + 0.08 * fbm(vec2(s * 0.6, h * 2.4))); srednja = mermer;
-  } else if (uGradja == 7) { float k = smoothstep(0.52, 0.6, fbm(vec2(s, h) * 9.0)); baza = mix(S(78., 106., 92.), S(156., 176., 158.), k); srednja = S(92., 118., 104.);
+  } else if (uGradja == 6) { baza = mermer * (0.94 + 0.08 * fd); srednja = mermer;
+  } else if (uGradja == 7) { float k = smoothstep(0.52, 0.6, fd); baza = mix(S(78., 106., 92.), S(156., 176., 158.), k); srednja = S(92., 118., 104.);
   } else if (uGradja == 8) { baza = mermer * 0.93; rd = hodRed(p.x, length(p.yz) , 0.55, 0.42, 0.02, px); srednja = mermer * 0.93; slog = 1.0; dub = 0.02;
   } else if (uGradja == 9 || uGradja == 10) {   // lomljeni kamen u malteru; trpanac je sitniji
     float kr = uGradja == 9 ? 5.4 : 8.5;
     // kamen leži: ćelije su šire nego više, a svaki treći red je blago poravnat (zidar slaže po visini)
     float hh = h * 1.9 + 0.22 * sin(s * 2.1);
-    rd = hodLom(vec2(s, hh) * kr, px, kr); baza = lom * (1.02 + 0.16 * fbm(vec2(s, h) * 0.9)); srednja = mix(lom, malter, 0.3); slog = 1.0; dub = 0.009;
+    rd = hodLom(vec2(s, hh) * kr, px, kr); baza = lom * (1.02 + 0.16 * fd); srednja = mix(lom, malter, 0.3); slog = 1.0; dub = 0.009;
   } else if (uGradja == 11) { baza = S(198., 190., 172.); srednja = baza;
   } else if (uGradja == 13) {   // nađen zid ili kamen čiji slog i vrsta nisu u bazi: ton maltera i kamena, bez fuga
-    baza = mix(lom, malter, 0.42) * (0.94 + 0.12 * fbm(vec2(s, h) * 0.8)); srednja = mix(lom, malter, 0.55);
+    baza = mix(lom, malter, 0.42) * (0.94 + 0.12 * fd); srednja = mix(lom, malter, 0.55);
   } else if (uGradja == 12) {
     // tlo nije podatak: utabana zemlja sa retkom suvom travom, bez puteva i bez reljefa
-    float g = fbm(p.xz * 0.035 + 3.0), g2 = fbm(p.xz * 0.55 + 9.0);
-    float g3 = fbm(p.xz * 5.5) * (1.0 - smoothstep(0.03, 0.35, px)), g4 = fbm(p.xz * 31.0) * (1.0 - smoothstep(0.004, 0.05, px));
+    float g = fa, g2 = fb;
+    float g3 = fc * (1.0 - smoothstep(0.03, 0.35, px)), g4 = fd * (1.0 - smoothstep(0.004, 0.05, px));
     float trava = smoothstep(0.42, 0.62, 0.55 * g + 0.45 * g2);
     baza = mix(S(156., 140., 110.), S(118., 116., 78.), trava);
     baza *= 0.84 + 0.16 * g2 + 0.30 * (g3 - 0.45) + 0.34 * (g4 - 0.45);
     // sitan kamen u utabanoj zemlji: zrna 4–9 cm, vidljiva samo izbliza; tlo i dalje nije podatak
     float kam = smoothstep(0.80, 0.90, vn(p.xz * 46.0)) * (1.0 - smoothstep(0.004, 0.028, px)) * (1.0 - 0.8 * trava);
     baza = mix(baza, S(176., 168., 150.), 0.5 * kam);
-    float talas = fbm(p.xz * 0.21 + 5.0) * (1.0 - smoothstep(0.4, 2.5, px));
+    float talas = fe * (1.0 - smoothstep(0.4, 2.5, px));
     hodVis = 0.03 * g3 + 0.012 * g4 + 0.006 * kam + 0.22 * talas; srednja = baza; }
   vec3 col;
   if (uGradja == 12) col = baza;
@@ -201,7 +210,7 @@ export function hodMaterijal(u) {
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += pow(vec3(227.0, 66.0, 52.0) / 255.0, vec3(2.2)) * hodLin * 0.55;')
       .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n { float hd = hodDodir(); reflectedLight.indirectDiffuse *= hd; reflectedLight.directDiffuse *= mix(1.0, hd, 0.62); }');
   };
-  m.customProgramCacheKey = () => 'hod-gradja-9';
+  m.customProgramCacheKey = () => 'hod-gradja-10';
   return m;
 }
 
