@@ -4,7 +4,7 @@
 
 Putanja: Osobe › Galerije
 
-Oblici: `galerij`, `galeri(?:us|o)`, `galere`, `maksimijan\w* galerij`, `maximian\w* galeri` · ukupno 1411 pominjanja u 31 izvora.
+Oblici: `galerij`, `galeri(?:us|o)`, `galere`, `maksimijan\w* galerij`, `maximian\w* galeri` · ukupno 1416 pominjanja u 33 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -155,3 +155,11 @@ Oblici: `galerij`, `galeri(?:us|o)`, `galere`, `maksimijan\w* galerij`, `maximia
 ## W92 · Origo Constantini imperatoris (Anonymus Valesianus pars prior), pogl. 3 (?)
 
 - PDF strane: 3 (3×)
+
+## W100 · Liber de Caesaribus 39–40 (361)
+
+- PDF strane: 39, 40 (2×)
+
+## W102 · Historiae adversum paganos VII (pogl. 28) (417)
+
+- PDF strane: 7 (2×)

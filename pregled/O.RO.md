@@ -4,7 +4,7 @@
 
 Putanja: Osobe › Romula (Galerijeva majka)
 
-Oblici: `romul(?:a|e|i|u|om)\b`, `romula\b` · ukupno 197 pominjanja u 16 izvora.
+Oblici: `romul(?:a|e|i|u|om)\b`, `romula\b` · ukupno 198 pominjanja u 17 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -77,3 +77,7 @@ Oblici: `romul(?:a|e|i|u|om)\b`, `romula\b` · ukupno 197 pominjanja u 16 izvora
 ## W22 · Keszthely-Fenékpuszta im Kontext spätantiker Kontinuitätsforschung zwischen Noricum und Moesia (CPP 2) (2011)
 
 - PDF strane: 285
+
+## W105 · Ravennatis Anonymi Cosmographia et Guidonis Geographica, IV.7 (str. 188 i 191) (1860)
+
+- PDF strane: 188

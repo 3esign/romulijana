@@ -411,6 +411,49 @@ function hodaj() {
 const modal = el('div', { id: 'st-strana', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Strana izvora / Source page' });
 document.body.appendChild(modal);
 function zatvoriStranu() { modal.classList.remove('otvoreno'); modal.innerHTML = ''; }
+function razbijDugRed(x, sidro) {
+  if (x.length < 420) return null;
+  const sIdx = sidro ? x.indexOf(sidro) : -1;
+  const sEnd = sIdx >= 0 ? sIdx + sidro.length : -1;
+  const unutar = pos => sIdx >= 0 && pos > sIdx && pos < sEnd;
+  // 1) pokušaj po numerisanim odeljcima (npr. "... 24 Galerium..." ili "[28] ...")
+  const rezovi = [0];
+  const secRe = /(?:^|(?<=[.!?;:]\s))(?:\[\d{1,3}\]|\d{1,2})\s+(?=[A-Z\u0370-\u03FF<])/g;
+  let m, prevSec = 0;
+  while ((m = secRe.exec(x))) {
+    const pos = m.index;
+    const num = Number((m[0].match(/\d+/) || [0])[0]);
+    if (pos > 0 && !unutar(pos) && (num === prevSec + 1 || (prevSec === 0 && num <= 45) || pos - rezovi[rezovi.length - 1] >= 140)) {
+      rezovi.push(pos);
+      if (num > prevSec && num < prevSec + 5) prevSec = num;
+    }
+  }
+  // 2) ako nema bar 3 odeljka, ili je neki pasus predug (>620 zn), preseci na granicama rečenica
+  const sirovi = [];
+  for (let i = 0; i < rezovi.length; i++) {
+    const a = rezovi[i], b = i + 1 < rezovi.length ? rezovi[i + 1] : x.length;
+    sirovi.push([a, b]);
+  }
+  const pasusi = [];
+  for (const [a, b] of sirovi) {
+    if (b - a <= 620) { pasusi.push([a, b]); continue; }
+    let cur = a;
+    while (b - cur > 520) {
+      const slice = x.slice(cur, Math.min(b, cur + 580));
+      let cut = -1;
+      for (const sm of slice.matchAll(/[.!?]\s+(?=[A-Z\u0370-\u03FF\[]|\d)/g)) {
+        const p = cur + sm.index + 2;
+        if (p - cur >= 220 && !unutar(p)) cut = p;
+      }
+      if (cut < 0) break;
+      pasusi.push([cur, cut]);
+      cur = cut;
+    }
+    pasusi.push([cur, b]);
+  }
+  if (pasusi.length < 2) return null;
+  return pasusi.map(([a, b]) => x.slice(a, b).trim()).filter(Boolean);
+}
 async function otvoriStranu(d) {
   const iz = A.izvorById.get(d.izvor) || {}, sidro = d.sidro || '';
   modal.innerHTML = `<div class="st-list"><header><div><div class="st-mono">${esc(d.izvor)} · ${L('str.', 'p.')} ${esc(d.strana)}${d.stampana ? ' / ' + L('št.', 'printed') + ' ' + esc(d.stampana) : ''} · ${L('red', 'line')} ${esc(d.red)}</div>
@@ -424,14 +467,24 @@ async function otvoriStranu(d) {
   try {
     if (JAVNO) throw new Error(JEZIK.en ? 'public version' : 'javna verzija');
     const r = await fetch('../' + d.fajl, { cache: 'no-store' }); if (!r.ok) throw new Error(String(r.status));
-    const L = (await r.text()).split(/\r?\n/), n = Number(d.red) || 0;
-    tk.innerHTML = L.map((x, i) => {
-      let h = esc(x); const pogodak = i + 1 === n;
-      if (pogodak && sidro && x.includes(sidro)) h = esc(x).replace(esc(sidro), `<mark>${esc(sidro)}</mark>`);
+    const redovi = (await r.text()).split(/\r?\n/), n = Number(d.red) || 0;
+    tk.innerHTML = redovi.map((x, i) => {
+      const pogodak = i + 1 === n;
+      const pasusi = razbijDugRed(x, pogodak ? sidro : '');
+      if (pasusi) {
+        const inner = pasusi.map(p => {
+          const ima = pogodak && sidro && p.includes(sidro);
+          const ph = ima ? esc(p).replace(esc(sidro), `<mark id="st-mark">${esc(sidro)}</mark>`) : esc(p);
+          return `<div class="st-pasus${ima ? ' pogodak' : ''}"${ima ? ' id="st-pogodak"' : ''}>${ph}</div>`;
+        }).join('');
+        return `<div class="st-red st-dug${pogodak ? ' pogodak' : ''}"${pogodak && !inner.includes('id="st-pogodak"') ? ' id="st-pogodak"' : ''}><span class="st-br">${i + 1}</span><div class="st-pasusi">${inner}</div></div>`;
+      }
+      let h = esc(x);
+      if (pogodak && sidro && x.includes(sidro)) h = esc(x).replace(esc(sidro), `<mark id="st-mark">${esc(sidro)}</mark>`);
       return `<div class="st-red${pogodak ? ' pogodak' : ''}" ${pogodak ? 'id="st-pogodak"' : ''}><span class="st-br">${i + 1}</span><span>${h || '&nbsp;'}</span></div>`;
     }).join('');
-    const pg = $('#st-pogodak'); if (pg) pg.scrollIntoView({ block: 'center' });
-    modal.dataset.nadjeno = pg && sidro && L[n - 1] && L[n - 1].includes(sidro) ? 'da' : 'red';
+    const pg = $('#st-mark') || $('#st-pogodak'); if (pg) pg.scrollIntoView({ block: 'center' });
+    modal.dataset.nadjeno = pg && sidro && redovi[n - 1] && redovi[n - 1].includes(sidro) ? 'da' : 'red';
   } catch (e) {
     tk.innerHTML = `<p>${L('Tekst ove strane nije u ovom paketu', 'The text of this page is not in this package')} (${esc(e.message)}). ${L('Korpus je privatan i ne ide u javni paket; sidro i SHA-256 ostaju u dosijeu.', 'The corpus is private and is not part of the public package; the anchor and SHA-256 stay in the record.')}</p>`;
     modal.dataset.nadjeno = 'ne';

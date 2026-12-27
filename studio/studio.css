@@ -73,7 +73,7 @@ body.walking #st-panel, body.walking #st-izl { display: none; }
 .st-cit-h b { font-size: 13px; }
 .st-cit-h .btn { flex: none; min-height: 24px; padding: 2px 8px; font-size: 11px; }
 .st-dokaz { font-size: 12px; margin-top: 5px; display: grid; gap: 1px; }
-.st-dokaz .st-nav { font-family: var(--font-serif); color: var(--fg); }
+.st-dokaz .st-nav { font-family: var(--font-citac); color: var(--fg); }
 .ev-open { appearance: none; justify-self: start; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--accent); font: 600 10.5px var(--font-sans); padding: 1px 6px; border-radius: 2px; cursor: pointer; margin-left: 4px; }
 .st-dokaz .ev-open { margin-left: 0; margin-top: 2px; }
 .ev-open:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
@@ -91,18 +91,23 @@ body.st-izlaganje.st-panel-otv #st-izl { left: calc(50% + 196px); width: min(620
 body.st-izlaganje #hud-bottom-left { display: none; }
 
 /* strana izvora */
+:root { --font-citac: 'Noto Serif', 'Palatino Linotype', 'Times New Roman', 'DejaVu Serif', serif; }
 #st-strana { position: fixed; inset: 0; z-index: 400; background: rgba(20, 18, 15, .55); display: none; align-items: center; justify-content: center; padding: 18px; }
 #st-strana.otvoreno { display: flex; }
 .st-list { background: var(--bg-card); color: var(--fg); border: 1px solid var(--border-strong); width: min(820px, 100%); max-height: 100%; display: flex; flex-direction: column; }
 .st-list header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 12px 16px 8px; border-bottom: 1px solid var(--border); }
-.st-list h2 { font-family: var(--font-serif); font-size: 18px; margin: 2px 0; }
-.st-sidro { padding: 7px 16px; background: var(--accent-soft); font-family: var(--font-serif); font-size: 13.5px; border-bottom: 1px solid var(--border); }
-.st-tekst { overflow: auto; padding: 10px 0; font-family: var(--font-serif); font-size: 14px; line-height: 1.55; flex: 1; min-height: 120px; }
+.st-list h2 { font-family: var(--font-citac); font-size: 18px; margin: 2px 0; }
+.st-sidro { padding: 7px 16px; background: var(--accent-soft); font-family: var(--font-citac); font-size: 13.5px; border-bottom: 1px solid var(--border); }
+.st-tekst { overflow: auto; padding: 10px 0; font-family: var(--font-citac); font-size: 14.5px; line-height: 1.6; flex: 1; min-height: 120px; }
 .st-tekst p { padding: 0 16px; }
 .st-red { display: grid; grid-template-columns: 44px 1fr; padding: 0 16px 0 0; }
 .st-red .st-br { font-family: var(--font-mono); font-size: 10px; color: var(--fg-subtle); text-align: right; padding-right: 10px; padding-top: 4px; user-select: none; }
 .st-red.pogodak { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
-.st-red mark { background: var(--accent); color: #fff; padding: 0 2px; }
+.st-red.st-dug.pogodak { background: transparent; box-shadow: none; }
+.st-red.st-dug .st-pasusi { display: flex; flex-direction: column; gap: 9px; }
+.st-pasus { padding: 4px 8px; border-left: 2px solid transparent; }
+.st-pasus.pogodak { background: var(--accent-soft); border-left: 3px solid var(--accent); }
+.st-red mark { background: var(--accent); color: #fff; padding: 0 2px; border-radius: 2px; }
 .st-list footer { padding: 7px 16px; border-top: 1px solid var(--border); }
 .st-about { font-size: 12.5px; color: var(--fg-muted); margin: 4px 0 0; }
 

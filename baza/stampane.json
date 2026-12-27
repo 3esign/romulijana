@@ -15426,6 +15426,133 @@
      "status": null
     }
    ]
+  },
+  "W99": {
+   "strana": 1,
+   "pokriveno": 0,
+   "potvrdjeno": 0,
+   "segmenti": [],
+   "strane": [
+    {
+     "pdf": 8,
+     "stampana": null,
+     "status": null
+    }
+   ]
+  },
+  "W100": {
+   "strana": 2,
+   "pokriveno": 0,
+   "potvrdjeno": 0,
+   "segmenti": [],
+   "strane": [
+    {
+     "pdf": 39,
+     "stampana": null,
+     "status": null
+    },
+    {
+     "pdf": 40,
+     "stampana": null,
+     "status": null
+    }
+   ]
+  },
+  "W101": {
+   "strana": 1,
+   "pokriveno": 0,
+   "potvrdjeno": 0,
+   "segmenti": [],
+   "strane": [
+    {
+     "pdf": 4,
+     "stampana": null,
+     "status": null
+    }
+   ]
+  },
+  "W102": {
+   "strana": 1,
+   "pokriveno": 0,
+   "potvrdjeno": 0,
+   "segmenti": [],
+   "strane": [
+    {
+     "pdf": 7,
+     "stampana": null,
+     "status": null
+    }
+   ]
+  },
+  "W103": {
+   "strana": 1,
+   "pokriveno": 0,
+   "potvrdjeno": 0,
+   "segmenti": [],
+   "strane": [
+    {
+     "pdf": 1,
+     "stampana": null,
+     "status": null
+    }
+   ]
+  },
+  "W104": {
+   "strana": 1,
+   "pokriveno": 0,
+   "potvrdjeno": 0,
+   "segmenti": [],
+   "strane": [
+    {
+     "pdf": 454,
+     "stampana": null,
+     "status": null
+    }
+   ]
+  },
+  "W105": {
+   "strana": 2,
+   "pokriveno": 0,
+   "potvrdjeno": 0,
+   "segmenti": [],
+   "strane": [
+    {
+     "pdf": 188,
+     "stampana": null,
+     "status": null
+    },
+    {
+     "pdf": 191,
+     "stampana": null,
+     "status": null
+    }
+   ]
+  },
+  "W106": {
+   "strana": 1,
+   "pokriveno": 0,
+   "potvrdjeno": 0,
+   "segmenti": [],
+   "strane": [
+    {
+     "pdf": 655,
+     "stampana": null,
+     "status": null
+    }
+   ]
+  },
+  "W107": {
+   "strana": 1,
+   "pokriveno": 0,
+   "potvrdjeno": 0,
+   "segmenti": [],
+   "strane": [
+    {
+     "pdf": 357,
+     "stampana": null,
+     "status": null
+    }
+   ]
   }
  }
 }

@@ -4,7 +4,7 @@
 
 Putanja: Osobe › Konstantin
 
-Oblici: `konstantin`, `constantin` · ukupno 511 pominjanja u 27 izvora.
+Oblici: `konstantin`, `constantin` · ukupno 529 pominjanja u 29 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -129,3 +129,11 @@ Oblici: `konstantin`, `constantin` · ukupno 511 pominjanja u 27 izvora.
 ## W94 · Epistula Constantini et Licinii de privilegiis militum et veteranorum (Tabula Brigetionensis, AE 1937, 6), Serdika, 10. jun 311 (311)
 
 - PDF strane: 1
+
+## W100 · Liber de Caesaribus 39–40 (361)
+
+- PDF strane: 40 (4×)
+
+## W102 · Historiae adversum paganos VII (pogl. 28) (417)
+
+- PDF strane: 7 (9×)

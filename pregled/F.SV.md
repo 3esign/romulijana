@@ -4,7 +4,7 @@
 
 Putanja: Faze i hronologija › Srednji vek (X–XII v.)
 
-Oblici: `srednj\w* vek`, `middle ages`, `moyen age` · ukupno 219 pominjanja u 14 izvora.
+Oblici: `srednj\w* vek`, `middle ages`, `moyen age` · ukupno 220 pominjanja u 15 izvora.
 
 ## R04 · Felix Romuliana – Gamzigrad (2010)
 
@@ -71,3 +71,7 @@ Oblici: `srednj\w* vek`, `middle ages`, `moyen age` · ukupno 219 pominjanja u 1
 - PDF strane: 1, 26, 27, 29, 159 (5×), 160 (2×), 161
 
 - … još 60+ u bazi
+
+## W107 · La Turquie d'Europe, tome II (str. 357: „camp romain près de Zætschar“) (1840)
+
+- PDF strane: 357

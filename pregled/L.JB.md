@@ -4,7 +4,7 @@
 
 Putanja: Felix Romuliana (Gamzigrad) › Južne javne građevine (tribunal/pretorijum G, petobrodna zgrada F)
 
-Oblici: `petobrodn\w*\s+(?:zgrad|gradjevin)`, `tribunal`, `pretorijum`, `praetori` · ukupno 69 pominjanja u 12 izvora.
+Oblici: `petobrodn\w*\s+(?:zgrad|gradjevin)`, `tribunal`, `pretorijum`, `praetori` · ukupno 77 pominjanja u 14 izvora.
 
 ## R04 · Felix Romuliana – Gamzigrad (2010)
 
@@ -55,3 +55,11 @@ Oblici: `petobrodn\w*\s+(?:zgrad|gradjevin)`, `tribunal`, `pretorijum`, `praetor
 ## W92 · Origo Constantini imperatoris (Anonymus Valesianus pars prior), pogl. 3 (?)
 
 - PDF strane: 3
+
+## W100 · Liber de Caesaribus 39–40 (361)
+
+- PDF strane: 39 (3×), 40 (4×)
+
+## W102 · Historiae adversum paganos VII (pogl. 28) (417)
+
+- PDF strane: 7

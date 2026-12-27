@@ -4,7 +4,7 @@
 
 Putanja: Regionalni kontekst › Zaječar i Timok
 
-Oblici: `zajecar`, `timok`, `timacum` · ukupno 462 pominjanja u 25 izvora.
+Oblici: `zajecar`, `timok`, `timacum` · ukupno 467 pominjanja u 27 izvora.
 
 ## R02 · Gamzigrad (+ Rgotina, antičko nalazište; Istraživanje spomenika u Vrelu, Šarkamen) (1980)
 
@@ -119,3 +119,11 @@ Oblici: `zajecar`, `timok`, `timacum` · ukupno 462 pominjanja u 25 izvora.
 ## W97 · Bergmännische Reise in Serbien, im Auftrage der Fürstlich-Serbischen Regierung ausgeführt im Jahre 1835 (str. 58–60 i 64: Gamsigrad) (1846)
 
 - PDF strane: 59 (3×), 60, 64 (3×)
+
+## W104 · Claudii Ptolemaei Geographia, lib. III, cap. 9.4 (Moesia Superior, str. 454) (1883)
+
+- PDF strane: 454 (2×)
+
+## W107 · La Turquie d'Europe, tome II (str. 357: „camp romain près de Zætschar“) (1840)
+
+- PDF strane: 357 (2×)

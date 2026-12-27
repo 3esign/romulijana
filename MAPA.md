@@ -2,16 +2,16 @@
 
 Generisano iz baze komandom `node alati/mapa.js`; ne menjati ručno. Otvorena pitanja se uređuju u [`baza/otvoreno.json`](baza/otvoreno.json).
 
-**Stanje 27.12.2026 (izdanje 0.5.0):** ova mapa raspoređuje ono što projekat ima u bazi — izvore, tvrdnje sa dokazima, celine lokaliteta, dosijee, otvorena pitanja, alate i javne aplikacije (3D atlas, Studio i Hod v2).
+**Stanje 27.12.2026 (izdanje 0.5.1):** ova mapa raspoređuje ono što projekat ima u bazi — izvore, tvrdnje sa dokazima, celine lokaliteta, dosijee, otvorena pitanja, alate i javne aplikacije (3D atlas, Studio i Hod v2).
 
 ## 1. Brojke
 
 | Šta | Koliko | Gde |
 |---|---:|---|
-| Izvori | 101 (jezgro 8, literatura 42, karte/podloge/foto 51) | [baza/izvori.json](baza/izvori.json) |
-| Indeksirane jedinice teksta | 2.948 | `tekst/<ID>/pNNN.txt`, baza/strane.jsonl |
+| Izvori | 110 (jezgro 8, literatura 51, karte/podloge/foto 51) | [baza/izvori.json](baza/izvori.json) |
+| Indeksirane jedinice teksta | 2.959 | `tekst/<ID>/pNNN.txt`, baza/strane.jsonl |
 | Tvrdnje | 109 u 7 registara | `baza/tvrdnje-*.jsonl` |
-| Dokazi (izvor, strana, red, sidro, SHA-256) | 506 | uz svaku tvrdnju |
+| Dokazi (izvor, strana, red, sidro, SHA-256) | 535 | uz svaku tvrdnju |
 | Veze među tvrdnjama | 140 | uz svaku tvrdnju |
 | Čvorovi hijerarhije | 67 | [baza/hijerarhija.json](baza/hijerarhija.json) |
 | Stabilni objekti (crkve, krstionica) | 3 | [baza/objekti.json](baza/objekti.json) |
@@ -96,9 +96,9 @@ Generisano iz baze komandom `node alati/mapa.js`; ne menjati ručno. Otvorena pi
 |---|---|---:|---:|---|---|
 | [datovanje](baza/tvrdnje-datovanje.jsonl) | Podovi, keramika i litijski krst | 10 | 24 | objavljeni dokazi sa ogranicenjima 10 | [DATOVANJE-BAZILIKE.md](pregled/DATOVANJE-BAZILIKE.md) |
 | [hramovi](baza/tvrdnje-hramovi.jsonl) | Veliki hram (W79 i literatura o hramovima) | 12 | 68 | potkrepljeno izvedenim tekstom 5; objavljeni dokazi sa ogranicenjima 6; vizuelno pregledano na reprodukciji 1 | HRAMOVI-LITERATURA.md |
-| [putevi](baza/tvrdnje-putevi.jsonl) | Putevi i prilaz | 3 | 17 | potkrepljeno izvedenim tekstom 2; objavljeni dokazi sa ogranicenjima 1 | [PUTEVI.md](pregled/PUTEVI.md) |
+| [putevi](baza/tvrdnje-putevi.jsonl) | Putevi i prilaz | 3 | 29 | potkrepljeno izvedenim tekstom 2; objavljeni dokazi sa ogranicenjima 1 | [PUTEVI.md](pregled/PUTEVI.md) |
 | [slojevi](baza/tvrdnje-slojevi.jsonl) | Slojevi posle palate | 20 | 59 | potkrepljeno izvedenim tekstom 19; objavljeni dokazi sa ogranicenjima 1 | [SLOJEVI.md](pregled/SLOJEVI.md) |
-| [topologija](baza/tvrdnje-topologija.jsonl) | Topografija i prostorne celine | 31 | 227 | potkrepljeno izvedenim tekstom 18; objavljeni dokazi sa ogranicenjima 13 | [TOPOLOGIJA.md](pregled/TOPOLOGIJA.md) |
+| [topologija](baza/tvrdnje-topologija.jsonl) | Topografija i prostorne celine | 31 | 244 | potkrepljeno izvedenim tekstom 18; objavljeni dokazi sa ogranicenjima 13 | [TOPOLOGIJA.md](pregled/TOPOLOGIJA.md) |
 | [umetnost](baza/tvrdnje-umetnost.jsonl) | Natpis, skulptura i mozaici | 21 | 75 | potkrepljeno izvedenim tekstom 20; objavljeni dokazi sa ogranicenjima 1 | [UMETNOST.md](pregled/UMETNOST.md) |
 | [vizuelno](baza/tvrdnje-vizuelno.jsonl) | Vizuelna provera umetnosti | 12 | 36 | vizuelno pregledano na reprodukciji 12 | [UMETNOST-VIZUELNO.md](pregled/UMETNOST-VIZUELNO.md) |
 
@@ -130,7 +130,7 @@ Generisano iz baze komandom `node alati/mapa.js`; ne menjati ručno. Otvorena pi
 | RH-012 | veliki hram — pročelje: tekst (205 cm, šest elemenata) prema crtežima | izvedeno merenje sa crteza | W79, R04 | L.H.V |
 | RP-001 | saobracajnice | usaglasenost teksta i merenja | R06, R05 | R.ZA, L.HO, R.DA |
 | RP-002 | prilazni_put | tumacenje autora | R06, R04 | R.ZA, L.HO, L.U |
-| RP-003 | prokopije_romulijana_u_oblasti_akvis | anticka geografija | W91 | L, R.AQ |
+| RP-003 | prokopije_romulijana_u_oblasti_akvis | anticka geografija | W91, W104, W105, W106 | L, R.AQ |
 | RS-001 | stratigrafija | objavljena periodizacija | R02 | F.KA, F.SV, L.KN |
 | RS-002 | ponovno naseljavanje | autorsko datovanje | R02 | F.KA, L.KN |
 | RS-003 | požari i istorijski događaji | autorska hipoteza | R02 | F.KA, L.KN |
@@ -161,7 +161,7 @@ Generisano iz baze komandom `node alati/mapa.js`; ne menjati ručno. Otvorena pi
 | RT-008 | mali_hram_diva_romula | sakralni objekat | R04, R06 | L.H.M, L.H |
 | RT-009 | mauzolej_1_magura | funerarni monument | R04 | L.MG.M1, L.MG |
 | RT-010 | mauzolej_2_magura | funerarni monument | R04 | L.MG.M2, L.MG |
-| RT-011 | tumuli_apoteoze | sakralni spomenik | R04 | L.MG.K, L.MG |
+| RT-011 | tumuli_apoteoze | sakralni spomenik | R04, W101 | L.MG.K, L.MG |
 | RT-012 | tetrapilon_prilaz | monumentalna kapija | R04 | L.TP |
 | RT-013 | orijentacija_osa_i_zaokret_dekumanusa | objavljeni nalaz i granica korpusa | R06, R02, R08, W20 | L.U.1, L.U.2, L.H.V, L.H.M, L.MG, L.U.ZK |
 | RT-014 | broj_kula_mladjeg_utvrdjenja_neslaganje | neslaganje izvora | W20, R06, R04, W80 | L.U.K, L.U |
@@ -173,15 +173,15 @@ Generisano iz baze komandom `node alati/mapa.js`; ne menjati ručno. Otvorena pi
 | RT-020 | sirina_glavne_ulice_istok_zapad | objavljeni nalaz merenje | R04, R06 | L.UL, L.U.IK, L.U.ZK |
 | RT-021 | osa_dekumanusa_zaokret_ili_paralelni_pomak_neslaganje | neslaganje izvora | R06 | L.UL, L.U.IK, L.U.ZK, L.U.1, L.U.2 |
 | RT-022 | zigovi_legije_V_Macedonica | epigrafski nalaz | W83, R04 | L.U.1, L.U |
-| RT-023 | mesto_rodjenja_i_groba_galerija_drugi_glas | neslaganje izvora | W81, W82, R04, W87 | L |
+| RT-023 | mesto_rodjenja_i_groba_galerija_drugi_glas | neslaganje izvora | W81, W82, R04, W87, W99, W100 | L |
 | RT-024 | kanic_1864_mere_u_hvatima_stanje_pre_iskopavanja | istorijsko merenje | W84, W85 | L.U.2, L.U.K, L.U.1, L.U |
 | RT-025 | kanic_1861_prvi_opis_i_tabla_ii | istorijski opis | W84, W86 | L.U.2, L.U.K, L.U |
 | RT-026 | predgalerijevsko_naselje_iii_veka_i_medjufaza | stratigrafija i arhitektura | W09, W10 | F.PR, L.U.1, L.T, L.H.V |
 | RT-027 | severna_kruzna_gradjevina_i_zigovi_iiii_flavia | stratigrafija i arhitektura | W02, W04 | L, F.PR |
 | RT-028 | hipoteza_aureliana_i_prokopijev_spisak | anticka geografija | R04, W91 | F.PR, R.AQ, R.ZA |
-| RT-029 | galerije_smrt_sahrana_i_statua_u_antickim_izvorima | anticki izvori | W92, W88, W81, W93, R04, W94, W95 | O.GA, O.LA, R.SE, L.MG.M2 |
+| RT-029 | galerije_smrt_sahrana_i_statua_u_antickim_izvorima | anticki izvori | W92, W88, W81, W93, R04, W94, W95, W99, W100, W102, W103 | O.GA, O.LA, R.SE, L.MG.M2 |
 | RT-030 | notitia_or_xlii_bez_romulijane | anticki izvori | W87 | R.DA, L |
-| RT-031 | herder_1835_najraniji_opis_u_korpusu | istorijski opis | W97, W17 | L.U, L.U.K, L.U.2 |
+| RT-031 | herder_1835_najraniji_opis_u_korpusu | istorijski opis | W97, W17, W107 | L.U, L.U.K, L.U.2 |
 | RU-001 | natpis | objavljeni nalaz | R03, R04 | N.FR |
 | RU-002 | natpis | objavljeni opis | R04 | N.FR |
 | RU-003 | natpis | tumacenje autora | R08, R04 | N.FR, O.RO, O.GA |
@@ -312,7 +312,7 @@ Ostali čvorovi (39): faze `F.*`, nalazi `N.*`, ličnosti `O.*`, istraživači `
 | R07 | 2017 | Vesna Bikić, Josip Šarić (ur.) | Mnemosynon firmitatis. Sedamdeset godina Arheološkog instituta (1947–2017) | T2 | 300 | — |
 | R08 | 1993 | Dragoslav Srejović (priredio) | Rimski carski gradovi i palate u Srbiji | T2 | 182 | 10 |
 
-### Literatura sa interneta (članci, monografije, sveske) (42)
+### Literatura sa interneta (članci, monografije, sveske) (51)
 
 | ID | Godina | Autor(i) | Naslov | Nivo | Jedinica | Tvrdnji |
 |---|---|---|---|---|---:|---:|
@@ -358,6 +358,15 @@ Ostali čvorovi (39): faze `F.*`, nalazi `N.*`, ličnosti `O.*`, istraživači `
 | W96 | 1887 | Theophylactus Simocatta; Carolus de Boor (izd.) | Theophylacti Simocattae Historiae (I.8.10, str. 54) | A | 1 | 1 |
 | W97 | 1846 | Siegmund August Wolfgang von Herder | Bergmännische Reise in Serbien, im Auftrage der Fürstlich-Serbischen Regierung ausgeführt  | T3 | 4 | 1 |
 | W98 | 1851 | Theodor Mommsen (izd.) | Das Edict Diocletians de pretiis rerum venalium vom J. 301 (pogl. VII, str. 17–18) | A | 2 | 1 |
+| W99 | 1932 | Eusebius Caesariensis; Kirsopp Lake, J. E. L. Oulton, H. J.  | Historia ecclesiastica VIII.17 (Galerijev edikt o toleranciji, april 311) | A | 1 | 2 |
+| W100 | 361 | Sextus Aurelius Victor | Liber de Caesaribus 39–40 | A | 2 | 2 |
+| W101 | 1855 | Herodianus; Immanuel Bekker (izd.) | Ab excessu divi Marci IV.2 (carska apoteoza Septimija Severa, 211) | A | 1 | 1 |
+| W102 | 417 | Paulus Orosius | Historiae adversum paganos VII (pogl. 28) | A | 1 | 1 |
+| W103 | 1892 | anonim; Theodor Mommsen (izd., Chronica Minora I, MGH AA IX, | Consularia Constantinopolitana (Fasti Hydatiani), s.a. 310–311 | A | 1 | 1 |
+| W104 | 1883 | Claudius Ptolemaeus; Carolus Müllerus (izd.) | Claudii Ptolemaei Geographia, lib. III, cap. 9.4 (Moesia Superior, str. 454) | A | 1 | 1 |
+| W105 | 1860 | Anonymus Ravennas; M. Pinder, G. Parthey (izd.) | Ravennatis Anonymi Cosmographia et Guidonis Geographica, IV.7 (str. 188 i 191) | A | 2 | 1 |
+| W106 | 1735 | Hierocles; Petrus Wesseling (izd.) | Hieroclis Synecdemus (u Vetera Romanorum itineraria, str. 655: provincija Dacia Ripensis) | A | 1 | 1 |
+| W107 | 1840 | Ami Boué | La Turquie d'Europe, tome II (str. 357: „camp romain près de Zætschar“) | T3 | 1 | 1 |
 
 ### Karte, podloge, snimci i geopodaci (51)
 
@@ -432,7 +441,11 @@ Literatura koju projekat navodi, a nema je u korpusu, opisana je u HRAMOVI-LITER
 - [pregled/DATOVANJE-BAZILIKE.md](pregled/DATOVANJE-BAZILIKE.md) — Podovi, keramika i litijski krst
 - [pregled/PUTEVI.md](pregled/PUTEVI.md) — Putevi i prilaz
 - HRAMOVI-LITERATURA.md — Hramovi: W79 i pet knjiga o rimskim hramovima
+- literatura/README.md — Jedinstven katalog sve literature i prava (literatura/LITERATURA.html i LITERATURA.md)
 - literatura-teren/README.md — Baza literature: arheologija, digitalni blizanac i terenski rad telefonom (zasebna od korpusa)
+- studio-blizanac/README.md — Studio — digitalni blizanac (Palata I, Veliki hram, čitanja i izlaganje)
+- blizanac-2/README.md — Blizanac 2 — matrica pokreće prostor (uloge, ceremonije, ose, sporovi)
+- hod/README.md — Hod — šetnja iz prvog lica (lokalno sa studentskim ulogama, javno v2 bez studenata)
 - KNOWLEDGE.md — Naučeno: greške, iskustva, odluke
 - [atlas/ATLAS.md](atlas/ATLAS.md) — Atlas: razmere S0–S4, slojevi, prava
 - [atlas/INSTRUMENT.md](atlas/INSTRUMENT.md) — Atlas: teorija i srodne arhitekture
@@ -441,15 +454,25 @@ Literatura koju projekat navodi, a nema je u korpusu, opisana je u HRAMOVI-LITER
 
 | Folder | Sadržaj | Javno (GitHub) |
 |---|---|---|
+| `index.html`, `alati/ulaz-server.cjs` | Jedinstveni lokalni ulaz za svih 5 prikaza (`http://127.0.0.1:4897/`) | ne |
 | `izvori/pdf`, `izvori/foto` | Originali R01–R08 (PDF, 182 JPG) sa SHA-256 | ne |
-| `izvori/internet` | Preuzeta literatura i geopodaci W01–W98 | ne |
+| `izvori/internet` | Preuzeta literatura, antički izvori i geopodaci W01–W107 | ne |
+| `izvori/rimski-korpus` | Kopija 14 izveštaja i 204 fajla korpusa rimskih izvora (Krugovi 6–11, sa SHA-256 manifestom) | ne |
 | `izvori/renderi` | Isečci i renderi strana koji su dokazi | samo manifesti (slike čekaju pisanu dozvolu) |
 | `tekst/<ID>` | Tekst po jedinici (`pNNN.txt` + `.json`) | ne |
 | `baza` | Katalog, tvrdnje, hijerarhija, objekti, georeferenca, provere, otvorena pitanja; `romulijana.sqlite` je izvedeni indeks | da, bez SQLite i indeksa pominjanja |
 | `pregled` | Automatski pregledi čvorova i ručni dosijei | da |
 | `atlas` | 3D instrument (`index.html` + `atlas-podaci.js`) i njegovi dokumenti | da |
-| `literatura-teren` | Baza literature za Studio i posetu: bibliografija, mapa polja, primeri prakse, pročitani radovi; sopstveni alati i provera (`node literatura-teren/alat/proveri-bazu.cjs`); ne ulazi u `baza/izvori.json` ni u atlas | ne |
-| `alati` | Svi alati za gradnju i proveru | ne |
+| `studio-blizanac` | Studio — digitalni blizanac nad atlasom (`server.cjs`, `alati/gradi.cjs`, `alati/javno.cjs`) | kurirani deo u `github/studio/` |
+| `blizanac-2` | Blizanac 2 — prostor vođen matricom v2.3, uloge, ose, teorija | ne |
+| `hod` | Šetnja iz prvog lica (lokalno: 10 studentskih uloga u 5 parova; javno v2 bez studenata) | kurirani v2 u `github/v2/` |
+| `matrica-v21`, `matrica-v22`, `matrica-v23` | Matrica digitalnog blizanca (opažanja, 3D audit, sporovi i testovi) | ne |
+| `drugi-prolaz` | Račun Palate I i Velikog hrama; privatne podloge u `privatno/` | samo račun u `github/studio/model/` |
+| `literatura` | Jedinstven katalog literature (`LITERATURA.html`, `LITERATURA.md`, `prava-izvora.json`) | ne |
+| `literatura-teren` | Baza literature za Studio i posetu (`node literatura-teren/alat/proveri-bazu.cjs`); ne ulazi u `baza/izvori.json` ni u atlas | ne |
+| `knjiga-dokaza` | Snimci veb strana i zapisi pretraga | ne |
+| `prava-dopisi` | Četiri nacrta dopisa za pisanu dozvolu za 53 slike (spremno, nije poslato) | ne |
+| `alati` | Svi alati za gradnju, proveru i lokalni ulaz | ne |
 | `github` | Kurirani javni paket i git repozitorijum `3esign/romulijana` | to je repo |
 
 ## 8. Tok gradnje i provere

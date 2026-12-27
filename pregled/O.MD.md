@@ -4,7 +4,7 @@
 
 Putanja: Osobe › Maksimin Daja
 
-Oblici: `maksimin`, `maximin\w* daia`, `maximinus`, `daj[aeiu]\b`, `daia` · ukupno 119 pominjanja u 20 izvora.
+Oblici: `maksimin`, `maximin\w* daia`, `maximinus`, `daj[aeiu]\b`, `daia` · ukupno 121 pominjanja u 22 izvora.
 
 ## R02 · Gamzigrad (+ Rgotina, antičko nalazište; Istraživanje spomenika u Vrelu, Šarkamen) (1980)
 
@@ -87,3 +87,11 @@ Oblici: `maksimin`, `maximin\w* daia`, `maximinus`, `daj[aeiu]\b`, `daia` · uku
 ## W92 · Origo Constantini imperatoris (Anonymus Valesianus pars prior), pogl. 3 (?)
 
 - PDF strane: 3
+
+## W100 · Liber de Caesaribus 39–40 (361)
+
+- PDF strane: 40
+
+## W102 · Historiae adversum paganos VII (pogl. 28) (417)
+
+- PDF strane: 7

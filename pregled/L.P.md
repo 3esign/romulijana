@@ -4,7 +4,7 @@
 
 Putanja: Felix Romuliana (Gamzigrad) › Palata (carski dvorac)
 
-Oblici: `palat`, `dvor(?:ac|ca|cu|cem)`, `palace`, `palais`, `palast` · ukupno 2797 pominjanja u 34 izvora.
+Oblici: `palat`, `dvor(?:ac|ca|cu|cem)`, `palace`, `palais`, `palast` · ukupno 2798 pominjanja u 35 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -189,3 +189,7 @@ Oblici: `palat`, `dvor(?:ac|ca|cu|cem)`, `palace`, `palais`, `palast` · ukupno 
 ## W90 · Fragmenta historicorum Graecorum IV: Priscus Panites (str. 73, 76, 78) (1851)
 
 - PDF strane: 76
+
+## W102 · Historiae adversum paganos VII (pogl. 28) (417)
+
+- PDF strane: 7

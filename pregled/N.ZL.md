@@ -4,7 +4,7 @@
 
 Putanja: Natpisi i nalazi › Zlatni nakit i carske insignije
 
-Oblici: `zlatn\w* (?:venac|venc|nakit)`, `gold(?:en)? (?:wreath|jewel)`, `insigni` · ukupno 30 pominjanja u 15 izvora.
+Oblici: `zlatn\w* (?:venac|venc|nakit)`, `gold(?:en)? (?:wreath|jewel)`, `insigni` · ukupno 32 pominjanja u 16 izvora.
 
 ## R02 · Gamzigrad (+ Rgotina, antičko nalazište; Istraživanje spomenika u Vrelu, Šarkamen) (1980)
 
@@ -65,3 +65,7 @@ Oblici: `zlatn\w* (?:venac|venc|nakit)`, `gold(?:en)? (?:wreath|jewel)`, `insign
 ## W87 · Notitia dignitatum, accedunt Notitia urbis Constantinopolitanae et Laterculi prouinciarum (Or. III, str. 10; Laterculus Veronensis, str. 248; Or. XLII, str. 95–97) (1876)
 
 - PDF strane: 10, 95
+
+## W100 · Liber de Caesaribus 39–40 (361)
+
+- PDF strane: 39 (2×)

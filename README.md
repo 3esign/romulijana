@@ -33,14 +33,14 @@
 
 **Licenca:** kod je pod MIT, sopstveni podaci pod CC BY-SA 4.0, a izvedeni slojevi trećih lica zadržavaju licencu izvora. Zbog DARMC sloja (CC BY-NC 3.0) atlas u celini nije za komercijalnu upotrebu. Detalji su u [`LICENSE`](LICENSE).
 
-Ostali izvori (`W01–W98`) potiču iz javnih naučnih baza; licenca svakog stoji u `baza/izvori.json` (Copernicus GLO-30 DEM, © OpenStreetMap saradnici ODbL, DARMC Harvard CC BY-NC 3.0, Pleiades CC BY 3.0, Wikimedia Commons CC BY-SA, UNESCO dosije #1253, nemačka geofizička istraživanja 2004–2007 i dr.).
+Ostali izvori (`W01–W107`) potiču iz javnih naučnih baza; licenca svakog stoji u `baza/izvori.json` (Copernicus GLO-30 DEM, © OpenStreetMap saradnici ODbL, DARMC Harvard CC BY-NC 3.0, Pleiades CC BY 3.0, Wikimedia Commons CC BY-SA, UNESCO dosije #1253, nemačka geofizička istraživanja 2004–2007 i dr.).
 
 ## Kako je atlas izgrađen (Svemir)
 
 Atlas je izgrađen u sistemu **Svemir** — istraživačkoj i inženjerskoj arhitekturi procesa koju razvija **Semir Poturak**. U Svemiru više nezavisnih AI umova, domenskih departmana Univerziteta Svemira (`svemir-arheologija`, `svemir-web-3d`, `svemir-design`, `svemir-lepota`, `svemir-bim-cad-gis`) i determinističkih alata za proveru sarađuje po pravilu **dokaz pre piksela**:
 
-1. **101 izvor i 2.948 strana** indeksirano je sa mapiranjem štampanih strana (`1.997/2.948` jedinica) i FTS5 pretragom (`32.679` pominjanja kroz `67` čvorova).
-2. **109 formalizovanih tvrdnji sa 506 dokaza** vezuje svaku prostornu i hronološku odluku za tačan izvor, stranu, citat/sidro, SHA-256 heš i eksplicitnu granicu zaključka.
+1. **110 izvora i 2.959 strana** indeksirano je sa mapiranjem štampanih strana (`1.997/2.959` jedinica) i FTS5 pretragom (`32.763` pominjanja kroz `67` čvorova).
+2. **109 formalizovanih tvrdnji sa 535 dokaza** vezuje svaku prostornu i hronološku odluku za tačan izvor, stranu, citat/sidro, SHA-256 heš i eksplicitnu granicu zaključka.
 3. **Kontinuum projekcija (`2D Nacrt` ↔ `2.5D Aksonometrija` ↔ `3D Perspektiva` ↔ `Šetnja u prvom licu` na 1,65 m)** uz interaktivnu **2D radar-minimapu**, sunčeve senke pod kontrolom ugla svetla (*Raking Light*), analitički presek i modal **`O atlasu · Svemir`**.
 
 ## Faza 7 · Metrologija i prostorna tačnost (decembar 2026)
@@ -72,8 +72,8 @@ Osnove Palate I i Velikog hrama precrtane su sa crteža Republičkog zavoda za z
 | [`atlas/index.html`](atlas/index.html) | Interaktivni 3D instrument (Three.js r186, bez mrežnih zahteva, radi i na telefonu): reljef Copernicus GLO-30, 28 prostornih celina (27 celina + glavna ulica `L.UL`) sa nivoom sigurnosti A/B/C, 16 georeferenciranih planova (taster `P`), geofizika i UNESCO zone (taster `G`), rimski putevi DARMC, graf veza znanja. |
 | [`SAZETAK.md`](SAZETAK.md) | Sažetak na jednoj strani, proveren prema korpusu ([`pregled/PROVERA-SAZETKA.md`](pregled/PROVERA-SAZETKA.md)). |
 | [`MAPA.md`](MAPA.md) · [`baza/otvoreno.json`](baza/otvoreno.json) | Mapa svega što projekat ima i 15 otvorenih pitanja sa stanjem i tvrdnjama na koje se oslanjaju. |
-| [`IZVORI.md`](IZVORI.md) · [`baza/izvori.json`](baza/izvori.json) | Katalog 101 izvora (8 R + 93 W): autor, godina, izdanje, nivo T1–T3, licenca, SHA-256. |
-| `baza/tvrdnje-*.jsonl` | **109 tvrdnji, 506 dokaza**: umetnost, vizuelno, slojevi, datovanje bazilike, topologija, putevi, hramovi i metrologija. Svaki dokaz nosi izvor, PDF i štampanu stranu, citat, sidro i heš. |
+| [`IZVORI.md`](IZVORI.md) · [`baza/izvori.json`](baza/izvori.json) | Katalog 110 izvora (8 R + 102 W): autor, godina, izdanje, nivo T1–T3, licenca, SHA-256. |
+| `baza/tvrdnje-*.jsonl` | **109 tvrdnji, 535 dokaza**: umetnost, vizuelno, slojevi, datovanje bazilike, topologija, putevi, hramovi i metrologija. Svaki dokaz nosi izvor, PDF i štampanu stranu, citat, sidro i heš. |
 | `baza/geometrija.json` · `baza/georef/` | Obrisi i visine 28 celina, 12 geomagnetskih anomalija, UNESCO poligoni; kontrolne tačke i afine transformacije planova. |
 | [`pregled/`](pregled/) | 6 tematskih forenzičkih dosijea (TOPOLOGIJA, UMETNOST, SLOJEVI, DATOVANJE-BAZILIKE, PLANOVI, PUTEVI) i automatski pregledi čvorova (indeks pominjanja: izvor i PDF strana, bez doslovnih isečaka). |
 | [`atlas/ATLAS.md`](atlas/ATLAS.md) · [`INSTRUMENT.md`](atlas/INSTRUMENT.md) · [`ART_BIBLE.md`](atlas/ART_BIBLE.md) | Rečenica atlasa, razmere S0–S4, teorija instrumenta, vizuelni ugovor. |

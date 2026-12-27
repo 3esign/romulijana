@@ -4,7 +4,7 @@
 
 Putanja: Felix Romuliana (Gamzigrad) › Horeum i ekonomski objekti
 
-Oblici: `horre`, `horeu`, `magacin`, `skladist`, `granar` · ukupno 327 pominjanja u 18 izvora.
+Oblici: `horre`, `horeu`, `magacin`, `skladist`, `granar` · ukupno 328 pominjanja u 19 izvora.
 
 ## R04 · Felix Romuliana – Gamzigrad (2010)
 
@@ -79,3 +79,7 @@ Oblici: `horre`, `horeu`, `magacin`, `skladist`, `granar` · ukupno 327 pominjan
 ## W93 · Ammiani Marcellini Rerum gestarum libri qui supersunt, t. 2 (XXV.10, str. 58) (1875)
 
 - PDF strane: 58
+
+## W104 · Claudii Ptolemaei Geographia, lib. III, cap. 9.4 (Moesia Superior, str. 454) (1883)
+
+- PDF strane: 454

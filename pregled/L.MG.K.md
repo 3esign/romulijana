@@ -4,7 +4,7 @@
 
 Putanja: Felix Romuliana (Gamzigrad) › Magura — memorijalni kompleks › Konsekracioni spomenici (tumuli)
 
-Oblici: `konsekrac`, `consecrat`, `tumul`, `humk` · ukupno 296 pominjanja u 18 izvora.
+Oblici: `konsekrac`, `consecrat`, `tumul`, `humk` · ukupno 297 pominjanja u 19 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -89,3 +89,7 @@ Oblici: `konsekrac`, `consecrat`, `tumul`, `humk` · ukupno 296 pominjanja u 18 
 ## W22 · Keszthely-Fenékpuszta im Kontext spätantiker Kontinuitätsforschung zwischen Noricum und Moesia (CPP 2) (2011)
 
 - PDF strane: 269, 284
+
+## W100 · Liber de Caesaribus 39–40 (361)
+
+- PDF strane: 40

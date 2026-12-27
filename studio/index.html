@@ -32,7 +32,7 @@
   --lvl-c: #9a3816;
   --lvl-p: #544d43;
   --scrim: rgba(248, 246, 241, 0.92);
-  --font-serif: 'Georgia', 'Times New Roman', serif;
+  --font-serif: 'Noto Serif', 'Palatino Linotype', 'Georgia', 'Times New Roman', serif;
   --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-mono: 'Consolas', 'SFMono-Regular', 'Menlo', monospace;
   --ease-std: cubic-bezier(0.2, 0, 0, 1);
@@ -1289,13 +1289,13 @@ body.noc .btn-about {
       <p><strong>Kako smo gradili (Dokaz pre piksela):</strong>
         1) Izvorni korpus monografija i radova prošao je ekstrakciju teksta, OCR i ručno/algoritamsko mapiranje štampanih strana u FTS5 indeks (<span id="stat-pominjanja">—</span> pominjanja, <span id="stat-cvorova">—</span> čvorova).
         2) Svaka naučna tvrdnja formalizovana je u JSONL registru sa izričitom granicom zaključka.
-        3) Izvorni arhitektonski planovi (<code>R04</code>, <code>R05</code>, <code>R06</code>), nemačka geomagnetska prospekcija (<code>W02</code>/<code>W17</code>, 9 anomalija) i UNESCO zone (<code>W20</code>, 179,22 ha + 544,93 ha) georeferencirani su u lokalni metarski koordinatni sistem (Pleiades <code>W66</code>: 43.8992°N, 22.1858°E) nad Copernicus GLO-30 DEM reljefom (<code>W78</code>).
+        3) Izvorni arhitektonski planovi (<code>R04</code>, <code>R05</code>, <code>R06</code>), nemačka geomagnetska prospekcija (<code>W02</code>/<code>W17</code>, <span id="stat-geofizika">—</span> anomalija) i UNESCO zone (<code>W20</code>, 179,22 ha + 544,93 ha) georeferencirani su u lokalni metarski koordinatni sistem (Pleiades <code>W66</code>: 43.8992°N, 22.1858°E) nad Copernicus GLO-30 DEM reljefom (<code>W78</code>).
         4) Proceduralni CGA-lite generator prevodi podatke u 3D volumene prema stepenu dokaza: <strong>Nivo A</strong> (in situ / izmereno, puna linija ISO 128), <strong>Nivo B</strong> (proporcijska rekonstrukcija Čanak-Medić R06), <strong>Nivo C</strong> (hipoteza, isprekidana linija) i <strong>Capta</strong> (bistabilni preklop tamo gde se autori spore, npr. bazilika VI vs. X–XI vek).
         5) Ceo lanac prolazi mašinsku verifikaciju (<code>proveri-pretragu.js</code> i <code>atlas-inventar.js</code>: 0 grešaka, 0 praznina) i vizuelnu kapiju Ateljea Svemira.</p>
 
       <h2>3. Poreklo podataka, potvrde i Arheološki institut u Beogradu</h2>
       <p><strong>Deo obrađenih podataka dobijen je od Arheološkog instituta u Beogradu</strong> (korpus monografija i zbornika <code>R01–R08</code>, 1978–2017: D. Srejović, M. Čanak-Medić, M. Vasić, A. Lalović, Đ. Janković, M. Živić, I. Popović, S. Petković, G. von Bülow, T. Schüler i saradnici). Autorska prava na izvorne publikacije, crteže i fotografije pripadaju autorima i izdavačima; ovaj javno objavljeni naučni instrument prikazuje verifikovane bibliografske navode, citate sa stranom, georeferencirane slojeve i sintetičku 3D geometriju uz dobijene potvrde za javni uvid.</p>
-      <p>Regionalni i satelitski slojevi (<code>W01–W78</code>; spisak svih W izvora je u kartici Izvori) preuzeti su iz otvorenih naučnih baza: Copernicus DEM GLO-30, DARMC Harvard (CC BY-NC 3.0), Pleiades (CC BY 3.0), UNESCO World Heritage #1253, OpenStreetMap (ODbL) i Wikimedia Commons (CC BY-SA).</p>
+      <p>Regionalni i satelitski slojevi (<code>W23–W78</code>; spisak svih W izvora je u kartici Izvori) preuzeti su iz otvorenih naučnih baza: Copernicus DEM GLO-30, DARMC Harvard (CC BY-NC 3.0), Pleiades (CC BY 3.0), UNESCO World Heritage #1253, OpenStreetMap (ODbL) i Wikimedia Commons (CC BY-SA).</p>
     </div>
     <div class="about-credits">
       <div class="cred" lang="sr">
@@ -1333,9 +1333,10 @@ function srMn(n, jedan, dva, pet) { n = Math.abs(Number(n) || 0); const d = n % 
   const s1 = document.getElementById('stat-korpus'), s1o = document.getElementById('stat-korpus-opis'), s2 = document.getElementById('stat-tvrdnje');
   if (s1) s1.textContent = `${br(k.izvora)} izvora · ${br(k.strana)} str.`;
   if (s1o && k.w_poslednji) s1o.textContent = `Indeksirani korpus (R01–R08 + ${k.w_prvi}–${k.w_poslednji})`;
-  const sp = document.getElementById('stat-pominjanja'), sc = document.getElementById('stat-cvorova');
+  const sp = document.getElementById('stat-pominjanja'), sc = document.getElementById('stat-cvorova'), sg = document.getElementById('stat-geofizika');
   if (sp) sp.textContent = br((DATA.zbir || {}).pominjanja);
   if (sc) sc.textContent = br((DATA.cvorovi || []).length);
+  if (sg) sg.textContent = br((DATA.geofizika || []).length);
   if (s2) s2.textContent = `${br(k.tvrdnji)} ${srMn(k.tvrdnji, 'tvrdnja', 'tvrdnje', 'tvrdnji')} · ${br(k.dokaza)} ${srMn(k.dokaza, 'dokaz', 'dokaza', 'dokaza')}`;
   const tc = document.getElementById('tab-cnt-cvr'), ti = document.getElementById('tab-cnt-izv');
   if (tc) tc.textContent = String((DATA.cvorovi || []).length);

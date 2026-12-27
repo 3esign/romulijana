@@ -4,7 +4,7 @@
 
 Putanja: Regionalni kontekst › Serdika
 
-Oblici: `serdik`, `serdica` · ukupno 56 pominjanja u 14 izvora.
+Oblici: `serdik`, `serdica` · ukupno 58 pominjanja u 15 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -63,3 +63,7 @@ Oblici: `serdik`, `serdica` · ukupno 56 pominjanja u 14 izvora.
 ## W94 · Epistula Constantini et Licinii de privilegiis militum et veteranorum (Tabula Brigetionensis, AE 1937, 6), Serdika, 10. jun 311 (311)
 
 - PDF strane: 1
+
+## W105 · Ravennatis Anonymi Cosmographia et Guidonis Geographica, IV.7 (str. 188 i 191) (1860)
+
+- PDF strane: 191 (2×)

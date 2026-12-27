@@ -28,7 +28,7 @@
    "id": "L.U.K",
    "tip": "cvor",
    "naziv": "Kule",
-   "pominjanja": 1619
+   "pominjanja": 1620
   },
   {
    "id": "L.U.IK",
@@ -52,7 +52,7 @@
    "id": "L.P",
    "tip": "cvor",
    "naziv": "Palata (carski dvorac)",
-   "pominjanja": 2797
+   "pominjanja": 2798
   },
   {
    "id": "L.P.1",
@@ -76,7 +76,7 @@
    "id": "L.P.AU",
    "tip": "cvor",
    "naziv": "Aula / triklinijum / apsidalna dvorana",
-   "pominjanja": 71
+   "pominjanja": 72
   },
   {
    "id": "L.P.MO",
@@ -88,13 +88,13 @@
    "id": "L.JB",
    "tip": "cvor",
    "naziv": "Južne javne građevine (tribunal/pretorijum G, petobrodna zgrada F)",
-   "pominjanja": 69
+   "pominjanja": 77
   },
   {
    "id": "L.H",
    "tip": "cvor",
    "naziv": "Hramovi",
-   "pominjanja": 1115
+   "pominjanja": 1116
   },
   {
    "id": "L.H.V",
@@ -118,13 +118,13 @@
    "id": "L.HO",
    "tip": "cvor",
    "naziv": "Horeum i ekonomski objekti",
-   "pominjanja": 327
+   "pominjanja": 328
   },
   {
    "id": "L.HR",
    "tip": "cvor",
    "naziv": "Ranohrišćanski objekti (bazilika, crkve)",
-   "pominjanja": 1185
+   "pominjanja": 1186
   },
   {
    "id": "L.KN",
@@ -154,7 +154,7 @@
    "id": "L.MG.K",
    "tip": "cvor",
    "naziv": "Konsekracioni spomenici (tumuli)",
-   "pominjanja": 296
+   "pominjanja": 297
   },
   {
    "id": "L.MG.MZ",
@@ -190,13 +190,13 @@
    "id": "N.SK",
    "tip": "cvor",
    "naziv": "Skulptura i portreti",
-   "pominjanja": 926
+   "pominjanja": 930
   },
   {
    "id": "N.ZL",
    "tip": "cvor",
    "naziv": "Zlatni nakit i carske insignije",
-   "pominjanja": 30
+   "pominjanja": 32
   },
   {
    "id": "O",
@@ -208,37 +208,37 @@
    "id": "O.GA",
    "tip": "cvor",
    "naziv": "Galerije",
-   "pominjanja": 1411
+   "pominjanja": 1416
   },
   {
    "id": "O.RO",
    "tip": "cvor",
    "naziv": "Romula (Galerijeva majka)",
-   "pominjanja": 197
+   "pominjanja": 198
   },
   {
    "id": "O.DI",
    "tip": "cvor",
    "naziv": "Dioklecijan",
-   "pominjanja": 428
+   "pominjanja": 432
   },
   {
    "id": "O.KO",
    "tip": "cvor",
    "naziv": "Konstantin",
-   "pominjanja": 511
+   "pominjanja": 529
   },
   {
    "id": "O.MD",
    "tip": "cvor",
    "naziv": "Maksimin Daja",
-   "pominjanja": 119
+   "pominjanja": 121
   },
   {
    "id": "O.LI",
    "tip": "cvor",
    "naziv": "Licinije",
-   "pominjanja": 117
+   "pominjanja": 128
   },
   {
    "id": "O.LA",
@@ -316,7 +316,7 @@
    "id": "F.T",
    "tip": "cvor",
    "naziv": "Tetrarhija (293–311)",
-   "pominjanja": 582
+   "pominjanja": 592
   },
   {
    "id": "F.PR",
@@ -334,7 +334,7 @@
    "id": "F.SV",
    "tip": "cvor",
    "naziv": "Srednji vek (X–XII v.)",
-   "pominjanja": 219
+   "pominjanja": 220
   },
   {
    "id": "R",
@@ -358,13 +358,13 @@
    "id": "R.ZA",
    "tip": "cvor",
    "naziv": "Zaječar i Timok",
-   "pominjanja": 462
+   "pominjanja": 467
   },
   {
    "id": "R.ME",
    "tip": "cvor",
    "naziv": "Medijana / Naissus",
-   "pominjanja": 349
+   "pominjanja": 353
   },
   {
    "id": "R.SP",
@@ -388,7 +388,7 @@
    "id": "R.SE",
    "tip": "cvor",
    "naziv": "Serdika",
-   "pominjanja": 56
+   "pominjanja": 58
   },
   {
    "id": "R.AQ",
@@ -1483,7 +1483,7 @@
     "dokaz",
     "vreme"
    ],
-   "prava": "privatno"
+   "prava": "javno"
   },
   {
    "id": "W84",
@@ -1635,7 +1635,7 @@
    "slojevi": [
     "dokaz"
    ],
-   "prava": "privatno"
+   "prava": "deli-isto"
   },
   {
    "id": "W96",
@@ -1673,6 +1673,117 @@
    "slojevi": [
     "dokaz",
     "vreme"
+   ],
+   "prava": "privatno"
+  },
+  {
+   "id": "W99",
+   "tip": "izvor",
+   "naziv": "Historia ecclesiastica VIII.17 (Galerijev edikt o toleranciji, april 311)",
+   "razmera": [
+    "S0"
+   ],
+   "slojevi": [
+    "dokaz",
+    "vreme"
+   ],
+   "prava": "deli-isto"
+  },
+  {
+   "id": "W100",
+   "tip": "izvor",
+   "naziv": "Liber de Caesaribus 39–40",
+   "razmera": [
+    "S0"
+   ],
+   "slojevi": [
+    "dokaz",
+    "vreme"
+   ],
+   "prava": "privatno"
+  },
+  {
+   "id": "W101",
+   "tip": "izvor",
+   "naziv": "Ab excessu divi Marci IV.2 (carska apoteoza Septimija Severa, 211)",
+   "razmera": [
+    "S0"
+   ],
+   "slojevi": [
+    "dokaz"
+   ],
+   "prava": "deli-isto"
+  },
+  {
+   "id": "W102",
+   "tip": "izvor",
+   "naziv": "Historiae adversum paganos VII (pogl. 28)",
+   "razmera": [
+    "S0"
+   ],
+   "slojevi": [
+    "dokaz"
+   ],
+   "prava": "privatno"
+  },
+  {
+   "id": "W103",
+   "tip": "izvor",
+   "naziv": "Consularia Constantinopolitana (Fasti Hydatiani), s.a. 310–311",
+   "razmera": [
+    "S0"
+   ],
+   "slojevi": [
+    "dokaz",
+    "vreme"
+   ],
+   "prava": "privatno"
+  },
+  {
+   "id": "W104",
+   "tip": "izvor",
+   "naziv": "Claudii Ptolemaei Geographia, lib. III, cap. 9.4 (Moesia Superior, str. 454)",
+   "razmera": [
+    "S0"
+   ],
+   "slojevi": [
+    "dokaz"
+   ],
+   "prava": "privatno"
+  },
+  {
+   "id": "W105",
+   "tip": "izvor",
+   "naziv": "Ravennatis Anonymi Cosmographia et Guidonis Geographica, IV.7 (str. 188 i 191)",
+   "razmera": [
+    "S0"
+   ],
+   "slojevi": [
+    "dokaz"
+   ],
+   "prava": "privatno"
+  },
+  {
+   "id": "W106",
+   "tip": "izvor",
+   "naziv": "Hieroclis Synecdemus (u Vetera Romanorum itineraria, str. 655: provincija Dacia Ripensis)",
+   "razmera": [
+    "S0"
+   ],
+   "slojevi": [
+    "dokaz"
+   ],
+   "prava": "privatno"
+  },
+  {
+   "id": "W107",
+   "tip": "izvor",
+   "naziv": "La Turquie d'Europe, tome II (str. 357: „camp romain près de Zætschar“)",
+   "razmera": [
+    "S2"
+   ],
+   "slojevi": [
+    "dokaz"
    ],
    "prava": "privatno"
   },
@@ -4688,6 +4799,156 @@
    "tezina": 1
   },
   {
+   "od": "W100",
+   "ka": "L.JB",
+   "tip": "pominje",
+   "tezina": 7
+  },
+  {
+   "od": "W100",
+   "ka": "F.T",
+   "tip": "pominje",
+   "tezina": 6
+  },
+  {
+   "od": "W100",
+   "ka": "O.KO",
+   "tip": "pominje",
+   "tezina": 4
+  },
+  {
+   "od": "W100",
+   "ka": "N.SK",
+   "tip": "pominje",
+   "tezina": 3
+  },
+  {
+   "od": "W100",
+   "ka": "O.GA",
+   "tip": "pominje",
+   "tezina": 3
+  },
+  {
+   "od": "W100",
+   "ka": "O.DI",
+   "tip": "pominje",
+   "tezina": 3
+  },
+  {
+   "od": "W100",
+   "ka": "N.ZL",
+   "tip": "pominje",
+   "tezina": 2
+  },
+  {
+   "od": "W100",
+   "ka": "L.P.AU",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W102",
+   "ka": "O.KO",
+   "tip": "pominje",
+   "tezina": 14
+  },
+  {
+   "od": "W102",
+   "ka": "O.LI",
+   "tip": "pominje",
+   "tezina": 10
+  },
+  {
+   "od": "W102",
+   "ka": "F.T",
+   "tip": "pominje",
+   "tezina": 4
+  },
+  {
+   "od": "W102",
+   "ka": "O.GA",
+   "tip": "pominje",
+   "tezina": 2
+  },
+  {
+   "od": "W102",
+   "ka": "L.P",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W102",
+   "ka": "L.JB",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W102",
+   "ka": "L.H",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W102",
+   "ka": "N.SK",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W104",
+   "ka": "R.ME",
+   "tip": "pominje",
+   "tezina": 3
+  },
+  {
+   "od": "W104",
+   "ka": "R.ZA",
+   "tip": "pominje",
+   "tezina": 2
+  },
+  {
+   "od": "W104",
+   "ka": "L.HO",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W105",
+   "ka": "R.SE",
+   "tip": "pominje",
+   "tezina": 2
+  },
+  {
+   "od": "W105",
+   "ka": "O.RO",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W105",
+   "ka": "R.ME",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W107",
+   "ka": "R.ZA",
+   "tip": "pominje",
+   "tezina": 3
+  },
+  {
+   "od": "W107",
+   "ka": "L.U.K",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W107",
+   "ka": "F.SV",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
    "od": "RD-001",
    "ka": "L.HR",
    "tip": "o_cvoru"
@@ -5354,6 +5615,21 @@
   },
   {
    "od": "W91",
+   "ka": "RP-003",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "W104",
+   "ka": "RP-003",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "W105",
+   "ka": "RP-003",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "W106",
    "ka": "RP-003",
    "tip": "dokazuje"
   },
@@ -6128,6 +6404,11 @@
    "tip": "dokazuje"
   },
   {
+   "od": "W101",
+   "ka": "RT-011",
+   "tip": "dokazuje"
+  },
+  {
    "od": "RT-011",
    "ka": "RU-018",
    "tip": "vezan_za_apoteozu"
@@ -6518,6 +6799,16 @@
    "tip": "dokazuje"
   },
   {
+   "od": "W99",
+   "ka": "RT-023",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "W100",
+   "ka": "RT-023",
+   "tip": "dokazuje"
+  },
+  {
    "od": "RT-023",
    "ka": "RT-001",
    "tip": "ogranicava"
@@ -6773,6 +7064,26 @@
    "tip": "dokazuje"
   },
   {
+   "od": "W99",
+   "ka": "RT-029",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "W100",
+   "ka": "RT-029",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "W102",
+   "ka": "RT-029",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "W103",
+   "ka": "RT-029",
+   "tip": "dokazuje"
+  },
+  {
    "od": "RT-029",
    "ka": "RT-023",
    "tip": "dopunjuje"
@@ -6834,6 +7145,11 @@
   },
   {
    "od": "W17",
+   "ka": "RT-031",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "W107",
    "ka": "RT-031",
    "tip": "dokazuje"
   },

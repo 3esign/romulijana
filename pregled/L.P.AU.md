@@ -4,7 +4,7 @@
 
 Putanja: Felix Romuliana (Gamzigrad) › Palata (carski dvorac) › Aula / triklinijum / apsidalna dvorana
 
-Oblici: `aul[aeiu]`, `triklinij`, `triclin`, `apsidaln\w* (?:dvoran|prostorij)`, `apsidal hall`, `salle absidale` · ukupno 71 pominjanja u 11 izvora.
+Oblici: `aul[aeiu]`, `triklinij`, `triclin`, `apsidaln\w* (?:dvoran|prostorij)`, `apsidal hall`, `salle absidale` · ukupno 72 pominjanja u 12 izvora.
 
 ## R03 · Felix Romuliana. Galerijeva palata u Gamzigradu (1985)
 
@@ -53,3 +53,7 @@ Oblici: `aul[aeiu]`, `triklinij`, `triclin`, `apsidaln\w* (?:dvoran|prostorij)`,
 ## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
 
 - PDF strane: 342
+
+## W100 · Liber de Caesaribus 39–40 (361)
+
+- PDF strane: 39

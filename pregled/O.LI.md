@@ -4,7 +4,7 @@
 
 Putanja: Osobe › Licinije
 
-Oblici: `licinij`, `licini` · ukupno 117 pominjanja u 21 izvora.
+Oblici: `licinij`, `licini` · ukupno 128 pominjanja u 23 izvora.
 
 ## R02 · Gamzigrad (+ Rgotina, antičko nalazište; Istraživanje spomenika u Vrelu, Šarkamen) (1980)
 
@@ -93,3 +93,11 @@ Oblici: `licinij`, `licini` · ukupno 117 pominjanja u 21 izvora.
 ## W94 · Epistula Constantini et Licinii de privilegiis militum et veteranorum (Tabula Brigetionensis, AE 1937, 6), Serdika, 10. jun 311 (311)
 
 - PDF strane: 1 (2×)
+
+## W100 · Liber de Caesaribus 39–40 (361)
+
+- PDF strane: 40
+
+## W102 · Historiae adversum paganos VII (pogl. 28) (417)
+
+- PDF strane: 7 (6×)

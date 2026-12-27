@@ -4,7 +4,7 @@
 
 Putanja: Faze i hronologija › Tetrarhija (293–311)
 
-Oblici: `tetrarh`, `tetrarch`, `cezar`, `caesar`, `cesar`, `avgust\b`, `augustus\b` · ukupno 582 pominjanja u 28 izvora.
+Oblici: `tetrarh`, `tetrarch`, `cezar`, `caesar`, `cesar`, `avgust\b`, `augustus\b` · ukupno 592 pominjanja u 30 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -133,3 +133,11 @@ Oblici: `tetrarh`, `tetrarch`, `cezar`, `caesar`, `cesar`, `avgust\b`, `augustus
 ## W93 · Ammiani Marcellini Rerum gestarum libri qui supersunt, t. 2 (XXV.10, str. 58) (1875)
 
 - PDF strane: 58
+
+## W100 · Liber de Caesaribus 39–40 (361)
+
+- PDF strane: 39 (3×), 40 (3×)
+
+## W102 · Historiae adversum paganos VII (pogl. 28) (417)
+
+- PDF strane: 7 (3×)

@@ -4,7 +4,7 @@
 
 Putanja: Natpisi i nalazi › Skulptura i portreti
 
-Oblici: `skulptur`, `sculptur`, `portret`, `portrait`, `glava od porfir`, `porfir`, `porphyr`, `statu` · ukupno 926 pominjanja u 29 izvora.
+Oblici: `skulptur`, `sculptur`, `portret`, `portrait`, `glava od porfir`, `porfir`, `porphyr`, `statu` · ukupno 930 pominjanja u 31 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -147,3 +147,11 @@ Oblici: `skulptur`, `sculptur`, `portret`, `portrait`, `glava od porfir`, `porfi
 ## W97 · Bergmännische Reise in Serbien, im Auftrage der Fürstlich-Serbischen Regierung ausgeführt im Jahre 1835 (str. 58–60 i 64: Gamsigrad) (1846)
 
 - PDF strane: 58 (2×), 59, 60, 64 (2×)
+
+## W100 · Liber de Caesaribus 39–40 (361)
+
+- PDF strane: 39, 40 (2×)
+
+## W102 · Historiae adversum paganos VII (pogl. 28) (417)
+
+- PDF strane: 7
