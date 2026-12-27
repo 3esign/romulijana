@@ -69,12 +69,12 @@ Osnove Palate I i Velikog hrama precrtane su sa crteža Republičkog zavoda za z
 
 | Deo | Sadržaj |
 |---|---|
-| [`atlas/index.html`](atlas/index.html) | Interaktivni 3D instrument (Three.js r186, bez mrežnih zahteva, radi i na telefonu): reljef Copernicus GLO-30, 27 prostornih celina sa nivoom sigurnosti A/B/C, 16 georeferenciranih planova (taster `P`), geofizika i UNESCO zone (taster `G`), rimski putevi DARMC, graf veza znanja. |
+| [`atlas/index.html`](atlas/index.html) | Interaktivni 3D instrument (Three.js r186, bez mrežnih zahteva, radi i na telefonu): reljef Copernicus GLO-30, 28 prostornih celina (27 celina + glavna ulica `L.UL`) sa nivoom sigurnosti A/B/C, 16 georeferenciranih planova (taster `P`), geofizika i UNESCO zone (taster `G`), rimski putevi DARMC, graf veza znanja. |
 | [`SAZETAK.md`](SAZETAK.md) | Sažetak na jednoj strani, proveren prema korpusu ([`pregled/PROVERA-SAZETKA.md`](pregled/PROVERA-SAZETKA.md)). |
 | [`MAPA.md`](MAPA.md) · [`baza/otvoreno.json`](baza/otvoreno.json) | Mapa svega što projekat ima i 15 otvorenih pitanja sa stanjem i tvrdnjama na koje se oslanjaju. |
 | [`IZVORI.md`](IZVORI.md) · [`baza/izvori.json`](baza/izvori.json) | Katalog 101 izvora (8 R + 93 W): autor, godina, izdanje, nivo T1–T3, licenca, SHA-256. |
 | `baza/tvrdnje-*.jsonl` | **109 tvrdnji, 506 dokaza**: umetnost, vizuelno, slojevi, datovanje bazilike, topologija, putevi, hramovi i metrologija. Svaki dokaz nosi izvor, PDF i štampanu stranu, citat, sidro i heš. |
-| `baza/geometrija.json` · `baza/georef/` | Obrisi i visine 27 celina, 9 geomagnetskih anomalija, UNESCO poligoni; kontrolne tačke i afine transformacije planova. |
+| `baza/geometrija.json` · `baza/georef/` | Obrisi i visine 28 celina, 12 geomagnetskih anomalija, UNESCO poligoni; kontrolne tačke i afine transformacije planova. |
 | [`pregled/`](pregled/) | 6 tematskih forenzičkih dosijea (TOPOLOGIJA, UMETNOST, SLOJEVI, DATOVANJE-BAZILIKE, PLANOVI, PUTEVI) i automatski pregledi čvorova (indeks pominjanja: izvor i PDF strana, bez doslovnih isečaka). |
 | [`atlas/ATLAS.md`](atlas/ATLAS.md) · [`INSTRUMENT.md`](atlas/INSTRUMENT.md) · [`ART_BIBLE.md`](atlas/ART_BIBLE.md) | Rečenica atlasa, razmere S0–S4, teorija instrumenta, vizuelni ugovor. |
 

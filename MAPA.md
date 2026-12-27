@@ -2,7 +2,7 @@
 
 Generisano iz baze komandom `node alati/mapa.js`; ne menjati ručno. Otvorena pitanja se uređuju u [`baza/otvoreno.json`](baza/otvoreno.json).
 
-**Stanje 11.11.2026:** prikupljanje je zaustavljeno. Ova mapa raspoređuje ono što imamo: izvore, tvrdnje sa dokazima, celine lokaliteta, dosijee, otvorena pitanja, alate i javni atlas.
+**Stanje 27.12.2026 (izdanje 0.5.0):** ova mapa raspoređuje ono što projekat ima u bazi — izvore, tvrdnje sa dokazima, celine lokaliteta, dosijee, otvorena pitanja, alate i javne aplikacije (3D atlas, Studio i Hod v2).
 
 ## 1. Brojke
 
@@ -442,8 +442,8 @@ Literatura koju projekat navodi, a nema je u korpusu, opisana je u HRAMOVI-LITER
 | Folder | Sadržaj | Javno (GitHub) |
 |---|---|---|
 | `izvori/pdf`, `izvori/foto` | Originali R01–R08 (PDF, 182 JPG) sa SHA-256 | ne |
-| `izvori/internet` | Preuzeta literatura i geopodaci W01–W79 | ne |
-| `izvori/renderi` | Isečci i renderi strana koji su dokazi | da |
+| `izvori/internet` | Preuzeta literatura i geopodaci W01–W98 | ne |
+| `izvori/renderi` | Isečci i renderi strana koji su dokazi | samo manifesti (slike čekaju pisanu dozvolu) |
 | `tekst/<ID>` | Tekst po jedinici (`pNNN.txt` + `.json`) | ne |
 | `baza` | Katalog, tvrdnje, hijerarhija, objekti, georeferenca, provere, otvorena pitanja; `romulijana.sqlite` je izvedeni indeks | da, bez SQLite i indeksa pominjanja |
 | `pregled` | Automatski pregledi čvorova i ručni dosijei | da |
@@ -470,6 +470,8 @@ Puna obnova indeksa iz teksta: `node alati/indeks.js` (sporo; čuva ručne dosij
 ## 9. Javna površina
 
 - Atlas: <https://3esign.github.io/romulijana/atlas/>
+- Studio: <https://3esign.github.io/romulijana/studio/>
+- Hod (v2): <https://3esign.github.io/romulijana/v2/>
 - Repozitorijum: <https://github.com/3esign/romulijana>
 - Autori: doc. dr Semir Poturak · doc. dr Bojan Končarević (Univerzitet „Union – Nikola Tesla“, Fakultet za graditeljski menadžment, Beograd) · dr Bojan Popović, naučni saradnik (Arheološki institut, Beograd). Deo podataka: Arheološki institut, Beograd.
 - Javno ide samo kurirani paket: bez izvornih PDF-ova, snimaka, punog teksta i SQLite indeksa.
