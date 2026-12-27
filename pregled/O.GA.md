@@ -4,7 +4,7 @@
 
 Putanja: Osobe › Galerije
 
-Oblici: `galerij`, `galeri(?:us|o)`, `galere`, `maksimijan\w* galerij`, `maximian\w* galeri` · ukupno 1402 pominjanja u 28 izvora.
+Oblici: `galerij`, `galeri(?:us|o)`, `galere`, `maksimijan\w* galerij`, `maximian\w* galeri` · ukupno 1411 pominjanja u 31 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -143,3 +143,15 @@ Oblici: `galerij`, `galeri(?:us|o)`, `galere`, `maksimijan\w* galerij`, `maximia
 ## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
 
 - PDF strane: 20, 121 (2×), 339
+
+## W81 · Epitome de Caesaribus (Pseudo-Aurelije Viktor), pogl. 40 (?)
+
+- PDF strane: 40 (3×)
+
+## W82 · Eutropius, Breviarium ab urbe condita, knjiga IX (pogl. 22) (369)
+
+- PDF strane: 9 (2×)
+
+## W92 · Origo Constantini imperatoris (Anonymus Valesianus pars prior), pogl. 3 (?)
+
+- PDF strane: 3 (3×)

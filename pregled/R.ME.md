@@ -4,7 +4,7 @@
 
 Putanja: Regionalni kontekst › Medijana / Naissus
 
-Oblici: `medijan`, `mediana`, `naiss`, `nis\b` · ukupno 344 pominjanja u 14 izvora.
+Oblici: `medijan`, `mediana`, `naiss`, `nis\b` · ukupno 349 pominjanja u 17 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -77,3 +77,15 @@ Oblici: `medijan`, `mediana`, `naiss`, `nis\b` · ukupno 344 pominjanja u 14 izv
 ## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
 
 - PDF strane: 339, 342
+
+## W85 · Das Königreich Serbien und das Serbenvolk von der Römerzeit bis zur Gegenwart, Bd. 2: Land und Bevölkerung (str. 371) (1909)
+
+- PDF strane: 371
+
+## W87 · Notitia dignitatum, accedunt Notitia urbis Constantinopolitanae et Laterculi prouinciarum (Or. III, str. 10; Laterculus Veronensis, str. 248; Or. XLII, str. 95–97) (1876)
+
+- PDF strane: 97
+
+## W90 · Fragmenta historicorum Graecorum IV: Priscus Panites (str. 73, 76, 78) (1851)
+
+- PDF strane: 76, 78 (2×)

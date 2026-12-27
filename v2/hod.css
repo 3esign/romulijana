@@ -7,12 +7,13 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color:
 #platno { position: fixed; inset: 0; touch-action: none; }
 #platno canvas { width: 100%; height: 100%; display: block; touch-action: none; }
 
-#nisan { position: fixed; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.55); opacity: .7; pointer-events: none; }
+#nisan { position: fixed; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.45); opacity: .24; pointer-events: none; transition: opacity 160ms ease-out; }
+body.ima-kartu #nisan { width: 6px; height: 6px; margin: -3px; opacity: .92; }
 #palac { position: fixed; width: 112px; height: 112px; margin: -56px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; pointer-events: none; display: none; }
 #palac i { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px; border-radius: 50%; background: rgba(255,255,255,.75); }
 
-#vrh { position: fixed; left: max(16px, env(safe-area-inset-left)); top: max(14px, env(safe-area-inset-top)); display: grid; gap: 2px; max-width: min(52ch, calc(100vw - 32px)); text-shadow: var(--senka); pointer-events: none; }
-#vrh small { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+#vrh { position: fixed; left: max(16px, env(safe-area-inset-left)); top: max(14px, env(safe-area-inset-top)); display: grid; gap: 2px; max-width: min(52ch, calc(100vw - 32px)); padding: 8px 12px; background: rgba(18,18,20,.48); border-radius: 2px; text-shadow: 0 1px 2px rgba(0,0,0,.65); pointer-events: none; }
+#vrh small { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .9; }
 #vrh b { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; line-height: 1.1; }
 #vrh span { font-size: 13px; line-height: 1.4; }
 
@@ -32,10 +33,17 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color:
 #karta i { font-style: normal; font-size: 11px; color: var(--tih); margin-top: 4px; }
 #teza { bottom: calc(76px + env(safe-area-inset-bottom)); display: grid; gap: 6px; border-top-color: var(--tus); }
 #teza q { font-family: 'Instrument Serif', serif; font-size: 21px; line-height: 1.2; quotes: '„' '“'; }
-#teza cite { font-style: normal; font-size: 11.5px; color: var(--tih); }
-#teza .mera { font-size: 13px; line-height: 1.45; padding-top: 6px; border-top: 1px solid #bdb7a8; }
-#teza .mera b { color: var(--cinober); font-weight: 600; }
-#teza .ne { font-size: 11.5px; line-height: 1.4; color: var(--tih); }
+#teza cite { font-style: normal; font-size: 11.5px; color: #4a473c; }
+#teza .st-badge { justify-self: start; font-size: 10px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #3a3730; background: rgba(23,23,26,.08); padding: 2px 7px; border-radius: 2px; }
+#teza .par-leg { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: #3a3730; padding: 2px 0; }
+#teza .par-leg span { display: inline-flex; align-items: center; gap: 5px; }
+#teza .par-leg .lin-puna { display: inline-block; width: 16px; height: 3px; border-radius: 1px; }
+#teza .par-leg .lin-isp { display: inline-block; width: 16px; height: 0; border-top: 3px dashed currentColor; }
+#teza .par-leg .lin-zrak { display: inline-block; width: 10px; height: 3px; border-radius: 1px; }
+#teza .st-glavno { font-size: 13.5px; line-height: 1.46; color: var(--tus); }
+#teza .mera { font-size: 12.5px; line-height: 1.42; padding-top: 6px; border-top: 1px solid #bdb7a8; color: #2b2924; }
+#teza .mera b { color: var(--tus); font-weight: 700; }
+#teza .ne { font-size: 11px; line-height: 1.38; color: #5b574b; }
 
 #traka { display: flex; gap: 6px; position: fixed; left: 0; right: 0; bottom: 0; padding: 10px max(12px, env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0)); }
 #traka button { flex: 0 0 auto; min-width: 48px; min-height: 48px; padding: 0 12px; display: flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.55); background: rgba(20,20,22,.42); color: #fff; font: inherit; font-size: 13px; border-radius: 2px; cursor: pointer; transition: background-color 160ms ease-out, border-color 160ms ease-out; touch-action: manipulation; }
@@ -47,6 +55,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color:
 #traka .st em { font-style: normal; opacity: .8; }
 
 body.papir #vrh, body.papir #opis { color: var(--tus); text-shadow: 0 0 10px rgba(240,236,226,.95); }
+body.papir #vrh { background: rgba(236,231,218,.88); text-shadow: none; }
 body.papir #nisan { background: var(--tus); box-shadow: 0 0 0 1px rgba(255,255,255,.6); }
 
 #ulaz { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; background: rgba(18,18,20,.38); }
@@ -118,3 +127,41 @@ body.ceka #opis, body.ceka #teza, body.ceka #karta, body.ceka #nisan { visibilit
 #ulaz .ucitava.radi::before { content: ''; display: block; height: 2px; margin: 0 0 8px; background: linear-gradient(to right, var(--cinober) calc(var(--udeo, 0) * 100%), #cfc9ba calc(var(--udeo, 0) * 100%)); }
 #ulaz .ucitava.greska { color: var(--cinober); font-weight: 600; }
 #kreni.zakazano { box-shadow: inset 0 -3px 0 var(--cinober); }
+
+/* studentski parovi: oznaka dokaza grupe uz tekst kartice, naslov grupe uloga */
+#teza em.oznaka { font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: .04em; padding: 0 5px; margin-right: 4px; border: 1px solid var(--tus); border-radius: 2px; vertical-align: 1px; }
+#ulaz .uloge details.studenti { border: 1px dashed #bdb7a8; border-radius: 2px; }
+#ulaz .uloge details.studenti.on { border-style: solid; border-color: var(--tus); box-shadow: inset 3px 0 0 var(--cinober); }
+#ulaz .uloge details.studenti summary { display: grid; gap: 2px; padding: 9px 12px; min-height: 44px; cursor: pointer; list-style: none; }
+#ulaz .uloge details.studenti summary::-webkit-details-marker { display: none; }
+#ulaz .uloge details.studenti summary b { font-size: 14.5px; font-weight: 600; }
+#ulaz .uloge details.studenti summary b::after { content: " ▸"; color: var(--tih); }
+#ulaz .uloge details.studenti[open] summary b::after { content: " ▾"; }
+#ulaz .uloge details.studenti summary span { font-size: 12px; color: #4a473c; }
+#ulaz .uloge details.studenti p.studenti-o, #ulaz .uloge details.studenti .parovi { margin-left: 12px; margin-right: 12px; }
+#ulaz .uloge details.studenti .parovi { margin-bottom: 12px; }
+#ulaz .uloge p.studenti-o { margin: -2px 0 2px; font-size: 12px; line-height: 1.35; color: #4a473c; }
+#ulaz .uloge .parovi { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+#ulaz .uloge .parovi button { min-height: 44px; padding: 8px 12px; }
+#ulaz .uloge .parovi button span { display: none; }
+/* studentski parovi: naslov para u ulazu, list grupe u kartici i preko celog ekrana */
+#ulaz .uloge .parovi h3 { grid-column: 1 / -1; margin: 6px 0 -2px; font-size: 11.5px; font-weight: 600; letter-spacing: .02em; color: #4a473c; }
+#teza .list { pointer-events: auto; display: flex; gap: 10px; align-items: center; min-height: 44px; padding: 4px 8px 4px 4px; border: 1px solid #bdb7a8; background: rgba(255,255,255,.45); font: inherit; font-size: 12px; line-height: 1.3; color: var(--tus); text-align: left; cursor: zoom-in; }
+#teza .list img { flex: none; width: 76px; height: 54px; object-fit: cover; background: #fff; }
+body.ima-list #vrh, body.ima-list #opis, body.ima-list #teza, body.ima-list #karta, body.ima-list #traka, body.ima-list #nisan { visibility: hidden; }
+#list { position: fixed; inset: 0; z-index: 50; display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; gap: 10px; padding: max(18px, env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom)); background: #161513; cursor: zoom-out; }
+#list[hidden] { display: none; }
+#list .list-okvir { width: 100%; height: 100%; display: grid; place-items: center; overflow: hidden; }
+#list figure { margin: 0; display: grid; gap: 12px; justify-items: center; max-width: 100%; max-height: 100%; }
+#list .list-paspartu { padding: 10px; background: #f3efe4; border: 1px solid rgba(236,231,218,.35); box-shadow: 0 18px 48px rgba(0,0,0,.62); max-width: 100%; }
+#list .list-kadar { overflow: hidden; display: block; line-height: 0; background: #fff; }
+#list img { max-width: calc(100vw - 56px); max-height: 80vh; width: auto; height: auto; display: block; object-fit: contain; background: #fff; }
+#list.fokus .list-kadar { width: min(calc(100vw - 56px), calc(80vh * var(--ar, 1))); aspect-ratio: var(--ar, 1); position: relative; }
+#list.fokus img { position: absolute; left: 0; top: 0; max-width: none; max-height: none; width: calc(100% * var(--fs, 1)); height: auto; transform: translate(var(--fx, 0%), var(--fy, 0%)); cursor: default; }
+#list.zum .list-okvir { overflow: auto; place-items: start center; padding: 8px; }
+#list.zum img { max-width: none; max-height: none; width: min(1500px, 175vw); height: auto; cursor: default; }
+#list figcaption { max-width: min(86ch, calc(100vw - 48px)); margin: 0; color: #e2ddd0; font-size: 13px; line-height: 1.45; text-align: center; }
+#list .list-bar { display: flex; gap: 10px; align-items: center; }
+#list .list-bar button { min-height: 44px; padding: 0 18px; border: 1px solid rgba(236,231,218,.35); background: transparent; color: #d8d3c6; font: inherit; font-size: 13px; border-radius: 2px; cursor: pointer; }
+#list .list-bar button.prim { background: #ece7da; color: #17171a; border-color: #ece7da; font-weight: 600; }
+#list .list-bar button:hover { opacity: .88; }

@@ -4,7 +4,7 @@
 
 Putanja: Regionalni kontekst › Serdika
 
-Oblici: `serdik`, `serdica` · ukupno 51 pominjanja u 10 izvora.
+Oblici: `serdik`, `serdica` · ukupno 56 pominjanja u 14 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -47,3 +47,19 @@ Oblici: `serdik`, `serdica` · ukupno 51 pominjanja u 10 izvora.
 ## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
 
 - PDF strane: 342
+
+## W82 · Eutropius, Breviarium ab urbe condita, knjiga IX (pogl. 22) (369)
+
+- PDF strane: 9
+
+## W90 · Fragmenta historicorum Graecorum IV: Priscus Panites (str. 73, 76, 78) (1851)
+
+- PDF strane: 78 (2×)
+
+## W92 · Origo Constantini imperatoris (Anonymus Valesianus pars prior), pogl. 3 (?)
+
+- PDF strane: 3
+
+## W94 · Epistula Constantini et Licinii de privilegiis militum et veteranorum (Tabula Brigetionensis, AE 1937, 6), Serdika, 10. jun 311 (311)
+
+- PDF strane: 1

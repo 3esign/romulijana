@@ -2,7 +2,7 @@
 
 Ovaj direktorijum u javnom repou nosi samo **manifeste** (izvor, PDF strana, SHA-256 slike). Slike strana iz tuđih publikacija objavljuju se tek kada nosilac prava pisano potvrdi objavu (odluka 28.11.2026). Do tada atlas prikazuje šemu, georeferenciran okvir i navod izvora i strane.
 
-Ukupno 53 slika: 0 javno, 53 čeka pisanu dozvolu.
+Ukupno 55 slika: 0 javno, 55 čeka pisanu dozvolu.
 
 Napomena: istorija javnog repoa očišćena je od ovih slika 29.11.2026 (prepisana istorija); slike postoje samo u lokalnom projektu.
 
@@ -56,6 +56,13 @@ Napomena: istorija javnog repoa očišćena je od ovih slika 29.11.2026 (prepisa
 | `stampane/R06-p290-290.png` | R06 | čeka pisanu dozvolu |
 | `stampane/R06-p33-033.png` | R06 | čeka pisanu dozvolu |
 | `stampane/R06-p95-095.png` | R06 | čeka pisanu dozvolu |
+
+## nosilac nije utvrđen (2)
+
+| fajl | izvor | stanje |
+|---|---|---|
+| `istorijske/W84-tabla-roemer-castell-gamzigrad.png` | null | čeka pisanu dozvolu |
+| `istorijske/W86-tabla-ii-gamsigrad-bei-zaitschar.png` | null | čeka pisanu dozvolu |
 
 ## SANU (Galerija SANU) i Narodni muzej Zaječar (9)
 

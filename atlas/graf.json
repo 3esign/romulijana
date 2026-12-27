@@ -4,13 +4,13 @@
    "id": "L",
    "tip": "cvor",
    "naziv": "Felix Romuliana (Gamzigrad)",
-   "pominjanja": 4533
+   "pominjanja": 4546
   },
   {
    "id": "L.U",
    "tip": "cvor",
    "naziv": "Utvrđenje i bedemi",
-   "pominjanja": 2712
+   "pominjanja": 2714
   },
   {
    "id": "L.U.1",
@@ -28,7 +28,7 @@
    "id": "L.U.K",
    "tip": "cvor",
    "naziv": "Kule",
-   "pominjanja": 1617
+   "pominjanja": 1619
   },
   {
    "id": "L.U.IK",
@@ -43,10 +43,16 @@
    "pominjanja": 157
   },
   {
+   "id": "L.UL",
+   "tip": "cvor",
+   "naziv": "Glavna ulica istok–zapad (decumanus)",
+   "pominjanja": 80
+  },
+  {
    "id": "L.P",
    "tip": "cvor",
    "naziv": "Palata (carski dvorac)",
-   "pominjanja": 2793
+   "pominjanja": 2797
   },
   {
    "id": "L.P.1",
@@ -82,13 +88,13 @@
    "id": "L.JB",
    "tip": "cvor",
    "naziv": "Južne javne građevine (tribunal/pretorijum G, petobrodna zgrada F)",
-   "pominjanja": 63
+   "pominjanja": 69
   },
   {
    "id": "L.H",
    "tip": "cvor",
    "naziv": "Hramovi",
-   "pominjanja": 1114
+   "pominjanja": 1115
   },
   {
    "id": "L.H.V",
@@ -112,7 +118,7 @@
    "id": "L.HO",
    "tip": "cvor",
    "naziv": "Horeum i ekonomski objekti",
-   "pominjanja": 325
+   "pominjanja": 327
   },
   {
    "id": "L.HR",
@@ -124,7 +130,7 @@
    "id": "L.KN",
    "tip": "cvor",
    "naziv": "Kasnije naselje (vizantijsko, srednjovekovno)",
-   "pominjanja": 1254
+   "pominjanja": 1256
   },
   {
    "id": "L.MG",
@@ -184,13 +190,13 @@
    "id": "N.SK",
    "tip": "cvor",
    "naziv": "Skulptura i portreti",
-   "pominjanja": 911
+   "pominjanja": 926
   },
   {
    "id": "N.ZL",
    "tip": "cvor",
    "naziv": "Zlatni nakit i carske insignije",
-   "pominjanja": 28
+   "pominjanja": 30
   },
   {
    "id": "O",
@@ -202,7 +208,7 @@
    "id": "O.GA",
    "tip": "cvor",
    "naziv": "Galerije",
-   "pominjanja": 1402
+   "pominjanja": 1411
   },
   {
    "id": "O.RO",
@@ -214,25 +220,25 @@
    "id": "O.DI",
    "tip": "cvor",
    "naziv": "Dioklecijan",
-   "pominjanja": 426
+   "pominjanja": 428
   },
   {
    "id": "O.KO",
    "tip": "cvor",
    "naziv": "Konstantin",
-   "pominjanja": 494
+   "pominjanja": 511
   },
   {
    "id": "O.MD",
    "tip": "cvor",
    "naziv": "Maksimin Daja",
-   "pominjanja": 113
+   "pominjanja": 119
   },
   {
    "id": "O.LI",
    "tip": "cvor",
    "naziv": "Licinije",
-   "pominjanja": 107
+   "pominjanja": 117
   },
   {
    "id": "O.LA",
@@ -310,7 +316,7 @@
    "id": "F.T",
    "tip": "cvor",
    "naziv": "Tetrarhija (293–311)",
-   "pominjanja": 565
+   "pominjanja": 582
   },
   {
    "id": "F.PR",
@@ -322,7 +328,7 @@
    "id": "F.KA",
    "tip": "cvor",
    "naziv": "Kasnoantičko-ranovizantijsko (IV–VI v.)",
-   "pominjanja": 832
+   "pominjanja": 833
   },
   {
    "id": "F.SV",
@@ -352,13 +358,13 @@
    "id": "R.ZA",
    "tip": "cvor",
    "naziv": "Zaječar i Timok",
-   "pominjanja": 449
+   "pominjanja": 462
   },
   {
    "id": "R.ME",
    "tip": "cvor",
    "naziv": "Medijana / Naissus",
-   "pominjanja": 344
+   "pominjanja": 349
   },
   {
    "id": "R.SP",
@@ -370,7 +376,7 @@
    "id": "R.SO",
    "tip": "cvor",
    "naziv": "Solun (Galerijev kompleks)",
-   "pominjanja": 243
+   "pominjanja": 247
   },
   {
    "id": "R.SI",
@@ -382,7 +388,7 @@
    "id": "R.SE",
    "tip": "cvor",
    "naziv": "Serdika",
-   "pominjanja": 51
+   "pominjanja": 56
   },
   {
    "id": "R.AQ",
@@ -394,7 +400,7 @@
    "id": "R.DA",
    "tip": "cvor",
    "naziv": "Dakija (Ripensis, Mediterranea)",
-   "pominjanja": 463
+   "pominjanja": 493
   },
   {
    "id": "R01",
@@ -1440,6 +1446,237 @@
    "prava": "privatno"
   },
   {
+   "id": "W81",
+   "tip": "izvor",
+   "naziv": "Epitome de Caesaribus (Pseudo-Aurelije Viktor), pogl. 40",
+   "razmera": [
+    "S0"
+   ],
+   "slojevi": [
+    "dokaz",
+    "vreme"
+   ],
+   "prava": "privatno"
+  },
+  {
+   "id": "W82",
+   "tip": "izvor",
+   "naziv": "Eutropius, Breviarium ab urbe condita, knjiga IX (pogl. 22)",
+   "razmera": [
+    "S0"
+   ],
+   "slojevi": [
+    "dokaz",
+    "vreme"
+   ],
+   "prava": "privatno"
+  },
+  {
+   "id": "W83",
+   "tip": "izvor",
+   "naziv": "Epigraphic Database Heidelberg: žigovi legije V Macedonica iz Gamzigrada (7 zapisa)",
+   "razmera": [
+    "S0",
+    "S2"
+   ],
+   "slojevi": [
+    "dokaz",
+    "vreme"
+   ],
+   "prava": "privatno"
+  },
+  {
+   "id": "W84",
+   "tip": "izvor",
+   "naziv": "Serbien. Historisch-ethnographische Reisestudien aus den Jahren 1859–1868 (str. 316–317 i tabla „Römer-Castell Gamzigrad“)",
+   "razmera": [
+    "S2"
+   ],
+   "slojevi": [
+    "dokaz",
+    "istorijska-karta"
+   ],
+   "prava": "privatno"
+  },
+  {
+   "id": "W85",
+   "tip": "izvor",
+   "naziv": "Das Königreich Serbien und das Serbenvolk von der Römerzeit bis zur Gegenwart, Bd. 2: Land und Bevölkerung (str. 371)",
+   "razmera": [
+    "S2"
+   ],
+   "slojevi": [
+    "dokaz"
+   ],
+   "prava": "privatno"
+  },
+  {
+   "id": "W86",
+   "tip": "izvor",
+   "naziv": "Die römischen Funde in Serbien (br. 30 Gamsigrad, str. 200; tabla II „Gamsigrad bei Zaitschar“)",
+   "razmera": [
+    "S2"
+   ],
+   "slojevi": [
+    "dokaz",
+    "istorijska-karta"
+   ],
+   "prava": "privatno"
+  },
+  {
+   "id": "W87",
+   "tip": "izvor",
+   "naziv": "Notitia dignitatum, accedunt Notitia urbis Constantinopolitanae et Laterculi prouinciarum (Or. III, str. 10; Laterculus Veronensis, str. 248; Or. XLII, str. 95–97)",
+   "razmera": [
+    "S0"
+   ],
+   "slojevi": [
+    "dokaz",
+    "vreme"
+   ],
+   "prava": "privatno"
+  },
+  {
+   "id": "W88",
+   "tip": "izvor",
+   "naziv": "De mortibus persecutorum (pogl. 10, 11, 20, 35)",
+   "razmera": [
+    "S0"
+   ],
+   "slojevi": [
+    "dokaz",
+    "vreme"
+   ],
+   "prava": "privatno"
+  },
+  {
+   "id": "W89",
+   "tip": "izvor",
+   "naziv": "Corpus iuris civilis III: Novellae (Nov. XI, De privilegiis archiepiscopi Primae Iustinianae)",
+   "razmera": [
+    "S0"
+   ],
+   "slojevi": [
+    "dokaz",
+    "vreme"
+   ],
+   "prava": "privatno"
+  },
+  {
+   "id": "W90",
+   "tip": "izvor",
+   "naziv": "Fragmenta historicorum Graecorum IV: Priscus Panites (str. 73, 76, 78)",
+   "razmera": [
+    "S0"
+   ],
+   "slojevi": [
+    "dokaz",
+    "vreme"
+   ],
+   "prava": "privatno"
+  },
+  {
+   "id": "W91",
+   "tip": "izvor",
+   "naziv": "De aedificiis IV.4 (spisak utvrđenja; oblast Akvisa)",
+   "razmera": [
+    "S0"
+   ],
+   "slojevi": [
+    "dokaz"
+   ],
+   "prava": "privatno"
+  },
+  {
+   "id": "W92",
+   "tip": "izvor",
+   "naziv": "Origo Constantini imperatoris (Anonymus Valesianus pars prior), pogl. 3",
+   "razmera": [
+    "S0"
+   ],
+   "slojevi": [
+    "dokaz",
+    "vreme"
+   ],
+   "prava": "privatno"
+  },
+  {
+   "id": "W93",
+   "tip": "izvor",
+   "naziv": "Ammiani Marcellini Rerum gestarum libri qui supersunt, t. 2 (XXV.10, str. 58)",
+   "razmera": [
+    "S0"
+   ],
+   "slojevi": [
+    "dokaz"
+   ],
+   "prava": "privatno"
+  },
+  {
+   "id": "W94",
+   "tip": "izvor",
+   "naziv": "Epistula Constantini et Licinii de privilegiis militum et veteranorum (Tabula Brigetionensis, AE 1937, 6), Serdika, 10. jun 311",
+   "razmera": [
+    "S0"
+   ],
+   "slojevi": [
+    "dokaz",
+    "vreme"
+   ],
+   "prava": "privatno"
+  },
+  {
+   "id": "W95",
+   "tip": "izvor",
+   "naziv": "Zosimi Historia nova (II.10.7–11, str. 69)",
+   "razmera": [
+    "S0"
+   ],
+   "slojevi": [
+    "dokaz"
+   ],
+   "prava": "privatno"
+  },
+  {
+   "id": "W96",
+   "tip": "izvor",
+   "naziv": "Theophylacti Simocattae Historiae (I.8.10, str. 54)",
+   "razmera": [
+    "S0"
+   ],
+   "slojevi": [
+    "dokaz",
+    "vreme"
+   ],
+   "prava": "privatno"
+  },
+  {
+   "id": "W97",
+   "tip": "izvor",
+   "naziv": "Bergmännische Reise in Serbien, im Auftrage der Fürstlich-Serbischen Regierung ausgeführt im Jahre 1835 (str. 58–60 i 64: Gamsigrad)",
+   "razmera": [
+    "S2"
+   ],
+   "slojevi": [
+    "dokaz",
+    "istorijska-karta"
+   ],
+   "prava": "privatno"
+  },
+  {
+   "id": "W98",
+   "tip": "izvor",
+   "naziv": "Das Edict Diocletians de pretiis rerum venalium vom J. 301 (pogl. VII, str. 17–18)",
+   "razmera": [
+    "S0"
+   ],
+   "slojevi": [
+    "dokaz",
+    "vreme"
+   ],
+   "prava": "privatno"
+  },
+  {
    "id": "RD-001",
    "tip": "tvrdnja",
    "tema": "pod mlađe bazilike",
@@ -1608,6 +1845,13 @@
    "registar": "tvrdnje-putevi.jsonl"
   },
   {
+   "id": "RP-003",
+   "tip": "tvrdnja",
+   "tema": "prokopije_romulijana_u_oblasti_akvis",
+   "status": "objavljeni_dokazi_sa_ogranicenjima",
+   "registar": "tvrdnje-putevi.jsonl"
+  },
+  {
    "id": "RS-001",
    "tip": "tvrdnja",
    "tema": "stratigrafija",
@@ -1741,6 +1985,13 @@
    "registar": "tvrdnje-slojevi.jsonl"
   },
   {
+   "id": "RS-020",
+   "tip": "tvrdnja",
+   "tema": "prisk_hunski_slom_i_novela_xi_akvis",
+   "status": "objavljeni_dokazi_sa_ogranicenjima",
+   "registar": "tvrdnje-slojevi.jsonl"
+  },
+  {
    "id": "RT-001",
    "tip": "tvrdnja",
    "tema": "lokalitet_identifikacija",
@@ -1842,6 +2093,118 @@
    "id": "RT-015",
    "tip": "tvrdnja",
    "tema": "tektonski_poremecaj_starijeg_utvrdjenja",
+   "status": "objavljeni_dokazi_sa_ogranicenjima",
+   "registar": "tvrdnje-topologija.jsonl"
+  },
+  {
+   "id": "RT-016",
+   "tip": "tvrdnja",
+   "tema": "visinska_razlika_pragova_istocne_i_zapadne_kapije",
+   "status": "potkrepljeno_izvedenim_tekstom",
+   "registar": "tvrdnje-topologija.jsonl"
+  },
+  {
+   "id": "RT-017",
+   "tip": "tvrdnja",
+   "tema": "razlika_pragova_starijih_i_mladjih_vrata",
+   "status": "potkrepljeno_izvedenim_tekstom",
+   "registar": "tvrdnje-topologija.jsonl"
+  },
+  {
+   "id": "RT-018",
+   "tip": "tvrdnja",
+   "tema": "raspon_vrata_starijeg_utvrdjenja",
+   "status": "potkrepljeno_izvedenim_tekstom",
+   "registar": "tvrdnje-topologija.jsonl"
+  },
+  {
+   "id": "RT-019",
+   "tip": "tvrdnja",
+   "tema": "raspon_vrata_mladjeg_utvrdjenja",
+   "status": "potkrepljeno_izvedenim_tekstom",
+   "registar": "tvrdnje-topologija.jsonl"
+  },
+  {
+   "id": "RT-020",
+   "tip": "tvrdnja",
+   "tema": "sirina_glavne_ulice_istok_zapad",
+   "status": "potkrepljeno_izvedenim_tekstom",
+   "registar": "tvrdnje-topologija.jsonl"
+  },
+  {
+   "id": "RT-021",
+   "tip": "tvrdnja",
+   "tema": "osa_dekumanusa_zaokret_ili_paralelni_pomak_neslaganje",
+   "status": "objavljeni_dokazi_sa_ogranicenjima",
+   "registar": "tvrdnje-topologija.jsonl"
+  },
+  {
+   "id": "RT-022",
+   "tip": "tvrdnja",
+   "tema": "zigovi_legije_V_Macedonica",
+   "status": "objavljeni_dokazi_sa_ogranicenjima",
+   "registar": "tvrdnje-topologija.jsonl"
+  },
+  {
+   "id": "RT-023",
+   "tip": "tvrdnja",
+   "tema": "mesto_rodjenja_i_groba_galerija_drugi_glas",
+   "status": "objavljeni_dokazi_sa_ogranicenjima",
+   "registar": "tvrdnje-topologija.jsonl"
+  },
+  {
+   "id": "RT-024",
+   "tip": "tvrdnja",
+   "tema": "kanic_1864_mere_u_hvatima_stanje_pre_iskopavanja",
+   "status": "objavljeni_dokazi_sa_ogranicenjima",
+   "registar": "tvrdnje-topologija.jsonl"
+  },
+  {
+   "id": "RT-025",
+   "tip": "tvrdnja",
+   "tema": "kanic_1861_prvi_opis_i_tabla_ii",
+   "status": "objavljeni_dokazi_sa_ogranicenjima",
+   "registar": "tvrdnje-topologija.jsonl"
+  },
+  {
+   "id": "RT-026",
+   "tip": "tvrdnja",
+   "tema": "predgalerijevsko_naselje_iii_veka_i_medjufaza",
+   "status": "objavljeni_dokazi_sa_ogranicenjima",
+   "registar": "tvrdnje-topologija.jsonl"
+  },
+  {
+   "id": "RT-027",
+   "tip": "tvrdnja",
+   "tema": "severna_kruzna_gradjevina_i_zigovi_iiii_flavia",
+   "status": "objavljeni_dokazi_sa_ogranicenjima",
+   "registar": "tvrdnje-topologija.jsonl"
+  },
+  {
+   "id": "RT-028",
+   "tip": "tvrdnja",
+   "tema": "hipoteza_aureliana_i_prokopijev_spisak",
+   "status": "objavljeni_dokazi_sa_ogranicenjima",
+   "registar": "tvrdnje-topologija.jsonl"
+  },
+  {
+   "id": "RT-029",
+   "tip": "tvrdnja",
+   "tema": "galerije_smrt_sahrana_i_statua_u_antickim_izvorima",
+   "status": "objavljeni_dokazi_sa_ogranicenjima",
+   "registar": "tvrdnje-topologija.jsonl"
+  },
+  {
+   "id": "RT-030",
+   "tip": "tvrdnja",
+   "tema": "notitia_or_xlii_bez_romulijane",
+   "status": "objavljeni_dokazi_sa_ogranicenjima",
+   "registar": "tvrdnje-topologija.jsonl"
+  },
+  {
+   "id": "RT-031",
+   "tip": "tvrdnja",
+   "tema": "herder_1835_najraniji_opis_u_korpusu",
    "status": "objavljeni_dokazi_sa_ogranicenjima",
    "registar": "tvrdnje-topologija.jsonl"
   },
@@ -1986,6 +2349,13 @@
    "registar": "tvrdnje-umetnost.jsonl"
   },
   {
+   "id": "RU-022",
+   "tip": "tvrdnja",
+   "tema": "edikt_o_cenama_301_nadnice_mozaicara_i_slikara",
+   "status": "objavljeni_dokazi_sa_ogranicenjima",
+   "registar": "tvrdnje-umetnost.jsonl"
+  },
+  {
    "id": "RV-001",
    "tip": "tvrdnja",
    "tema": "natpis",
@@ -2114,6 +2484,11 @@
   {
    "od": "L.U",
    "ka": "L.U.ZK",
+   "tip": "sadrzi"
+  },
+  {
+   "od": "L",
+   "ka": "L.UL",
    "tip": "sadrzi"
   },
   {
@@ -3917,6 +4292,402 @@
    "tezina": 6
   },
   {
+   "od": "W81",
+   "ka": "O.KO",
+   "tip": "pominje",
+   "tezina": 6
+  },
+  {
+   "od": "W81",
+   "ka": "F.T",
+   "tip": "pominje",
+   "tezina": 6
+  },
+  {
+   "od": "W81",
+   "ka": "O.GA",
+   "tip": "pominje",
+   "tezina": 4
+  },
+  {
+   "od": "W81",
+   "ka": "O.MD",
+   "tip": "pominje",
+   "tezina": 2
+  },
+  {
+   "od": "W81",
+   "ka": "O.LI",
+   "tip": "pominje",
+   "tezina": 2
+  },
+  {
+   "od": "W81",
+   "ka": "R.DA",
+   "tip": "pominje",
+   "tezina": 2
+  },
+  {
+   "od": "W81",
+   "ka": "L",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W81",
+   "ka": "L.P",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W82",
+   "ka": "R.DA",
+   "tip": "pominje",
+   "tezina": 4
+  },
+  {
+   "od": "W82",
+   "ka": "O.GA",
+   "tip": "pominje",
+   "tezina": 2
+  },
+  {
+   "od": "W82",
+   "ka": "O.DI",
+   "tip": "pominje",
+   "tezina": 2
+  },
+  {
+   "od": "W82",
+   "ka": "O.KO",
+   "tip": "pominje",
+   "tezina": 2
+  },
+  {
+   "od": "W82",
+   "ka": "F.T",
+   "tip": "pominje",
+   "tezina": 2
+  },
+  {
+   "od": "W82",
+   "ka": "L.JB",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W82",
+   "ka": "L.H",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W82",
+   "ka": "R.SE",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W83",
+   "ka": "L",
+   "tip": "pominje",
+   "tezina": 7
+  },
+  {
+   "od": "W84",
+   "ka": "L",
+   "tip": "pominje",
+   "tezina": 4
+  },
+  {
+   "od": "W84",
+   "ka": "R.ZA",
+   "tip": "pominje",
+   "tezina": 3
+  },
+  {
+   "od": "W84",
+   "ka": "L.U",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W84",
+   "ka": "L.KN",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W85",
+   "ka": "L",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W85",
+   "ka": "F.KA",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W85",
+   "ka": "R.ZA",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W85",
+   "ka": "R.ME",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W86",
+   "ka": "R.ZA",
+   "tip": "pominje",
+   "tezina": 2
+  },
+  {
+   "od": "W86",
+   "ka": "N.SK",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W87",
+   "ka": "R.DA",
+   "tip": "pominje",
+   "tezina": 18
+  },
+  {
+   "od": "W87",
+   "ka": "L.JB",
+   "tip": "pominje",
+   "tezina": 3
+  },
+  {
+   "od": "W87",
+   "ka": "N.ZL",
+   "tip": "pominje",
+   "tezina": 2
+  },
+  {
+   "od": "W87",
+   "ka": "O.KO",
+   "tip": "pominje",
+   "tezina": 2
+  },
+  {
+   "od": "W87",
+   "ka": "R.ME",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W88",
+   "ka": "F.T",
+   "tip": "pominje",
+   "tezina": 6
+  },
+  {
+   "od": "W88",
+   "ka": "O.LI",
+   "tip": "pominje",
+   "tezina": 3
+  },
+  {
+   "od": "W88",
+   "ka": "L.P",
+   "tip": "pominje",
+   "tezina": 2
+  },
+  {
+   "od": "W88",
+   "ka": "N.SK",
+   "tip": "pominje",
+   "tezina": 2
+  },
+  {
+   "od": "W88",
+   "ka": "L.HO",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W88",
+   "ka": "O.MD",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W89",
+   "ka": "R.DA",
+   "tip": "pominje",
+   "tezina": 6
+  },
+  {
+   "od": "W89",
+   "ka": "R.SO",
+   "tip": "pominje",
+   "tezina": 4
+  },
+  {
+   "od": "W89",
+   "ka": "L.JB",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W90",
+   "ka": "R.ME",
+   "tip": "pominje",
+   "tezina": 3
+  },
+  {
+   "od": "W90",
+   "ka": "O.MD",
+   "tip": "pominje",
+   "tezina": 2
+  },
+  {
+   "od": "W90",
+   "ka": "R.SE",
+   "tip": "pominje",
+   "tezina": 2
+  },
+  {
+   "od": "W90",
+   "ka": "L.P",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W90",
+   "ka": "O.KO",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W92",
+   "ka": "O.GA",
+   "tip": "pominje",
+   "tezina": 3
+  },
+  {
+   "od": "W92",
+   "ka": "O.KO",
+   "tip": "pominje",
+   "tezina": 2
+  },
+  {
+   "od": "W92",
+   "ka": "O.LI",
+   "tip": "pominje",
+   "tezina": 2
+  },
+  {
+   "od": "W92",
+   "ka": "F.T",
+   "tip": "pominje",
+   "tezina": 2
+  },
+  {
+   "od": "W92",
+   "ka": "L.JB",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W92",
+   "ka": "O.MD",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W92",
+   "ka": "R.SE",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W93",
+   "ka": "L.HO",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W93",
+   "ka": "N.SK",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W93",
+   "ka": "O.KO",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W93",
+   "ka": "F.T",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W94",
+   "ka": "O.KO",
+   "tip": "pominje",
+   "tezina": 3
+  },
+  {
+   "od": "W94",
+   "ka": "O.LI",
+   "tip": "pominje",
+   "tezina": 3
+  },
+  {
+   "od": "W94",
+   "ka": "N.SK",
+   "tip": "pominje",
+   "tezina": 2
+  },
+  {
+   "od": "W94",
+   "ka": "R.SE",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W97",
+   "ka": "N.SK",
+   "tip": "pominje",
+   "tezina": 8
+  },
+  {
+   "od": "W97",
+   "ka": "R.ZA",
+   "tip": "pominje",
+   "tezina": 7
+  },
+  {
+   "od": "W97",
+   "ka": "L.U.K",
+   "tip": "pominje",
+   "tezina": 2
+  },
+  {
+   "od": "W97",
+   "ka": "L.U",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
+   "od": "W97",
+   "ka": "L.KN",
+   "tip": "pominje",
+   "tezina": 1
+  },
+  {
    "od": "RD-001",
    "ka": "L.HR",
    "tip": "o_cvoru"
@@ -4572,6 +5343,31 @@
    "tip": "razjasnjava"
   },
   {
+   "od": "RP-003",
+   "ka": "L",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RP-003",
+   "ka": "R.AQ",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "W91",
+   "ka": "RP-003",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "RP-003",
+   "ka": "RT-001",
+   "tip": "dopunjuje"
+  },
+  {
+   "od": "RP-003",
+   "ka": "RP-001",
+   "tip": "dopunjuje"
+  },
+  {
    "od": "RS-001",
    "ka": "F.KA",
    "tip": "o_cvoru"
@@ -5027,6 +5823,56 @@
    "tip": "povezuje"
   },
   {
+   "od": "RS-020",
+   "ka": "F.KA",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RS-020",
+   "ka": "R.AQ",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RS-020",
+   "ka": "R.ME",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RS-020",
+   "ka": "L.HR",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "W90",
+   "ka": "RS-020",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "W89",
+   "ka": "RS-020",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "W96",
+   "ka": "RS-020",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "RS-020",
+   "ka": "RS-001",
+   "tip": "dopunjuje"
+  },
+  {
+   "od": "RS-020",
+   "ka": "RD-009",
+   "tip": "odnosi_se_na"
+  },
+  {
+   "od": "RS-020",
+   "ka": "RP-003",
+   "tip": "odnosi_se_na"
+  },
+  {
    "od": "RT-001",
    "ka": "L",
    "tip": "o_cvoru"
@@ -5045,6 +5891,11 @@
    "od": "RT-001",
    "ka": "RP-001",
    "tip": "dopunjuje"
+  },
+  {
+   "od": "RT-001",
+   "ka": "RT-023",
+   "tip": "ograniceno_sa"
   },
   {
    "od": "RT-002",
@@ -5427,6 +6278,581 @@
    "tip": "precizira"
   },
   {
+   "od": "RT-016",
+   "ka": "L.U.IK",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-016",
+   "ka": "L.U.ZK",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-016",
+   "ka": "L.U",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "R04",
+   "ka": "RT-016",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "RT-016",
+   "ka": "RT-013",
+   "tip": "povezuje"
+  },
+  {
+   "od": "RT-017",
+   "ka": "L.U.IK",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-017",
+   "ka": "L.U.ZK",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-017",
+   "ka": "L.U.1",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-017",
+   "ka": "L.U.2",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "R04",
+   "ka": "RT-017",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "RT-017",
+   "ka": "RT-002",
+   "tip": "precizira"
+  },
+  {
+   "od": "RT-018",
+   "ka": "L.U.IK",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-018",
+   "ka": "L.U.ZK",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-018",
+   "ka": "L.U.1",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "R04",
+   "ka": "RT-018",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "RT-018",
+   "ka": "RT-002",
+   "tip": "precizira"
+  },
+  {
+   "od": "RT-019",
+   "ka": "L.U.IK",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-019",
+   "ka": "L.U.ZK",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-019",
+   "ka": "L.U.2",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "R04",
+   "ka": "RT-019",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "R08",
+   "ka": "RT-019",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "RT-019",
+   "ka": "RT-003",
+   "tip": "precizira"
+  },
+  {
+   "od": "RT-020",
+   "ka": "L.UL",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-020",
+   "ka": "L.U.IK",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-020",
+   "ka": "L.U.ZK",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "R04",
+   "ka": "RT-020",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "R06",
+   "ka": "RT-020",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "RT-020",
+   "ka": "RT-013",
+   "tip": "dopunjuje"
+  },
+  {
+   "od": "RT-020",
+   "ka": "RT-021",
+   "tip": "ograniceno_sa"
+  },
+  {
+   "od": "RT-021",
+   "ka": "L.UL",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-021",
+   "ka": "L.U.IK",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-021",
+   "ka": "L.U.ZK",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-021",
+   "ka": "L.U.1",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-021",
+   "ka": "L.U.2",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "R06",
+   "ka": "RT-021",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "RT-021",
+   "ka": "RT-020",
+   "tip": "ogranicava"
+  },
+  {
+   "od": "RT-021",
+   "ka": "RT-002",
+   "tip": "odnosi_se_na"
+  },
+  {
+   "od": "RT-022",
+   "ka": "L.U.1",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-022",
+   "ka": "L.U",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "W83",
+   "ka": "RT-022",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "R04",
+   "ka": "RT-022",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "RT-022",
+   "ka": "RT-002",
+   "tip": "precizira"
+  },
+  {
+   "od": "RT-022",
+   "ka": "RT-024",
+   "tip": "odnosi_se_na"
+  },
+  {
+   "od": "RT-023",
+   "ka": "L",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "W81",
+   "ka": "RT-023",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "W82",
+   "ka": "RT-023",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "R04",
+   "ka": "RT-023",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "W87",
+   "ka": "RT-023",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "RT-023",
+   "ka": "RT-001",
+   "tip": "ogranicava"
+  },
+  {
+   "od": "RT-024",
+   "ka": "L.U.2",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-024",
+   "ka": "L.U.K",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-024",
+   "ka": "L.U.1",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-024",
+   "ka": "L.U",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "W84",
+   "ka": "RT-024",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "W85",
+   "ka": "RT-024",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "RT-024",
+   "ka": "RT-002",
+   "tip": "odnosi_se_na"
+  },
+  {
+   "od": "RT-024",
+   "ka": "RT-003",
+   "tip": "odnosi_se_na"
+  },
+  {
+   "od": "RT-024",
+   "ka": "RT-022",
+   "tip": "odnosi_se_na"
+  },
+  {
+   "od": "RT-024",
+   "ka": "RT-025",
+   "tip": "odnosi_se_na"
+  },
+  {
+   "od": "RT-025",
+   "ka": "L.U.2",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-025",
+   "ka": "L.U.K",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-025",
+   "ka": "L.U",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "W84",
+   "ka": "RT-025",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "W86",
+   "ka": "RT-025",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "RT-025",
+   "ka": "RT-024",
+   "tip": "odnosi_se_na"
+  },
+  {
+   "od": "RT-025",
+   "ka": "RT-003",
+   "tip": "odnosi_se_na"
+  },
+  {
+   "od": "RT-025",
+   "ka": "RT-022",
+   "tip": "odnosi_se_na"
+  },
+  {
+   "od": "RT-026",
+   "ka": "F.PR",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-026",
+   "ka": "L.U.1",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-026",
+   "ka": "L.T",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-026",
+   "ka": "L.H.V",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "W09",
+   "ka": "RT-026",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "W10",
+   "ka": "RT-026",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "RT-026",
+   "ka": "RT-002",
+   "tip": "dopunjuje"
+  },
+  {
+   "od": "RT-026",
+   "ka": "RT-003",
+   "tip": "dopunjuje"
+  },
+  {
+   "od": "RT-027",
+   "ka": "L",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-027",
+   "ka": "F.PR",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "W02",
+   "ka": "RT-027",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "W04",
+   "ka": "RT-027",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "RT-027",
+   "ka": "RT-026",
+   "tip": "dopunjuje"
+  },
+  {
+   "od": "RT-027",
+   "ka": "RT-002",
+   "tip": "odnosi_se_na"
+  },
+  {
+   "od": "RT-028",
+   "ka": "F.PR",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-028",
+   "ka": "R.AQ",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-028",
+   "ka": "R.ZA",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "R04",
+   "ka": "RT-028",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "W91",
+   "ka": "RT-028",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "RT-028",
+   "ka": "RP-003",
+   "tip": "odnosi_se_na"
+  },
+  {
+   "od": "RT-028",
+   "ka": "RT-026",
+   "tip": "dopunjuje"
+  },
+  {
+   "od": "RT-029",
+   "ka": "O.GA",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-029",
+   "ka": "O.LA",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-029",
+   "ka": "R.SE",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-029",
+   "ka": "L.MG.M2",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "W92",
+   "ka": "RT-029",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "W88",
+   "ka": "RT-029",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "W81",
+   "ka": "RT-029",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "W93",
+   "ka": "RT-029",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "R04",
+   "ka": "RT-029",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "W94",
+   "ka": "RT-029",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "W95",
+   "ka": "RT-029",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "RT-029",
+   "ka": "RT-023",
+   "tip": "dopunjuje"
+  },
+  {
+   "od": "RT-029",
+   "ka": "RU-018",
+   "tip": "ogranicava"
+  },
+  {
+   "od": "RT-029",
+   "ka": "RV-011",
+   "tip": "odnosi_se_na"
+  },
+  {
+   "od": "RT-030",
+   "ka": "R.DA",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-030",
+   "ka": "L",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "W87",
+   "ka": "RT-030",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "RT-030",
+   "ka": "RT-022",
+   "tip": "odnosi_se_na"
+  },
+  {
+   "od": "RT-030",
+   "ka": "RT-023",
+   "tip": "dopunjuje"
+  },
+  {
+   "od": "RT-031",
+   "ka": "L.U",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-031",
+   "ka": "L.U.K",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RT-031",
+   "ka": "L.U.2",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "W97",
+   "ka": "RT-031",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "W17",
+   "ka": "RT-031",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "RT-031",
+   "ka": "RT-025",
+   "tip": "odnosi_se_na"
+  },
+  {
+   "od": "RT-031",
+   "ka": "RT-003",
+   "tip": "odnosi_se_na"
+  },
+  {
+   "od": "RT-031",
+   "ka": "RT-024",
+   "tip": "odnosi_se_na"
+  },
+  {
    "od": "RU-001",
    "ka": "N.FR",
    "tip": "o_cvoru"
@@ -5782,6 +7208,11 @@
    "tip": "dokazuje"
   },
   {
+   "od": "W88",
+   "ka": "RU-018",
+   "tip": "dokazuje"
+  },
+  {
    "od": "RU-018",
    "ka": "RU-003",
    "tip": "dopunjuje"
@@ -5790,6 +7221,11 @@
    "od": "RU-018",
    "ka": "RU-017",
    "tip": "uvod_u"
+  },
+  {
+   "od": "RU-018",
+   "ka": "RT-029",
+   "tip": "odnosi_se_na"
   },
   {
    "od": "RU-019",
@@ -5850,6 +7286,36 @@
    "od": "RU-020",
    "ka": "RU-017",
    "tip": "razgranicava"
+  },
+  {
+   "od": "RU-022",
+   "ka": "L.P.MO",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RU-022",
+   "ka": "L.P",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "RU-022",
+   "ka": "F.T",
+   "tip": "o_cvoru"
+  },
+  {
+   "od": "W98",
+   "ka": "RU-022",
+   "tip": "dokazuje"
+  },
+  {
+   "od": "RU-022",
+   "ka": "RU-011",
+   "tip": "odnosi_se_na"
+  },
+  {
+   "od": "RU-022",
+   "ka": "RU-014",
+   "tip": "odnosi_se_na"
   },
   {
    "od": "RV-001",

@@ -4,7 +4,7 @@
 
 Putanja: Felix Romuliana (Gamzigrad) › Južne javne građevine (tribunal/pretorijum G, petobrodna zgrada F)
 
-Oblici: `petobrodn\w*\s+(?:zgrad|gradjevin)`, `tribunal`, `pretorijum`, `praetori` · ukupno 63 pominjanja u 8 izvora.
+Oblici: `petobrodn\w*\s+(?:zgrad|gradjevin)`, `tribunal`, `pretorijum`, `praetori` · ukupno 69 pominjanja u 12 izvora.
 
 ## R04 · Felix Romuliana – Gamzigrad (2010)
 
@@ -39,3 +39,19 @@ Oblici: `petobrodn\w*\s+(?:zgrad|gradjevin)`, `tribunal`, `pretorijum`, `praetor
 ## W79 · Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) (1989)
 
 - PDF strane: 2
+
+## W82 · Eutropius, Breviarium ab urbe condita, knjiga IX (pogl. 22) (369)
+
+- PDF strane: 9
+
+## W87 · Notitia dignitatum, accedunt Notitia urbis Constantinopolitanae et Laterculi prouinciarum (Or. III, str. 10; Laterculus Veronensis, str. 248; Or. XLII, str. 95–97) (1876)
+
+- PDF strane: 10 (3×)
+
+## W89 · Corpus iuris civilis III: Novellae (Nov. XI, De privilegiis archiepiscopi Primae Iustinianae) (1895)
+
+- PDF strane: 11
+
+## W92 · Origo Constantini imperatoris (Anonymus Valesianus pars prior), pogl. 3 (?)
+
+- PDF strane: 3

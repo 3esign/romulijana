@@ -4,12 +4,12 @@
 import * as THREE from 'three';
 
 export const GRADJA = { gips: 0, opus_mixtum: 1, opus_listatum: 2, pescar_kvaderi: 3, opus_mixtum_hram: 4, beli_krecnjak: 5, beli_mermer: 6,
-  zelena_breca: 7, mermerne_tegule: 8, lomljeni_kamen: 9, trpanac: 10, otisak: 11, tlo: 12, zid_neopisan: 13 };
+  zelena_breca: 7, mermerne_tegule: 8, lomljeni_kamen: 9, trpanac: 10, otisak: 11, tlo: 12, zid_neopisan: 13, ulica: 14 };
 export const NIVO = { N: 0, I: 1, H: 2, P: 3 };
 
 const PARS = /* glsl */`
 uniform int uM; uniform int uGradja; uniform int uNivo; uniform int uLinTip;
-uniform float uLinY; uniform float uSoklDo; uniform float uRed; uniform float uPruge;
+uniform float uLinY; uniform float uSoklDo; uniform float uRed; uniform float uPruge; uniform float uOd; uniform float uDo;
 uniform vec3 uZn;
 uniform sampler2D uDodir; uniform vec4 uDodirOkvir; uniform float uDodirJ; uniform float uDodirSloj; uniform float uDodirOd; uniform float uDodirPod;
 varying vec3 vWp; varying vec3 vWn;
@@ -77,7 +77,7 @@ vec3 hodBoja(){
   // Šum se u programu poziva na pet mesta, a ne na dvanaest: zid i tlo, i građe koje se međusobno isključuju, dele mesto,
   // a svako mesto dobija iste koordinate kao pre. Prevodilac umeće telo funkcije na svakom mestu poziva, pa je
   // prevođenje ovog programa trajalo oko 3 s (mera 25.12.2026, RX 580); izgled se ne menja.
-  bool jeTlo = uGradja == 12; vec2 sh = vec2(s, h);
+  bool jeTlo = uGradja == 12 || uGradja == 14; vec2 sh = vec2(s, h);
   float fa = fbm(jeTlo ? p.xz * 0.035 + 3.0 : sh * 1.7);
   float fb = fbm(jeTlo ? p.xz * 0.55 + 9.0 : sh * 23.0);
   float fc = fbm(jeTlo ? p.xz * 5.5 : vec2(s * 0.085, h * 0.17) + 11.0);
@@ -117,47 +117,70 @@ vec3 hodBoja(){
     float hh = h * 1.9 + 0.22 * sin(s * 2.1);
     rd = hodLom(vec2(s, hh) * kr, px, kr); baza = lom * (1.02 + 0.16 * fd); srednja = mix(lom, malter, 0.3); slog = 1.0; dub = 0.009;
   } else if (uGradja == 11) { baza = S(198., 190., 172.); srednja = baza;
-  } else if (uGradja == 13) {   // nađen zid ili kamen čiji slog i vrsta nisu u bazi: ton maltera i kamena, bez fuga
-    baza = mix(lom, malter, 0.42) * (0.94 + 0.12 * fd); srednja = mix(lom, malter, 0.55);
+  } else if (uGradja == 13) {   // nađen zid ili kamen čiji slog i vrsta nisu u bazi: pun, težak ton kamena i maltera (jasna tonska razlika od I i H)
+    baza = S(116., 108., 94.) * (0.90 + 0.16 * fd + 0.08 * (sitno - 0.45)); srednja = S(162., 154., 138.);
+    hodVis = 0.004 * (fd - 0.5) + 0.002 * sitno;
+  } else if (uGradja == 14) {
+    // traka ulice (RT-020): utabana zemlja bez trave, za nijansu svetlija od tla; građa i popločanje nisu u bazi
+    float g3 = fc * (1.0 - smoothstep(0.03, 0.35, px)), g4 = fd * (1.0 - smoothstep(0.004, 0.05, px));
+    baza = S(166., 155., 132.) * (0.91 + 0.09 * fb + 0.20 * (g3 - 0.45) + 0.22 * (g4 - 0.45));
+    hodVis = 0.018 * g3 + 0.009 * g4; srednja = baza;
   } else if (uGradja == 12) {
-    // tlo nije podatak: utabana zemlja sa retkom suvom travom, bez puteva i bez reljefa
+    // tlo nije podatak: smirena utabana zemlja sa suvom travom i sitnim šljunkom izbliza, bez puteva
     float g = fa, g2 = fb;
     float g3 = fc * (1.0 - smoothstep(0.03, 0.35, px)), g4 = fd * (1.0 - smoothstep(0.004, 0.05, px));
-    float trava = smoothstep(0.42, 0.62, 0.55 * g + 0.45 * g2);
-    baza = mix(S(156., 140., 110.), S(118., 116., 78.), trava);
-    baza *= 0.84 + 0.16 * g2 + 0.30 * (g3 - 0.45) + 0.34 * (g4 - 0.45);
-    // sitan kamen u utabanoj zemlji: zrna 4–9 cm, vidljiva samo izbliza; tlo i dalje nije podatak
-    float kam = smoothstep(0.80, 0.90, vn(p.xz * 46.0)) * (1.0 - smoothstep(0.004, 0.028, px)) * (1.0 - 0.8 * trava);
-    baza = mix(baza, S(176., 168., 150.), 0.5 * kam);
+    float trava = smoothstep(0.44, 0.64, 0.55 * g + 0.45 * g2);
+    baza = mix(S(142., 132., 112.), S(114., 112., 86.), trava);
+    baza *= 0.86 + 0.14 * g2 + 0.26 * (g3 - 0.45) + 0.30 * (g4 - 0.45);
+    float kam = smoothstep(0.78, 0.89, vn(p.xz * 48.0)) * (1.0 - smoothstep(0.004, 0.032, px)) * (1.0 - 0.75 * trava);
+    baza = mix(baza, S(168., 160., 144.), 0.48 * kam);
     float talas = fe * (1.0 - smoothstep(0.4, 2.5, px));
-    hodVis = 0.03 * g3 + 0.012 * g4 + 0.006 * kam + 0.22 * talas; srednja = baza; }
+    hodVis = 0.028 * g3 + 0.012 * g4 + 0.006 * kam + 0.18 * talas; srednja = baza; }
   vec3 col;
-  if (uGradja == 12) col = baza;
-  else if (uNivo == 0 || uNivo == 3) {     // nađeno: slog, fuga, zrno
+  if (uGradja == 12 || uGradja == 14) col = baza;
+  else if (uNivo == 0 || uNivo == 3) {     // nađeno: najdublji, najpuniji ton u hijerarhiji N > I > H (čita se i u grayscale-u)
     if (presek > 0.5 && slog > 0.5) {        // presek zida: jezgro od trpanca
       vec2 j = hodLom(p.xz * 6.5, px, 6.5);
-      col = mix(lom * (0.8 + 0.4 * j.y), malter * 0.70, j.x); hodVis = -0.006 * j.x;
+      col = mix(lom * (0.72 + 0.38 * j.y), malter * 0.58, j.x); hodVis = -0.007 * j.x;
     } else {
-      col = baza * (0.78 + 0.40 * rd.y) * (0.90 + 0.14 * zrno + 0.16 * (sitno - 0.45)) * (0.86 + 0.26 * mak);
-      col = mix(col, malter * (uGradja == 9 || uGradja == 10 ? 0.74 : 0.78), rd.x * (uGradja == 9 || uGradja == 10 ? 0.80 : 0.92) * slog);
-      hodVis = -dub * rd.x * slog + 0.0025 * sitno;
+      float tezina = uGradja == 13 ? 0.94 : 0.84;
+      col = baza * tezina * (0.76 + 0.44 * rd.y) * (0.90 + 0.14 * zrno + 0.16 * (sitno - 0.45)) * (0.86 + 0.26 * mak);
+      col = mix(col, malter * (uGradja == 9 || uGradja == 10 ? 0.58 : 0.62), rd.x * (uGradja == 9 || uGradja == 10 ? 0.84 : 0.94) * slog);
+      hodVis = -dub * 1.35 * rd.x * slog + 0.003 * sitno + (uGradja == 13 ? hodVis : 0.0);
     }
-  } else if (uNivo == 1) {                  // izvedeno: isti ton, glatko, bez fuga
-    col = mix(mix(srednja, baza, 0.32), malter * 0.78, 0.15 * slog) * (0.90 + 0.05 * zrno + 0.12 * mak);
+  } else if (uNivo == 1) {                  // izvedeno: čist srednji ton bez fuga, između tamnog N i svetlog H
+    col = mix(mix(srednja, baza, 0.36), malter * 0.74, 0.12 * slog) * (0.88 + 0.05 * zrno + 0.10 * mak);
     // tesanik čija je visina reda u izvoru nosi samo liniju reda: mera je poznata, kamen nije nađen
     if (uGradja == 3 && gore < 0.5) { float fy = fract(h / uRed); float d = min(fy, 1.0 - fy) * uRed;
-      float j = (1.0 - smoothstep(0.004 - px, 0.004 + px, d)) * (1.0 - smoothstep(uRed * 0.35, uRed * 1.5, px)); col = mix(col, col * 0.80, j); }
-    if (presek > 0.5) col = malter * 0.95;
-  } else {                                  // hipoteza: gips sa šrafurom u prostoru sveta
-    // šrafura u prostoru sveta, u više razmera: sa daljinom prelazi na dvostruko krupniji razmak, pa linija ostaje linija
-    float u = (s + h) * 3.1; float pxu = clamp(fwidth(u), 0.0002, 256.0);
-    float lg = max(0.0, log2(pxu * 7.0)), lf = floor(lg), lm = lg - lf, sA = exp2(lf), sB = sA * 2.0;
-    float mA = 1.0 - smoothstep(0.07, 0.07 + pxu / sA, abs(fract(u / sA) - 0.5)), mB = 1.0 - smoothstep(0.07, 0.07 + pxu / sB, abs(fract(u / sB) - 0.5));
-    // pretpostavka je tiša od nalaza: hladniji, za nijansu tamniji papir i tanka šrafura (sud 25.12: belo sa šrafurom nosilo je kadar umesto kamena)
-    col = gips * vec3(0.925, 0.935, 0.955) * (1.0 - 0.15 * mix(mA, mB, lm));
+      float j = (1.0 - smoothstep(0.004 - px, 0.004 + px, d)) * (1.0 - smoothstep(uRed * 0.35, uRed * 1.5, px)); col = mix(col, col * 0.76, j); }
+    if (presek > 0.5) col = malter * 0.88;
+  } else {                                  // hipoteza: najsvetliji, lagan mat krečni gips sa neprekidnom tihom šrafurom (bez preloma na zakrivljenim apsidama)
+    float uC = ((p.x + p.z) * 0.7071 + p.y) * 2.2;
+    float pxC = clamp(fwidth(uC), 0.0002, 256.0);
+    float lg = max(0.0, log2(pxC * 6.0)), lf = floor(lg), lm = lg - lf, sA = exp2(lf), sB = sA * 2.0;
+    float mS = mix(1.0 - smoothstep(0.048, 0.048 + pxC / sA, abs(fract(uC / sA) - 0.5)), 1.0 - smoothstep(0.048, 0.048 + pxC / sB, abs(fract(uC / sB) - 0.5)), lm);
+    mS *= (1.0 - smoothstep(0.05, 0.22, pxC)) * (1.0 - gore);
+    vec3 papirH = S(226., 225., 227.) * (0.985 + 0.03 * zrno);
+    col = presek > 0.5 ? papirH * 1.02 : papirH * (1.0 - 0.062 * mS);
   }
-  if (uM == 2 && uNivo == 1) { col = S(208., 202., 190.); hodVis = 0.0; }      // nosač nađenog: masa bez sloga
-  if (uM == 3) { col = (uGradja == 12) ? S(176., 172., 163.) : S(222., 218., 210.); hodVis = 0.0; }
+  // arhitektonska ivica zida u stanju Kamen: uvučena stopna fuga na tlu (0–12 cm) i kapa/svetli rub na vrhu (0–13 cm)
+  if (uM == 1 && uGradja != 12 && uGradja != 14 && gore < 0.5 && uDodirPod < 2.5) {
+    if (uOd < 0.05 && uDo > 0.35) {
+      float stp = 1.0 - smoothstep(0.0, 0.13, p.y - uOd);
+      col *= 1.0 - 0.22 * stp;
+      hodVis -= 0.008 * stp;
+    }
+    if (uDo - uOd > 0.6 && (uNivo == 1 || uNivo == 2)) {
+      float dv = uDo - p.y;
+      float rub = 1.0 - smoothstep(0.0, 0.045, dv);
+      float pod = smoothstep(0.025, 0.055, dv) * (1.0 - smoothstep(0.065, 0.15, dv));
+      col = mix(col, col * 1.08, rub);
+      col *= 1.0 - 0.11 * pod;
+      hodVis += 0.005 * rub - 0.006 * pod;
+    }
+  }
+  if (uM == 2 && uNivo == 1) { col = S(204., 198., 186.); hodVis = 0.0; }      // nosač nađenog: masa bez sloga
+  if (uM == 3) { col = (uGradja == 12) ? S(176., 172., 163.) : (uGradja == 14) ? S(194., 190., 180.) : S(222., 218., 210.); hodVis = 0.0; }
   if (uM == 4) { col = S(246., 243., 236.); hodVis = 0.0; }
   if (uM == 5) {
     hodVis = 0.0;
@@ -166,12 +189,17 @@ vec3 hodBoja(){
       float m = smoothstep(0.25 - pxu, 0.25 + pxu, abs(fract(u) - 0.5)) * (1.0 - smoothstep(0.3, 0.9, pxu)); col = mix(col, vec3(1.0), 0.2 * m); }
   }
   if (uM == 6 && uGradja != 12) { float L = dot(col, vec3(0.2126, 0.7152, 0.0722)); col = mix(col, vec3(L), 0.45); }
-  // linija nalaza: cinober na visini do koje je zid nađen; isprekidana ako visina nije izmerena na tom mestu
+  // linija nalaza: čista anti-alisovana cinober linija u ravni zida (bez lažne senke/podliva; tonska razlika N vs H nosi hijerarhiju u grayscale-u)
   if ((uM == 1 || uM == 5 || uM == 6) && uNivo == 0 && uLinY > 0.0 && gore < 0.5) {
-    float w = max(0.05, 1.6 * fwidth(p.y));
-    float m = step(uLinY - w, p.y);
-    if (uLinTip == 1) m *= step(fract(s / 1.4), 0.62);
-    col = mix(col, cinober * 0.5, m); hodVis *= 1.0 - m; hodLin = m;
+    float fy = max(fwidth(p.y), 0.002);
+    float w = max(0.055, 1.6 * fy);
+    float m = smoothstep(uLinY - w - fy, uLinY - w + fy, p.y);
+    if (uLinTip == 1) {
+      float sd = abs(n.x) > abs(n.z) ? p.z : p.x;
+      float fsd = max(fwidth(sd), 0.004);
+      m *= 1.0 - smoothstep(0.62 - fsd, 0.62 + fsd, fract(sd / 1.4));
+    }
+    col = mix(col, cinober * 0.52, m); hodVis *= 1.0 - m; hodLin = m;
   }
   return col;
 }
@@ -194,7 +222,7 @@ export function hodMaterijal(u) {
   m.userData.u = {
     uM: { value: 1 }, uGradja: { value: u.gradja | 0 }, uNivo: { value: u.nivo | 0 }, uLinTip: { value: u.linTip | 0 },
     uLinY: { value: u.linY == null ? -1 : u.linY }, uSoklDo: { value: u.soklDo || 0 }, uRed: { value: u.red || 0.2315 },
-    uPruge: { value: u.pruge ? 1 : 0 }, uZn: { value: new THREE.Color(u.zn || '#888888') },
+    uPruge: { value: u.pruge ? 1 : 0 }, uOd: { value: u.od || 0 }, uDo: { value: u.do || 0 }, uZn: { value: new THREE.Color(u.zn || '#888888') },
     uDodir: DODIR_U.uDodir, uDodirOkvir: DODIR_U.uDodirOkvir, uDodirJ: DODIR_U.uDodirJ,
     uDodirSloj: { value: u.dodirSloj ? 1 : 0 }, uDodirOd: { value: u.dodirOd || 0 }, uDodirPod: { value: u.dodirPod | 0 }
   };
@@ -205,12 +233,12 @@ export function hodMaterijal(u) {
       .replace('#include <begin_vertex>', '#include <begin_vertex>\n vWp = (modelMatrix * vec4(transformed, 1.0)).xyz; vWn = normalize(mat3(modelMatrix) * objectNormal);');
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', PARS + '\n#include <common>')
-      .replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb = hodBoja();\n#ifdef USE_COLOR\n diffuseColor.rgb *= vColor.rgb;\n#endif')
+      .replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb = hodBoja();\n#ifdef USE_COLOR\n if (uDodirPod > 2.5) { diffuseColor.rgb *= vColor.rgb; } else if (uM == 1 || uM == 2 || uM == 3 || uM == 6) { float iv = (vColor.g - 0.5) * 2.0; diffuseColor.rgb *= 1.0 + 0.065 * max(iv, 0.0) - 0.14 * max(-iv, 0.0); }\n#endif')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + RELJEF)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += pow(vec3(227.0, 66.0, 52.0) / 255.0, vec3(2.2)) * hodLin * 0.55;')
-      .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n { float hd = hodDodir(); reflectedLight.indirectDiffuse *= hd; reflectedLight.directDiffuse *= mix(1.0, hd, 0.62); }\n#ifdef USE_COLOR\n reflectedLight.indirectDiffuse *= 1.6;\n#endif');      // boja temena = telo 3D snimka: strana od sunca prima svetlo odbijeno od osunčanog tla, inače je podsek crna rupa
+      .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n { float hd = hodDodir(); float hi = (uGradja == 12 || uGradja == 14) ? hd : mix(0.45, 1.0, hd); reflectedLight.indirectDiffuse *= hi; reflectedLight.directDiffuse *= mix(1.0, hd, 0.62); }\n#ifdef USE_COLOR\n if (uDodirPod > 2.5) { reflectedLight.indirectDiffuse *= 1.6; } else if (uM != 4) { float ao = clamp(vColor.r, 0.36, 1.0); float j = uM == 5 ? 0.35 : 1.0; reflectedLight.indirectDiffuse *= mix(1.0, mix(0.42, 1.0, ao), j); reflectedLight.directDiffuse *= mix(1.0, mix(0.72, 1.0, ao), j); }\n#endif');
   };
-  m.customProgramCacheKey = () => 'hod-gradja-12';
+  m.customProgramCacheKey = () => 'hod-gradja-14';
   return m;
 }
 

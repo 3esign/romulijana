@@ -10,6 +10,8 @@
   {"id": "L.U.IK", "roditelj": "L.U", "naziv": "Istočna kapija", "tip": "objekat", "oblici": ["istocn\\w* kapij", "east(?:ern)? gate", "porte (?:est|orientale)"]},
   {"id": "L.U.ZK", "roditelj": "L.U", "naziv": "Zapadna kapija", "tip": "objekat", "oblici": ["zapadn\\w* kapij", "west(?:ern)? gate", "porte (?:ouest|occidentale)"]},
 
+  {"id": "L.UL", "roditelj": "L", "naziv": "Glavna ulica istok–zapad (decumanus)", "tip": "objekat", "oblici": ["glavn\\w* ulic", "magistral\\w* istok", "dekumanus", "decumanus", "main street"]},
+
   {"id": "L.P", "roditelj": "L", "naziv": "Palata (carski dvorac)", "tip": "celina", "oblici": ["palat", "dvor(?:ac|ca|cu|cem)", "palace", "palais", "palast"]},
   {"id": "L.P.1", "roditelj": "L.P", "naziv": "Palata I (severozapadna četvrt, D1–D2)", "tip": "objekat", "oblici": ["palat\\w*\\s+(?:i|1|d1)\\b", "severozapadn\\w*\\s+(?:cetvrt|palat)"]},
   {"id": "L.P.2", "roditelj": "L.P", "naziv": "Palata II i zgrada sa koridorom (severoistočna četvrt, D3–D5)", "tip": "objekat", "oblici": ["palat\\w*\\s+(?:ii|2|d3)\\b", "severoistocn\\w*\\s+(?:cetvrt|palat)", "(?:zgrad|gradjevin)\\w*\\s+sa\\s+koridorom"]},

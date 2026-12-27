@@ -63,8 +63,8 @@ export async function prizor({ sat = 9.5, mob = false, sredina = [40, -10], pola
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
   const DPR = Math.min(devicePixelRatio || 1, 1.5);
   const scene = new THREE.Scene();
-  const NEBO_H = new THREE.Color(0.74, 0.82, 0.90), NEBO_Z = new THREE.Color(0.16, 0.36, 0.72);
-  const MAGLA = 0.0011, GIPS_H = new THREE.Color(0.70, 0.70, 0.68);
+  const NEBO_H = new THREE.Color(0.80, 0.83, 0.86), NEBO_Z = new THREE.Color(0.30, 0.43, 0.61);
+  const MAGLA = 0.0021, GIPS_H = new THREE.Color(0.70, 0.70, 0.68);
   scene.fog = new THREE.FogExp2(NEBO_H.clone(), MAGLA);
   const camera = new THREE.PerspectiveCamera(55, 16 / 9, 0.12, 6000);
   camera.rotation.order = 'YXZ';
@@ -86,15 +86,15 @@ export async function prizor({ sat = 9.5, mob = false, sredina = [40, -10], pola
       }`
   }));
   scene.add(nebo);
-  const SUN_I = 5.0, NEB_I = 1.5;
+  const SUN_I = 4.9, NEB_I = 1.65;
   const sunSvetlo = new THREE.DirectionalLight(new THREE.Color(1.0, 0.95, 0.86), SUN_I);
-  const nebSvetlo = new THREE.HemisphereLight(new THREE.Color(0.66, 0.78, 1.0), new THREE.Color(0.62, 0.56, 0.44), NEB_I);
+  const nebSvetlo = new THREE.HemisphereLight(new THREE.Color(0.70, 0.79, 0.94), new THREE.Color(0.68, 0.62, 0.52), NEB_I);
   sunSvetlo.castShadow = true;
   scene.add(sunSvetlo, sunSvetlo.target, nebSvetlo);
   const sr = new THREE.Vector3(sredina[0], 0, sredina[1]);
   sunSvetlo.position.copy(sr).addScaledVector(SU.pravac, 600); sunSvetlo.target.position.copy(sr);
   const sc = sunSvetlo.shadow.camera; sc.left = -pola; sc.right = pola; sc.top = pola; sc.bottom = -pola; sc.near = 100; sc.far = 1200; sc.updateProjectionMatrix();
-  sunSvetlo.shadow.mapSize.set(mob ? 2048 : 4096, mob ? 2048 : 4096); sunSvetlo.shadow.bias = -0.0005; sunSvetlo.shadow.normalBias = 0.06;
+  sunSvetlo.shadow.mapSize.set(mob ? 2048 : 4096, mob ? 2048 : 4096); sunSvetlo.shadow.bias = -0.0006; sunSvetlo.shadow.normalBias = 0.08; sunSvetlo.shadow.radius = 1;
 
   const tloMat = hodMaterijal({ gradja: GRADJA.tlo, nivo: 0 });
   const tlo = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000, 200, 200).rotateX(-Math.PI / 2), tloMat);
@@ -110,7 +110,7 @@ export async function prizor({ sat = 9.5, mob = false, sredina = [40, -10], pola
   const letve = new THREE.Group(); scene.add(letve);
   function letva(x, z) {
     const g = new THREE.Group();
-    for (let i = 0; i < 4; i++) { const d = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.5, 0.07), new THREE.MeshStandardMaterial({ color: i % 2 ? 0xf2efe6 : 0xd23a2c, roughness: 0.8 })); d.position.y = 0.25 + i * 0.5; d.castShadow = true; g.add(d); }
+    for (let i = 0; i < 4; i++) { const d = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.5, 0.07), new THREE.MeshStandardMaterial({ color: i % 2 ? 0xf2efe6 : 0x26262a, roughness: 0.82 })); d.position.y = 0.25 + i * 0.5; d.castShadow = true; g.add(d); }
     g.position.set(x, 0, z); letve.add(g); return g;
   }
 
@@ -134,7 +134,8 @@ export async function prizor({ sat = 9.5, mob = false, sredina = [40, -10], pola
     const a = o.userData, g = GRADJA[a.gradja] ?? 0, n = NIVO[a.nivo] ?? 2;
     o.material = hodMaterijal({ gradja: g, nivo: n, linY: a.nivo === 'N' && a.linija ? a.do : null, linTip: linTip[a.linija] ?? 0,
       soklDo: a.sokl_do || 0, red: a.red || 0.2315, zn: ZN[a.nivo] || ZN.H, pruge: a.nivo === 'N' && a.linija && a.linija !== 'izmereno_na_mestu',
-      dodirSloj: (a.od || 0) >= 3, dodirOd: a.od || 0, dodirPod: /stereobat|stepenište|jezgro|temelj|žrtvenik/.test(a.deo || '') ? 2 : /pod dvorišta|prag|plinte/.test(a.deo || '') ? 1 : 0 });
+      od: a.od || 0, do: a.do || 0, bojeTemena: !!o.geometry.attributes.color,
+      dodirSloj: (a.od || 0) >= 3, dodirOd: a.od || 0, dodirPod: /stereobat|stepenište|jezgro|temelj|žrtvenik/.test(a.deo || '') ? 2 : /pod dvorišta|prag|plinte|traka glavne ulice/.test(a.deo || '') ? 1 : 0 });
     o.castShadow = true; o.receiveShadow = true;
     const iv = new LineSegments2(new LineSegmentsGeometry().fromEdgesGeometry(new THREE.EdgesGeometry(o.geometry, 30)), tusMat); iv.visible = false; o.add(iv);
     tela.push({ mesh: o, meta: a, ivice: iv });
@@ -281,5 +282,5 @@ export async function prizor({ sat = 9.5, mob = false, sredina = [40, -10], pola
   const u = T.hram.ugao_rad, o = T.hram.ishodiste_xz;
   const hl = (lx, ly, y = 0) => new THREE.Vector3(o[0] + lx * Math.cos(u) + ly * Math.sin(u), y, o[1] + lx * Math.sin(u) - ly * Math.cos(u));
   velicina(innerWidth, innerHeight); tPrevodjenja = performance.now(); prvoPrevodjenje = prevedi(M0 === 6);
-  return Object.assign(api, { renderer, scene, camera, tela, soup, T, SU, DPR, velicina, primeni, pripremi, crtaj, letva, hl, dodirMs, visinaTla, sken });
+  return Object.assign(api, { renderer, scene, camera, tela, soup, T, SU, DPR, velicina, primeni, pripremi, crtaj, letva, letve, hl, dodirMs, visinaTla, sken });
 }

@@ -4,7 +4,7 @@
 
 Putanja: Regionalni kontekst › Solun (Galerijev kompleks)
 
-Oblici: `solun`, `thessalon`, `thessaloniki` · ukupno 243 pominjanja u 14 izvora.
+Oblici: `solun`, `thessalon`, `thessaloniki` · ukupno 247 pominjanja u 15 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -73,3 +73,7 @@ Oblici: `solun`, `thessalon`, `thessaloniki` · ukupno 243 pominjanja u 14 izvor
 - PDF strane: 67, 73, 84, 87, 220, 221 (4×), 222 (2×), 223
 
 - … još 13+ u bazi
+
+## W89 · Corpus iuris civilis III: Novellae (Nov. XI, De privilegiis archiepiscopi Primae Iustinianae) (1895)
+
+- PDF strane: 11 (3×)

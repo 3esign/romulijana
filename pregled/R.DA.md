@@ -4,7 +4,7 @@
 
 Putanja: Regionalni kontekst › Dakija (Ripensis, Mediterranea)
 
-Oblici: `dakij`, `dacia`, `dacie`, `ripens` · ukupno 463 pominjanja u 24 izvora.
+Oblici: `dakij`, `dacia`, `dacie`, `ripens` · ukupno 493 pominjanja u 28 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -115,3 +115,19 @@ Oblici: `dakij`, `dacia`, `dacie`, `ripens` · ukupno 463 pominjanja u 24 izvora
 ## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
 
 - PDF strane: 345
+
+## W81 · Epitome de Caesaribus (Pseudo-Aurelije Viktor), pogl. 40 (?)
+
+- PDF strane: 40
+
+## W82 · Eutropius, Breviarium ab urbe condita, knjiga IX (pogl. 22) (369)
+
+- PDF strane: 9 (3×)
+
+## W87 · Notitia dignitatum, accedunt Notitia urbis Constantinopolitanae et Laterculi prouinciarum (Or. III, str. 10; Laterculus Veronensis, str. 248; Or. XLII, str. 95–97) (1876)
+
+- PDF strane: 10, 95 (2×), 96 (3×), 97 (2×), 248
+
+## W89 · Corpus iuris civilis III: Novellae (Nov. XI, De privilegiis archiepiscopi Primae Iustinianae) (1895)
+
+- PDF strane: 11 (3×)

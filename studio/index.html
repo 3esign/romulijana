@@ -1947,7 +1947,8 @@ const v3 = ([x, z], dy = 0.5) => new THREE.Vector3(x, sampleDemHeight(x, z) + dy
 // Put povorke (R04 str. 145, Plan XLIV): zapadna kapija -> istočna kapija -> tetrapilon na severnoj padini (raskršće)
 // -> skretanje ka vrhu: građevina sa dvorištem (2) -> mauzolej 1 i tumul 4 -> tumul 6 i mauzolej 2
 const axisMat = new THREE.LineDashedMaterial({ color: currentPal().accent, dashSize: 8, gapSize: 4 });
-const axisPts = [v3(P_ZK, 0.3), v3(P_IK, 0.3), v3(P_TP), v3(P_G2), v3(P_M1), v3(P_T4), v3(P_T6), v3(P_M2)];
+const axisPts = [v3(P_ZK, 0.6), v3(P_IK, 0.6), // 0,6 m: iznad trake ulice L.UL (vrh 0,44 m)
+  v3(P_TP), v3(P_G2), v3(P_M1), v3(P_T4), v3(P_T6), v3(P_M2)];
 const axisLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(axisPts), axisMat);
 axisLine.computeLineDistances();
 groundGroup.add(axisLine);
@@ -2223,7 +2224,7 @@ function buildNodeGeometry(c) {
   // Arhitektonska kontaktna stopa (AO plinth) na tlu radi jasnog uzemljenja volumena u šetnji i 3D prikazu
   const polSistem = t.oblik === 'prsten' && c.geometrija && Array.isArray(c.geometrija.poligon_xz) && c.geometrija.poligon_xz.length > 3 ? c.geometrija.poligon_xz : null;
   const imaDelove = c.geometrija && c.geometrija.delovi && (t.oblik === 'palata' || t.oblik === 'skup-zgrada' || t.oblik === 'tumul');
-  if (t.oblik !== 'teren-okvir' && t.oblik !== 'brdo' && t.oblik !== 'prsten-sp' && t.oblik !== 'prsten-un' && t.oblik !== 'kula-vence' && !polSistem && !imaDelove) {
+  if (t.oblik !== 'teren-okvir' && t.oblik !== 'brdo' && t.oblik !== 'prsten-sp' && t.oblik !== 'prsten-un' && t.oblik !== 'kula-vence' && t.oblik !== 'ulica' && !polSistem && !imaDelove) {
     const padGeo = new THREE.PlaneGeometry(t.w + 2.4, t.d + 2.4);
     padGeo.rotateX(-Math.PI / 2);
     const padMesh = new THREE.Mesh(padGeo, aoPadMat);
@@ -2326,13 +2327,30 @@ function buildNodeGeometry(c) {
     // L.U.1 po ključnom planu (R04 Plan V) (22.12.2026): kurtine po osi iz baze (debljina 1,86 m), 16 kula I–XVI:
     // osmougaone uz istočnu i zapadnu kapiju, ostale pravougaone (R04 str. 57), zaokrenute uz svoj bedem
     const pol = c.geometrija.poligon_xz, wallT = c.geometrija.debljina_kurtine_m || 1.86;
+    // Otvori vrata starijeg bedema (25.12.2026): raspon 4,25 m po dovratnicima na obe strane (RT-018, R04 str. 58),
+    // na sredini dve osmougaone kapijske kule (L.U.1.otvori_kapija); centar je ~6 m ispred ose kurtine, zato tolerancija 8 m
+    const otv1 = (c.geometrija.otvori_kapija || []).filter(o => Array.isArray(o.centar_xz) && o.raspon_m > 1).map(o => ({ gx: o.centar_xz[0], gz: o.centar_xz[1], pola: o.raspon_m / 2 }));
+    window.__otvoriStarijih = otv1.map(o => +(o.pola * 2).toFixed(2));
+    const komad1 = (x1, z1, ux, uz, s0, s1, ugao0, ugao1) => {
+      const len = s1 - s0;
+      if (len < 0.3) return;
+      const rot = -Math.atan2(uz, ux), e0 = ugao0 ? wallT / 2 : 0, e1 = ugao1 ? wallT / 2 : 0;
+      const m = (s0 - e0 + s1 + e1) / 2, ax = x1 + ux * m, az = z1 + uz * m, y0 = dY(ax, az), mb = (s0 + s1) / 2;
+      addMeshWithEdges(g, new THREE.BoxGeometry(len + e0 + e1, t.hA, wallT), baseLvl, c.id, y0 + t.hA / 2, ax - t.x, az - t.z, rot);
+      addMeshWithEdges(g, new THREE.BoxGeometry(len, t.hB - t.hA, wallT * 0.8), 'B', c.id, y0 + t.hA + (t.hB - t.hA) / 2, x1 + ux * mb - t.x, z1 + uz * mb - t.z, rot);
+    };
     for (let i = 0; i < pol.length - 1; i++) {
       const [x1, z1] = pol[i], [x2, z2] = pol[i + 1];
       const len = Math.hypot(x2 - x1, z2 - z1);
       if (len < 0.5) continue;
-      const rot = -Math.atan2(z2 - z1, x2 - x1), ax = (x1 + x2) / 2, az = (z1 + z2) / 2, y0 = dY(ax, az);
-      addMeshWithEdges(g, new THREE.BoxGeometry(len + wallT, t.hA, wallT), baseLvl, c.id, y0 + t.hA / 2, ax - t.x, az - t.z, rot);
-      addMeshWithEdges(g, new THREE.BoxGeometry(len, t.hB - t.hA, wallT * 0.8), 'B', c.id, y0 + t.hA + (t.hB - t.hA) / 2, ax - t.x, az - t.z, rot);
+      const ux = (x2 - x1) / len, uz = (z2 - z1) / len;
+      const rupe = otv1.map(o => {
+        const s = (o.gx - x1) * ux + (o.gz - z1) * uz, n = Math.abs((o.gx - x1) * uz - (o.gz - z1) * ux);
+        return n < 8 && s > -o.pola && s < len + o.pola ? [Math.max(0, s - o.pola), Math.min(len, s + o.pola)] : null;
+      }).filter(Boolean).sort((p, q) => p[0] - q[0]);
+      let s0 = 0, ugao0 = true;
+      for (const [r0, r1] of rupe) { komad1(x1, z1, ux, uz, s0, r0, ugao0, false); s0 = r1; ugao0 = false; }
+      komad1(x1, z1, ux, uz, s0, len, ugao0, true);
     }
     for (const k of Object.values(c.geometrija.delovi || {})) {
       if (!k || !Array.isArray(k.centar_xz)) continue;
@@ -2376,13 +2394,30 @@ function buildNodeGeometry(c) {
       const dx = a2.centar_xz[0] - a1.centar_xz[0], dz = a2.centar_xz[1] - a1.centar_xz[1], L = Math.hypot(dx, dz);
       const ux = dx / L, uz = dz / L, pola = Math.max(1.5, (L - (a1.promer_m + a2.promer_m) / 2) / 2);
       const rot = -Math.atan2(-ux, uz); // lokalna x osa = smer prolaza (normala na liniju kula)
+      // 25.12.2026: otvor vrata iz izvora (geometrija.otvor: 4,42 m, RT-019, R04 str. 65); dovratnici popunjavaju prostor od otvora do lica kula
+      const vrata = c.geometrija && c.geometrija.otvor && c.geometrija.otvor.raspon_m > 1 ? c.geometrija.otvor.raspon_m / 2 : null;
       for (const sgn of [-1, 1]) {
-        const ox = ux * sgn * (pola + 1.5), oz = uz * sgn * (pola + 1.5);
-        addMeshWithEdges(g, new THREE.BoxGeometry(t.w, t.hA, 3.0), 'A', c.id, t.hA / 2, ox, oz, rot);
+        if (vrata) {
+          const spolja = Math.max(pola, vrata + 1.0) + 0.6, sir = spolja - vrata, sr = (vrata + spolja) / 2;
+          addMeshWithEdges(g, new THREE.BoxGeometry(t.w, t.hA, sir), 'A', c.id, t.hA / 2, ux * sgn * sr, uz * sgn * sr, rot);
+        } else {
+          const ox = ux * sgn * (pola + 1.5), oz = uz * sgn * (pola + 1.5);
+          addMeshWithEdges(g, new THREE.BoxGeometry(t.w, t.hA, 3.0), 'A', c.id, t.hA / 2, ox, oz, rot);
+        }
       }
       addMeshWithEdges(g, new THREE.BoxGeometry(t.w * 0.8, 3.6, 2 * pola + 6), 'C', c.id, t.hB + 1.8, 0, 0, rot);
-      window.__prolazKapija = Object.assign(window.__prolazKapija || {}, { [c.id]: +(2 * pola).toFixed(2) });
+      window.__prolazKapija = Object.assign(window.__prolazKapija || {}, { [c.id]: +(vrata ? 2 * vrata : 2 * pola).toFixed(2) });
+      window.__procepKula = Object.assign(window.__procepKula || {}, { [c.id]: +(2 * pola).toFixed(2) });
     }
+  } else if (t.oblik === 'ulica' && c.geometrija && Array.isArray(c.geometrija.poligon_xz) && c.geometrija.poligon_xz.length > 3) {
+    // L.UL glavna ulica istok–zapad (25.12.2026): traka 29 m zajedno sa tremovima (RT-020, R04 str. 52; R06 str. 160 „око 29 m“),
+    // po poligonu iz baze, između unutrašnjih lica mlađeg bedema; iznad ploče utvrđenja (0,3 m). Osa kroz centre kapija je izvedena, nivo B.
+    const sh = new THREE.Shape(c.geometrija.poligon_xz.slice(0, -1).map(([x, z]) => new THREE.Vector2(x - t.x, -(z - t.z))));
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: t.hB || 0.12, bevelEnabled: false });
+    geo.rotateX(-Math.PI / 2);
+    const ulTelo = addMeshWithEdges(g, geo, 'B', c.id, 0.32, 0, 0, 0);
+    ulTelo.mesh.userData.ulica = true; ulTelo.lines.userData.ulica = true; // izbor je vidljiv i na nivou B (applySceneState)
+    window.__ulica = { id: c.id, duzina: (c.geometrija.dimenzije_m || [])[0] || t.w, sirina: c.geometrija.sirina_m || t.d };
   } else if (t.oblik === 'hram-veliki' || t.oblik === 'hram') {
     // Veliki hram (L.H.V) i Mali hram (L.H.M): duža osa istok–zapad (+X ulaz), podijum + cela + istočna kolonada + dvovodni timpanon
     addMeshWithEdges(g, new THREE.BoxGeometry(t.w, t.hA, t.d), baseLvl, c.id, t.hA / 2, 0, 0);
@@ -2784,6 +2819,7 @@ function applySceneState() {
       if (child.userData.isEdge && lvl === 'A' && !child.userData.customMat) {
         child.material = isSel ? lineMatASel : lineMatA;
       }
+      if (child.userData.ulica) child.material = child.isMesh ? (isSel ? matASelected : matB) : (isSel ? lineMatASel : lineMatB);
     }
   }
 
@@ -2964,7 +3000,7 @@ function renderDossier() {
         gfCard.innerHTML = `
           <div class="claim-head">
             <span>${gf.id} · ${gf.oznaka}</span>
-            <span class="badge">±${gf.nT} nT/m</span>
+            ${Number.isFinite(gf.nT) ? `<span class="badge">±${gf.nT} nT/m</span>` : ''}
           </div>
           <div class="claim-text"><strong>${gf.naziv}</strong></div>
           <div class="claim-bound">Izvor: ${gf.izvor} · Pozicija: (${gf.x}, ${gf.z} m), obuhvat ${gf.w}×${gf.d} m</div>
@@ -3906,7 +3942,7 @@ function updateWalkProximity() {
   let best = null, bestScore = Infinity;
   const fwdX = -Math.sin(WALK.yaw), fwdZ = -Math.cos(WALK.yaw);
   for (const [cid, entry] of nodeGroups.entries()) {
-    if (['L', 'L.U', 'L.U.1', 'L.U.2', 'L.U.K', 'L.P', 'L.H', 'L.MG', 'L.KN'].includes(cid) || !entry.group.visible) continue;
+    if (['L', 'L.U', 'L.U.1', 'L.U.2', 'L.U.K', 'L.P', 'L.H', 'L.MG', 'L.KN', 'L.UL'].includes(cid) || !entry.group.visible) continue;
     const t = entry.node.topo;
     if (!t) continue;
     const dx = t.x - WALK.feet.x, dz = t.z - WALK.feet.z;

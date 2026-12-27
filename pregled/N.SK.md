@@ -4,7 +4,7 @@
 
 Putanja: Natpisi i nalazi › Skulptura i portreti
 
-Oblici: `skulptur`, `sculptur`, `portret`, `portrait`, `glava od porfir`, `porfir`, `porphyr`, `statu` · ukupno 911 pominjanja u 23 izvora.
+Oblici: `skulptur`, `sculptur`, `portret`, `portrait`, `glava od porfir`, `porfir`, `porphyr`, `statu` · ukupno 926 pominjanja u 29 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -123,3 +123,27 @@ Oblici: `skulptur`, `sculptur`, `portret`, `portrait`, `glava od porfir`, `porfi
 ## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
 
 - PDF strane: 20 (3×), 160
+
+## W81 · Epitome de Caesaribus (Pseudo-Aurelije Viktor), pogl. 40 (?)
+
+- PDF strane: 40
+
+## W86 · Die römischen Funde in Serbien (br. 30 Gamsigrad, str. 200; tabla II „Gamsigrad bei Zaitschar“) (1861)
+
+- PDF strane: 196
+
+## W88 · De mortibus persecutorum (pogl. 10, 11, 20, 35) (315)
+
+- PDF strane: 11 (2×)
+
+## W93 · Ammiani Marcellini Rerum gestarum libri qui supersunt, t. 2 (XXV.10, str. 58) (1875)
+
+- PDF strane: 58
+
+## W94 · Epistula Constantini et Licinii de privilegiis militum et veteranorum (Tabula Brigetionensis, AE 1937, 6), Serdika, 10. jun 311 (311)
+
+- PDF strane: 1 (2×)
+
+## W97 · Bergmännische Reise in Serbien, im Auftrage der Fürstlich-Serbischen Regierung ausgeführt im Jahre 1835 (str. 58–60 i 64: Gamsigrad) (1846)
+
+- PDF strane: 58 (2×), 59, 60, 64 (2×)

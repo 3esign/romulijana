@@ -1,6 +1,6 @@
 {
  "opis": "Kurirani registar otvorenih pitanja projekta Romulijana. Svako pitanje je vezano za tvrdnje iz baza/tvrdnje-*.jsonl. Stanje: 'otvoreno-van-korpusa' (rešenje traži izvor koji nemamo), 'otvoreno-u-korpusu' (može se proveriti u postojećem materijalu), 'sporno-u-izvorima' (izvori se razilaze, mi ne presuđujemo), 'delimicno-razreseno', 'razreseno'. Od 11.11.2026 prikupljanje je zaustavljeno; ovaj spisak je stanje znanja, ne plan pretrage.",
- "azurirano": "2026-12-20",
+ "azurirano": "2026-12-27",
  "pitanja": [
   {
    "id": "O-01",
@@ -57,13 +57,14 @@
    "tema": "Romulina apoteoza",
    "pitanje": "Na čemu počiva datum apoteoze 294/295?",
    "stanje": "sporno-u-izvorima",
-   "sta_imamo": "Tri datuma iste škole na istom nalazu 15 zlatnika sa lomače 1 (najmlađi poč. 294): „neposredno pre 306“ (R08 snimak 22 / št. 49, vizuelno potvrđeno na IM000033.JPG — u štampi je 305/306, pre 306 i 303 za trijumf; R01 št. 141 gde je 294 TPQ), „leto 303“ (R04 št. 163) i „294/poč. 295“ (R04 št. 53 nap. 18 po Vasić 2007; št. 153, odsustvo reformisanih aureusa). Laktancije DMP 11 (R04 št. 215 nap. 11) govori u imperfektu i ne dokazuje da je Romula živa 302/303 (RU-018, RT-011, RV-011).",
+   "sta_imamo": "Tri datuma iste škole na istom nalazu 15 zlatnika sa lomače 1 (najmlađi poč. 294): „neposredno pre 306“ (R08 snimak 22 / št. 49, vizuelno potvrđeno na IM000033.JPG — u štampi je 305/306, pre 306 i 303 za trijumf; R01 št. 141 gde je 294 TPQ), „leto 303“ (R04 št. 163) i „294/poč. 295“ (R04 št. 53 nap. 18 po Vasić 2007; št. 153, odsustvo reformisanih aureusa). Laktancije DMP 11 (R04 št. 215 nap. 11; primarni tekst W88, pogl. 10–11) uvodi priču unatrag („hanc causam fuisse cognovi“) i govori u imperfektu, pa ne dokazuje da je Romula živa 302/303 (RU-018, RT-011, RV-011, RT-029).",
    "sta_nedostaje": "Izvorni rad M. Vasić 2007 (u literaturi za teren već zaveden pod J21/J69) i primarno citirani radovi u R04 št. 153 nap. 23–29 (Borić-Brešković 1994, 160–179; 2009, 343–357; Vasić M. 2008, 57–62); ¹⁴C datovanje ugljenisanog drveta sa lomače 1 i tipologija fibula iz konteksta.",
    "tvrdnje": [
     "RU-018",
     "RT-011",
     "RU-019",
-    "RV-011"
+    "RV-011",
+    "RT-029"
    ],
    "dosije": "pregled/UMETNOST.md"
   },

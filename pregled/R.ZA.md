@@ -4,7 +4,7 @@
 
 Putanja: Regionalni kontekst › Zaječar i Timok
 
-Oblici: `zajecar`, `timok`, `timacum` · ukupno 449 pominjanja u 21 izvora.
+Oblici: `zajecar`, `timok`, `timacum` · ukupno 462 pominjanja u 25 izvora.
 
 ## R02 · Gamzigrad (+ Rgotina, antičko nalazište; Istraživanje spomenika u Vrelu, Šarkamen) (1980)
 
@@ -103,3 +103,19 @@ Oblici: `zajecar`, `timok`, `timacum` · ukupno 449 pominjanja u 21 izvora.
 ## W22 · Keszthely-Fenékpuszta im Kontext spätantiker Kontinuitätsforschung zwischen Noricum und Moesia (CPP 2) (2011)
 
 - PDF strane: 260, 263, 268, 269 (2×), 284, 285, 288, 724, 725
+
+## W84 · Serbien. Historisch-ethnographische Reisestudien aus den Jahren 1859–1868 (str. 316–317 i tabla „Römer-Castell Gamzigrad“) (1868)
+
+- PDF strane: 316, 317
+
+## W85 · Das Königreich Serbien und das Serbenvolk von der Römerzeit bis zur Gegenwart, Bd. 2: Land und Bevölkerung (str. 371) (1909)
+
+- PDF strane: 371
+
+## W86 · Die römischen Funde in Serbien (br. 30 Gamsigrad, str. 200; tabla II „Gamsigrad bei Zaitschar“) (1861)
+
+- PDF strane: 200 (2×)
+
+## W97 · Bergmännische Reise in Serbien, im Auftrage der Fürstlich-Serbischen Regierung ausgeführt im Jahre 1835 (str. 58–60 i 64: Gamsigrad) (1846)
+
+- PDF strane: 59 (3×), 60, 64 (3×)

@@ -38,5 +38,5 @@ references:
     authors:
       - name: "Arheološki institut, Beograd (Institute of Archaeology, Belgrade)"
 repository-code: "https://github.com/3esign/romulijana"
-version: 0.4.0-studio
-date-released: 2026-12-24
+version: 0.5.0
+date-released: 2026-12-27

@@ -4,7 +4,7 @@
 
 Putanja: Osobe › Maksimin Daja
 
-Oblici: `maksimin`, `maximin\w* daia`, `maximinus`, `daj[aeiu]\b`, `daia` · ukupno 113 pominjanja u 16 izvora.
+Oblici: `maksimin`, `maximin\w* daia`, `maximinus`, `daj[aeiu]\b`, `daia` · ukupno 119 pominjanja u 20 izvora.
 
 ## R02 · Gamzigrad (+ Rgotina, antičko nalazište; Istraživanje spomenika u Vrelu, Šarkamen) (1980)
 
@@ -71,3 +71,19 @@ Oblici: `maksimin`, `maximin\w* daia`, `maximinus`, `daj[aeiu]\b`, `daia` · uku
 ## W79 · Veliki hram u Gamzigradu — predlog za rekonstrukciju (Le grand temple à Felix Romuliana) (1989)
 
 - PDF strane: 4
+
+## W81 · Epitome de Caesaribus (Pseudo-Aurelije Viktor), pogl. 40 (?)
+
+- PDF strane: 40 (2×)
+
+## W88 · De mortibus persecutorum (pogl. 10, 11, 20, 35) (315)
+
+- PDF strane: 20
+
+## W90 · Fragmenta historicorum Graecorum IV: Priscus Panites (str. 73, 76, 78) (1851)
+
+- PDF strane: 78 (2×)
+
+## W92 · Origo Constantini imperatoris (Anonymus Valesianus pars prior), pogl. 3 (?)
+
+- PDF strane: 3

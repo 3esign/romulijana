@@ -14,6 +14,8 @@
   "hram_polozaj": "studio/podloga/hram-polozaj.json",
   "palata": "studio/podloga/palata-i.json",
   "palata_polozaj": "studio/podaci/studio.json",
+  "ulica": "baza/geometrija.json",
+  "traktovi": "ključni plan Zavoda, linije traktova (objavljen kao R04 Plan V, PDF str. 55)",
   "eps_spajanja_m": 0.02,
   "odbaceno": "entiteti širi od 250 m, južnije od z = 135 ili zapadnije od x = −152 (okvir lista, razmernik, znak severa)"
  },
@@ -167,7 +169,11 @@
     "oslonac_luka_m": 2.38,
     "teme_m": 4.75,
     "izvor": "premer: dužina spoljne linije praga na ključnom planu; tekst: R04 p068 (modul 5 lakata = polovina širine vrata, lakat 47,2–47,7 cm), R04 p073: „vrata visoka do temena 15 stopa“; luk polukružan na podeonom vencu (R04 p068)",
-    "napomena": "tri vrednosti širine ostaju; telo ide po premeru, teme po tekstu"
+    "rt019": {
+     "sirina_m": 4.42,
+     "izvor": "R04 str. 65 (PDF p067) „Ona imaju ulaz raspona 4,42 m“ (mera zapadnih vrata, preneta na istočna po istovetnosti); R08 str. 126 „главна источна капија широка 4,42 m“"
+    },
+    "napomena": "tri vrednosti širine ostaju; telo ide po premeru, teme po tekstu. Istočni premer 4,43 m slaže se sa RT-019 (4,42 m) na 1 cm; zapadni premer 4,60 m je 18 cm širi od RT-019. Svetla širina istočnog prolaza u telima: 4,431 m na visini 0,3–2,2 m (provera preseka vrata nad telima)"
    },
    "nise": {
     "visina_m": 2.38,
@@ -565,6 +571,348 @@
    "izvor": "širina 3,32 m: premer 21.12.2026 (MERE.csv); otvor u masci 3,30 m; visina praga nije u izvoru (traka 3,5 cm kao u drugom prolazu)"
   },
   "nivoi": "razlike nivoa poda (stepenik 0,195 m, R04 str. 87–90) nisu građene: ceo pod palate je na datumu"
+ },
+ "ulica": {
+  "cvor": "L.UL",
+  "deo": "traka glavne ulice (29 m sa tremovima)",
+  "nivo": "I",
+  "gradja": "ulica",
+  "do": 0.02,
+  "sirina_m": 29,
+  "izvor": "RT-020: R04 str. 51–52 glavna ulica sa porticima „imala širinu 29 m, odnosno 100 stopa“; R06 str. 160 „око 29 m“, po tragu pročelja zgrade u jugozapadnoj četvrti. Položaj izveden: osa kroz centre kapija (R06 str. 160), krajevi na unutrašnjem licu mlađeg bedema (poligon L.UL u baza/geometrija.json). Pravac ose je sporan: R06 str. 164 zaokret za oko 3°, crtež paralelne ose (RT-021). Tremovi i popločanje nisu u bazi.",
+  "bez_izvora": [
+   "do",
+   "gradja"
+  ],
+  "napomena": "traka 2 cm je oznaka na tlu, ne kolovoz: visina i građa nisu u izvoru; u Nađenom se ne vidi (nivo I). Severna ivica zalazi 1,8–3,9 m u obuhvat Palate I, kako kaže napomena L.UL."
+ },
+ "traktovi": {
+  "zidovi": {
+   "gradja": "zid_neopisan",
+   "gradja_izvor": "slog zidova trakta D2–D5, građevina E–J i termi nije u bazi tvrdnji; nađeni deo se crta kao zid bez sloga",
+   "najveca_srednja_debljina_m": 1.8,
+   "spoj_krajeva_m": 0.3,
+   "zatvori_par_m": 1.3,
+   "blizu_palate_m": 0.8,
+   "blizu_palate_izvor": "parametar postupka, bez izvora: gde trakt dodiruje Palatu I, trougao linija ključnog plana bliži od 0,8 m zidu maske Palate I (detaljna tabla D1) se ne gradi; ključni plan je oko 0,2 m pomeren prema maski i inače sužava ili zatvara uske prolaze (kriptoportik 16)",
+   "zatvori_par_izvor": "parametar postupka, bez izvora: dva preostala otvorena kraja koji su jedan drugom najbliži i na najviše 1,3 m čitaju se kao lica istog zida bez završne linije i spajaju se",
+   "spoj_krajeva_izvor": "parametar postupka, bez izvora: otvoren kraj linije (teme stepena 1) spaja se na najbližu tačku druge linije do 0,3 m, da procep u crtežu ne obrne parnost zgrade",
+   "najveca_srednja_debljina_izvor": "parametar postupka, bez izvora: oblast linija čija je srednja debljina (2·površina/obim) veća od 1,8 m čita se kao soba koju otvorena linija nije zatvorila i ne gradi se",
+   "pojasi": [
+    {
+     "nivo": "N",
+     "od": 0,
+     "do": 0.5,
+     "linija": "analogija",
+     "izvor": "analogija sa Palatom I: R06 p131:26–27 (visine.json V1), sačuvana visina zidova dvorane A 0,5–1,5 m, uzeta donja vrednost; za D2–D5, građevine E–J i terme sačuvana visina nije objavljena"
+    },
+    {
+     "nivo": "H",
+     "od": 0.5,
+     "do": 6,
+     "izvor": "bez izvora: visina zidova nije u korpusu; 6 m je ista srednja ručica studija kao za Palatu I (4,5 / 6 / 8 m)"
+    }
+   ],
+   "iznad": "krovovi, svodovi, prozori i nadvratnici nisu građeni: prostorije su otvorene ka nebu, kao u Palati I"
+  },
+  "grupe": [
+   {
+    "kljuc": "D2",
+    "cvor": "L.P.1",
+    "deo": "trakt D2",
+    "linije": "traktovi",
+    "slojevi": [
+     "D2"
+    ],
+    "izuzmi_zid_palate": true,
+    "izvor": "ključni plan Zavoda (objavljen kao R04 Plan V, PDF str. 55), sloj Д2; R04-p056/p057 (palata D1,2); L.P.1 obuhvata slojeve D1 i D2"
+   },
+   {
+    "kljuc": "D1 istok",
+    "cvor": "L.P.1",
+    "deo": "istočni aneks D1",
+    "linije": "traktovi",
+    "slojevi": [
+     "D1"
+    ],
+    "okvir_xz": [
+     -9,
+     -92,
+     16,
+     -46
+    ],
+    "izuzmi_zid_palate": true,
+    "izvor": "ključni plan Zavoda (objavljen kao R04 Plan V, PDF str. 55), sloj Д1 istočno od maske Palate I (četvorolisna dvorana i prostorija sa apsidom); maska zidova (studio/podloga/palata-i.json) ih ne obuhvata"
+   },
+   {
+    "kljuc": "D5",
+    "cvor": "L.P.2",
+    "deo": "atrijum D5",
+    "linije": "traktovi",
+    "slojevi": [
+     "D5"
+    ],
+    "izuzmi_zid_palate": true,
+    "izvor": "ključni plan Zavoda (objavljen kao R04 Plan V, PDF str. 55), sloj Д5 (10 stubova kao krugovi); R08-p063; R04-p057"
+   },
+   {
+    "kljuc": "D4",
+    "cvor": "L.P.2",
+    "deo": "trakt D4",
+    "linije": "traktovi",
+    "slojevi": [
+     "D4"
+    ],
+    "izvor": "ključni plan Zavoda (objavljen kao R04 Plan V, PDF str. 55), sloj Д4; R08-p063 (80 × 18 m); R04-p057"
+   },
+   {
+    "kljuc": "D3",
+    "cvor": "L.P.2",
+    "deo": "trakt D3",
+    "linije": "traktovi",
+    "slojevi": [
+     "D3"
+    ],
+    "izvor": "ključni plan Zavoda (objavljen kao R04 Plan V, PDF str. 55), sloj Д3; R04-p056/p057/p058"
+   },
+   {
+    "kljuc": "E",
+    "cvor": "L.JB",
+    "deo": "građevina E",
+    "linije": "linije",
+    "slojevi": [
+     "obrisi"
+    ],
+    "poligon": "L.JB.delovi.gradjevina E",
+    "rub_m": 2.5,
+    "izvor": "ključni plan Zavoda (objavljen kao R04 Plan V, PDF str. 55) („грађевина Е“); R04 str. 85"
+   },
+   {
+    "kljuc": "F",
+    "cvor": "L.JB",
+    "deo": "građevina F",
+    "linije": "linije",
+    "slojevi": [
+     "obrisi"
+    ],
+    "poligon": "L.JB.delovi.gradjevina F",
+    "rub_m": 2.5,
+    "izvor": "ključni plan Zavoda (objavljen kao R04 Plan V, PDF str. 55) („грађевина Ф“, četiri reda stubaca); R04 str. 99; širina sporna (L.JB spor)"
+   },
+   {
+    "kljuc": "G",
+    "cvor": "L.JB",
+    "deo": "građevina G",
+    "linije": "linije",
+    "slojevi": [
+     "obrisi"
+    ],
+    "poligon": "L.JB.delovi.gradjevina G",
+    "rub_m": 4.5,
+    "izvor": "ključni plan Zavoda (objavljen kao R04 Plan V, PDF str. 55) („грађевина Г“ sa portikom); R04 str. 99, R05 p014, R08 p066"
+   },
+   {
+    "kljuc": "J",
+    "cvor": "L.JB",
+    "deo": "građevina J",
+    "linije": "linije",
+    "slojevi": [
+     "obrisi"
+    ],
+    "poligon": "L.JB.delovi.gradjevina J",
+    "rub_m": 2.5,
+    "izvor": "ključni plan Zavoda (objavljen kao R04 Plan V, PDF str. 55) („грађевина Ј“); R04 str. 100"
+   },
+   {
+    "kljuc": "H",
+    "cvor": "L.T",
+    "deo": "terme H",
+    "linije": "linije",
+    "slojevi": [
+     "obrisi"
+    ],
+    "poligon": "L.T",
+    "rub_m": 3,
+    "izvor": "ključni plan Zavoda (objavljen kao R04 Plan V, PDF str. 55) („терме Х“); R04, W10"
+   }
+  ],
+  "prolazi_izvor": "Ključni plan crta zapadni trem D2, obrise D3 (temenos Malog hrama) i D4, kao i severne pragove južnih zgrada F, G, E i J kao zatvorene linije, pa pri triangulaciji postaju pun zid. Prolazi su HIPOTEZA (H): za D2–D4 položaj je izveden iz studentskog puta, a za F, G, E i J iz ucrtanih poprečnih linija praga na severnom (uličnom) licu bez potvrde u tekstu baze. Bez njih ove prostorije nisu dostižni hodom.",
+  "prolazi": [
+   {
+    "kljuc": "spolja→trem D2",
+    "grupa": "D2",
+    "nivo": "H",
+    "xz": [
+     -62.1,
+     -53
+    ],
+    "smer_deg": 0,
+    "sirina_m": 1.6,
+    "duzina_m": 2.4,
+    "izvor": "Grupa 05 (str. 19): „servisna vrata D2 – spolja“; Grupa 08 (str. 62): dobavljač završava u D2 i ne ulazi u palatu. Vrata u zapadnom zidu zapadnog trema D2; mesto (z −53) je izbor postupka."
+   },
+   {
+    "kljuc": "temenos→D4",
+    "grupa": "D4",
+    "nivo": "H",
+    "xz": [
+     27,
+     -47.6
+    ],
+    "smer_deg": 100.2,
+    "sirina_m": 1.6,
+    "duzina_m": 2.4,
+    "izvor": "Grupa 02 (str. 33, 35, 45): put dvorana 3 (D3) → žrtvenik hrama C → kroz D4 → dekumanus, sa četiri južna izlaza iz D4; Grupa 04 (str. 19–22): D3 → kripta C → izlaz D4. Mesto na severnom zidu D4 (x 27) je izbor postupka: prva prostorija D4 naspram Malog hrama."
+   },
+   {
+    "kljuc": "D4→ulica",
+    "grupa": "D4",
+    "nivo": "H",
+    "xz": [
+     41.8,
+     -26.49
+    ],
+    "smer_deg": 100.2,
+    "sirina_m": 1.6,
+    "duzina_m": 2.4,
+    "izvor": "Grupa 02 (str. 33, 35, 45): put dvorana 3 (D3) → žrtvenik hrama C → kroz D4 → dekumanus, sa četiri južna izlaza iz D4; Grupa 04 (str. 19–22): D3 → kripta C → izlaz D4. Jedan od četiri južna izlaza Grupe 02, na pravcu X1 (x 41,8); ostala tri grupa crta bez mere."
+   },
+   {
+    "kljuc": "temenos→dvorana D3",
+    "grupa": "D3",
+    "nivo": "H",
+    "xz": [
+     47,
+     -77.1
+    ],
+    "smer_deg": 105.6,
+    "sirina_m": 1.6,
+    "duzina_m": 3,
+    "izvor": "Grupa 02 (Crtež 1, str. 35): dvorana 3 (D3) → žrtvenik hrama C; Grupa 04 (str. 19–22): D3 → Mali hram. Vrata u južnom zidu dvorane sa apsidom, ka temenosu Malog hrama; mesto (x 47) je izbor postupka."
+   },
+   {
+    "kljuc": "ulica→F",
+    "grupa": "F",
+    "nivo": "H",
+    "xz": [
+     -34.41,
+     19.81
+    ],
+    "smer_deg": 86.72,
+    "sirina_m": 1.9,
+    "duzina_m": 2,
+    "izvor": "Ulaz sa glavne ulice kroz otvoreni severni trem u središnji brod petobrodne građevine F (hipoteza H). Na ključnom planu tu su ucrtane poprečne linije praga (1,98 m) između središnjih stupaca severnog zida; otvor 1,9 m prati taj prag bez izvora u tekstu."
+   },
+   {
+    "kljuc": "ulica→G",
+    "grupa": "G",
+    "nivo": "H",
+    "xz": [
+     14.83,
+     51.39
+    ],
+    "smer_deg": 85.31,
+    "sirina_m": 2.6,
+    "duzina_m": 2,
+    "izvor": "Ulaz sa severnog portika (uz glavnu ulicu) u dvoranu građevine G (hipoteza H). Na ključnom planu u središnjem polju portika stoje poprečne linije praga širine 2,80 m; otvor 2,6 m prati to mesto bez izvora u tekstu, a postojeći unutrašnji prolaz otvara i istočnu prostoriju."
+   },
+   {
+    "kljuc": "ulica→dvorište E",
+    "grupa": "E",
+    "nivo": "H",
+    "xz": [
+     -69.72,
+     43.81
+    ],
+    "smer_deg": 87.36,
+    "sirina_m": 1.9,
+    "duzina_m": 2.2,
+    "izvor": "Ulaz sa severne (ulične) strane u dvorište građevine E (hipoteza H). Na ključnom planu na sredini severnog ogradnog zida stoje poprečne linije praga širine 2,00 m; otvor 1,9 m prati to mesto bez izvora u tekstu."
+   },
+   {
+    "kljuc": "dvorište→zgrada E",
+    "grupa": "E",
+    "nivo": "H",
+    "xz": [
+     -69.31,
+     51.33
+    ],
+    "smer_deg": 86.98,
+    "sirina_m": 1.9,
+    "duzina_m": 2.2,
+    "izvor": "Ulaz sa severne strane iz dvorišta u središnju zgradu kompleksa E (hipoteza H). Na ključnom planu između dva pilastra severnog pročelja stoje poprečne linije praga širine 1,99 m; otvor 1,9 m prati to mesto i otvara unutrašnje prostorije povezane na crtežu."
+   },
+   {
+    "kljuc": "ulica→J",
+    "grupa": "J",
+    "nivo": "H",
+    "xz": [
+     59.48,
+     45.55
+    ],
+    "smer_deg": 90.56,
+    "sirina_m": 2.8,
+    "duzina_m": 2,
+    "izvor": "Ulaz sa severne (ulične) strane u predvorje građevine J (hipoteza H). Na ključnom planu središnje polje severnog pročelja široko je 3,48 m u osi unutrašnjih vrata (2,80 m) ka južnoj dvorani; otvor 2,8 m poravnat je sa tom osom bez izvora u tekstu."
+   }
+  ],
+  "mali_hram": {
+   "cvor": "L.H.M",
+   "poligon": "L.H.M",
+   "polozaj": "središte i ugao sa crteža: najveća linija sloja hramovi1 u obuhvatu L.H.M (podnožje 16,54 × 10,12 m, zaokret oko 4,9° prema X modela); baza L.H.M daje osno poravnat pravougaonik 16,57 × 10,45 m",
+   "podnozje": {
+    "nivo": "N",
+    "do": 2,
+    "gradja": "zid_neopisan",
+    "linija": "uopsteno",
+    "izvor": "RT-008: R04 str. 77 (p079) podnožje visoko oko 2 m, osnova 10,45 × 16,57 m sa stepenišnim prostorom; RT-007 (R04 str. 33). Da li je 2 m sačuvano ili izvedeno, tekst ne kaže"
+   },
+   "stepeniste": {
+    "nivo": "I",
+    "gradja": "zid_neopisan",
+    "gazista": 13,
+    "dubina_m": 4.2,
+    "obrazi_m": 0.9,
+    "izvor": "RT-007: 13 stepenika (R04 str. 33)",
+    "izvor_obraza": "bez izvora: bočni obrazi stepeništa širine 0,9 m po crtežu ključnog plana",
+    "bez_izvora": [
+     "dubina_m",
+     "obrazi_m"
+    ],
+    "napomena": "dubina 4,2 m očitana na ključnom planu Zavoda, nije tvrdnja"
+   },
+   "cela": {
+    "nivo": "H",
+    "dim_m": [
+     7.07,
+     7.24
+    ],
+    "zid_m": 1,
+    "visina_m": 5.5,
+    "vrata_m": 2,
+    "vrata_visina_m": 3.5,
+    "izvor": "RT-008: cela 7,07 × 7,24 m (unutrašnja mera); spoljni obris sa crteža 9,15 × 9,07 m daje zid oko 1 m; visina, vrata i krov bez izvora",
+    "bez_izvora": [
+     "visina_m",
+     "vrata_m",
+     "vrata_visina_m"
+    ]
+   },
+   "stubovi": {
+    "nivo": "H",
+    "broj": 4,
+    "precnik_m": 0.6,
+    "visina_m": 5,
+    "od_ivice_m": 0.6,
+    "izvor": "tetrastilni prostilos (RT-007, R04 str. 33; HRAMOVI-LITERATURA); prečnik, visina i raspored bez izvora"
+   },
+   "zrtvenik": {
+    "nivo": "H",
+    "visina_m": 1.2,
+    "izvor": "RT-008: žrtvenik 8,25 m istočno od hrama; osnova sa ključnog plana (sloj hramovi1, oko 9 m od podnožja); visina bez izvora"
+   },
+   "iznad": "krov cele i kripta nisu građeni (kripta krstoobrazne osnove je u podnožju, RT-008)"
+  }
  },
  "tlo": {
   "poluprecnik_m": 420,

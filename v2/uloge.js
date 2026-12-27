@@ -37,6 +37,7 @@ export const MESTA_PALATE = {
 export const CILJEVI = {
   hram: { sr: 'Velikog hrama', en: 'of the Large Temple', ime_sr: 'Veliki hram', ime_en: 'Large Temple', je: a => a.cvor === 'L.H.V' && !/^(temelj|žrtvenik)/.test(a.deo) },
   zrtvenik: { sr: 'žrtvenika Velikog hrama', en: 'of the altar of the Large Temple', ime_sr: 'žrtvenik', ime_en: 'altar', je: a => a.cvor === 'L.H.V' && a.deo === 'žrtvenik' },
+  mali_hram: { sr: 'Malog hrama', en: 'of the Small Temple', ime_sr: 'Mali hram', ime_en: 'Small Temple', je: a => a.cvor === 'L.H.M' && !/žrtvenik/.test(a.deo) },
   pragG: { sr: 'praga dvorane G', en: 'of the threshold of hall G', ime_sr: 'prag dvorane G', ime_en: 'threshold of hall G', je: a => a.deo === 'prag F/G' }
 };
 

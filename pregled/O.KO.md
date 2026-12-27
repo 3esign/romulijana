@@ -4,7 +4,7 @@
 
 Putanja: Osobe › Konstantin
 
-Oblici: `konstantin`, `constantin` · ukupno 494 pominjanja u 20 izvora.
+Oblici: `konstantin`, `constantin` · ukupno 511 pominjanja u 27 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -101,3 +101,31 @@ Oblici: `konstantin`, `constantin` · ukupno 494 pominjanja u 20 izvora.
 ## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
 
 - PDF strane: 2 (2×), 339 (2×), 342 (2×)
+
+## W81 · Epitome de Caesaribus (Pseudo-Aurelije Viktor), pogl. 40 (?)
+
+- PDF strane: 40 (3×)
+
+## W82 · Eutropius, Breviarium ab urbe condita, knjiga IX (pogl. 22) (369)
+
+- PDF strane: 9 (2×)
+
+## W87 · Notitia dignitatum, accedunt Notitia urbis Constantinopolitanae et Laterculi prouinciarum (Or. III, str. 10; Laterculus Veronensis, str. 248; Or. XLII, str. 95–97) (1876)
+
+- PDF strane: 10, 96
+
+## W90 · Fragmenta historicorum Graecorum IV: Priscus Panites (str. 73, 76, 78) (1851)
+
+- PDF strane: 78
+
+## W92 · Origo Constantini imperatoris (Anonymus Valesianus pars prior), pogl. 3 (?)
+
+- PDF strane: 3 (2×)
+
+## W93 · Ammiani Marcellini Rerum gestarum libri qui supersunt, t. 2 (XXV.10, str. 58) (1875)
+
+- PDF strane: 58
+
+## W94 · Epistula Constantini et Licinii de privilegiis militum et veteranorum (Tabula Brigetionensis, AE 1937, 6), Serdika, 10. jun 311 (311)
+
+- PDF strane: 1

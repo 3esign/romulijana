@@ -4,7 +4,7 @@
 
 Putanja: Felix Romuliana (Gamzigrad)
 
-Oblici: `romulian`, `romulijan`, `gamzigrad`, `felix romulian` · ukupno 4533 pominjanja u 32 izvora.
+Oblici: `romulian`, `romulijan`, `gamzigrad`, `felix romulian` · ukupno 4546 pominjanja u 36 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -187,3 +187,19 @@ Oblici: `romulian`, `romulijan`, `gamzigrad`, `felix romulian` · ukupno 4533 po
 ## W80 · Between Ravenna and Constantinople. Rethinking Late Antique Settlement Patterns (2023)
 
 - PDF strane: 20 (2×), 121 (4×), 122, 160 (2×), 339, 342, 345
+
+## W81 · Epitome de Caesaribus (Pseudo-Aurelije Viktor), pogl. 40 (?)
+
+- PDF strane: 40
+
+## W83 · Epigraphic Database Heidelberg: žigovi legije V Macedonica iz Gamzigrada (7 zapisa) (2022)
+
+- PDF strane: 1 (6×)
+
+## W84 · Serbien. Historisch-ethnographische Reisestudien aus den Jahren 1859–1868 (str. 316–317 i tabla „Römer-Castell Gamzigrad“) (1868)
+
+- PDF strane: 316 (2×), 317 (2×)
+
+## W85 · Das Königreich Serbien und das Serbenvolk von der Römerzeit bis zur Gegenwart, Bd. 2: Land und Bevölkerung (str. 371) (1909)
+
+- PDF strane: 371

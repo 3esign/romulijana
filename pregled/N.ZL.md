@@ -4,7 +4,7 @@
 
 Putanja: Natpisi i nalazi › Zlatni nakit i carske insignije
 
-Oblici: `zlatn\w* (?:venac|venc|nakit)`, `gold(?:en)? (?:wreath|jewel)`, `insigni` · ukupno 28 pominjanja u 14 izvora.
+Oblici: `zlatn\w* (?:venac|venc|nakit)`, `gold(?:en)? (?:wreath|jewel)`, `insigni` · ukupno 30 pominjanja u 15 izvora.
 
 ## R02 · Gamzigrad (+ Rgotina, antičko nalazište; Istraživanje spomenika u Vrelu, Šarkamen) (1980)
 
@@ -61,3 +61,7 @@ Oblici: `zlatn\w* (?:venac|venc|nakit)`, `gold(?:en)? (?:wreath|jewel)`, `insign
 ## W22 · Keszthely-Fenékpuszta im Kontext spätantiker Kontinuitätsforschung zwischen Noricum und Moesia (CPP 2) (2011)
 
 - PDF strane: 77, 272, 455, 541
+
+## W87 · Notitia dignitatum, accedunt Notitia urbis Constantinopolitanae et Laterculi prouinciarum (Or. III, str. 10; Laterculus Veronensis, str. 248; Or. XLII, str. 95–97) (1876)
+
+- PDF strane: 10, 95

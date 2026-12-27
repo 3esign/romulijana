@@ -342,7 +342,39 @@
           "uloga": "kapijska (osmougaona, R04)"
         }
       },
-      "napomena": "MERA-PLAN 2026-12-22: poligon = osa kurtina starijeg bedema (sredina dva lica, debljina 1,86 m; na S vrhu–SI izmereno samo spoljno lice, osa uzeta 0,9 m unutra). Sedam pravaca: zapad 177,8, sever 73,0 + 56,7 + 78,8 (lom kod kule X i vrh kod kule VIII, paralelno sa mlađim bedemom), istok 88,9 + 95,3 (lom kod istočne kapije), jug 214,4 m; obuhvat ose 229,8 × 205,1 m. dimenzije_m = [jug, zapad] po osi, kao kod L.U.2. 16 kula I–XVI po oznakama ključnog plana: kapijske I, II (istok) i XV, XVI (zapad) osmougaone, ostalih 12 pravougaone, kako kaže R04 str. 57 (PDF p059); pravougaone na crtežu ~12 × 12 m, osmougaone ~12,5 m. Kontrola R04 str. 53 (mlađi bedem „na 10,95 m, uporedo“): razmak lica na crtežu 7,8–14,7 m, na severozapadu 10,99 m. Prevođenje kao kod L.U.2 (osa kapija), neizvesnost ±5 m. Ranije: pravougaonik 196 × 158 m na [−4, 2], zaokrenut +2,8° (na suprotnu stranu od bedema), sa 6 šematskih kula."
+      "napomena": "MERA-PLAN 2026-12-22: poligon = osa kurtina starijeg bedema (sredina dva lica, debljina 1,86 m; na S vrhu–SI izmereno samo spoljno lice, osa uzeta 0,9 m unutra). Sedam pravaca: zapad 177,8, sever 73,0 + 56,7 + 78,8 (lom kod kule X i vrh kod kule VIII, paralelno sa mlađim bedemom), istok 88,9 + 95,3 (lom kod istočne kapije), jug 214,4 m; obuhvat ose 229,8 × 205,1 m. dimenzije_m = [jug, zapad] po osi, kao kod L.U.2. 16 kula I–XVI po oznakama ključnog plana: kapijske I, II (istok) i XV, XVI (zapad) osmougaone, ostalih 12 pravougaone, kako kaže R04 str. 57 (PDF p059); pravougaone na crtežu ~12 × 12 m, osmougaone ~12,5 m. Kontrola R04 str. 53 (mlađi bedem „na 10,95 m, uporedo“): razmak lica na crtežu 7,8–14,7 m, na severozapadu 10,99 m. Prevođenje kao kod L.U.2 (osa kapija), neizvesnost ±5 m. Ranije: pravougaonik 196 × 158 m na [−4, 2], zaokrenut +2,8° (na suprotnu stranu od bedema), sa 6 šematskih kula.",
+      "otvori_kapija": [
+        {
+          "kapija": "L.U.IK",
+          "kule": [
+            "kula I",
+            "kula II"
+          ],
+          "centar_xz": [
+            102.45,
+            -8.18
+          ],
+          "raspon_m": 4.25,
+          "tvrdnja": "RT-018",
+          "izvor": "R04 str. 58 (PDF p060), red 3: „ulazna vrata imala raspon 4,25 m.“",
+          "polozaj": "sredina osmougaonih kula I i II (R04 Plan VI); razmak lica 3,9–4,9 m, zavisno od toga da li je prečnik do temena ili do stranice"
+        },
+        {
+          "kapija": "L.U.ZK",
+          "kule": [
+            "kula XV",
+            "kula XVI"
+          ],
+          "centar_xz": [
+            -100.78,
+            -3.17
+          ],
+          "raspon_m": 4.25,
+          "tvrdnja": "RT-018",
+          "izvor": "R04 str. 58 (PDF p060), red 3: „ulazna vrata imala raspon 4,25 m.“",
+          "polozaj": "sredina osmougaonih kula XV i XVI (R04 Plan VI); razmak lica 3,6–4,6 m"
+        }
+      ]
     },
     "L.U.2": {
       "tip": "Polygon",
@@ -747,7 +779,13 @@
           -21.13
         ]
       ],
-      "napomena": "MERA-PLAN 2026-12-21: centar kapije = sredina kula 1 i 2 (razmak centara 29,8 m) na ključnom planu, isto sidro kao osa kapija u prevođenju; ranije [118, −4]. Mere kutije 18 × 34 m nisu merene."
+      "napomena": "MERA-PLAN 2026-12-21: centar kapije = sredina kula 1 i 2 (razmak centara 29,8 m) na ključnom planu, isto sidro kao osa kapija u prevođenju; ranije [118, −4]. Mere kutije 18 × 34 m nisu merene. Otvor (25.12.2026): vrata mlađeg bedema 4,42 m (RT-019), u sceni kao razmak dovratnika; dovratnici do lica kula i galerija su šema.",
+      "otvor": {
+        "raspon_m": 4.42,
+        "tvrdnja": "RT-019",
+        "izvor": "R04 str. 65 (PDF p067), red 20: „Ona imaju ulaz raspona 4,42 m“; R08 str. 126 (snimak 57) daje istu širinu za istočnu kapiju",
+        "granica": "R04 meru daje za zapadna vrata i prenosi je na istočna po istovetnosti"
+      }
     },
     "L.U.ZK": {
       "tip": "Polygon",
@@ -789,7 +827,13 @@
           -14
         ]
       ],
-      "napomena": "MERA-PLAN 2026-12-21: centar kapije = sredina kula 19 i 20 (razmak centara 31,2 m) na ključnom planu, isto sidro kao osa kapija u prevođenju; ranije [−118, 2]. Mere kutije 18 × 32 m nisu merene."
+      "napomena": "MERA-PLAN 2026-12-21: centar kapije = sredina kula 19 i 20 (razmak centara 31,2 m) na ključnom planu, isto sidro kao osa kapija u prevođenju; ranije [−118, 2]. Mere kutije 18 × 32 m nisu merene. Otvor (25.12.2026): vrata mlađeg bedema 4,42 m (RT-019), u sceni kao razmak dovratnika; dovratnici do lica kula i galerija su šema.",
+      "otvor": {
+        "raspon_m": 4.42,
+        "tvrdnja": "RT-019",
+        "izvor": "R04 str. 65 (PDF p067), red 20: „Ona imaju ulaz raspona 4,42 m“",
+        "granica": "zapadna vrata su otkrivena potpuno; mera je izvorno za njih"
+      }
     },
     "L.P": {
       "tip": "Polygon",
@@ -1755,12 +1799,17 @@
     "L.HO": {
       "tip": "Polygon",
       "centar_xz": [
-        118,
-        -310
+        54,
+        -391
       ],
       "dimenzije_m": [
-        65,
-        26
+        103,
+        24
+      ],
+      "azimut_deg": 84,
+      "obuhvat_xz_m": [
+        104,
+        35
       ],
       "visine_m": {
         "A": 2.1,
@@ -1772,27 +1821,27 @@
       "strana": 233,
       "poligon_xz": [
         [
-          85.5,
-          -323
+          1.53,
+          -397.55
         ],
         [
-          150.5,
-          -323
+          103.97,
+          -408.31
         ],
         [
-          150.5,
-          -297
+          106.47,
+          -384.45
         ],
         [
-          85.5,
-          -297
+          4.03,
+          -373.69
         ],
         [
-          85.5,
-          -323
+          1.53,
+          -397.55
         ]
       ],
-      "napomena": "Veliki trobrodni horreum (~65 × 26 m) leži severoistočno VAN bedema (W02 #14, W17), a ne uz zapadni bedem: položaj je georeferencirana geomagnetska anomalija GF-08 (x 118, z -310, obuhvat 68 × 28 m), duža osa istok–zapad. Ranija vrednost 28 × 40 m na [-76, 22] nije imala sidro; ta kutija je bila i pogrešno orijentisana i pogrešno smeštena."
+      "napomena": "Veliki trobrodni horreum (~103 × 24 m na Fig. 1, duža osa azimut 84°) leži severno van bedema (W02 #14, W17): položaj i mere usklađeni su sa georeferenciranom geomagnetskom anomalijom GF-08 (centar x 54, z −391, obuhvat nagnutog obrisa 104 × 35 m, izmereno na Fig. 1 vezanoj za centre 9 kula mlađeg bedema 26.12.2026). Ranije vrednosti 28 × 40 m na [−76, 22] i 65 × 26 m na [118, −310] nisu imale izvor ni u W02 ni u W17."
     },
     "L.HR": {
       "tip": "Polygon",
@@ -2252,125 +2301,240 @@
         }
       },
       "polozaj_napomena": "POLOŽAJ 2026-12-22: dva tumula su jedan iza drugog sever–jug (centri 42,8 m), Ø 30,5 i 39,8 m po OSM; kutija čvora stoji na tumulu 6 (lomača 2, na koju se odnose kurirane mere), mere kutije nisu menjane; oba tumula su u delovi. Osa istočne kapije (normala na fasadu kula 1–2, 4,14° južno od istoka) prolazi 17,7 m južno od centra tumula 6, kroz njegovo južno podnožje (R04 sl. 104: pogled na tumule kroz istočnu kapiju). Ranije [875, −95] sa tumulima istok–zapad."
+    },
+    "L.UL": {
+      "tip": "Polygon",
+      "centar_xz": [
+        -0.25,
+        -1.06
+      ],
+      "dimenzije_m": [
+        218.94,
+        29
+      ],
+      "orijentacija": "istok–zapad (osa kroz centre istočne i zapadne kapije, 1,42° severno od istoka)",
+      "visine_m": {
+        "A": 0,
+        "B": 0.12,
+        "C": 0
+      },
+      "sigurnost": "B",
+      "izvor": "Širina: R04 str. 51–52 (PDF p053–p054) i R06 str. 160 (PDF p206), RT-020. Osa: centri L.U.IK i L.U.ZK sa ključnog plana (R04 Plan V); R06 str. 160: ulica se utvrđuje po gradskim vratima na zapadnoj i naspramnoj istočnoj strani.",
+      "strana": 54,
+      "poligon_xz": [
+        [
+          -110.05,
+          -12.84
+        ],
+        [
+          108.83,
+          -18.27
+        ],
+        [
+          109.55,
+          10.72
+        ],
+        [
+          -109.33,
+          16.15
+        ],
+        [
+          -110.05,
+          -12.84
+        ]
+      ],
+      "sirina_m": 29,
+      "osa_xz": [
+        [
+          -123.63,
+          2
+        ],
+        [
+          123.66,
+          -4.13
+        ]
+      ],
+      "kraj": "unutrašnje lice kurtine L.U.2 na obe strane (presek ose sa osom kurtine, pomeren za pola debljine 3,70 m)",
+      "provera_procelja": {
+        "jug": {
+          "deo": "L.JB gradjevina F (JZ četvrt)",
+          "lice_od_ose_m": 13.97,
+          "ivica_trake_m": 14.5,
+          "razlika_m": 0.53
+        },
+        "sever": {
+          "deo": "L.P.1 obuhvat obrisa D1 i D2 (pravougaonik, ±5 m)",
+          "lice_od_ose_m": [
+            10.6,
+            12.7
+          ],
+          "ivica_trake_m": 14.5,
+          "prodor_m": [
+            1.8,
+            3.9
+          ]
+        },
+        "kapije_starijeg_bedema_od_ose_m": 4.6,
+        "racun": "presek ose kapija i pročelja sa ključnog plana",
+        "stara_osa_deg": -1.41,
+        "mlada_osa_deg": -1.42
+      },
+      "napomena": "MERA 2026-12-25: traka od 29 m (RT-020, ulica zajedno sa tremovima) na osi kroz centre obeju kapija, duga 218,94 m između unutrašnjih lica kurtine mlađeg bedema. Južna ivica trake i severno lice građevine F u JZ četvrti (R04 Plan V) razilaze se za 0,5 m, a R06 širinu izvodi upravo iz traga pročelja zgrade u JZ četvrti. Severna ivica zalazi 1,8–3,9 m u obuhvat Palate I (pravougaonik oko obrisa D1 i D2, ±5 m); izmereni delovi D, E, F i G Palate I počinju 26,8 m od ose, pa južno pročelje Palate I ovim nije izmereno. Kapije starijeg utvrđenja leže 4,6 m severno od ove ose, na obe strane, pa osa važi za mlađa vrata. Neslaganje: R06 str. 164 (PDF p210) piše da osa dekumanusa „није померена за осам метара упоредно претходној, него je измењен њен правац за око 3°“; na R04 Plan V crtežu osa kroz sredine kapijskih kula starijeg bedema (I–II, XV–XVI) stoji pod −1,41°, a osa mlađih kapija pod −1,42°, dakle paralelno, sa pomakom od 4,6 m. R04 str. 55 (PDF p057): građevina F je „od njegove ose odmaknuta više od naspramne palate“, što se slaže sa merom (F 14,0 m, obuhvat Palate I 10,6–12,7 m od ose). Položaj je izveden; po R04 str. 52 magistrala nikada nije u celini završena. Tremovi nisu crtani (R04: drveni stupci „izgleda“)."
     }
   },
   "geofizika": [
     {
       "id": "GF-01",
-      "oznaka": "W02 #1 (Sonda S06/01)",
-      "naziv": "Višeprostorna građevina sa starijim kanalom JZ od kule 15",
-      "x": -162,
-      "z": 128,
-      "w": 38,
-      "d": 22,
+      "oznaka": "W02 #4 (Sonda S06/1)",
+      "naziv": "Višeprostorna građevina sa starijim kanalom JJZ od kule 15",
+      "x": -131,
+      "z": 224,
+      "w": 12,
+      "d": 16,
       "oblik": "pravougaonik",
       "nT": 8.5,
-      "izvor": "W02 str. 233–239 (Fig. 1 #1, Fig. 6–8)",
+      "izvor": "W02 str. 232, 239–241 (Fig. 1 #4, Fig. 6–8; sonda S06/1 je anomalija #4, oko 20 m JI od grobnice #3); položaj izmeren na Fig. 1 vezanoj za centre 9 kula mlađeg bedema (26.12.2026); ranija oznaka „#1“ je pogrešna: #1 su prostorije uz horeum zapadno od palate, na oko [−349, 171]",
       "cvor": "L.JB"
     },
     {
       "id": "GF-02",
-      "oznaka": "W02 #2–6 (Sonda S04/01)",
-      "naziv": " Odbrambeni rov i anomalije uz JZ ugaonu kulu 15",
-      "x": -112,
-      "z": 118,
-      "w": 34,
-      "d": 26,
+      "oznaka": "W02 #2 (Sonda S04/1)",
+      "naziv": "Odbrambeni rov uz južni bedem i JZ ugaonu kulu 15",
+      "x": -150,
+      "z": 125,
+      "w": 73,
+      "d": 68,
       "oblik": "pravougaonik",
       "nT": 6,
-      "izvor": "W02 str. 233–235 (Fig. 1 #2–6, Fig. 2)",
+      "izvor": "W02 str. 232–235 (Fig. 1 #2, Fig. 2; sonda S04/1 pred JZ ugaonom kulom); položaj izmeren na Fig. 1 vezanoj za centre 9 kula mlađeg bedema (26.12.2026); kutija je deo rova oko kule 15, a rov se nastavlja na istok duž celog južnog bedema; #3 je GF-03, #4 je GF-01, #5–6 nisu u atlasu",
       "cvor": "L.U.K"
     },
     {
       "id": "GF-03",
-      "oznaka": "W02 #7–8 (Sonda S05/01)",
-      "naziv": "Funerarna struktura sa humkom i kasnoantička nekropola južno od bedema",
-      "x": -18,
-      "z": 135,
-      "w": 95,
-      "d": 48,
-      "oblik": "elipsa",
+      "oznaka": "W02 #3 (Sonda S05/1)",
+      "naziv": "Funerarna struktura 4 × 4 m sa humkom, u kasnoantičkoj nekropoli južno od bedema",
+      "x": -141,
+      "z": 199,
+      "w": 6,
+      "d": 6,
+      "oblik": "krug",
       "nT": 7.2,
-      "izvor": "W02 str. 233–237 (Fig. 1 #7–8, Fig. 4–5); W03",
+      "izvor": "W02 str. 232, 237–239 (Fig. 1 #3, Fig. 4–5; sonda S05/1); W03; položaj izmeren na Fig. 1 vezanoj za centre 9 kula mlađeg bedema (26.12.2026): 85 m od centra kule 15 (tekst: „c. 55 m“); kvadrat sa temenima ka stranama sveta, krug Ø 6 m ga obuhvata; ranija oznaka „#7–8“ je pogrešna: #7–8 su skupovi anomalija pred kulama 13–11, nisu u atlasu",
       "cvor": "L.KN"
     },
     {
       "id": "GF-04",
       "oznaka": "W02 #9–10, #15 (Sonda S07/01–04)",
       "naziv": "Zidane strukture, baze stubova i rov pljačkaša severno od bedema",
-      "x": -35,
-      "z": -138,
-      "w": 125,
-      "d": 42,
+      "x": -51,
+      "z": -192,
+      "w": 177,
+      "d": 85,
       "oblik": "pravougaonik",
       "nT": 8,
-      "izvor": "W02 str. 233, 242–247 (Fig. 1 #9–10, 15, Fig. 9–13)",
+      "izvor": "W02 str. 233, 242–247 (Fig. 1 #9–10, 15, Fig. 9–13); položaj izmeren na Fig. 1 vezanoj za centre 9 kula mlađeg bedema (26.12.2026): obuhvat #9, #10 i #15; ranija kutija je ležala na samom severnom bedemu",
       "cvor": "L.U"
     },
     {
       "id": "GF-05",
       "oznaka": "W02 #11",
       "naziv": "Linearna anomalija (put / kanal) severozapadno od palate",
-      "x": -65,
-      "z": -285,
-      "w": 28,
-      "d": 85,
+      "x": -144,
+      "z": -294,
+      "w": 23,
+      "d": 219,
       "oblik": "pravougaonik",
       "nT": 5.5,
-      "izvor": "W02 str. 233 (Fig. 1 #11)",
+      "izvor": "W02 str. 233 (Fig. 1 #11: „više od 200 m“); položaj izmeren na Fig. 1 vezanoj za centre 9 kula mlađeg bedema (26.12.2026): obuhvat linije od severnog kraja snimka do visine #10, dužina 220 m, pravac SSI–JJZ, 59 m zapadno od centra prstena GF-06; južni deo ka SZ kuli nije u kutiji",
       "cvor": "L"
     },
     {
       "id": "GF-06",
       "oznaka": "W02 #12",
       "naziv": "Kružni spomenik (Ø 30–35 m) od prstena okruglih temelja sa pravougaonim jezgrom",
-      "x": -18,
-      "z": -215,
-      "w": 34,
-      "d": 34,
+      "x": -85,
+      "z": -280,
+      "w": 35,
+      "d": 35,
       "oblik": "krug",
       "nT": 9.5,
-      "izvor": "W02 str. 233 (Fig. 1 #12: 100 m severno od kule 14)",
+      "izvor": "W02 str. 233 (Fig. 1 #12); položaj izmeren na Fig. 1 vezanoj za centre 9 kula mlađeg bedema (26.12.2026): centar prstena 168 m od kule 14, prečnik 35 m; tekst W02 „100 m severno od kule 14“ se sa planom ne slaže",
       "cvor": "L.H"
     },
     {
       "id": "GF-07",
       "oznaka": "W02 #13",
-      "naziv": "Dve kvadratne građevine 45 m istočno od kružnog spomenika #12",
-      "x": 32,
-      "z": -210,
-      "w": 18,
-      "d": 28,
+      "naziv": "Dve kvadratne građevine sa prolazom, istočno od kružnog spomenika #12",
+      "x": -16,
+      "z": -267,
+      "w": 8,
+      "d": 18,
       "oblik": "pravougaonik",
       "nT": 7.8,
-      "izvor": "W02 str. 233 (Fig. 1 #13)",
+      "izvor": "W02 str. 233 (Fig. 1 #13); J12 odeljak 2.1 (prostorije 7 m, prolaz 4 m); položaj izmeren na Fig. 1 (26.12.2026): sredina prolaza 70 m od centra i 53 m od istočne ivice prstena (W02 i J12: „oko 45 m“), par u pravcu sever–jug",
       "cvor": "L"
     },
     {
       "id": "GF-08",
       "oznaka": "W02 #14",
-      "naziv": "Veliki trobrodni horreum (žitnica) severoistočno van bedema (~65×26 m)",
-      "x": 118,
-      "z": -310,
-      "w": 68,
-      "d": 28,
+      "naziv": "Veliki trobrodni horreum (žitnica) severno van bedema (~103 × 24 m na Fig. 1)",
+      "x": 54,
+      "z": -391,
+      "w": 104,
+      "d": 35,
       "oblik": "pravougaonik",
       "nT": 10,
-      "izvor": "W02 str. 233–234 (Fig. 1 #14); W17 str. 206",
+      "izvor": "W02 str. 233–234 (Fig. 1 #14); W17 str. 206; položaj izmeren na Fig. 1 vezanoj za centre 9 kula mlađeg bedema (26.12.2026): obris 103 × 24 m, duža osa azimut 84°, kutija 104 × 35 m obuhvata nagnut obris; niz malih prostorija na istoku (oko 18 × 25 m) je van kutije; južna ivica oko 240 m od severnih kula (tekst: „c. 200 m“); mera 65 × 26 m nema izvor ni u W02 ni u W17",
       "cvor": "L.HO"
     },
     {
       "id": "GF-09",
       "oznaka": "W02 #16",
-      "naziv": "Zapadna ekstra-muros građevina ispred zapadnog bedema",
-      "x": -185,
-      "z": -45,
-      "w": 32,
-      "d": 44,
+      "naziv": "Mala crkva sa apsidom u pravougaonoj ogradi, zapadno od palate",
+      "x": -300,
+      "z": -27,
+      "w": 36,
+      "d": 38,
       "oblik": "pravougaonik",
       "nT": 6.8,
-      "izvor": "W02 str. 233 (Fig. 1 #16)",
+      "izvor": "W02 str. 234 (Fig. 1 #16: istočni deo male crkve sa apsidom, okružen pravougaonom strukturom); položaj izmeren na Fig. 1 vezanoj za centre 9 kula mlađeg bedema (26.12.2026): obuhvat ograde; crkva oko 13 × 14 m na [−305, −19]; ranija kutija je bila 116 m istočnije, uz zapadni bedem",
       "cvor": "L.U.ZK"
+    },
+    {
+      "id": "GF-10",
+      "oznaka": "W02 #1",
+      "naziv": "Niz prostorija uz južnu dužu stranu horeuma zapadno od palate",
+      "x": -348,
+      "z": 170,
+      "w": 59,
+      "d": 36,
+      "oblik": "pravougaonik",
+      "izvor": "W02 str. 232 (Fig. 1 #1: „Over a length of 50 m several rooms of various widths“, spojene sa horeumom hodnikom na stubovima, uz zidove na istočnom i zapadnom kraju i izdvojen zid paralelan severnoj strani); ovo je zapadni horeum (Fig. 1 dole levo), ne severni horeum #14 (L.HO); položaj izmeren na Fig. 1 vezanoj za centre 9 kula mlađeg bedema (27.12.2026): kutija je osni obuhvat kosog niza prostorija, dužina niza duž njegove ose 56 m (tekst 50 m); zaseban blok istočno od oznake 1 (centar [−302, 188], 31 × 20 m) nije u kutiji jer tekst ne kaže da pripada #1",
+      "cvor": "L"
+    },
+    {
+      "id": "GF-11",
+      "oznaka": "W02 #5–6",
+      "naziv": "Građevina sa više prostorija uz savremeni put na južnoj ivici snimka i slabije anomalije istočno od nje",
+      "x": -63,
+      "z": 230,
+      "w": 64,
+      "d": 19,
+      "oblik": "pravougaonik",
+      "izvor": "W02 str. 232 (Fig. 1 #5: oko 35 m istočno od #4, „a building with several rooms“, snimak decembar 2006; #6: 15–20 m istočno od #5, slabije anomalije); položaj izmeren na Fig. 1 vezanoj za centre 9 kula mlađeg bedema (27.12.2026): #5 [−80, 231] 32 × 17 m, #6 [−43, 232] 23 × 12 m, kutija obuhvata oba; razmak #4→#5 ivica do ivice 30 m (tekst c. 35 m), #5→#6 10 m (tekst 15–20 m); južna ivica je ivica snimka",
+      "cvor": "L.JB"
+    },
+    {
+      "id": "GF-12",
+      "oznaka": "W02 #7–8",
+      "naziv": "Koncentracije anomalija ispred južne kurtine, istočno od JZ kule i pred kulom 11",
+      "x": -69,
+      "z": 156,
+      "w": 113,
+      "d": 24,
+      "oblik": "pravougaonik",
+      "izvor": "W02 str. 232 (Fig. 1 #7: koncentracija anomalija ispred južne kurtine istočno od JZ kule, vrsta nejasna; #8: oko 45 m istočno od #7, jasne anomalije u pravougaonoj površini pred kulom 11, tumačenje nejasno); položaj izmeren na Fig. 1 vezanoj za centre 9 kula mlađeg bedema (27.12.2026): #7 [−106, 158] 38 × 21 m (granica rasplinuta), #8 [−28, 154] 32 × 18 m, kutija obuhvata oba; razmak #7→#8 ivica do ivice 43 m (tekst c. 45 m)",
+      "cvor": "L.U"
     }
   ],
   "unesco_zone": [

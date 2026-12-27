@@ -10,10 +10,20 @@ export const t = (sr, en) => EN ? en : sr;
 const $ = id => document.getElementById(id);
 document.documentElement.lang = EN ? 'en' : 'sr-Latn';
 
-export const U = { spreman: false, preuzeto: false, kreni: false, uloga: OPIS.some(u => u.id === Q.get('uloga')) ? Q.get('uloga') : 'slobodan', faze: {}, t0: performance.now() };
+// uloga iz adrese: i studentske uloge (g02, g07, …) koje hod.js dodaje kad prizor stigne; nepoznata uloga postaje slobodan hod tek tamo
+export const U = { spreman: false, preuzeto: false, kreni: false, uloga: /^[a-z0-9]{2,16}$/.test(Q.get('uloga') || '') ? Q.get('uloga') : 'slobodan', faze: {}, t0: performance.now() };
 
 const ulaz = $('ulaz'), kreni = $('kreni'), stanje = $('ucitava');
-export const ulogeHtml = (L, on) => `<h2>${t('Uloga', 'Role')}</h2>` + L.map(u => `<button type="button" data-u="${u.id}" class="${u.id === on ? 'on' : ''}"><b>${t(u.sr, u.en)}</b><span>${t(u.zastupa_sr, u.zastupa_en)}</span></button>`).join('');
+// studentski parovi (uloge sa par) idu ispod, u sklopljenom redu da Kreni ostane na prvom ekranu (i na telefonu); zaglavlje reda
+// pokazuje izabranu studentsku ulogu. U otvorenom redu su dve uloge u redu jedan par; opis uloge je u kartici, ne na dugmetu.
+const dugmeUloge = on => u => `<button type="button" data-u="${u.id}" class="${u.id === on ? 'on' : ''}"><b>${t(u.sr, u.en)}</b><span>${t(u.zastupa_sr, u.zastupa_en)}</span></button>`;
+export const ulogeHtml = (L, on, otvoreno = false, PAR = null) => { const osn = L.filter(u => !u.par), st = L.filter(u => u.par), izabrana = st.find(u => u.id === on);
+  const parIds = [...new Set(st.map(u => u.par))], redovi = parIds.map(id => { const p = PAR && PAR.find(x => x.id === id);
+    return `<h3>${id.replace('x', '×')}${p ? ' · ' + t(p.sr, p.en) : ''}</h3>` + st.filter(u => u.par === id).map(dugmeUloge(on)).join(''); }).join('');
+  return `<h2>${t('Uloga', 'Role')}</h2>` + osn.map(dugmeUloge(on)).join('') + (!st.length ? '' :
+    `<details class="studenti${izabrana ? ' on' : ''}"${otvoreno ? ' open' : ''}><summary><b>${t('Studentski parovi', 'Student pairs')}</b><span>${izabrana ? t(izabrana.sr, izabrana.en) : t(`uloga: ${st.length}, parova: ${parIds.length} · interpretacija, nije baza`, `${st.length} roles in ${parIds.length} pairs · interpretation, not the database`)}</span></summary>` +
+    `<p class="studenti-o">${t('Dve uloge u redu su par. Trase i tačke su iz predaja grupa (anonimno), kartica navodi stranu PDF-a grupe, a pravilo grupe može da zaustavi hod. Nije deo baze tvrdnji.', 'The two roles in a row are a pair. Routes and points come from the groups’ submissions (anonymised); a card cites the page of the group’s PDF, and a group’s rule can stop the walk. Not part of the claims database.')}</p>` +
+    `<div class="parovi">${redovi}</div></details>`); };
 
 ulaz.querySelector('h1').textContent = t('Od istočne kapije do Velikog hrama i Palate I', 'From the east gate to the Large Temple and Palace I');
 ulaz.querySelector('.uvod').textContent = t('Hodaš u visini oka kroz ono što znamo. Slog zida je nađeno, glatko je dopuna iz mere u izvoru, belo sa šrafurom je pretpostavka, a cinober linija je visina do koje je zid nađen.',

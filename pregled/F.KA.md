@@ -4,7 +4,7 @@
 
 Putanja: Faze i hronologija › Kasnoantičko-ranovizantijsko (IV–VI v.)
 
-Oblici: `justinijan`, `justinian`, `ranovizantij`, `early byzantine`, `protobyzantin`, `kasnoantick`, `late antique`, `antiquite tardive` · ukupno 832 pominjanja u 24 izvora.
+Oblici: `justinijan`, `justinian`, `ranovizantij`, `early byzantine`, `protobyzantin`, `kasnoantick`, `late antique`, `antiquite tardive` · ukupno 833 pominjanja u 25 izvora.
 
 ## R01 · Emperor Galerius's buildings in Romuliana (Gamzigrad, Eastern Serbia) (1994)
 
@@ -123,3 +123,7 @@ Oblici: `justinijan`, `justinian`, `ranovizantij`, `early byzantine`, `protobyza
 - PDF strane: 2 (3×), 20 (6×), 121 (2×), 122
 
 - … još 3+ u bazi
+
+## W85 · Das Königreich Serbien und das Serbenvolk von der Römerzeit bis zur Gegenwart, Bd. 2: Land und Bevölkerung (str. 371) (1909)
+
+- PDF strane: 371
