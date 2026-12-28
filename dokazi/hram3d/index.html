@@ -1,0 +1,64 @@
+<!doctype html><html lang="sr-Latn"><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hram u 3D · Atlas dokaza · Felix Romuliana</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#070d10;color:#e9efe9;font:14px/1.45 system-ui;overflow:hidden}
+#scena{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#scena.hod{cursor:crosshair}
+aside{position:fixed;left:14px;top:14px;bottom:14px;width:340px;overflow:auto;background:rgba(9,20,24,.82);backdrop-filter:blur(6px);border:1px solid #2c4a50;border-radius:6px;padding:16px 16px 12px}
+small{font:600 11px/1.4 system-ui;letter-spacing:1.3px;text-transform:uppercase;color:#a9c3bc}
+h1{font:normal 30px/1.15 Georgia;margin:6px 0 6px}p{margin:6px 0 10px}a{color:#ffce38}
+.muted{color:#9fb4ae;font-size:12.5px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:7px 0}
+select,button{font:600 13px/1.3 system-ui;border:1px solid #4d6c70;background:transparent;color:inherit;padding:7px 9px;border-radius:4px;cursor:pointer}
+select{background:#0d1d22}button:hover,button.on{background:#ffce38;color:#13252b;border-color:#ffce38}
+input{accent-color:#ffce38;vertical-align:middle}label{cursor:pointer}
+hr{border:0;border-top:1px solid #2c4a50;margin:12px 0}
+#ravni button{display:flex;justify-content:space-between;width:100%;margin:3px 0;padding:5px 8px;font-weight:500;text-align:left}
+#ravni button b{font-weight:700;margin-left:8px}
+#legenda{display:flex;align-items:center;gap:6px;font-size:12px}#legenda i{flex:1;height:9px;border-radius:2px;background:linear-gradient(90deg,#070d10,#233f49,#42827d,#7caf89,#d0ce69,#ffce38)}
+#polje{min-height:58px}#polje svg{display:block;margin-top:4px}
+details summary{cursor:pointer;font-weight:600;font-size:13px}details p{font-size:12.5px;color:#b8cbc5}
+#pomoc{position:fixed;right:14px;bottom:14px;background:rgba(9,20,24,.78);border:1px solid #2c4a50;border-radius:6px;padding:8px 12px;font-size:12.5px;max-width:330px}
+#tasteri{position:fixed;right:14px;bottom:70px;display:none;grid-template-columns:repeat(3,52px);gap:6px}
+#tasteri button{height:52px;font-size:20px;background:rgba(9,20,24,.8)}
+#tasteri.on{display:grid}
+#otvori{display:none;position:fixed;left:12px;top:12px;z-index:3;background:rgba(9,20,24,.85)}
+aside.zatvoren{display:none}
+@media(max-width:760px){aside{width:auto;right:12px;top:auto;max-height:58%;left:12px;bottom:12px}#otvori{display:block}#pomoc{display:none}#tasteri{bottom:12px}h1{font-size:24px}}
+</style>
+<canvas id="scena" aria-label="Veliki hram u 3D; svetlo prostora prikazuje gustinu zapisa"></canvas>
+<button id="otvori" aria-label="Podešavanja">☰ Podešavanja</button>
+<aside id="ploca">
+<small><a href="../../">Felix Romuliana</a> &nbsp;/&nbsp; Atlas dokaza &nbsp;/&nbsp; 02</small>
+<h1>Hram u 3D</h1>
+<p>Svetlo u prostoru je gustina zapisa. Gde postoji više poređenja, magla je svetlija. Gde ih nema, prostor ostaje taman. Zbir svetla po visini jednak je polju na karti iz Atlasa 01.</p>
+<div class="row"><button id="v-obilazak" class="on">Obilazak</button><button id="v-hod">Šetnja</button><button id="v-odozgo">Odozgo</button><button id="v-zatvori" title="Sakrij ploču" style="margin-left:auto">✕</button></div>
+<hr>
+<div class="row"><select id="mode" aria-label="Sloj"><option value="ALL">Sva poređenja</option><option value="JEDAN_GLAS">Jedan glas</option><option value="MULTI">Slaganje više glasova</option><option value="POTVRDJENO_NEZAVISNO">Dva autorska kruga</option><option value="SPOR">Otvoren spor</option><option value="SLEPO_MESTO">Nedostaje podatak</option></select>
+<select id="shape" aria-label="Oblik mreže"><option value="hex">Šestouglovi</option><option value="sq">Kvadrati</option></select></div>
+<div class="row"><label>Korak <input type="range" id="size" min="5" max="25" step="5" value="10"> <b id="sizeout"></b></label>
+<label>Sloj <select id="dz" aria-label="Visina sloja"><option value="0.5">0,5 m</option><option value="1" selected>1 m</option><option value="2">2 m</option></select></label></div>
+<div class="row"><label title="Uklanja poređenja sa oznakom W79 u polju glasova"><input type="checkbox" id="omit79"> Sakrij redove sa W79</label>
+<label title="Svaki red ide u visinski pojas svoje merne ravni. Isključeno: ravnomerno po celoj visini."><input type="checkbox" id="razvrstaj" checked> Po mernoj ravni</label></div>
+<div class="row"><label>Magla <input type="range" id="magla" min="0" max="2" step="0.1" value="1"></label><label><input type="checkbox" id="konture" checked> Konture</label>
+<label title="Skida kamenu oblogu stereobata. Vide se jezgro od trpanca i dve prostorije kripte."><input type="checkbox" id="presek"> Presek</label></div>
+<div id="legenda"><span>bez zapisa</span><i></i><span>gusto</span></div>
+<hr>
+<small>Pojasevi i njihova tela</small> <span class="muted" id="ukupno"></span>
+<div id="ravni"></div>
+<hr>
+<small>Izabrano polje</small>
+<div id="polje" class="muted">Klikni na tlo ili hram da vidiš polje mreže i raspored njegovog svetla po visini.</div>
+<hr>
+<div class="row muted" id="sajt"><a href="../../studio/">Studio</a> · <a href="../../atlas/">3D atlas</a> · <a href="../../v2/">Hod</a> · <a href="../../literatura/">Literatura</a></div>
+<div class="row"><a id="u2d" href="../index.html">← Atlas 01 · ista karta u 2D</a><button id="png" style="margin-left:auto">Prikaz · PNG</button></div>
+<details><summary>Šta je izračunato i gde su granice</summary>
+<p>Mreža, slojevi i brojanje poređenja su isti kao u Atlasu 01 (Matrica 2.3). Svaki red raspoređujemo ravnomerno po obrisu objekta, a u ovom prikazu i po visinskom pojasu svoje merne ravni. Zbir po visini u svakom polju daje vrednost sa karte, pa pogled odozgo i karta pokazuju isto.</p>
+<p>Visinski pojasevi su naše čitanje merne ravni, ne podatak iz izvora. Mere bez ravni, kao modul hrama, idu ravnomerno po celoj visini. Unutar obrisa težina je ravnomerna, pa ni kripta nije smeštena u južni deo hrama.</p>
+<p>Hram je izveden iz mera Stojković-Pavelke 1989 (W79, str. 136–141): platforma 32,4 × 23,8 m, stereobat 30,20 × 21,76 m u šest redova po 0,59 m, jezgro 21,5 × 18,75 m, kripta, zidovi cele, stepenište od 18 gazišta, bočni tremovi i šest stubova pročelja iz prvog rešenja. Isti brojevi grade i pojas svetla i telo, pa klik na pojas ističe njegovo telo.</p>
+<p>Naše čitanje, ne podatak izvora: platforma visoka 0,86 m (4,40 − 6 × 0,59), širina cele 13 m po modulu stepeništa, položaj kripte i vrata, visina zidova, krovovi i zabat. Teren je ravan, iako W79 navodi pad od 3 %. Svetlo ne označava pouzdanost, sačuvanost ni mesto pojedinačnog nalaza. Crtež ustanove nije deo ovog izdanja.</p></details>
+</aside>
+<div id="tasteri"><span></span><button data-k="w" aria-label="Napred">▲</button><span></span><button data-k="a" aria-label="Levo">◀</button><button data-k="s" aria-label="Nazad">▼</button><button data-k="d" aria-label="Desno">▶</button></div>
+<div id="pomoc">Prevuci za okret · točkić za blizinu</div>
+<script src="three.js"></script><script src="../podaci.js"></script><script src="../mreza.js"></script><script src="polje.js"></script><script src="scena.js"></script>
+</html>

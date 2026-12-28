@@ -4,6 +4,7 @@
 
 - **Studio — digitalni blizanac (GitHub Pages):** **[https://3esign.github.io/romulijana/studio/](https://3esign.github.io/romulijana/studio/)** (srpski i engleski)
 - **Hod (v2, radna verzija):** **[https://3esign.github.io/romulijana/v2/](https://3esign.github.io/romulijana/v2/)** — hod u visini oka od istočne kapije do Velikog hrama i Palate I (srpski, engleski `?j=en`, telefon). U stanju „Nađeno“ Veliki hram je 3D snimak današnjeg stanja: snimio dr Bojan Popović, Arheološki institut, decembra 2026 (prava kod autora snimka, [LICENSE](LICENSE) tačka 5c)
+- **Atlas dokaza:** **[https://3esign.github.io/romulijana/dokazi/](https://3esign.github.io/romulijana/dokazi/)** — gde su zapisi o Velikom hramu i Palati I: karta odozgo sa mrežom koju biraš (01) i Veliki hram u 3D, gde je svetlo u prostoru gustina zapisa (02); instrument uz rad u pripremi, samo na srpskom
 - **Živi 3D atlas:** **[https://3esign.github.io/romulijana/atlas/](https://3esign.github.io/romulijana/atlas/)**
 - **Katalog literature:** **[https://3esign.github.io/romulijana/literatura/](https://3esign.github.io/romulijana/literatura/)** — sva dela i izvori na jednom mestu, sa stanjem obrade i statusom prava; samo bibliografski zapisi, bez tekstova i fajlova
 - **Mapa projekta:** [MAPA.md](MAPA.md): izvori, tvrdnje, celine, otvorena pitanja
@@ -66,11 +67,20 @@ Atlas je izgrađen u sistemu **Svemir** — istraživačkoj i inženjerskoj arhi
 
 Osnove Palate I i Velikog hrama precrtane su sa crteža Republičkog zavoda za zaštitu spomenika kulture (isti planovi objavljeni kao R04 Plan XXXIV i Plan V). Prava na crtež ostaju kod nosioca i taj sloj nije pod CC BY-SA ([`LICENSE`](LICENSE), tačka 5a). Šta javna verzija **ne nosi**: tekst strana korpusa; dokaz se čita kao kratak navod sa stranom i SHA-256.
 
+## Atlas dokaza (28.12.2026)
+
+[`dokazi/`](dokazi/) ne prikazuje kako je grad izgledao, nego koliko o kom delu Velikog hrama i Palate I zaista postoji zapisa.
+
+- **01 · Karta odozgo.** Obrisi oba zdanja preklopljeni mrežom kvadrata ili šestouglova (polje 5–25 m). Svako polje broji poređenja mera iz izvora; žuto je gušće. Sloj se bira, a prekidač „Sakrij redove sa W79“ pokazuje koliko slika zavisi od jedne studije (Veliki hram: 32 poređenja, bez W79 ostaje 5).
+- **02 · Hram u 3D.** Veliki hram sklopljen po merama iz W79 (Stojković-Pavelka 1988/89, str. 136–141): platforma, stereobat u šest redova, jezgro, kripta, stepenište, cela i tremovi. Svetlo magle je gustina zapisa po visini, u 13 pojaseva, i svaki pojas ima svoje telo. Zbir svetla po visini u svakom polju jednak je polju na karti 01. Obilazak, šetnja u prvom licu (i dugmad na telefonu), pogled odozgo i presek sa kriptom.
+- **Granice.** Raspored mernih ravni po visini i delovi tela koje W79 ne daje (visina platforme, širina cele, položaj kripte i vrata, zidovi i krov) čitanje su autora i tako su označeni u prikazu. Neobjavljen crtež ustanove nije deo izdanja: 11 vrednosti iz njega je izostavljeno, a poređenja su zadržana da bi brojevi ostali isti kao u rukopisu. Prava po delovima: [`dokazi/LICENSE.md`](dokazi/LICENSE.md).
+
 ## Šta je ovde
 
 | Deo | Sadržaj |
 |---|---|
 | [`atlas/index.html`](atlas/index.html) | Interaktivni 3D instrument (Three.js r186, bez mrežnih zahteva, radi i na telefonu): reljef Copernicus GLO-30, 28 prostornih celina (27 celina + glavna ulica `L.UL`) sa nivoom sigurnosti A/B/C, 16 georeferenciranih planova (taster `P`), geofizika i UNESCO zone (taster `G`), rimski putevi DARMC, graf veza znanja. |
+| [`dokazi/`](dokazi/) | Atlas dokaza: karta gustine zapisa (01) i Veliki hram u 3D sa maglom gustine (02); bez mrežnih zahteva, radi i sa diska. |
 | [`SAZETAK.md`](SAZETAK.md) | Sažetak na jednoj strani, proveren prema korpusu ([`pregled/PROVERA-SAZETKA.md`](pregled/PROVERA-SAZETKA.md)). |
 | [`MAPA.md`](MAPA.md) · [`baza/otvoreno.json`](baza/otvoreno.json) | Mapa svega što projekat ima i 15 otvorenih pitanja sa stanjem i tvrdnjama na koje se oslanjaju. |
 | [`IZVORI.md`](IZVORI.md) · [`baza/izvori.json`](baza/izvori.json) | Katalog 110 izvora (8 R + 102 W): autor, godina, izdanje, nivo T1–T3, licenca, SHA-256. |
