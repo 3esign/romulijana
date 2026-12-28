@@ -17,7 +17,7 @@ Jedinica u bazi (`s.`) je PDF strana (za R08 redni broj fotografskog snimka). Š
 
 <!-- GEN:izvori -->
 
-**Svi izvori baze (generisano iz `baza/izvori.json` i `baza/tvrdnje-*.jsonl`, `node alati/izvori-md.js`):** 110 izvora — 8 jezgrenih knjiga (R, tabela iznad) i 102 izvora sa mreže i iz arhiva (W). 109 tvrdnji nosi 535 dokaza iz 43 izvora; ostali izvori su podloga (karte, snimci, kontekst) ili čekaju čitanje. Licenca je upisana uz 55 izvora; „—“ znači da licenca nije upisana, a ne da je delo slobodno. Pun pregled sve literature (1.774 dela, i van baze) daje projektni pregled `literatura/LITERATURA.html` (nije u javnom paketu).
+**Svi izvori baze (generisano iz `baza/izvori.json` i `baza/tvrdnje-*.jsonl`, `node alati/izvori-md.js`):** 110 izvora — 8 jezgrenih knjiga (R, tabela iznad) i 102 izvora sa mreže i iz arhiva (W). 109 tvrdnji nosi 535 dokaza iz 43 izvora; ostali izvori su podloga (karte, snimci, kontekst) ili čekaju čitanje. Licenca je upisana uz 55 izvora; „—“ znači da licenca nije upisana, a ne da je delo slobodno. Pun pregled sve literature (1.857 dela, i van baze) daje projektni pregled `literatura/LITERATURA.html`; javna verzija, samo bibliografski zapisi sa stanjem obrade i pravima, je katalog literature na sajtu (`literatura/`).
 
 | Grupa | Izvora | Sa dokazom | Dokaza |
 |---|---:|---:|---:|
