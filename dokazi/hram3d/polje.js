@@ -33,28 +33,29 @@
   Y.vrh = +(Y.zid + polS * Math.tan(M.nagib * Math.PI / 180)).toFixed(3);
   const H = { A: Y.pod, B: Y.zid, C: Y.vrh - Y.zid }, VRH = Y.vrh;
   const f = x => x.toFixed(2).replace('.', ',');
-  // Pojas po mernoj ravni [od, do, naziv, telo]. Svaki pojas ima telo iste visine u sceni.
+  const fe = x => x.toFixed(2);
+  // Pojas po mernoj ravni [od, do, naziv, telo, naziv_en, telo_en]. Svaki pojas ima telo iste visine u sceni.
   const POJAS = {
-    teren_3d_z: [0, 0.1, 'predvorje', 'Ploča ispred stepeništa. Kote predvorja nisu merene (slepo mesto).'],
-    platforma_temelj: [0, Y.plat, 'temeljna platforma', '32,4 × 23,8 m (W79 str. 136). Vidljiva visina ' + f(Y.plat) + ' m je naše zatvaranje računa.'],
-    sokl_donja_ivica: [Y.plat, Y.sokl, 'sokl, 1. i 2. red', '30,20 × 21,76 m, dva reda po 0,59 m (W79 str. 138).'],
-    ortostat_iznad_zakosenja: [Y.sokl, Y.ort, 'ortostat, 3.–5. red', 'Uvučen 24 cm za zakošenje; 63 × 45 lakata (W79 str. 138).'],
-    ortostat_mreza: [Y.sokl, Y.ort, 'ortostat, 3.–5. red', 'Uvučen 24 cm za zakošenje; 63 × 45 lakata (W79 str. 138).'],
-    stereobat_jezgro: [Y.plat, Y.jezgro, 'jezgro stereobata', '21,5 × 18,75 m, sačuvano do 3,2 m (W79 str. 136). Vidi se u preseku.'],
-    podijum_stereobat: [0, Y.pod, 'podijum', 'Platforma, sokl, ortostat i venac do 4,40 m (W79 str. 138).'],
-    kripta_prostorija_1: [Y.plat, Y.kripta, 'kripta', '10,87 × 3,44 i 10,83 × 3,61 m (W79 str. 136). Visina svoda je naša procena. Vidi se u preseku.'],
-    kripta_prostorija_2: [Y.plat, Y.kripta, 'kripta', '10,87 × 3,44 i 10,83 × 3,61 m (W79 str. 136). Visina svoda je naša procena. Vidi se u preseku.'],
-    stepeniste_istocno: [0, Y.pod, 'stepenište', '13 m široko, 18 gazišta po 47,2 cm i 19 visina po 23,15 cm (W79 str. 137–138).'],
-    stepeniste_18_gazista: [0, Y.pod, 'stepenište', '13 m široko, 18 gazišta po 47,2 cm i 19 visina po 23,15 cm (W79 str. 137–138).'],
-    zid_severni: [Y.pod, Y.zid, 'zidovi cele', 'Severni 2,1 m, južni 1,84 m, istočni 0,9 m, ante 2,1 m (W79 str. 137). Visina zida je naša.'],
-    zid_juzni: [Y.pod, Y.zid, 'zidovi cele', 'Severni 2,1 m, južni 1,84 m, istočni 0,9 m, ante 2,1 m (W79 str. 137). Visina zida je naša.'],
-    zid_istocni: [Y.pod, Y.zid, 'zidovi cele', 'Severni 2,1 m, južni 1,84 m, istočni 0,9 m, ante 2,1 m (W79 str. 137). Visina zida je naša.'],
-    mermerni_stub: [Y.pod, Y.stub, 'mermerni stubovi', 'Prečnik 47 cm, visina 3,87 m (W79 str. 137).'],
-    trem_bocni: [Y.pod, Y.trem, 'bočni tremovi', 'Raspon 18,70 m na deset delova, devet stubova po strani (W79 str. 141). Krov je naš.'],
-    glavno_procelje: [Y.pod, VRH, 'pročelje sa zabatom', 'Šest zelenih stubova 0,65 × 5,52 m, prvo rešenje W79 (str. 139–141, sl. 5). Zabat je naš.']
+    teren_3d_z: [0, 0.1, 'predvorje', 'Ploča ispred stepeništa. Kote predvorja nisu merene (slepo mesto).', 'forecourt', 'Slab in front of the stairs. Forecourt elevations are unmeasured (blind spot).'],
+    platforma_temelj: [0, Y.plat, 'temeljna platforma', '32,4 × 23,8 m (W79 str. 136). Vidljiva visina ' + f(Y.plat) + ' m je naše zatvaranje računa.', 'foundation platform', '32.4 × 23.8 m (W79 p. 136). Visible height ' + fe(Y.plat) + ' m is our closing of the arithmetic.'],
+    sokl_donja_ivica: [Y.plat, Y.sokl, 'sokl, 1. i 2. red', '30,20 × 21,76 m, dva reda po 0,59 m (W79 str. 138).', 'socle, courses 1–2', '30.20 × 21.76 m, two courses of 0.59 m (W79 p. 138).'],
+    ortostat_iznad_zakosenja: [Y.sokl, Y.ort, 'ortostat, 3.–5. red', 'Uvučen 24 cm za zakošenje; 63 × 45 lakata (W79 str. 138).', 'orthostate, courses 3–5', 'Set back 24 cm for the chamfer; 63 × 45 cubits (W79 p. 138).'],
+    ortostat_mreza: [Y.sokl, Y.ort, 'ortostat, 3.–5. red', 'Uvučen 24 cm za zakošenje; 63 × 45 lakata (W79 str. 138).', 'orthostate, courses 3–5', 'Set back 24 cm for the chamfer; 63 × 45 cubits (W79 p. 138).'],
+    stereobat_jezgro: [Y.plat, Y.jezgro, 'jezgro stereobata', '21,5 × 18,75 m, sačuvano do 3,2 m (W79 str. 136). Vidi se u preseku.', 'stereobate core', '21.5 × 18.75 m, preserved to 3.2 m (W79 p. 136). Visible in section.'],
+    podijum_stereobat: [0, Y.pod, 'podijum', 'Platforma, sokl, ortostat i venac do 4,40 m (W79 str. 138).', 'podium', 'Platform, socle, orthostate and cornice up to 4.40 m (W79 p. 138).'],
+    kripta_prostorija_1: [Y.plat, Y.kripta, 'kripta', '10,87 × 3,44 i 10,83 × 3,61 m (W79 str. 136). Visina svoda je naša procena. Vidi se u preseku.', 'crypt', '10.87 × 3.44 and 10.83 × 3.61 m (W79 p. 136). Vault height is our estimate. Visible in section.'],
+    kripta_prostorija_2: [Y.plat, Y.kripta, 'kripta', '10,87 × 3,44 i 10,83 × 3,61 m (W79 str. 136). Visina svoda je naša procena. Vidi se u preseku.', 'crypt', '10.87 × 3.44 and 10.83 × 3.61 m (W79 p. 136). Vault height is our estimate. Visible in section.'],
+    stepeniste_istocno: [0, Y.pod, 'stepenište', '13 m široko, 18 gazišta po 47,2 cm i 19 visina po 23,15 cm (W79 str. 137–138).', 'stairs', '13 m wide, 18 treads of 47.2 cm and 19 risers of 23.15 cm (W79 pp. 137–138).'],
+    stepeniste_18_gazista: [0, Y.pod, 'stepenište', '13 m široko, 18 gazišta po 47,2 cm i 19 visina po 23,15 cm (W79 str. 137–138).', 'stairs', '13 m wide, 18 treads of 47.2 cm and 19 risers of 23.15 cm (W79 pp. 137–138).'],
+    zid_severni: [Y.pod, Y.zid, 'zidovi cele', 'Severni 2,1 m, južni 1,84 m, istočni 0,9 m, ante 2,1 m (W79 str. 137). Visina zida je naša.', 'cella walls', 'North 2.1 m, south 1.84 m, east 0.9 m, antae 2.1 m (W79 p. 137). Wall height is ours.'],
+    zid_juzni: [Y.pod, Y.zid, 'zidovi cele', 'Severni 2,1 m, južni 1,84 m, istočni 0,9 m, ante 2,1 m (W79 str. 137). Visina zida je naša.', 'cella walls', 'North 2.1 m, south 1.84 m, east 0.9 m, antae 2.1 m (W79 p. 137). Wall height is ours.'],
+    zid_istocni: [Y.pod, Y.zid, 'zidovi cele', 'Severni 2,1 m, južni 1,84 m, istočni 0,9 m, ante 2,1 m (W79 str. 137). Visina zida je naša.', 'cella walls', 'North 2.1 m, south 1.84 m, east 0.9 m, antae 2.1 m (W79 p. 137). Wall height is ours.'],
+    mermerni_stub: [Y.pod, Y.stub, 'mermerni stubovi', 'Prečnik 47 cm, visina 3,87 m (W79 str. 137).', 'marble columns', 'Diameter 47 cm, height 3.87 m (W79 p. 137).'],
+    trem_bocni: [Y.pod, Y.trem, 'bočni tremovi', 'Raspon 18,70 m na deset delova, devet stubova po strani (W79 str. 141). Krov je naš.', 'side porticoes', 'Span 18.70 m in ten bays, nine columns per side (W79 p. 141). Roof is ours.'],
+    glavno_procelje: [Y.pod, VRH, 'pročelje sa zabatom', 'Šest zelenih stubova 0,65 × 5,52 m, prvo rešenje W79 (str. 139–141, sl. 5). Zabat je naš.', 'front façade with pediment', 'Six green columns 0.65 × 5.52 m, first reconstruction in W79 (pp. 139–141, fig. 5). Pediment is ours.']
   };
-  const CELA = [0, VRH, 'cela visina (mera nije vezana za ravan)', 'Ceo hram. Modul, pravac ulaza i tumačenja nemaju svoju mernu ravan.'];
-  const OSTALI = [0, 4, 'nije razvrstano po visini', ''];
+  const CELA = [0, VRH, 'cela visina (mera nije vezana za ravan)', 'Ceo hram. Modul, pravac ulaza i tumačenja nemaju svoju mernu ravan.', 'full height (measure not tied to a plane)', 'Whole temple. Module, entrance orientation and interpretations have no single measurement plane.'];
+  const OSTALI = [0, 4, 'nije razvrstano po visini', '', 'not sorted by height', ''];
   function pojas(node, row, razvrstaj) {
     if (node.id !== 'L.H.V') return OSTALI;
     if (!razvrstaj) return CELA;
@@ -79,7 +80,7 @@
     // vox[k][s]: poređenja / 100 m² po metru visine
     const vox = cells.map(c => { const v = new Float64Array(S); c.parts.forEach(([i, w]) => { for (let s = 0; s < S; s++) v[s] += 100 * w * prof[i][s] / h ** 2 / dz; }); return v; });
     const ravni = {};
-    rows[0].forEach(r => { const [a, b, ime, telo] = pojas(N[0], r, o.razvrstaj !== false); const k = ime + '|' + a + '|' + b; (ravni[k] = ravni[k] || { ime, od: a, do: b, telo, n: 0, redovi: [] }).n++; ravni[k].redovi.push(r); });
+    rows[0].forEach(r => { const [a, b, ime, telo, ime_en, telo_en] = pojas(N[0], r, o.razvrstaj !== false); const k = ime + '|' + a + '|' + b; (ravni[k] = ravni[k] || { ime, ime_en: ime_en || ime, od: a, do: b, telo, telo_en: telo_en || telo, n: 0, redovi: [] }).n++; ravni[k].redovi.push(r); });
     return { rows, counts, cells, dens, vox, S, dz, top, ravni: Object.values(ravni).sort((x, y) => x.od - y.od || x.do - y.do) };
   }
   // tačka u konveksnom poligonu

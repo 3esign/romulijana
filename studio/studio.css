@@ -9,13 +9,17 @@ body.st-izlaganje #tour-banner { display: none; }
 
 #st-bar {
   flex: 1 0 100%;
-  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  display: flex; flex-wrap: nowrap; align-items: center; gap: 4px;
+  overflow-x: auto; scrollbar-width: none;
   pointer-events: auto;
   background: var(--scrim);
   border: 1px solid var(--border-strong);
-  padding: 6px 9px;
+  padding: 5px 8px;
 }
-#st-bar .st-brand { font-family: var(--font-serif); font-size: 15px; letter-spacing: .14em; font-weight: 700; color: var(--fg); margin-right: 8px; white-space: nowrap; }
+#st-bar::-webkit-scrollbar { display: none; }
+#st-bar > * { flex: none; }
+#st-bar .btn { white-space: nowrap; }
+#st-bar .st-brand { font-family: var(--font-serif); font-size: 14px; letter-spacing: .11em; font-weight: 700; color: var(--fg); margin-right: 4px; white-space: nowrap; }
 #st-bar .st-brand i { color: var(--accent); font-style: normal; }
 #st-bar .st-broj { margin-left: auto; font-family: var(--font-mono); font-size: 11px; color: var(--fg-subtle); white-space: nowrap; }
 #st-bar .st-izl-btn { border-color: var(--accent); color: var(--accent); }
@@ -126,7 +130,14 @@ body.st-izlaganje #hud-bottom-left { display: none; }
   .st-izl-g b { font-size: 15px; }
 }
 
-@media (max-width: 1600px) { #st-bar .st-broj { display: none; } #st-bar #st-alati { margin-left: auto; } }
+@media (max-width: 1700px) {
+  #st-bar { gap: 3px; padding: 4px 7px; }
+  #st-bar .st-brand { font-size: 12.5px; letter-spacing: .07em; margin-right: 2px; }
+  #st-bar .btn { font-size: 11px; padding: 4px 6px; min-height: 26px; }
+  #st-bar .st-jezik { min-width: 30px; padding: 4px 5px; }
+  #st-bar .st-broj { display: none; }
+  #st-bar #st-alati { margin-left: auto; }
+}
 /* Veliki hram: stajališta iz matrice */
 .st-stajalista { display: flex; flex-direction: column; gap: 0; margin-bottom: 8px; }
 .st-staj { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--border); padding: 5px 4px 5px 8px; font: inherit; color: var(--fg); cursor: pointer; border-left: 3px solid transparent; }

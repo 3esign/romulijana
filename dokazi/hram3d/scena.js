@@ -1,6 +1,7 @@
 // Atlas 02 · Hram u 3D. Svetlo prostora = gustina zapisa iz istog jezgra kao Atlas 01.
 (function () {
 const T = THREE, $ = x => document.getElementById(x), N = D.nodes, P = POLJE;
+const J = window.JEZIK || { en: false, t: s => s, fmt: (v, n = 2) => v.toFixed(n).replace('.', ','), nodeName: o => o.name, unit: u => u === 'kategorija' ? '' : u, term: s => String(s).replaceAll('_', ' '), voice: s => String(s), apply02: () => () => {} };
 const X0 = -34, X1 = 54, Z0 = -2, Z1 = 66, TOP = 18, CX = (X0 + X1) / 2, CZ = (Z0 + Z1) / 2;
 // ── raspored hrama iz mera (polje.js · M, Y). Istok = +x, sever = −z, kao na karti. ──
 const M = P.M, Y = P.Y, cx = M.cx, cz = M.cz;
@@ -13,7 +14,7 @@ const xA = jx0 + M.trem.raspon, ix1 = xA - M.zid.ante, ix0 = ix1 - M.zid.I; // r
 const cN = cz - M.celaB / 2, cS = cz + M.celaB / 2, unN = cN + M.zid.S, unS = cS - M.zid.J;
 const zStub = M.ster.B / 2 - 0.7, xP = (xA + xS) / 2, polS = M.celaB / 2 + 0.6;
 const HR = { x: cx, z: cz, w: M.ster.L, d: M.ster.B };
-const fmt = (v, n = 2) => v.toFixed(n).replace('.', ','), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const fmt = J.fmt, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const pal = ['#233f49', '#396970', '#42827d', '#7caf89', '#d0ce69', '#ffce38'], cuts = [0, .15, .4, 1, 2];
 const sjaj = r => 1 - Math.exp(-r / 0.35); // poređenja / 100 m² po metru → svetlina 0..1 (stalna skala)
 
@@ -201,18 +202,21 @@ function gradi() {
   pojacaj();
   // ploča: pojasevi
   const ukupno = F.counts[0];
-  $('ukupno').textContent = '· ' + ukupno + ' poređenja' + (o.omit79 ? ' bez W79' : '');
-  $('ravni').innerHTML = F.ravni.length ? F.ravni.map((x, i) => '<button data-r="' + i + '"><span>' + esc(x.ime) + ' · ' + fmt(x.od) + '–' + fmt(x.do) + ' m</span><b>' + x.n + '</b></button>').join('') : '<p class="muted">U ovom sloju hram nema poređenja. Prostor ostaje taman.</p>';
+  $('ukupno').textContent = '· ' + ukupno + J.t(' poređenja', ' comparisons') + (o.omit79 ? J.t(' bez W79', ' without W79') : '');
+  $('ravni').innerHTML = F.ravni.length ? F.ravni.map((x, i) => '<button data-r="' + i + '"><span>' + esc(J.en ? x.ime_en : x.ime) + ' · ' + fmt(x.od) + '–' + fmt(x.do) + ' m</span><b>' + x.n + '</b></button>').join('') : '<p class="muted">' + J.t('U ovom sloju hram nema poređenja. Prostor ostaje taman.', 'The temple has no comparisons in this layer. Space stays dark.') + '</p>';
   const par = new URLSearchParams({ mode: o.mode, shape: o.hex ? 'hex' : 'sq', size: o.h, sub: SUB ? 1 : 0, w79: o.omit79 ? 1 : 0 });
+  if (J.en) par.set('j', 'en');
   $('u2d').href = '../index.html?' + par;
-  history.replaceState(null, '', '?' + par);
-  ocisti(); $('polje').innerHTML = 'Klikni na tlo ili hram da vidiš polje mreže i raspored njegovog svetla po visini.';
+  const urlPar = new URLSearchParams(par); if (pogled !== 'obilazak') urlPar.set('v', pogled);
+  history.replaceState(null, '', '?' + urlPar);
+  refreshLang();
+  ocisti(); $('polje').innerHTML = J.t('Klikni na tlo ili hram da vidiš polje mreže i raspored njegovog svetla po visini.', 'Click the ground or temple to inspect a grid cell and its vertical light profile.');
   window.__hram = { F, uCropu, brojCestica, celijaZa, sjaj, gotovo: true };
 }
 
 // ── izbor polja: stub svetla po visini ──
 function izaberi(x, z, y) {
-  const k = celijaZa(x, z); ocisti(); if (k < 0) { $('polje').textContent = 'Van mreže: ovde nema objekta iz izbora.'; return; }
+  const k = celijaZa(x, z); ocisti(); if (k < 0) { $('polje').textContent = J.t('Van mreže: ovde nema objekta iz izbora.', 'Outside grid: no selected building here.'); return; }
   const c = F.cells[k], v = F.vox[k], zbir = v.reduce((a, b) => a + b, 0) * F.dz;
   const pts = []; c.p.forEach((q, i) => { const w = c.p[(i + 1) % c.p.length]; pts.push(q[0], 0.06, q[1], w[0], 0.06, w[1], q[0], 0.06, q[1], q[0], TOP, q[1], q[0], TOP, q[1], w[0], TOP, w[1]); });
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pts, 3)); istakni.add(new T.LineSegments(g, zlato));
@@ -221,8 +225,8 @@ function izaberi(x, z, y) {
   for (let s = 0; s < F.S; s++) { const yy = Hs - 14 - (s + 1) * (Hs - 22) / F.S, hh = (Hs - 22) / F.S - 0.6, ww = (W - 70) * v[s] / mx; svg += '<rect x="44" y="' + yy.toFixed(1) + '" width="' + ww.toFixed(1) + '" height="' + hh.toFixed(1) + '" fill="' + (v[s] > 0 ? '#ffce38' : '#233f49') + '" opacity="' + (0.25 + 0.75 * sjaj(v[s])).toFixed(2) + '"/>'; }
   [0, 6, 12, 18].forEach(m => { const yy = Hs - 14 - m * (Hs - 22) / TOP; svg += '<text x="38" y="' + (yy + 4).toFixed(1) + '" fill="#9fb4ae" font-size="10" text-anchor="end">' + m + ' m</text>'; });
   if (y != null) { const yy = Hs - 14 - Math.min(TOP, y) * (Hs - 22) / TOP; svg += '<path d="M44 ' + yy.toFixed(1) + 'h' + (W - 50) + '" stroke="#fff" stroke-dasharray="3 3"/>'; }
-  svg += '<text x="44" y="' + (Hs - 2) + '" fill="#9fb4ae" font-size="10">poređenja / 100 m² po metru visine</text></svg>';
-  $('polje').innerHTML = '<b>' + fmt(F.dens[k], 3) + ' / 100 m²</b> na karti · zbir po visini ' + fmt(zbir, 3) + '<br>Udeo obrisa: ' + c.parts.map(([i, w]) => esc(N[i].name) + ' ' + (w < .0005 ? '&lt;0,05' : fmt(w * 100, 1)) + ' %').join(', ') + svg;
+  svg += '<text x="44" y="' + (Hs - 2) + '" fill="#9fb4ae" font-size="10">' + J.t('poređenja / 100 m² po metru visine', 'comparisons / 100 m² per metre of height') + '</text></svg>';
+  $('polje').innerHTML = '<b>' + fmt(F.dens[k], 3) + ' / 100 m²</b> ' + J.t('na karti · zbir po visini ', 'on map · vertical sum ') + fmt(zbir, 3) + '<br>' + J.t('Udeo obrisa: ', 'Footprint share: ') + c.parts.map(([i, w]) => esc(J.nodeName(N[i])) + ' ' + (w < .0005 ? J.t('&lt;0,05', '&lt;0.05') : fmt(w * 100, 1)) + ' %').join(', ') + svg;
   window.__hram.izbor = { k, dens: F.dens[k], zbir };
 }
 // tela koja pripadaju pojasu: ključ merne ravni sa istim nazivom pojasa; cela visina = ceo hram
@@ -233,7 +237,7 @@ function pojas(i) {
   l.position.set(HR.x, (x.od + x.do) / 2, HR.z); istakni.add(l);
   const tt = telaPojasa(x.ime); tt.forEach(t => { t.l.material = zlatoIv; t.ist = true; });
   window.__hram.istaknuto = { ime: x.ime, tela: tt.length };
-  $('polje').innerHTML = '<b>' + esc(x.ime) + '</b> · ' + fmt(x.od, 2) + '–' + fmt(x.do, 2) + ' m · ' + x.n + ' poređenja<div>Telo: ' + esc(x.telo || '') + ' <span class="muted">(' + tt.length + ' delova istaknuto)</span></div>' + x.redovi.map(r => '<div class="muted">' + esc(r[1].replace('duzina', 'dužina').replace('sirina', 'širina')) + ' · ' + esc(r[2].replaceAll('_', ' ')) + ' = ' + esc(r[5]) + ' ' + (r[6] === 'kategorija' ? '' : esc(r[6])) + ' · ' + esc(r[4].split(' [')[0]) + '</div>').join('');
+  $('polje').innerHTML = '<b>' + esc(J.en ? x.ime_en : x.ime) + '</b> · ' + fmt(x.od, 2) + '–' + fmt(x.do, 2) + ' m · ' + x.n + J.t(' poređenja', ' comparisons') + '<div>' + J.t('Telo: ', 'Body: ') + esc((J.en ? x.telo_en : x.telo) || '') + ' <span class="muted">(' + tt.length + J.t(' delova istaknuto', ' parts highlighted') + ')</span></div>' + x.redovi.map(r => '<div class="muted">' + esc(J.term(r[1])) + ' · ' + esc(J.term(r[2])) + ' = ' + esc(J.term(r[5])) + ' ' + esc(J.unit(r[6])) + ' · ' + esc(J.voice(r[4]).split(' [')[0]) + '</div>').join('');
 }
 
 // ── kretanje i pogledi ──
@@ -258,8 +262,17 @@ function postavi(v) {
   if (v !== pogled) ocisti(); pogled = v; ['obilazak', 'hod', 'odozgo'].forEach(n => $('v-' + n).classList.toggle('on', n === v));
   canvas.classList.toggle('hod', v === 'hod'); figura.visible = prsten.visible = v !== 'hod';
   $('tasteri').classList.toggle('on', v === 'hod' && matchMedia('(pointer:coarse), (max-width:760px)').matches);
-  $('pomoc').textContent = v === 'hod' ? 'W A S D ili strelice · Shift brže · prevuci za pogled · klik na tlo bira polje' : v === 'odozgo' ? 'Isti prizor kao karta u Atlasu 01 · sever gore · točkić za blizinu' : 'Prevuci za okret · točkić za blizinu · klik na tlo bira polje';
+  $('pomoc').textContent = v === 'hod'
+    ? J.t('W A S D ili strelice · Shift brže · prevuci za pogled · klik na tlo bira polje', 'W A S D or arrows · Shift faster · drag to look · click ground to pick a cell')
+    : v === 'odozgo'
+      ? J.t('Isti prizor kao karta u Atlasu 01 · sever gore · točkić za blizinu', 'Same view as the Atlas 01 map · north up · scroll to zoom')
+      : J.t('Prevuci za okret · točkić za blizinu · klik na tlo bira polje', 'Drag to orbit · scroll to zoom · click ground to pick a cell');
   maglaMat.uniforms.uFogD.value = v === 'odozgo' ? 0 : 0.011; S.fog.density = v === 'odozgo' ? 0 : 0.011; krozMat.uniforms.uGain.value = v === 'odozgo' ? 0 : maglaMat.uniforms.uGain.value * 0.5;
+  const o = opcije(), par = new URLSearchParams({ mode: o.mode, shape: o.hex ? 'hex' : 'sq', size: o.h, sub: SUB ? 1 : 0, w79: o.omit79 ? 1 : 0 });
+  if (J.en) par.set('j', 'en');
+  if (v !== 'obilazak') par.set('v', v);
+  history.replaceState(null, '', '?' + par);
+  refreshLang();
 }
 ['obilazak', 'hod', 'odozgo'].forEach(n => $('v-' + n).onclick = () => postavi(n));
 addEventListener('keydown', e => { if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return; tasteri[e.key.toLowerCase()] = true; if (pogled === 'hod' && e.key.startsWith('Arrow')) e.preventDefault(); });
@@ -313,13 +326,14 @@ function petlja(t) {
 }
 
 // ── ploča ──
+const refreshLang = J.apply02(() => { const o = opcije(), p = { mode: o.mode, shape: o.hex ? 'hex' : 'sq', size: o.h, sub: SUB ? 1 : 0, w79: o.omit79 ? 1 : 0 }; if (pogled !== 'obilazak') p.v = pogled; return p; });
 let ceka = 0; const obnovi = () => { cancelAnimationFrame(ceka); ceka = requestAnimationFrame(gradi); };
 ['mode', 'shape', 'size', 'omit79', 'razvrstaj', 'dz'].forEach(id => $(id).addEventListener('input', obnovi));
 $('magla').addEventListener('input', pojacaj);
 $('ravni').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) pojas(+b.dataset.r); });
 $('png').onclick = () => { R.render(S, pogled === 'odozgo' ? orto : cam); const a = document.createElement('a'); a.href = canvas.toDataURL('image/png'); a.download = 'Hram-3D.png'; a.click(); };
 const uzak = () => matchMedia('(max-width:760px)').matches;
-function zatvori(z) { $('ploca').classList.toggle('zatvoren', z); $('otvori').style.display = z || uzak() ? 'block' : 'none'; $('otvori').textContent = z ? '☰ Podešavanja' : '✕ Zatvori'; }
+function zatvori(z) { $('ploca').classList.toggle('zatvoren', z); $('otvori').style.display = z || uzak() ? 'block' : 'none'; $('otvori').textContent = z ? J.t('☰ Podešavanja', '☰ Settings') : J.t('✕ Zatvori', '✕ Close'); }
 $('v-zatvori').onclick = () => zatvori(true);
 $('otvori').onclick = () => zatvori(!$('ploca').classList.contains('zatvoren'));
 zatvori(uzak());

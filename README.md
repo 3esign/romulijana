@@ -4,7 +4,7 @@
 
 - **Studio — digitalni blizanac (GitHub Pages):** **[https://3esign.github.io/romulijana/studio/](https://3esign.github.io/romulijana/studio/)** (srpski i engleski)
 - **Hod (v2, radna verzija):** **[https://3esign.github.io/romulijana/v2/](https://3esign.github.io/romulijana/v2/)** — hod u visini oka od istočne kapije do Velikog hrama i Palate I (srpski, engleski `?j=en`, telefon). U stanju „Nađeno“ Veliki hram je 3D snimak današnjeg stanja: snimio dr Bojan Popović, Arheološki institut, decembra 2026 (prava kod autora snimka, [LICENSE](LICENSE) tačka 5c)
-- **Atlas dokaza:** **[https://3esign.github.io/romulijana/dokazi/](https://3esign.github.io/romulijana/dokazi/)** — gde su zapisi o Velikom hramu i Palati I: karta odozgo sa mrežom koju biraš (01) i Veliki hram u 3D, gde je svetlo u prostoru gustina zapisa (02); instrument uz rad u pripremi, samo na srpskom
+- **Atlas dokaza:** **[https://3esign.github.io/romulijana/dokazi/](https://3esign.github.io/romulijana/dokazi/)** — gde su zapisi o Velikom hramu i Palati I: karta odozgo sa mrežom koju biraš (01) i Veliki hram u 3D, gde je svetlo u prostoru gustina zapisa (02); instrument uz rad u pripremi (srpski, engleski `?j=en`)
 - **Živi 3D atlas:** **[https://3esign.github.io/romulijana/atlas/](https://3esign.github.io/romulijana/atlas/)**
 - **Katalog literature:** **[https://3esign.github.io/romulijana/literatura/](https://3esign.github.io/romulijana/literatura/)** — sva dela i izvori na jednom mestu, sa stanjem obrade i statusom prava; samo bibliografski zapisi, bez tekstova i fajlova
 - **Mapa projekta:** [MAPA.md](MAPA.md): izvori, tvrdnje, celine, otvorena pitanja
